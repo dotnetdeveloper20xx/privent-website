@@ -8,7 +8,7 @@ export const PRIVACY: readonly Point[] = [
   },
   {
     title: 'What we collect',
-    text: 'Only what you type into a form: your name, company, work email and the two answers about your platform, or just your email if you ask for new articles. The self-check answers stay in your browser.',
+    text: 'Only what you type into a form: your name, company, work email the two answers about your platform and, if you tell us, how you heard about us. Or just your email if you ask for new articles. The self-check answers stay in your browser.',
   },
   {
     title: 'Why we collect it',

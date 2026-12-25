@@ -26,7 +26,7 @@ describe('Assessment form', () => {
     expect(send).not.toHaveBeenCalled();
     expect(page.textContent).toContain('Enter your name.');
 
-    const values = ['Sam Lee', 'Example Bank', 'sam@example.com'];
+    const values = ['Sam Lee', 'Example Bank', 'sam@example.com', 'LinkedIn'];
     page.querySelectorAll('input').forEach((input, index) => {
       input.value = values[index];
       input.dispatchEvent(new Event('input'));
@@ -40,6 +40,7 @@ describe('Assessment form', () => {
         Email: 'sam@example.com',
         'What we run today': 'Privilege Cloud',
         'What is prompting this': 'An audit or compliance deadline',
+        'How they heard about us': 'LinkedIn',
       },
     });
     expect(page.textContent).toContain('Thank you. We have your request.');

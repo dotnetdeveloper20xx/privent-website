@@ -28,6 +28,11 @@
               </li>
             }
           </ul>
+          @if (group.page; as page) {
+            <a class="text-link self-start" [routerLink]="page.path"
+              >{{ page.label }}<app-icon name="arrow_forward"
+            /></a>
+          }
         </div>
       </article>
     }

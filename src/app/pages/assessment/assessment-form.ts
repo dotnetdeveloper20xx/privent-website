@@ -16,6 +16,7 @@ interface AssessmentRequest {
   name: string;
   company: string;
   email: string;
+  source: string;
 }
 
 @Component({
@@ -42,6 +43,7 @@ export class AssessmentForm {
     name: '',
     company: '',
     email: '',
+    source: '',
   });
   protected readonly fields = form(this.request, (path) => {
     required(path.name, { message: 'Enter your name.' });
@@ -59,7 +61,7 @@ export class AssessmentForm {
     }
     await submit(this.fields, {
       action: async () => {
-        const { setup, reason, name, company, email } = this.request();
+        const { setup, reason, name, company, email, source } = this.request();
         this.result.set(
           await this.enquiries.send({
             subject: 'Assessment request',
@@ -69,6 +71,7 @@ export class AssessmentForm {
               Email: email,
               'What we run today': setup,
               'What is prompting this': reason,
+              ...(source && { 'How they heard about us': source }),
             },
           }),
         );

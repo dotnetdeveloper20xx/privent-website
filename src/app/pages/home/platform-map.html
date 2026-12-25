@@ -52,7 +52,7 @@
     <li class="border-t border-line first:border-t-0">
       <a
         class="group flex items-center gap-4 rounded-control px-3 py-4 transition-colors hover:bg-white"
-        [routerLink]="['/services', area.slug]"
+        [routerLink]="['/services', area.pages[0]]"
         (mouseenter)="active.set($index + 1)"
         (mouseleave)="active.set(undefined)"
         (focus)="active.set($index + 1)"

@@ -79,6 +79,10 @@
             <input matInput type="email" autocomplete="email" [formField]="fields.email" />
             <mat-error>{{ fields.email().errors()[0]?.message }}</mat-error>
           </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>How did you hear about us? (optional)</mat-label>
+            <input matInput [formField]="fields.source" />
+          </mat-form-field>
           <p class="text-muted">
             We use these details only to reply to your request. Read our
             <a class="font-semibold text-brand underline" routerLink="/privacy">privacy notice</a>.

@@ -3,28 +3,27 @@ import { Component, signal } from '@angular/core';
 import {
   ACCESS_METRICS,
   CONNECTORS,
-  FINDINGS,
   GOOD_TO_KNOW,
   REPORTS,
   TOOL_REASONS,
   VERSIONS,
 } from '../../content/client-check';
 import { ClientCheckFrame } from '../../ui/client-check-frame';
+import { FindingList } from '../../ui/finding-list';
 import { MetricCard } from '../../ui/metric-card';
 import { PageIntro } from '../../ui/page-intro';
 import { PointCards } from '../../ui/point-cards';
 import { SectionHeading } from '../../ui/section-heading';
-import { Severity } from '../../ui/severity';
 
 @Component({
   selector: 'app-client-check',
   imports: [
     ClientCheckFrame,
+    FindingList,
     MetricCard,
     PageIntro,
     PointCards,
     SectionHeading,
-    Severity,
     Tab,
     TabContent,
     TabList,
@@ -47,7 +46,6 @@ export class ClientCheck {
   protected readonly versions = VERSIONS;
   protected readonly mostVersions = Math.max(...VERSIONS.map(({ count }) => count));
   protected readonly goodToKnow = GOOD_TO_KNOW;
-  protected readonly findings = FINDINGS;
   protected readonly reports = REPORTS;
 
   protected readonly reasons = TOOL_REASONS;

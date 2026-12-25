@@ -1,4 +1,4 @@
-import { SERVICE_AREAS } from '../content/services';
+import { BANKS_PAGE, SERVICE_PAGES } from '../content/service-pages';
 
 /** Company facts used across the site. */
 export const SITE = {
@@ -28,7 +28,7 @@ export const FOOTER_NAV: readonly { readonly title: string; readonly items: read
   [
     {
       title: 'What we do',
-      items: SERVICE_AREAS.map(({ slug, title }) => ({ label: title, path: `/services/${slug}` })),
+      items: [...SERVICE_PAGES, BANKS_PAGE].map(({ name, path }) => ({ label: name, path })),
     },
     {
       title: 'Who we are',

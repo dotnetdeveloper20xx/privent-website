@@ -36,12 +36,9 @@ export class App {
     router.events
       .pipe(
         filter((event) => event instanceof NavigationEnd),
-        map((event) => ({
-          path: event.urlAfterRedirects.split(/[?#]/)[0],
-          keepPlace: router.currentNavigation()?.extras.scroll === 'manual',
-        })),
+        map((event) => event.urlAfterRedirects.split(/[?#]/)[0]),
         pairwise(),
-        filter(([before, after]) => before.path !== after.path && !after.keepPlace),
+        filter(([before, after]) => before !== after),
         takeUntilDestroyed(),
       )
       .subscribe(() => this.focusMain());

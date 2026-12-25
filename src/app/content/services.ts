@@ -7,9 +7,8 @@ export interface ServiceArea {
   readonly icon: IconName;
   /** What a client would say when they need this, shown on the home page. */
   readonly ask: string;
-  /** Title and description for search results. */
-  readonly pageTitle: string;
-  readonly description: string;
+  /** Slugs of the pages with the detail, most relevant first. */
+  readonly pages: readonly string[];
   /** Who this is for. */
   readonly audience: string;
   readonly services: readonly Point[];
@@ -21,9 +20,7 @@ export const SERVICE_AREAS: readonly ServiceArea[] = [
     title: 'Health check and audit help',
     icon: 'troubleshoot',
     ask: '“Something is not right, and an audit is coming.”',
-    pageTitle: 'CyberArk Health Check and Audit Help',
-    description:
-      'Find out what is wrong with your CyberArk (Idira) platform, what matters most and how to fix it. Health checks and audit help from certified engineers.',
+    pages: ['cyberark-health-check', 'cyberark-audit-remediation'],
     audience:
       'For teams who inherited a platform, have an audit coming, or suspect something is not right.',
     services: [
@@ -46,9 +43,7 @@ export const SERVICE_AREAS: readonly ServiceArea[] = [
     title: 'Implementation and upgrades',
     icon: 'construction',
     ask: '“We need this designed, built or upgraded properly.”',
-    pageTitle: 'CyberArk Implementation and Upgrades',
-    description:
-      'CyberArk (Idira) design, implementation and upgrades: secure build, SIEM and ITSM connections, formal testing, a tested way back and a proper handover.',
+    pages: ['cyberark-implementation', 'cyberark-upgrades', 'privilege-cloud-migration'],
     audience: 'For new deployments, major changes and versions that have fallen behind.',
     services: [
       {
@@ -70,9 +65,7 @@ export const SERVICE_AREAS: readonly ServiceArea[] = [
     title: 'Plugins and connectors',
     icon: 'cable',
     ask: '“Nothing standard connects to this system.”',
-    pageTitle: 'CyberArk CPM Plugin and PSM Connector Development',
-    description:
-      'Custom CPM plugins and PSM connectors for systems that standard CyberArk connectors do not cover. Built, tested and documented so your team can own them.',
+    pages: ['cpm-plugins-psm-connectors'],
     audience:
       'For the applications and devices that are still managed by hand because nothing standard fits.',
     services: [
@@ -95,9 +88,7 @@ export const SERVICE_AREAS: readonly ServiceArea[] = [
     title: 'Managed service and support',
     icon: 'support_agent',
     ask: '“We want experienced hands beside our team.”',
-    pageTitle: 'CyberArk Managed Services and Support',
-    description:
-      'Certified engineers to run your CyberArk (Idira) platform or back up your own team: administration, onboarding, health checks and audit-ready reports.',
+    pages: ['cyberark-managed-service'],
     audience: 'For teams who want experienced hands, for a while or for good.',
     services: [
       {
@@ -115,10 +106,6 @@ export const SERVICE_AREAS: readonly ServiceArea[] = [
     ],
   },
 ];
-
-export function serviceArea(slug: string | undefined): ServiceArea | undefined {
-  return SERVICE_AREAS.find((area) => area.slug === slug);
-}
 
 /** Products the team works with. */
 export const COVERAGE: readonly string[] = [

@@ -1,5 +1,6 @@
 // Lists every prerendered page in sitemap.xml, skipping redirects and pages marked noindex.
-import { readFile, readdir, writeFile } from 'node:fs/promises';
+// A page without its own sharing picture gets the one of the home page.
+import { access, copyFile, readFile, readdir, writeFile } from 'node:fs/promises';
 import { dirname, join, relative, sep } from 'node:path';
 
 const root = 'dist/privent-website/browser';
@@ -14,6 +15,15 @@ for (const file of files) {
   urls.push(path ? `${origin}/${path}` : `${origin}/`);
 }
 urls.sort();
+
+for (const url of urls) {
+  const name = url.slice(origin.length + 1).replaceAll('/', '-') || 'home';
+  const picture = join(root, 'share', `${name}.png`);
+  await access(picture).catch(async () => {
+    console.warn(`No sharing picture for ${url}. Run "npm run share-images" to make one.`);
+    await copyFile(join(root, 'share/home.png'), picture).catch(() => undefined);
+  });
+}
 
 await writeFile(
   join(root, 'sitemap.xml'),

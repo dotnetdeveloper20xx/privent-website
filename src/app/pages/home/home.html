@@ -2,6 +2,10 @@
   <div class="wrap fit-grid items-center gap-14 py-[clamp(44px,7vw,104px)] [--fit:420px]">
     <div class="flex flex-col items-start gap-7">
       <h1 class="text-[clamp(34px,4.4vw,60px)] leading-[1.08]">
+        <span
+          class="mb-4 block text-[clamp(17px,1.5vw,20px)] leading-snug font-semibold tracking-normal text-on-navy"
+          >CyberArk (Idira) consultants in the UK</span
+        >
         <span class="block">You know Idira.</span>
         <span class="block text-lilac">We know how to run it.</span>
       </h1>
@@ -74,6 +78,36 @@
         </div>
       }
     </dl>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap flex flex-col gap-7">
+    <app-section-heading
+      title="Our CyberArk services"
+      link="/services"
+      linkText="Compare all services"
+    />
+    <ul class="fit-grid gap-4 [--fit:290px]">
+      @for (service of services; track service.slug) {
+        <li>
+          <a
+            class="group flex h-full items-center gap-4 rounded-card border border-line bg-white p-5 transition-colors hover:border-brand hover:bg-tint"
+            [routerLink]="service.path"
+          >
+            <span
+              class="grid size-11 shrink-0 place-items-center rounded-control bg-tint text-brand group-hover:bg-white"
+            >
+              <app-icon [name]="service.icon" />
+            </span>
+            <span class="flex flex-col gap-0.5">
+              <strong class="text-[17px] leading-snug">{{ service.name }}</strong>
+              <span class="leading-snug text-muted">{{ service.brief }}</span>
+            </span>
+          </a>
+        </li>
+      }
+    </ul>
   </div>
 </section>
 

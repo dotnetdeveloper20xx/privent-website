@@ -21,6 +21,8 @@ export interface ClientGroup {
   /** What makes privileged access different in this kind of organisation. */
   readonly text: string;
   readonly clients: readonly string[];
+  /** Page with more about this kind of client. */
+  readonly page?: { readonly label: string; readonly path: string };
 }
 
 export const CLIENT_GROUPS: readonly ClientGroup[] = [
@@ -38,6 +40,7 @@ export const CLIENT_GROUPS: readonly ClientGroup[] = [
       'Deutsche Kreditbank (DKB), Germany',
       'Qatar National Bank (QNB), Qatar',
     ],
+    page: { label: 'How we work with banks', path: '/cyberark-for-banks' },
   },
   {
     title: 'Global brands',

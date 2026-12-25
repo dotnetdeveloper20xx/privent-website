@@ -1,20 +1,23 @@
-import { Component, computed, input } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
-import { COVERAGE, SERVICE_AREAS, serviceArea } from '../../content/services';
+import { Tab, TabList, TabPanel, Tabs } from '@angular/aria/tabs';
+import { Component, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { SERVICE_PAGES } from '../../content/service-pages';
+import { COVERAGE, SERVICE_AREAS } from '../../content/services';
 import { Icon } from '../../ui/icon';
 import { PageIntro } from '../../ui/page-intro';
 import { SectionHeading } from '../../ui/section-heading';
 
 @Component({
   selector: 'app-services',
-  imports: [Icon, PageIntro, RouterLink, RouterLinkActive, SectionHeading],
+  imports: [Icon, PageIntro, RouterLink, SectionHeading, Tab, TabList, TabPanel, Tabs],
   templateUrl: './services.html',
 })
 export class Services {
-  /** Service area from the address, for example "assess" in /services/assess. */
-  readonly area = input.required<string>();
-
-  protected readonly areas = SERVICE_AREAS;
-  protected readonly selected = computed(() => serviceArea(this.area()) ?? SERVICE_AREAS[0]);
+  /** The four areas, each with links to the pages that cover it in detail. */
+  protected readonly areas = SERVICE_AREAS.map((area) => ({
+    ...area,
+    pages: SERVICE_PAGES.filter(({ slug }) => area.pages.includes(slug)),
+  }));
+  protected readonly selected = signal<string | undefined>(SERVICE_AREAS[0].slug);
   protected readonly coverage = COVERAGE;
 }

@@ -3,6 +3,9 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter, TitleStrategy, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from './app.routes';
+import { SERVICE_DETAILS } from './content/service-details';
+import { BANKS_PAGE, SERVICE_PAGES } from './content/service-pages';
+import { TEAM } from './content/team';
 import { SeoTitleStrategy } from './core/seo-title-strategy';
 
 describe('Pages', () => {
@@ -24,6 +27,8 @@ describe('Pages', () => {
   it.each([
     ['/work', 'Trusted where access matters most'],
     ['/services', 'A team of experts behind your platform'],
+    ['/services/cyberark-health-check', 'CyberArk health check'],
+    ['/cyberark-for-banks', 'CyberArk for banks and financial services'],
     ['/how-we-work', 'A clear path from first look to daily running'],
     ['/team', 'Meet the people behind the work'],
     ['/client-check', 'We build our own tools for this work'],
@@ -45,18 +50,43 @@ describe('Pages', () => {
   });
 
   it('describes each page to search engines', async () => {
-    await harness.navigateByUrl('/services/connect');
+    await harness.navigateByUrl('/services/cpm-plugins-psm-connectors');
     expect(document.title).toBe('CyberArk CPM Plugin and PSM Connector Development | PRiVENT');
     expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toContain(
       'CPM plugins',
     );
     expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
-      'https://privent.co.uk/services/connect',
+      'https://privent.co.uk/services/cpm-plugins-psm-connectors',
     );
 
     await harness.navigateByUrl('/nowhere');
     expect(document.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe('noindex');
     await harness.navigateByUrl('/team');
     expect(document.querySelector('meta[name="robots"]')).toBeNull();
+  });
+
+  it('describes services, articles and people as structured data', async () => {
+    const types = () =>
+      JSON.parse(document.querySelector('script[type="application/ld+json"]')?.textContent ?? '')[
+        '@graph'
+      ].map((item: { '@type': string; name?: string }) => item.name ?? item['@type']);
+
+    await harness.navigateByUrl('/services/cyberark-upgrades');
+    expect(types()).toEqual(['PRiVENT', 'CyberArk upgrades', 'BreadcrumbList']);
+    await harness.navigateByUrl('/blog/cyberark-is-now-idira');
+    expect(types()).toEqual(['PRiVENT', 'BlogPosting', 'BreadcrumbList']);
+    // Sample profiles are never presented to search engines as real people.
+    await harness.navigateByUrl('/team');
+    expect(types()).toEqual([
+      'PRiVENT',
+      ...TEAM.filter(({ sample }) => !sample).map(({ name }) => name),
+      'BreadcrumbList',
+    ]);
+  });
+
+  it('has the text of every service', () => {
+    expect(Object.keys(SERVICE_DETAILS).sort()).toEqual(
+      [...SERVICE_PAGES, BANKS_PAGE].map(({ slug }) => slug).sort(),
+    );
   });
 });

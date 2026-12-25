@@ -17,6 +17,7 @@ npm test                # unit tests
 npm run lint
 npm run build           # finished site in dist/privent-website/browser
 npm run samples         # made-up profiles still to replace
+npm run share-images    # pictures shown when a page is shared, needs Google Chrome
 ```
 
 ## Where things are
@@ -38,6 +39,15 @@ npm run samples         # made-up profiles still to replace
   its import to `BODIES` in `index.ts` in the same folder. Its page and sitemap entry follow from that.
 - **Change the look.** Edit `src/styles/theme.css`. Angular Material reads the same values.
 
+## Search engines and sharing
+
+- Each service has its own page. Its name, title and description are in `service-pages.ts` and its text is
+  in `service-details.ts`, both in `src/app/content`.
+- An article names the services it leads to in `services`, which adds links in both directions.
+- `src/app/core/structured-data.ts` describes the company, services, articles and team to search engines.
+  Sample profiles are left out.
+- After adding a page or changing its heading, run `npm run build`, `npm run share-images` and build again.
+
 ## Forms
 
 The assessment and newsletter forms POST JSON (`{ subject, fields }`) to `enquiryEndpoint` in
@@ -50,4 +60,9 @@ ready-made email to send instead. The site never says a request was sent when it
 2. Set `enquiryEndpoint`, and have the draft privacy notice in `src/app/content/privacy.ts` checked.
 3. Upload `dist/privent-website/browser` to the web host, and use `/404/index.html` as its error page.
 
-Addresses from the previous website, such as `/customers` and `/contact-us`, redirect to the new pages.
+4. Set permanent (301) redirects on the web host for the previous website's addresses, listed at the end of
+   `src/app/app.routes.ts`. Until then the pages redirect by themselves. The old shop and class pages
+   should return "not found".
+5. Serve `/work` and not `/work/`, and send `www.privent.co.uk` to `privent.co.uk`.
+6. Verify the site in Google Search Console and Bing Webmaster Tools, and submit `/sitemap.xml`.
+7. Check the version dates in `service-details.ts` against the vendor's end of life policy.

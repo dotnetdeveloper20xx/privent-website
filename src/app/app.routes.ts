@@ -1,11 +1,11 @@
 import { ActivatedRouteSnapshot, CanMatchFn, Routes } from '@angular/router';
 import { articleSummary, loadArticle } from './content/articles';
-import { SERVICE_AREAS, serviceArea } from './content/services';
+import { BANKS_PAGE, servicePage } from './content/service-pages';
 
-const knownArea: CanMatchFn = (_route, segments) => !!serviceArea(segments[1]?.path);
+const knownService: CanMatchFn = (_route, segments) => !!servicePage(segments[1]?.path);
 const knownArticle: CanMatchFn = (_route, segments) => !!articleSummary(segments[1]?.path);
 
-const areaOf = (route: ActivatedRouteSnapshot) => serviceArea(route.params['area']);
+const serviceOf = (route: ActivatedRouteSnapshot) => servicePage(route.params['slug']);
 const articleOf = (route: ActivatedRouteSnapshot) => articleSummary(route.params['slug']);
 
 export const routes: Routes = [
@@ -19,13 +19,31 @@ export const routes: Routes = [
         'Certified CyberArk (Idira) consultants for banks and regulated firms. We assess, upgrade, fix and run privileged access. Book an assessment.',
     },
   },
-  { path: 'services', pathMatch: 'full', redirectTo: `services/${SERVICE_AREAS[0].slug}` },
   {
-    path: 'services/:area',
-    canMatch: [knownArea],
+    path: 'services',
+    pathMatch: 'full',
     loadComponent: () => import('./pages/services/services').then((m) => m.Services),
-    title: (route) => areaOf(route)?.pageTitle ?? 'Services',
-    resolve: { description: (route: ActivatedRouteSnapshot) => areaOf(route)?.description },
+    title: 'CyberArk Consulting Services',
+    data: {
+      description:
+        'Health checks, upgrades, Privilege Cloud migration, custom plugins and managed support for CyberArk (now Idira), from certified engineers.',
+    },
+  },
+  {
+    path: 'services/:slug',
+    canMatch: [knownService],
+    loadComponent: () => import('./pages/service/service').then((m) => m.Service),
+    title: (route) => serviceOf(route)?.pageTitle ?? 'Services',
+    resolve: {
+      service: serviceOf,
+      description: (route: ActivatedRouteSnapshot) => serviceOf(route)?.description,
+    },
+  },
+  {
+    path: 'cyberark-for-banks',
+    loadComponent: () => import('./pages/service/service').then((m) => m.Service),
+    title: BANKS_PAGE.pageTitle,
+    data: { service: BANKS_PAGE, description: BANKS_PAGE.description },
   },
   {
     path: 'work',
@@ -52,6 +70,9 @@ export const routes: Routes = [
     data: {
       description:
         'Meet the certified CyberArk (Idira) engineers who scope and deliver your work, led by founder Aamir Khan.',
+    },
+    resolve: {
+      people: () => import('./content/team').then((m) => m.TEAM.filter(({ sample }) => !sample)),
     },
   },
   {

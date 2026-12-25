@@ -1,14 +1,14 @@
 import { PrerenderFallback, RenderMode, ServerRoute } from '@angular/ssr';
 import { ARTICLES } from './content/articles';
-import { SERVICE_AREAS } from './content/services';
+import { SERVICE_PAGES } from './content/service-pages';
 
 /** Every page is rendered to HTML at build time, so any static host can serve the site. */
 export const serverRoutes: ServerRoute[] = [
   {
-    path: 'services/:area',
+    path: 'services/:slug',
     renderMode: RenderMode.Prerender,
     fallback: PrerenderFallback.None,
-    getPrerenderParams: async () => SERVICE_AREAS.map(({ slug }) => ({ area: slug })),
+    getPrerenderParams: async () => SERVICE_PAGES.map(({ slug }) => ({ slug })),
   },
   {
     path: 'blog/:slug',

@@ -39,6 +39,20 @@
           }
         }
       }
+      @if (service(); as item) {
+        <aside
+          aria-labelledby="service-help"
+          class="mt-6 flex flex-col items-start gap-3 rounded-card bg-tint p-[clamp(20px,2.6vw,30px)]"
+        >
+          <h2 id="service-help" class="text-[24px] leading-[1.25] text-navy">
+            Would you like help with this?
+          </h2>
+          <p>{{ item.description }}</p>
+          <a class="text-link" [routerLink]="item.path"
+            >{{ item.name }}<app-icon name="arrow_forward"
+          /></a>
+        </aside>
+      }
       @if (article().sources.length) {
         <footer class="mt-6 flex flex-col gap-4 border-t border-line pt-7">
           <h2 class="text-h3 tracking-normal text-navy">Sources and further reading</h2>

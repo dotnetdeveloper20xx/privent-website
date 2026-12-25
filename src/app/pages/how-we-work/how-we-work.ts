@@ -11,10 +11,11 @@ import { PageIntro } from '../../ui/page-intro';
 import { PointRows } from '../../ui/point-rows';
 import { SectionHeading } from '../../ui/section-heading';
 import { Severity, SeverityBar } from '../../ui/severity';
+import { WaysToWork } from '../../ui/ways-to-work';
 
 @Component({
   selector: 'app-how-we-work',
-  imports: [Icon, PageIntro, PointRows, SectionHeading, Severity, SeverityBar],
+  imports: [Icon, PageIntro, PointRows, SectionHeading, Severity, SeverityBar, WaysToWork],
   templateUrl: './how-we-work.html',
 })
 export class HowWeWork {

@@ -1,6 +1,7 @@
 import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Article, ARTICLES, BYLINE } from '../../content/articles';
+import { servicePage } from '../../content/service-pages';
 import { ArticleCards } from '../../ui/article-cards';
 import { Icon } from '../../ui/icon';
 import { SectionHeading } from '../../ui/section-heading';
@@ -14,6 +15,8 @@ export class ArticlePage {
   readonly article = input.required<Article>();
 
   protected readonly byline = BYLINE;
+  /** The service that helps with the subject of the article. */
+  protected readonly service = computed(() => servicePage(this.article().services[0]));
   /** Headings of the article, linked from the side of the page. */
   protected readonly parts = computed(() =>
     this.article().blocks.flatMap((block, index) =>

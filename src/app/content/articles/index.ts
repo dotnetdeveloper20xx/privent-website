@@ -10,6 +10,8 @@ export interface ArticleSummary {
   readonly minutes: number;
   /** Drawing beside the article when it is shown large. */
   readonly scene: SceneName;
+  /** Slugs of the services this article leads to. The first is offered at the end of the article. */
+  readonly services: readonly string[];
 }
 
 export type ArticleBlock =
@@ -36,6 +38,7 @@ export const ARTICLES: readonly ArticleSummary[] = [
     topic: 'Idira news',
     minutes: 3,
     scene: 'rename',
+    services: ['cyberark-managed-service'],
   },
   {
     slug: 'self-hosted-or-saas-what-really-changes',
@@ -45,6 +48,7 @@ export const ARTICLES: readonly ArticleSummary[] = [
     topic: 'Planning and upgrades',
     minutes: 3,
     scene: 'cloud',
+    services: ['privilege-cloud-migration'],
   },
   {
     slug: 'who-owns-your-machine-and-ai-identities',
@@ -54,6 +58,7 @@ export const ARTICLES: readonly ArticleSummary[] = [
     topic: 'Machine identities',
     minutes: 2,
     scene: 'agents',
+    services: ['cyberark-implementation'],
   },
   {
     slug: 'onboard-privileged-accounts-in-waves',
@@ -63,6 +68,7 @@ export const ARTICLES: readonly ArticleSummary[] = [
     topic: 'Running PAM well',
     minutes: 2,
     scene: 'path',
+    services: ['cyberark-implementation'],
   },
   {
     slug: 'when-a-system-needs-its-own-cpm-plugin',
@@ -72,6 +78,7 @@ export const ARTICLES: readonly ArticleSummary[] = [
     topic: 'Integrations',
     minutes: 3,
     scene: 'plugin',
+    services: ['cpm-plugins-psm-connectors'],
   },
   {
     slug: 'prepare-for-a-self-hosted-upgrade',
@@ -81,6 +88,7 @@ export const ARTICLES: readonly ArticleSummary[] = [
     topic: 'Planning and upgrades',
     minutes: 3,
     scene: 'steps',
+    services: ['cyberark-upgrades', 'cyberark-for-banks'],
   },
   {
     slug: 'signs-your-pam-platform-needs-a-health-check',
@@ -90,6 +98,7 @@ export const ARTICLES: readonly ArticleSummary[] = [
     topic: 'Running PAM well',
     minutes: 2,
     scene: 'pulse',
+    services: ['cyberark-health-check'],
   },
   {
     slug: 'what-auditors-ask-about-privileged-access',
@@ -99,6 +108,7 @@ export const ARTICLES: readonly ArticleSummary[] = [
     topic: 'Audit and compliance',
     minutes: 2,
     scene: 'evidence',
+    services: ['cyberark-audit-remediation', 'cyberark-for-banks', 'cyberark-health-check'],
   },
 ];
 

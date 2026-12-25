@@ -5,45 +5,59 @@
 />
 
 <section class="section">
-  <div class="wrap grid items-start gap-6 nav:grid-cols-[340px_minmax(0,1fr)]">
-    <nav aria-label="Services" class="card flex flex-col gap-1.5 p-4! nav:sticky nav:top-24">
-      <p class="px-3.5 py-2 text-h3 font-bold">Services</p>
-      @for (item of areas; track item.slug) {
-        <a
-          class="pill min-h-12 gap-3 text-body hover:bg-canvas"
-          [routerLink]="['/services', item.slug]"
-          routerLinkActive="bg-tint! font-semibold! text-brand!"
-          ariaCurrentWhenActive="page"
-          scroll="manual"
-        >
-          <app-icon [name]="item.icon" />{{ item.title }}
-        </a>
-      }
-    </nav>
+  <h2 class="sr-only">Our services</h2>
+  <div ngTabs class="wrap grid items-start gap-6 nav:grid-cols-[340px_minmax(0,1fr)]">
+    <div class="card flex flex-col gap-1.5 p-4! nav:sticky nav:top-24">
+      <p id="services-label" class="px-3.5 py-2 text-h3 font-bold">Services</p>
+      <ul
+        ngTabList
+        aria-labelledby="services-label"
+        orientation="vertical"
+        selectionMode="follow"
+        class="flex flex-col gap-1.5"
+        [(selectedTab)]="selected"
+      >
+        @for (area of areas; track area.slug) {
+          <li
+            ngTab
+            class="pill min-h-12 gap-3 text-body hover:bg-canvas aria-selected:bg-tint aria-selected:font-semibold aria-selected:text-brand"
+            [value]="area.slug"
+          >
+            <app-icon [name]="area.icon" />{{ area.title }}
+          </li>
+        }
+      </ul>
+    </div>
 
     <!-- Every service shares one grid cell, so the page keeps its height when you switch. -->
     <div class="card grid p-[clamp(22px,3vw,40px)]!">
-      @for (item of areas; track item.slug) {
+      @for (area of areas; track area.slug) {
         <div
-          class="[grid-area:1/1]"
-          [class]="
-            item === selected()
-              ? 'flex flex-col gap-6'
-              : 'hidden nav:invisible nav:flex nav:flex-col nav:gap-6'
-          "
+          ngTabPanel
+          class="flex flex-col gap-6 rounded-control [grid-area:1/1] inert:invisible max-nav:inert:hidden"
+          [value]="area.slug"
         >
           <div class="flex flex-col gap-3.5">
-            <h2>{{ item.title }}</h2>
-            <p class="max-w-[62ch] text-lead text-muted">{{ item.audience }}</p>
+            <h3 class="text-h2 tracking-[-0.015em]">{{ area.title }}</h3>
+            <p class="max-w-[62ch] text-lead text-muted">{{ area.audience }}</p>
           </div>
           <div>
-            @for (service of item.services; track service.title) {
+            @for (service of area.services; track service.title) {
               <div class="fit-grid gap-x-8 gap-y-2 border-t border-line py-5 [--fit:240px]">
-                <h3>{{ service.title }}</h3>
+                <h4 class="text-h3 font-bold">{{ service.title }}</h4>
                 <p class="text-muted">{{ service.text }}</p>
               </div>
             }
           </div>
+          <ul class="mt-auto flex flex-wrap gap-3">
+            @for (page of area.pages; track page.slug) {
+              <li>
+                <a class="text-link" [routerLink]="page.path"
+                  >{{ page.name }}<app-icon name="arrow_forward"
+                /></a>
+              </li>
+            }
+          </ul>
         </div>
       }
     </div>

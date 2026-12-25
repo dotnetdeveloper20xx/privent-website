@@ -82,23 +82,7 @@
 
         <div ngTabPanel value="fix" class="rounded-card inert:hidden md:min-h-[360px]">
           <ng-template ngTabContent>
-            <div class="card flex flex-col gap-2 p-[22px]! text-navy">
-              <h3>Fix first</h3>
-              <ul>
-                @for (finding of findings; track finding.title) {
-                  <li
-                    class="flex flex-wrap items-baseline gap-x-5 gap-y-1.5 border-t border-line py-[15px] text-body first:border-t-0"
-                  >
-                    <app-severity class="w-24 font-semibold" [level]="finding.severity" />
-                    <span class="flex flex-[1_1_220px] flex-col gap-0.5">
-                      <strong class="text-[17px]">{{ finding.title }}</strong>
-                      <span class="text-muted">{{ finding.text }}</span>
-                    </span>
-                    <span>{{ finding.due }}</span>
-                  </li>
-                }
-              </ul>
-            </div>
+            <app-finding-list />
           </ng-template>
         </div>
 
