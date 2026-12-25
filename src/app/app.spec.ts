@@ -29,6 +29,8 @@ describe('Pages', () => {
     ['/services', 'A team of experts behind your platform'],
     ['/services/cyberark-health-check', 'CyberArk health check'],
     ['/cyberark-for-banks', 'CyberArk for banks and financial services'],
+    ['/cyberark-health-check-checklist', 'CyberArk health check checklist'],
+    ['/sample-report', 'Sample CyberArk assessment report'],
     ['/how-we-work', 'A clear path from first look to daily running'],
     ['/team', 'Meet the people behind the work'],
     ['/client-check', 'We build our own tools for this work'],

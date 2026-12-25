@@ -4,8 +4,15 @@
   scene="path"
 />
 
+<section class="section pb-0!">
+  <div class="wrap flex flex-col gap-4">
+    <h2 class="text-[24px]">Go straight to a service</h2>
+    <app-service-links class="[--fit:270px]" [compact]="true" [services]="pages" />
+  </div>
+</section>
+
 <section class="section">
-  <h2 class="sr-only">Our services</h2>
+  <h2 class="sr-only">Compare our services</h2>
   <div ngTabs class="wrap grid items-start gap-6 nav:grid-cols-[340px_minmax(0,1fr)]">
     <div class="card flex flex-col gap-1.5 p-4! nav:sticky nav:top-24">
       <p id="services-label" class="px-3.5 py-2 text-h3 font-bold">Services</p>

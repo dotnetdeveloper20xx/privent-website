@@ -5,7 +5,7 @@ import { CLIENT_GROUPS } from './work';
 
 /** The part of a service page that is particular to that service. */
 export type Exhibit = { readonly title: string; readonly lead: string } & (
-  | { readonly kind: 'findings' }
+  | { readonly kind: 'findings' | 'versions' }
   | { readonly kind: 'rows' | 'cards'; readonly points: readonly Point[] }
   | {
       readonly kind: 'lists';
@@ -14,12 +14,6 @@ export type Exhibit = { readonly title: string; readonly lead: string } & (
   | {
       readonly kind: 'ways';
       readonly ways: readonly WayToWork[];
-    }
-  | {
-      readonly kind: 'table';
-      readonly head: readonly string[];
-      readonly rows: readonly (readonly string[])[];
-      readonly source: { readonly title: string; readonly url: string };
     }
 );
 
@@ -34,6 +28,8 @@ export interface ServiceDetail {
   readonly need: readonly string[];
   readonly exhibit: Exhibit;
   readonly questions: readonly Point[];
+  /** Something to use straight away, offered beside the main button. */
+  readonly takeaway?: { readonly label: string; readonly path: string; readonly fragment?: string };
 }
 
 const [, runItWithYou, backUpYourTeam] = WAYS_TO_WORK;
@@ -42,6 +38,7 @@ export const SERVICE_DETAILS: Readonly<Record<string, ServiceDetail>> = {
   'cyberark-health-check': {
     opening:
       'We review your vault, password changes, sessions, permissions and recovery, then give you a ranked list of what to fix.',
+    takeaway: { label: 'Get the checklist', path: '/cyberark-health-check-checklist' },
     problem: 'It is running, but nobody could tell you how well.',
     steps: [
       {
@@ -95,6 +92,11 @@ export const SERVICE_DETAILS: Readonly<Record<string, ServiceDetail>> = {
   'cyberark-upgrades': {
     opening:
       'We rehearse your self-hosted upgrade, test the way back, then run it in your change window.',
+    takeaway: {
+      label: 'Check your version',
+      path: '/services/cyberark-upgrades',
+      fragment: 'exhibit',
+    },
     problem: 'We are several versions behind and afraid to touch it.',
     steps: [
       {
@@ -129,23 +131,9 @@ export const SERVICE_DETAILS: Readonly<Record<string, ServiceDetail>> = {
       'Owners for the systems that depend on the platform',
     ],
     exhibit: {
-      kind: 'table',
+      kind: 'versions',
       title: 'Which versions lose support next',
       lead: 'Self-hosted versions and the month their standard support ends. Dates can change, so check the vendor’s policy before you commit to a plan.',
-      head: ['Version', 'Support ends', 'Paid extension'],
-      rows: [
-        ['12.6', 'September 2025', 'To June 2027'],
-        ['14.0', 'January 2027', 'To January 2029'],
-        ['14.2', 'June 2027', 'To June 2029'],
-        ['14.4', 'December 2026', 'Not offered'],
-        ['14.6', 'June 2028', 'To June 2030'],
-        ['15.0', 'December 2027', 'Not offered'],
-        ['15.2', 'July 2029', 'To July 2031'],
-      ],
-      source: {
-        title: 'The vendor’s end of life policy',
-        url: 'https://docs.cyberark.com/end-of-life-policy/latest/en/content/eol-self-hosted-products.htm',
-      },
     },
     questions: [
       {

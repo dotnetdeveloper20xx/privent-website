@@ -8,6 +8,7 @@ import { Certifications } from '../../ui/certifications';
 import { Icon } from '../../ui/icon';
 import { SectionHeading } from '../../ui/section-heading';
 import { SelfCheckBand } from '../../ui/self-check-band';
+import { ServiceLinks } from '../../ui/service-links';
 import { PlatformMap } from './platform-map';
 
 @Component({
@@ -20,6 +21,7 @@ import { PlatformMap } from './platform-map';
     RouterLink,
     SectionHeading,
     SelfCheckBand,
+    ServiceLinks,
   ],
   templateUrl: './home.html',
 })

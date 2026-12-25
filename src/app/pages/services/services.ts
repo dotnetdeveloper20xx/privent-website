@@ -6,13 +6,25 @@ import { COVERAGE, SERVICE_AREAS } from '../../content/services';
 import { Icon } from '../../ui/icon';
 import { PageIntro } from '../../ui/page-intro';
 import { SectionHeading } from '../../ui/section-heading';
+import { ServiceLinks } from '../../ui/service-links';
 
 @Component({
   selector: 'app-services',
-  imports: [Icon, PageIntro, RouterLink, SectionHeading, Tab, TabList, TabPanel, Tabs],
+  imports: [
+    Icon,
+    PageIntro,
+    RouterLink,
+    SectionHeading,
+    ServiceLinks,
+    Tab,
+    TabList,
+    TabPanel,
+    Tabs,
+  ],
   templateUrl: './services.html',
 })
 export class Services {
+  protected readonly pages = SERVICE_PAGES;
   /** The four areas, each with links to the pages that cover it in detail. */
   protected readonly areas = SERVICE_AREAS.map((area) => ({
     ...area,

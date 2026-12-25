@@ -1,0 +1,180 @@
+<app-page-intro
+  class="print:hidden"
+  title="Sample CyberArk assessment report"
+  lead="This is what you would receive from us: where you stand, what to fix first and what we could not see. The company and its figures are made up."
+  scene="pages"
+>
+  <div class="flex flex-wrap items-center gap-3.5 pt-2">
+    <a
+      matButton="filled"
+      class="on-dark"
+      href="downloads/privent-sample-assessment-report.pdf"
+      download
+      >Download the PDF</a
+    >
+    <a class="text-link-dark" routerLink="/assessment">Book an assessment</a>
+  </div>
+</app-page-intro>
+
+<!-- Repeated at the foot of every printed page. -->
+<p
+  class="fixed inset-x-0 bottom-0 hidden justify-between border-t border-line bg-white pt-1.5 text-[10px] text-muted print:flex"
+>
+  <strong class="text-critical">Example report. {{ report.client }} is a made-up company.</strong>
+  <span>{{ site.name }} · privent.co.uk</span>
+</p>
+
+<div class="section print:p-0!">
+  <article
+    aria-labelledby="report-title"
+    class="wrap max-w-[1080px]! print:max-w-none! print:p-0! print:text-[12px] print:leading-[1.5]"
+  >
+    <div
+      class="overflow-hidden rounded-panel border border-line bg-white print:rounded-none print:border-0"
+    >
+      <header
+        class="navy-field flex flex-col gap-5 p-[clamp(22px,4vw,52px)] text-white print:rounded-card print:p-7"
+      >
+        <p class="self-start rounded-full bg-white px-4 py-1 font-bold text-critical">
+          Example. This company does not exist
+        </p>
+        <h2 id="report-title" class="text-[clamp(28px,3.4vw,42px)] print:text-[30px]">
+          {{ report.platform }} assessment for {{ report.client }}
+        </h2>
+        <p class="max-w-[66ch] text-lead text-on-navy print:text-[14px]">{{ report.summary }}</p>
+        <p class="text-[20px] font-semibold print:text-[15px]">
+          Overall: <span class="text-lilac">{{ report.rating }}</span>
+        </p>
+      </header>
+
+      <div
+        class="flex flex-col gap-[clamp(32px,4vw,52px)] p-[clamp(20px,4vw,52px)] print:gap-6 print:px-0 print:py-5"
+      >
+        <section aria-label="Main figures">
+          <dl class="grid grid-cols-2 gap-4 nav:grid-cols-4 print:grid-cols-4 print:gap-3">
+            @for (figure of figures; track figure.label) {
+              <div
+                class="flex flex-col-reverse justify-end gap-1.5 rounded-card bg-tint p-5 print:p-3"
+              >
+                <dt class="leading-snug text-body">{{ figure.label }}</dt>
+                <dd class="text-[clamp(26px,3vw,36px)] leading-tight font-bold print:text-[23px]">
+                  {{ figure.value }}
+                </dd>
+              </div>
+            }
+          </dl>
+        </section>
+
+        <section class="flex flex-col gap-4 print:gap-2">
+          <h3 class="text-[26px] print:text-[18px]">Where the platform stands</h3>
+          <ul>
+            @for (area of areas; track area.title) {
+              <li
+                class="grid items-center gap-x-6 gap-y-1.5 border-t border-line py-3.5 sm:grid-cols-[110px_210px_minmax(0,1fr)] print:py-2"
+              >
+                <span
+                  class="justify-self-start rounded-full border border-current px-3 py-0.5 font-semibold"
+                  [class]="ratingClass[area.rating]"
+                  >{{ area.rating }}</span
+                >
+                <strong class="text-[17px] print:text-[13px]">{{ area.title }}</strong>
+                <span class="text-body">{{ area.text }}</span>
+              </li>
+            }
+          </ul>
+        </section>
+
+        <section class="flex flex-col gap-4 print:break-before-page print:gap-2">
+          <h3 class="text-[26px] print:text-[18px]">What we found, most serious first</h3>
+          <ol class="flex flex-col gap-5 print:gap-2.5">
+            @for (finding of findings; track finding.title) {
+              <li
+                class="break-inside-avoid rounded-card border border-line p-[clamp(18px,2.4vw,28px)] print:p-3"
+              >
+                <div class="flex flex-wrap items-baseline gap-x-5 gap-y-1">
+                  <app-severity class="font-semibold" [level]="finding.severity" />
+                  <h4 class="flex-[1_1_300px] text-[20px] leading-snug font-bold print:text-[14px]">
+                    {{ $index + 1 }}. {{ finding.title }}
+                  </h4>
+                </div>
+                <dl class="mt-3 grid gap-x-8 gap-y-3 sm:grid-cols-3 print:mt-1.5 print:gap-x-5">
+                  <div>
+                    <dt class="text-muted">What we found</dt>
+                    <dd class="text-body">{{ finding.found }}</dd>
+                  </div>
+                  <div>
+                    <dt class="text-muted">Why it matters</dt>
+                    <dd class="text-body">{{ finding.matters }}</dd>
+                  </div>
+                  <div>
+                    <dt class="text-muted">What to do</dt>
+                    <dd class="font-medium text-body">{{ finding.action }}</dd>
+                  </div>
+                </dl>
+                <p class="mt-3 text-body print:mt-1.5">
+                  <strong class="font-semibold">{{ finding.due }}.</strong> Effort:
+                  {{ finding.effort }}.
+                </p>
+              </li>
+            }
+          </ol>
+        </section>
+
+        <section class="flex flex-col gap-4 print:gap-2">
+          <h3 class="text-[26px] print:text-[18px]">A plan for the next 90 days</h3>
+          <div class="grid gap-5 sm:grid-cols-3 print:gap-3">
+            @for (phase of plan; track phase.title) {
+              <div class="overflow-hidden rounded-card border border-line">
+                <h4
+                  class="navy-field px-5 py-3.5 text-h3 font-bold text-white print:px-3 print:py-2"
+                >
+                  {{ phase.title }}
+                </h4>
+                <ul class="px-5 py-1.5 print:px-3">
+                  @for (item of phase.items; track item) {
+                    <li class="border-t border-line py-3 text-body first:border-t-0 print:py-2">
+                      {{ item }}
+                    </li>
+                  }
+                </ul>
+              </div>
+            }
+          </div>
+        </section>
+
+        <section class="flex flex-col gap-4 print:gap-2">
+          <h3 class="text-[26px] print:text-[18px]">Read this before you rely on it</h3>
+          <dl>
+            @for (limit of limits; track limit.title) {
+              <div
+                class="grid gap-x-6 gap-y-1 border-t border-line py-3.5 sm:grid-cols-[250px_minmax(0,1fr)] print:py-2.5"
+              >
+                <dt class="font-bold">{{ limit.title }}</dt>
+                <dd class="text-body">{{ limit.text }}</dd>
+              </div>
+            }
+          </dl>
+        </section>
+      </div>
+    </div>
+  </article>
+</div>
+
+<section class="section print:hidden">
+  <div class="wrap">
+    <div class="panel navy-field flex flex-wrap items-center justify-between gap-7">
+      <div class="flex min-w-0 flex-[1_1_440px] flex-col gap-3">
+        <h2>Would you like one of these for your platform?</h2>
+        <p class="max-w-[58ch] text-lg text-on-navy">
+          Start with an assessment, or run through the checklist with your own team first.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3.5">
+        <a matButton="filled" class="on-dark" routerLink="/assessment">Book an assessment</a>
+        <a class="text-link-dark" routerLink="/cyberark-health-check-checklist"
+          >Get the checklist</a
+        >
+      </div>
+    </div>
+  </div>
+</section>

@@ -43,11 +43,12 @@ import { Icon } from '../ui/icon';
             <div>
               <h2 class="mb-2.5 text-copy tracking-normal text-lilac">{{ group.title }}</h2>
               <ul>
-                @for (item of group.items; track item.path) {
+                @for (item of group.items; track item.label) {
                   <li>
                     <a
                       class="inline-flex min-h-10 items-center py-1 leading-snug font-medium text-white underline-offset-4 hover:underline"
                       [routerLink]="item.path"
+                      [fragment]="item.fragment"
                       >{{ item.label }}</a
                     >
                   </li>

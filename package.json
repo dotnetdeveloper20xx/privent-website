@@ -9,6 +9,7 @@
     "lint": "ng lint",
     "build:preview": "ng build --configuration preview",
     "share-images": "node scripts/share-images.mjs",
+    "downloads": "node scripts/downloads.mjs",
     "samples": "grep -rn -B 8 \"sample: true\" src/app/content | grep name:",
     "format": "prettier --write src"
   },

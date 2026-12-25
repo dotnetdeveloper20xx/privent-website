@@ -88,26 +88,7 @@
       link="/services"
       linkText="Compare all services"
     />
-    <ul class="fit-grid gap-4 [--fit:290px]">
-      @for (service of services; track service.slug) {
-        <li>
-          <a
-            class="group flex h-full items-center gap-4 rounded-card border border-line bg-white p-5 transition-colors hover:border-brand hover:bg-tint"
-            [routerLink]="service.path"
-          >
-            <span
-              class="grid size-11 shrink-0 place-items-center rounded-control bg-tint text-brand group-hover:bg-white"
-            >
-              <app-icon [name]="service.icon" />
-            </span>
-            <span class="flex flex-col gap-0.5">
-              <strong class="text-[17px] leading-snug">{{ service.name }}</strong>
-              <span class="leading-snug text-muted">{{ service.brief }}</span>
-            </span>
-          </a>
-        </li>
-      }
-    </ul>
+    <app-service-links class="[--fit:290px]" [services]="services" />
   </div>
 </section>
 

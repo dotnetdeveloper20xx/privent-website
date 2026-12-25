@@ -176,6 +176,19 @@
   @apply inline-flex min-h-11 cursor-pointer items-center rounded-control px-3.5 text-copy font-medium transition-colors;
 }
 
+/* The checklist and the sample report are printed to PDF. */
+@page {
+  size: A4;
+  margin: 10mm 11mm;
+}
+
+@media print {
+  body {
+    background: #ffffff;
+    print-color-adjust: exact;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,

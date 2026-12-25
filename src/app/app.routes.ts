@@ -46,6 +46,24 @@ export const routes: Routes = [
     data: { service: BANKS_PAGE, description: BANKS_PAGE.description },
   },
   {
+    path: 'cyberark-health-check-checklist',
+    loadComponent: () => import('./pages/checklist/checklist').then((m) => m.Checklist),
+    title: 'CyberArk Health Check Checklist (PDF)',
+    data: {
+      description:
+        'What to check on a CyberArk (Idira) platform, and how to tell whether each part is right. A two-page checklist from certified engineers. No sign-up.',
+    },
+  },
+  {
+    path: 'sample-report',
+    loadComponent: () => import('./pages/sample-report/sample-report').then((m) => m.SampleReport),
+    title: 'Sample CyberArk Assessment Report',
+    data: {
+      description:
+        'See what a CyberArk assessment from PRiVENT looks like: findings, risks and a 90-day plan. An example report for a made-up company.',
+    },
+  },
+  {
     path: 'work',
     loadComponent: () => import('./pages/work/work').then((m) => m.Work),
     title: 'Our CyberArk Work: Banks and Global Brands',

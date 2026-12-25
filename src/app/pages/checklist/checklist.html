@@ -1,0 +1,107 @@
+<app-page-intro
+  class="print:hidden"
+  title="CyberArk health check checklist"
+  [lead]="
+    'The ' +
+    count +
+    ' things we would check on a CyberArk (Idira) platform, and how to tell whether each one is right. Two pages, no sign-up.'
+  "
+  scene="evidence"
+>
+  <div class="flex flex-wrap items-center gap-3.5 pt-2">
+    <a
+      matButton="filled"
+      class="on-dark"
+      href="downloads/privent-cyberark-health-check-checklist.pdf"
+      download
+      >Download the PDF</a
+    >
+    <a class="text-link-dark" routerLink="/services/cyberark-health-check"
+      >Have us do it with you</a
+    >
+  </div>
+</app-page-intro>
+
+<div class="hidden items-end justify-between border-b-2 border-navy pb-2 print:flex">
+  <p class="text-[21px] leading-tight font-bold">CyberArk (Idira) health check checklist</p>
+  <p class="text-[13px]">
+    <strong>{{ site.name }}</strong> · privent.co.uk
+  </p>
+</div>
+
+<section class="section print:p-0!">
+  <h2 class="sr-only">What to check</h2>
+  <div
+    class="wrap gap-6 nav:columns-2 print:max-w-none print:columns-2 print:gap-6 print:p-0! print:pt-2!"
+  >
+    @for (area of areas; track area.title) {
+      <section
+        class="card mb-6 break-inside-avoid p-0! print:mb-3.5 print:rounded-lg print:border-line"
+      >
+        <h3
+          class="flex items-center justify-between rounded-t-card bg-tint px-[clamp(18px,2.3vw,30px)] py-4 text-[21px] print:rounded-t-lg print:px-2.5 print:py-1.5 print:text-[15px]"
+        >
+          {{ area.title }}
+        </h3>
+        <ul class="px-[clamp(18px,2.3vw,30px)] py-1 print:px-2.5 print:py-0.5">
+          @for (check of area.checks; track check.title) {
+            <li
+              class="flex gap-3.5 border-t border-line py-4 first:border-t-0 print:gap-2 print:py-[8px]"
+            >
+              <span
+                aria-hidden="true"
+                class="mt-0.5 size-5 shrink-0 rounded border-2 border-brand bg-white print:mt-px print:size-3.5 print:rounded-[3px] print:border-[1.5px]"
+              ></span>
+              <div class="flex flex-col gap-1 print:gap-0">
+                <h4
+                  class="text-[17px] leading-snug font-semibold print:text-[13px] print:leading-[1.35]"
+                >
+                  {{ check.title }}
+                  @if (check.selfHosted) {
+                    <span
+                      class="ml-1 inline-block rounded-full bg-tint px-2.5 text-[14px] leading-6 font-medium text-brand print:px-1.5 print:text-[10px] print:leading-[15px]"
+                      >Self-hosted</span
+                    >
+                  }
+                </h4>
+                <p class="text-muted print:text-[12px] print:leading-[1.45]">{{ check.text }}</p>
+              </div>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+
+    <section
+      class="navy-field break-inside-avoid rounded-card p-[clamp(18px,2.3vw,30px)] text-white print:rounded-lg print:p-3"
+    >
+      <h3 class="text-[21px] print:text-[15px]">Found several? Fix them in this order</h3>
+      <ol
+        class="mt-3 flex list-decimal flex-col gap-2 pl-6 text-[17px] text-on-navy print:mt-1.5 print:gap-0.5 print:pl-4 print:text-[12px] print:leading-[1.5]"
+      >
+        @for (item of order; track item) {
+          <li>{{ item }}</li>
+        }
+      </ol>
+      <p class="mt-3 hidden text-[12px] print:block">
+        Want a second pair of eyes? {{ site.email }}
+      </p>
+    </section>
+  </div>
+</section>
+
+<section class="section print:hidden">
+  <div class="wrap">
+    <div class="panel navy-field flex flex-wrap items-center justify-between gap-7">
+      <div class="flex min-w-0 flex-[1_1_440px] flex-col gap-3">
+        <h2>See what a finished check looks like</h2>
+        <p class="max-w-[58ch] text-lg text-on-navy">
+          We wrote a sample report for a made-up company, with its findings and a 90-day plan.
+        </p>
+      </div>
+      <a class="text-link-dark" routerLink="/sample-report"
+        >Read the sample report<app-icon name="arrow_forward"
+      /></a>
+    </div>
+  </div>
+</section>

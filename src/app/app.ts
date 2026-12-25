@@ -17,11 +17,11 @@ import { Header } from './layout/header';
     >
       Skip to content
     </button>
-    <app-header />
+    <app-header class="print:hidden" />
     <main #main tabindex="-1">
       <router-outlet />
     </main>
-    <app-footer />
+    <app-footer class="print:hidden" />
   `,
 })
 export class App {

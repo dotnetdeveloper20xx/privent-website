@@ -13,6 +13,8 @@ export const SITE = {
 export interface NavItem {
   readonly label: string;
   readonly path: string;
+  /** Part of the page to go to. */
+  readonly fragment?: string;
 }
 
 export const MAIN_NAV: readonly NavItem[] = [
@@ -45,6 +47,9 @@ export const FOOTER_NAV: readonly { readonly title: string; readonly items: read
         { label: 'Book an assessment', path: '/assessment' },
         { label: 'Take the self-check', path: '/self-check' },
         { label: 'Read the blog', path: '/blog' },
+        { label: 'Health check checklist', path: '/cyberark-health-check-checklist' },
+        { label: 'Sample report', path: '/sample-report' },
+        { label: 'Check your version', path: '/services/cyberark-upgrades', fragment: 'exhibit' },
       ],
     },
   ];

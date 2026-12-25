@@ -1,6 +1,11 @@
 <app-page-intro [title]="service().name" [lead]="detail().opening" [scene]="service().scene">
   <div class="flex flex-wrap items-center gap-3.5 pt-2">
     <a matButton="filled" class="on-dark" routerLink="/assessment">Book an assessment</a>
+    @if (detail().takeaway; as item) {
+      <a class="text-link-dark" [routerLink]="item.path" [fragment]="item.fragment">{{
+        item.label
+      }}</a>
+    }
     @if (forBanks()) {
       <a class="text-link-dark" routerLink="/work">See our work</a>
     } @else {
