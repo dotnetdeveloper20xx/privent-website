@@ -3,6 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter, TitleStrategy, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from './app.routes';
+import { ARTICLES, loadArticle } from './content/articles';
 import { SERVICE_DETAILS } from './content/service-details';
 import { BANKS_PAGE, SERVICE_PAGES } from './content/service-pages';
 import { TEAM } from './content/team';
@@ -84,6 +85,21 @@ describe('Pages', () => {
       ...TEAM.filter(({ sample }) => !sample).map(({ name }) => name),
       'BreadcrumbList',
     ]);
+  });
+
+  it('has the text and a known service for every article', async () => {
+    const known = [...SERVICE_PAGES, BANKS_PAGE].map(({ slug }) => slug);
+    for (const { slug, services } of ARTICLES) {
+      const { blocks, sources, checked } = await loadArticle(slug);
+      expect(blocks.length, slug).toBeGreaterThan(5);
+      expect(!checked || sources.length > 0, slug).toBe(true);
+      expect(known, slug).toEqual(expect.arrayContaining([...services]));
+      for (const block of blocks) {
+        if (block.kind === 'table') {
+          expect(new Set([block.head, ...block.rows].map((row) => row.length)).size, slug).toBe(1);
+        }
+      }
+    }
   });
 
   it('has the text of every service', () => {

@@ -1,7 +1,7 @@
 import { Component, computed, ElementRef, signal, viewChild } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
-import { ARTICLES } from '../../content/articles';
+import { articleSummary } from '../../content/articles';
 import { Answer, ANSWERS, Question, QUESTIONS, WHY_THESE } from '../../content/self-check';
 import { ArticleCards } from '../../ui/article-cards';
 import { PointCards } from '../../ui/point-cards';
@@ -38,7 +38,10 @@ export class SelfCheck {
   protected readonly headline = computed(() => resultHeadline(this.gaps().length));
 
   protected readonly why = WHY_THESE;
-  protected readonly articles = ARTICLES.slice(1, 3);
+  protected readonly articles = [
+    'self-hosted-or-saas-what-really-changes',
+    'who-owns-your-machine-and-ai-identities',
+  ].flatMap((slug) => articleSummary(slug) ?? []);
 
   protected choose(answer: Answer): void {
     this.answers.update((answers) => [...answers, answer]);

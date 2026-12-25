@@ -3,12 +3,13 @@ import { RouterLink } from '@angular/router';
 import { Article, ARTICLES, BYLINE } from '../../content/articles';
 import { servicePage } from '../../content/service-pages';
 import { ArticleCards } from '../../ui/article-cards';
+import { DataTable } from '../../ui/data-table';
 import { Icon } from '../../ui/icon';
 import { SectionHeading } from '../../ui/section-heading';
 
 @Component({
   selector: 'app-article',
-  imports: [ArticleCards, Icon, RouterLink, SectionHeading],
+  imports: [ArticleCards, DataTable, Icon, RouterLink, SectionHeading],
   templateUrl: './article.html',
 })
 export class ArticlePage {

@@ -16,11 +16,20 @@ export interface ArticleSummary {
 
 export type ArticleBlock =
   | { readonly kind: 'heading' | 'paragraph'; readonly text: string }
-  | { readonly kind: 'list'; readonly items: readonly string[] };
+  | { readonly kind: 'list'; readonly items: readonly string[] }
+  | {
+      readonly kind: 'table';
+      readonly caption: string;
+      readonly head: readonly string[];
+      /** The first cell of each row is its heading. */
+      readonly rows: readonly (readonly string[])[];
+    };
 
 export interface ArticleBody {
   readonly blocks: readonly ArticleBlock[];
   readonly sources: readonly { readonly title: string; readonly url: string }[];
+  /** Day the facts were last compared with the sources, for articles that depend on dates or versions. */
+  readonly checked?: string;
 }
 
 /** Shown under every article title. */
@@ -30,6 +39,106 @@ export type Article = ArticleSummary & ArticleBody;
 
 /** Newest first. The first article is featured at the top of the blog. */
 export const ARTICLES: readonly ArticleSummary[] = [
+  {
+    slug: 'your-next-step-is-15-2',
+    title: 'On CyberArk 15.0 or 14.4? Why Your Next Step Is 15.2',
+    summary:
+      'Both versions still have a support date. Neither will get another security fix. What the December advisories mean, and why 14.4 takes two steps.',
+    topic: 'Planning and upgrades',
+    minutes: 3,
+    scene: 'path',
+    services: ['cyberark-upgrades', 'cyberark-for-banks'],
+  },
+  {
+    slug: 'pvwa-after-nemesiis',
+    title: 'Your PVWA Was Exposed to NemesIIS. What to Do After the Patch',
+    summary:
+      'There were two Microsoft fixes, not one. Check both, look for signs of a visitor, and change credentials in the right order.',
+    topic: 'Security updates',
+    minutes: 4,
+    scene: 'screen',
+    services: ['cyberark-managed-service'],
+  },
+  {
+    slug: 'the-secret-may-still-be-in-the-log',
+    title: 'You Upgraded the Vault. The Secret May Still Be in the Log',
+    summary:
+      'Three December advisories need work after the upgrade: change the passwords, then find the old logs and every copy of them.',
+    topic: 'Security updates',
+    minutes: 3,
+    scene: 'vault',
+    services: ['cyberark-health-check'],
+  },
+  {
+    slug: 'windows-server-2016-connectors',
+    title: 'Your Privilege Cloud Connectors Still Run on Windows Server 2016',
+    summary:
+      'Support ends on 12 January 2027. What that changes, and what teams forget when they build the new servers.',
+    topic: 'Planning and upgrades',
+    minutes: 3,
+    scene: 'cloud',
+    services: ['privilege-cloud-migration'],
+  },
+  {
+    slug: 'where-the-idira-documents-disagree',
+    title: 'Three Places the Idira Documents Disagree',
+    summary:
+      'Two official pages, two different answers. What each one said on 25 December 2026, and how to stay safe either way.',
+    topic: 'Troubleshooting',
+    minutes: 3,
+    scene: 'pages',
+    services: ['cpm-plugins-psm-connectors'],
+  },
+  {
+    slug: 'cpm-to-secrets-rotation-no-way-back',
+    title: 'Moving from CPM to Secrets Rotation Service: There Is No Way Back',
+    summary:
+      'You can run the move yourself, and you cannot undo it. The limits, one quiet change, and ten questions to ask first.',
+    topic: 'Planning and upgrades',
+    minutes: 3,
+    scene: 'agents',
+    services: ['privilege-cloud-migration'],
+  },
+  {
+    slug: 'as400-and-mainframe-connectors-in-15-2',
+    title: 'CyberArk 15.2 Drops Its AS400 and Mainframe Connectors. Now What?',
+    summary:
+      'The vendor’s advice is not to upgrade PSM if you need them. Here are three choices, and how to pick one.',
+    topic: 'Integrations',
+    minutes: 3,
+    scene: 'plugin',
+    services: ['cpm-plugins-psm-connectors'],
+  },
+  {
+    slug: 'four-things-that-can-stop-a-15-2-upgrade',
+    title: 'Four Things That Can Stop a CyberArk 15.2 Upgrade',
+    summary:
+      'Old keys, a DNS name, the wrong order and an old Threat Analytics server. Check all four before you book the date.',
+    topic: 'Planning and upgrades',
+    minutes: 3,
+    scene: 'steps',
+    services: ['cyberark-upgrades'],
+  },
+  {
+    slug: 'epm-is-moving-the-final-dates',
+    title: 'EPM Is Moving to Idira: The Final Dates and What Breaks',
+    summary:
+      'The last extension has been given. Find the date for your region, and start with the agents, because they take the longest.',
+    topic: 'Planning and upgrades',
+    minutes: 2,
+    scene: 'partners',
+    services: ['cyberark-implementation'],
+  },
+  {
+    slug: 'idira-this-month-december-2026',
+    title: 'Idira This Month: Only the Changes That Need You',
+    summary:
+      'December 2026. The notices with a deadline, in date order, and who each one affects. The rest can wait.',
+    topic: 'Idira news',
+    minutes: 2,
+    scene: 'globe',
+    services: ['cyberark-managed-service'],
+  },
   {
     slug: 'cyberark-is-now-idira',
     title: 'Why CyberArk Is Now Idira, and What Your Team Should Do',
@@ -127,6 +236,18 @@ const BODIES: Readonly<Record<string, () => Promise<{ readonly BODY: ArticleBody
     import('./signs-your-pam-platform-needs-a-health-check'),
   'what-auditors-ask-about-privileged-access': () =>
     import('./what-auditors-ask-about-privileged-access'),
+  'your-next-step-is-15-2': () => import('./your-next-step-is-15-2'),
+  'pvwa-after-nemesiis': () => import('./pvwa-after-nemesiis'),
+  'the-secret-may-still-be-in-the-log': () => import('./the-secret-may-still-be-in-the-log'),
+  'windows-server-2016-connectors': () => import('./windows-server-2016-connectors'),
+  'where-the-idira-documents-disagree': () => import('./where-the-idira-documents-disagree'),
+  'cpm-to-secrets-rotation-no-way-back': () => import('./cpm-to-secrets-rotation-no-way-back'),
+  'as400-and-mainframe-connectors-in-15-2': () =>
+    import('./as400-and-mainframe-connectors-in-15-2'),
+  'four-things-that-can-stop-a-15-2-upgrade': () =>
+    import('./four-things-that-can-stop-a-15-2-upgrade'),
+  'epm-is-moving-the-final-dates': () => import('./epm-is-moving-the-final-dates'),
+  'idira-this-month-december-2026': () => import('./idira-this-month-december-2026'),
 };
 
 export function articleSummary(slug: string | undefined): ArticleSummary | undefined {
