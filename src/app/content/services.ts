@@ -17,7 +17,7 @@ export interface ServiceArea {
 export const SERVICE_AREAS: readonly ServiceArea[] = [
   {
     slug: 'assess',
-    title: 'Find out where you stand',
+    title: 'Health check and audit help',
     icon: 'troubleshoot',
     ask: '“Something is not right, and an audit is coming.”',
     summary:
@@ -41,7 +41,7 @@ export const SERVICE_AREAS: readonly ServiceArea[] = [
   },
   {
     slug: 'build',
-    title: 'Build it and keep it current',
+    title: 'Implementation and upgrades',
     icon: 'construction',
     ask: '“We need this designed, built or upgraded properly.”',
     summary:
@@ -64,7 +64,7 @@ export const SERVICE_AREAS: readonly ServiceArea[] = [
   },
   {
     slug: 'connect',
-    title: 'Connect the difficult systems',
+    title: 'Plugins and connectors',
     icon: 'cable',
     ask: '“Nothing standard connects to this system.”',
     summary:
@@ -88,7 +88,7 @@ export const SERVICE_AREAS: readonly ServiceArea[] = [
   },
   {
     slug: 'operate',
-    title: 'Run it with you',
+    title: 'Managed service and support',
     icon: 'support_agent',
     ask: '“We want experienced hands beside our team.”',
     summary:

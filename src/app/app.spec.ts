@@ -46,7 +46,7 @@ describe('Pages', () => {
 
   it('describes each page to search engines', async () => {
     await harness.navigateByUrl('/services/connect');
-    expect(document.title).toBe('Connect the difficult systems | PRiVENT');
+    expect(document.title).toBe('Plugins and connectors | PRiVENT');
     expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toContain(
       'CPM plugins',
     );
