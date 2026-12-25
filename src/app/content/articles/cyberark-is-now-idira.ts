@@ -2,10 +2,12 @@ import { ArticleBody } from '.';
 
 export const BODY: ArticleBody = {
   blocks: [
+    { kind: 'heading', text: 'Why the name changed' },
     {
       kind: 'paragraph',
       text: 'CyberArk became part of Palo Alto Networks in February 2026. In May the company launched Idira, its identity security platform, and the CyberArk name began to disappear from products, documents and portals.',
     },
+    { kind: 'heading', text: 'What it means for you' },
     {
       kind: 'paragraph',
       text: 'If you run the platform, the practical question is simple: does anything break, and is there anything you need to do?',

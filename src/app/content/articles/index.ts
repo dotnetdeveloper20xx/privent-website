@@ -30,7 +30,7 @@ export type Article = ArticleSummary & ArticleBody;
 export const ARTICLES: readonly ArticleSummary[] = [
   {
     slug: 'cyberark-is-now-idira',
-    title: 'CyberArk is now Idira: what changes, and what to do about it',
+    title: 'Why CyberArk Is Now Idira, and What Your Team Should Do',
     summary:
       'The name is the easy part. Support, training and certifications have moved too. Here is what your team should check.',
     topic: 'Idira news',
@@ -39,7 +39,7 @@ export const ARTICLES: readonly ArticleSummary[] = [
   },
   {
     slug: 'self-hosted-or-saas-what-really-changes',
-    title: 'Self-hosted or SaaS: what really changes when you move',
+    title: 'CyberArk Self-Hosted vs Privilege Cloud: What Really Changes',
     summary:
       'Some work disappears, some stays with you, and a few familiar tools stop working. Find out which before you plan the dates.',
     topic: 'Planning and upgrades',
@@ -48,7 +48,7 @@ export const ARTICLES: readonly ArticleSummary[] = [
   },
   {
     slug: 'who-owns-your-machine-and-ai-identities',
-    title: 'Who owns your machine and AI identities?',
+    title: 'Machine Identity Security: Who Owns Your Machine and AI Accounts?',
     summary:
       'Most of the accounts in your organisation do not belong to a person. AI agents are adding more. Start with ownership.',
     topic: 'Machine identities',
@@ -57,7 +57,7 @@ export const ARTICLES: readonly ArticleSummary[] = [
   },
   {
     slug: 'onboard-privileged-accounts-in-waves',
-    title: 'How to onboard privileged accounts without stopping the business',
+    title: 'CyberArk Onboarding Process: How to Do It in Waves',
     summary:
       'Onboarding everything at once is how projects stall. Start with the accounts that matter most, and make each wave easier than the last.',
     topic: 'Running PAM well',
@@ -66,7 +66,7 @@ export const ARTICLES: readonly ArticleSummary[] = [
   },
   {
     slug: 'when-a-system-needs-its-own-cpm-plugin',
-    title: 'When a system needs its own CPM plugin',
+    title: 'CyberArk CPM Plugins: When You Need a Custom One',
     summary:
       'The password that nobody rotates is usually on the system with no standard connector. Here is how we decide what to build, and how to keep it working.',
     topic: 'Integrations',
@@ -75,7 +75,7 @@ export const ARTICLES: readonly ArticleSummary[] = [
   },
   {
     slug: 'prepare-for-a-self-hosted-upgrade',
-    title: 'A calm upgrade: how to prepare for a self-hosted version change',
+    title: 'CyberArk Upgrade Process: How to Prepare for a Calm One',
     summary:
       'Upgrades go wrong in the weeks before, not on the night. This is the preparation we would want to see.',
     topic: 'Planning and upgrades',
@@ -84,7 +84,7 @@ export const ARTICLES: readonly ArticleSummary[] = [
   },
   {
     slug: 'signs-your-pam-platform-needs-a-health-check',
-    title: 'Seven signs your PAM platform needs a health check',
+    title: 'Seven Signs Your CyberArk Platform Needs Attention',
     summary:
       'Most platforms do not fail loudly. They drift. These are the signs we would look for first.',
     topic: 'Running PAM well',
@@ -93,7 +93,7 @@ export const ARTICLES: readonly ArticleSummary[] = [
   },
   {
     slug: 'what-auditors-ask-about-privileged-access',
-    title: 'What auditors ask about privileged access',
+    title: 'Privileged Access Rights: What ISO 27001 and DORA Auditors Ask',
     summary:
       'The questions behind DORA and ISO 27001, in plain English, and the evidence worth having ready.',
     topic: 'Audit and compliance',

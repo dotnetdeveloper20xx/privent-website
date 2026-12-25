@@ -28,7 +28,7 @@ describe('Pages', () => {
     ['/team', 'Meet the people behind the work'],
     ['/client-check', 'We build our own tools for this work'],
     ['/blog', 'Practical notes on running Idira and CyberArk well'],
-    ['/blog/cyberark-is-now-idira', 'CyberArk is now Idira: what changes, and what to do about it'],
+    ['/blog/cyberark-is-now-idira', 'Why CyberArk Is Now Idira, and What Your Team Should Do'],
     ['/privacy', 'How we look after your information'],
     ['/self-check', 'How healthy is your platform?'],
     ['/assessment', 'Get an expert view of your platform'],
@@ -46,7 +46,7 @@ describe('Pages', () => {
 
   it('describes each page to search engines', async () => {
     await harness.navigateByUrl('/services/connect');
-    expect(document.title).toBe('Plugins and connectors | PRiVENT');
+    expect(document.title).toBe('CyberArk CPM Plugin and PSM Connector Development | PRiVENT');
     expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toContain(
       'CPM plugins',
     );

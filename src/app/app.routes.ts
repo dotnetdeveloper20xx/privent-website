@@ -13,9 +13,10 @@ export const routes: Routes = [
     path: '',
     pathMatch: 'full',
     loadComponent: () => import('./pages/home/home').then((m) => m.Home),
+    title: 'CyberArk Consultants UK | Idira Specialists',
     data: {
       description:
-        'Certified Idira (CyberArk) specialists. We design, repair, upgrade and operate privileged access for banks and other regulated organisations.',
+        'Certified CyberArk (Idira) consultants for banks and regulated firms. We assess, upgrade, fix and run privileged access. Book an assessment.',
     },
   },
   { path: 'services', pathMatch: 'full', redirectTo: `services/${SERVICE_AREAS[0].slug}` },
@@ -23,42 +24,43 @@ export const routes: Routes = [
     path: 'services/:area',
     canMatch: [knownArea],
     loadComponent: () => import('./pages/services/services').then((m) => m.Services),
-    title: (route) => areaOf(route)?.title ?? 'Services',
-    resolve: { description: (route: ActivatedRouteSnapshot) => areaOf(route)?.summary },
+    title: (route) => areaOf(route)?.pageTitle ?? 'Services',
+    resolve: { description: (route: ActivatedRouteSnapshot) => areaOf(route)?.description },
   },
   {
     path: 'work',
     loadComponent: () => import('./pages/work/work').then((m) => m.Work),
-    title: 'Our work',
+    title: 'Our CyberArk Work: Banks and Global Brands',
     data: {
       description:
-        'The banks, global brands and consultancies PRiVENT has worked with on privileged access.',
+        'The banks, global brands and consultancies PRiVENT has worked with on CyberArk (Idira) and privileged access.',
     },
   },
   {
     path: 'how-we-work',
     loadComponent: () => import('./pages/how-we-work/how-we-work').then((m) => m.HowWeWork),
-    title: 'How we work',
+    title: 'How We Run a CyberArk Project, Step by Step',
     data: {
       description:
-        'Assess, design, build and test, hand over, operate: what happens at each stage of a PRiVENT engagement and what you receive.',
+        'Assess, design, build, hand over, operate. See what happens at each stage of a CyberArk project with PRiVENT and what you keep at the end.',
     },
   },
   {
     path: 'team',
     loadComponent: () => import('./pages/team/team').then((m) => m.Team),
-    title: 'Team',
+    title: 'Certified CyberArk Engineers: Meet the Team',
     data: {
-      description: 'Meet the certified CyberArk specialists who scope and deliver the work.',
+      description:
+        'Meet the certified CyberArk (Idira) engineers who scope and deliver your work, led by founder Aamir Khan.',
     },
   },
   {
     path: 'client-check',
     loadComponent: () => import('./pages/client-check/client-check').then((m) => m.ClientCheck),
-    title: 'PRiVENT Client Check',
+    title: 'Client Check: Our Privilege Cloud Review Tool',
     data: {
       description:
-        'PRiVENT Client Check: our own safe, read-only tool for assessing an Idira Privilege Cloud setup.',
+        'Client Check is our own read-only tool for reviewing a Privilege Cloud setup. It never changes a setting or retrieves a password.',
     },
   },
   {
@@ -81,19 +83,19 @@ export const routes: Routes = [
   {
     path: 'self-check',
     loadComponent: () => import('./pages/self-check/self-check').then((m) => m.SelfCheck),
-    title: 'How healthy is your platform?',
+    title: 'CyberArk Self-Check: Six Quick Questions',
     data: {
       description:
-        'Six quick questions that show which parts of your Idira (CyberArk) platform deserve a closer look.',
+        'Six quick questions show which parts of your CyberArk (Idira) platform need a closer look. No sign-up, and your answers stay on the page.',
     },
   },
   {
     path: 'assessment',
     loadComponent: () => import('./pages/assessment/assessment').then((m) => m.Assessment),
-    title: 'Request an assessment',
+    title: 'Book a CyberArk Assessment',
     data: {
       description:
-        'Ask a specialist to review your Idira (CyberArk) setup and tell you what to fix first.',
+        'Ask a certified specialist to review your CyberArk (Idira) setup and tell you what is working, what is not and what to fix first.',
     },
   },
 
