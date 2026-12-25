@@ -133,7 +133,7 @@ export const SERVICE_DETAILS: Readonly<Record<string, ServiceDetail>> = {
     exhibit: {
       kind: 'versions',
       title: 'Which versions lose support next',
-      lead: 'Self-hosted versions and the month their standard support ends. Dates can change, so check the vendor’s policy before you commit to a plan.',
+      lead: 'Self-hosted versions, the month their security fixes stop and the month their standard support ends. Paid support does not bring new fixes. Dates can change, so check the vendor’s policy before you commit to a plan.',
     },
     questions: [
       {

@@ -7,6 +7,7 @@ import { IconName } from '../../ui/icons';
 
 const LOOK: Readonly<Record<SupportState, { icon: IconName; colour: string; label: string }>> = {
   ended: { icon: 'close', colour: 'text-critical', label: 'Out of standard support' },
+  unfixed: { icon: 'close', colour: 'text-critical', label: 'No more security fixes' },
   soon: { icon: 'update', colour: 'text-high', label: 'Ends within a year' },
   supported: { icon: 'check_circle', colour: 'text-ok', label: 'Supported' },
   unknown: { icon: 'troubleshoot', colour: 'text-brand', label: 'Not known yet' },
@@ -64,7 +65,8 @@ const LOOK: Readonly<Record<SupportState, { icon: IconName; colour: string; labe
           <a matButton="filled" class="self-start" routerLink="/assessment">Plan it with us</a>
         } @else {
           <p class="max-w-[36ch] text-lead text-muted">
-            Choose your version to see how long it is supported and what to do next.
+            Choose your version to see how long it gets support and security fixes, and what to do
+            next.
           </p>
         }
       </div>

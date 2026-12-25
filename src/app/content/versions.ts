@@ -1,24 +1,23 @@
-/** Support dates of the self-hosted platform, as the month in which support ends (yyyy-mm). */
+/** Dates of a self-hosted version. Each is a month (yyyy-mm) and runs to the last day of it. */
 export interface PlatformVersion {
   readonly version: string;
+  /** End of development: the vendor writes no code fixes after it, not even for paid support. */
+  readonly fixes: string;
+  /** End of standard support. */
   readonly ends: string;
   /** Last month of paid extended support, where the vendor offers it. */
   readonly extended?: string;
 }
 
-/*
- * Last reviewed in December 2026 from published sources other than the vendor's own policy, which
- * must be checked before the site goes live. Two rows still rest on one source: the paid
- * extension of 14.0 and of 14.2.
- */
+/* Compared with the vendor's policy on 25 December 2026. Compare again when a version comes out. */
 export const PLATFORM_VERSIONS: readonly PlatformVersion[] = [
-  { version: '12.6', ends: '2025-09', extended: '2027-06' },
-  { version: '14.0', ends: '2027-01', extended: '2029-01' },
-  { version: '14.2', ends: '2027-06', extended: '2029-06' },
-  { version: '14.4', ends: '2026-12' },
-  { version: '14.6', ends: '2028-06', extended: '2030-06' },
-  { version: '15.0', ends: '2027-12' },
-  { version: '15.2', ends: '2029-07', extended: '2031-07' },
+  { version: '12.6', fixes: '2025-06', ends: '2025-09', extended: '2027-06' },
+  { version: '14.0', fixes: '2027-01', ends: '2027-01', extended: '2029-01' },
+  { version: '14.2', fixes: '2027-06', ends: '2027-06', extended: '2029-06' },
+  { version: '14.4', fixes: '2025-12', ends: '2026-12' },
+  { version: '14.6', fixes: '2028-06', ends: '2028-06', extended: '2030-06' },
+  { version: '15.0', fixes: '2026-12', ends: '2027-12' },
+  { version: '15.2', fixes: '2029-07', ends: '2029-07', extended: '2031-07' },
 ];
 
 export const VERSION_POLICY = {
@@ -43,7 +42,12 @@ export function monthsLeft(month: string, today: Date): number {
   return (year - today.getFullYear()) * 12 + (number - 1 - today.getMonth());
 }
 
-export type SupportState = 'ended' | 'soon' | 'supported' | 'unknown';
+/** "this month", "next month" or "in 6 months". */
+function inMonths(count: number): string {
+  return count === 0 ? 'this month' : count === 1 ? 'next month' : `in ${count} months`;
+}
+
+export type SupportState = 'ended' | 'unfixed' | 'soon' | 'supported' | 'unknown';
 
 export interface VersionAdvice {
   readonly state: SupportState;
@@ -118,10 +122,11 @@ export function versionAdvice(choice: string, today: Date): VersionAdvice {
   }
 
   const left = monthsLeft(known.ends, today);
+  const fixesLeft = monthsLeft(known.fixes, today);
   const extension =
     known.extended && monthsLeft(known.extended, today) >= 0 ? known.extended : undefined;
   const extensionText = extension
-    ? ` Paid extended support is offered until ${monthName(extension)}.`
+    ? ` Paid extended support is offered until ${monthName(extension)}, but it brings no new fixes.`
     : '';
 
   if (left < 0) {
@@ -129,7 +134,7 @@ export function versionAdvice(choice: string, today: Date): VersionAdvice {
       state: 'ended',
       headline: `Standard support for ${choice} ended in ${monthName(known.ends)}`,
       text: extension
-        ? `Paid extended support is offered until ${monthName(extension)}. Without it, you are running unsupported.`
+        ? `The vendor stopped writing security fixes in ${monthName(known.fixes)}. Paid extended support is offered until ${monthName(extension)}, but it brings no new fixes. Without it, you are running unsupported.`
         : 'You should not expect security fixes for it, and an auditor is likely to raise it.',
       steps: [
         extension
@@ -141,12 +146,23 @@ export function versionAdvice(choice: string, today: Date): VersionAdvice {
       ],
     };
   }
+  // Fixes can stop long before support does, and that is the date that matters.
+  if (known.fixes < known.ends && fixesLeft <= 12) {
+    const stopped = fixesLeft < 0;
+    return {
+      state: stopped ? 'unfixed' : 'soon',
+      headline: stopped
+        ? `Security fixes for ${choice} stopped in ${monthName(known.fixes)}`
+        : `Security fixes for ${choice} stop ${inMonths(fixesLeft)}`,
+      text: `Support runs to ${monthName(known.ends)}, but only for questions and for fixes that already exist. The next security hole will not be closed in this version.`,
+      steps: ['Plan by the date the fixes stop, not the date support ends.', ROUTE, aim, REHEARSE],
+    };
+  }
   if (left <= 12) {
-    const when = left === 0 ? 'this month' : left === 1 ? 'next month' : `in ${left} months`;
     return {
       state: 'soon',
-      headline: `Support for ${choice} ends ${when}`,
-      text: `Standard support runs to ${monthName(known.ends)}.${extensionText}`,
+      headline: `Support for ${choice} ends ${inMonths(left)}`,
+      text: `Standard support and security fixes run to ${monthName(known.ends)}.${extensionText}`,
       steps: [
         extension
           ? 'Decide between paying for the extension and upgrading. Compare the cost of both.'
@@ -160,7 +176,7 @@ export function versionAdvice(choice: string, today: Date): VersionAdvice {
   return {
     state: 'supported',
     headline: `${choice} is supported until ${monthName(known.ends)}`,
-    text: `You have time to plan the next upgrade properly.${extensionText}`,
+    text: `${known.fixes === known.ends ? 'Security fixes run to the same date' : `Security fixes stop in ${monthName(known.fixes)}`}, so you have time to plan the next upgrade properly.${extensionText}`,
     steps: [
       'Stay on the latest patch for your version.',
       'Check that every component is on the same version, including the recovery site.',

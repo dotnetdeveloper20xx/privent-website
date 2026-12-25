@@ -68,4 +68,4 @@ ready-made email to send instead. The site never says a request was sent when it
    should return "not found".
 5. Serve `/work` and not `/work/`, and send `www.privent.co.uk` to `privent.co.uk`.
 6. Verify the site in Google Search Console and Bing Webmaster Tools, and submit `/sitemap.xml`.
-7. Have an engineer check `checklist.ts` and `sample-report.ts`, and check the dates in `versions.ts` against the vendor's end of life policy.
+7. Have an engineer check `checklist.ts` and `sample-report.ts`, and read the new articles before they are published. The dates in `versions.ts` matched the vendor's end of life policy on 25 December 2026.

@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { Exhibit as ExhibitContent } from '../../content/service-details';
 import { monthName, PLATFORM_VERSIONS, VERSION_POLICY } from '../../content/versions';
 import { ClientCheckFrame } from '../../ui/client-check-frame';
+import { DataTable } from '../../ui/data-table';
 import { FindingList } from '../../ui/finding-list';
 import { Icon } from '../../ui/icon';
 import { PointCards } from '../../ui/point-cards';
@@ -16,6 +17,7 @@ import { VersionCheck } from './version-check';
   selector: 'app-exhibit',
   imports: [
     ClientCheckFrame,
+    DataTable,
     FindingList,
     Icon,
     PointCards,
@@ -67,35 +69,13 @@ import { VersionCheck } from './version-check';
       }
       @case ('versions') {
         <app-version-check />
-        <div class="card overflow-hidden p-0!">
-          <table class="w-full text-left text-[17px]">
-            <caption class="sr-only">
-              {{
-                item.title
-              }}
-            </caption>
-            <thead class="navy-field text-white">
-              <tr>
-                @for (cell of head; track cell) {
-                  <th scope="col" class="px-[clamp(12px,2.4vw,30px)] py-4 font-semibold">
-                    {{ cell }}
-                  </th>
-                }
-              </tr>
-            </thead>
-            <tbody>
-              @for (row of versions; track row.version) {
-                <tr class="border-t border-line">
-                  <th scope="row" class="px-[clamp(12px,2.4vw,30px)] py-3.5 font-bold">
-                    {{ row.version }}
-                  </th>
-                  <td class="px-[clamp(12px,2.4vw,30px)] py-3.5 text-body">{{ row.ends }}</td>
-                  <td class="px-[clamp(12px,2.4vw,30px)] py-3.5 text-body">{{ row.extension }}</td>
-                </tr>
-              }
-            </tbody>
-          </table>
-        </div>
+        <app-data-table
+          class="text-[17px]"
+          [caption]="item.title"
+          [captionHidden]="true"
+          [head]="head"
+          [rows]="versions"
+        />
         <a class="text-link self-start" [href]="policy.url"
           >{{ policy.title }}<app-icon name="arrow_forward"
         /></a>
@@ -108,10 +88,11 @@ export class Exhibit {
   readonly content = input.required<ExhibitContent>();
 
   protected readonly policy = VERSION_POLICY;
-  protected readonly head = ['Version', 'Support ends', 'Paid extension'];
-  protected readonly versions = PLATFORM_VERSIONS.map(({ version, ends, extended }) => ({
+  protected readonly head = ['Version', 'Fixes stop', 'Support ends', 'Paid extension'];
+  protected readonly versions = PLATFORM_VERSIONS.map(({ version, fixes, ends, extended }) => [
     version,
-    ends: monthName(ends),
-    extension: extended ? `To ${monthName(extended)}` : 'Not offered',
-  }));
+    monthName(fixes),
+    monthName(ends),
+    extended ? `To ${monthName(extended)}` : 'Not offered',
+  ]);
 }
