@@ -1,3 +1,5 @@
+import { Point } from './point';
+
 export type Answer = 'Yes' | 'No' | 'Not sure';
 
 export const ANSWERS: readonly Answer[] = ['Yes', 'No', 'Not sure'];
@@ -39,5 +41,20 @@ export const QUESTIONS: readonly Question[] = [
     text: 'Could you show an auditor who approved access to a critical system?',
     area: 'Evidence',
     tip: 'Pick one critical system and try to collect the evidence in an hour.',
+  },
+];
+
+export const WHY_THESE: readonly Point[] = [
+  {
+    title: 'They show risk early',
+    text: 'Gaps in coverage, recovery and version support cause the most serious problems, and they build up quietly.',
+  },
+  {
+    title: 'They show daily friction',
+    text: 'Failed rotations and workarounds tell you whether people can live with the platform.',
+  },
+  {
+    title: 'They show readiness',
+    text: 'If evidence is hard to find on a normal day, it will be harder during an audit.',
   },
 ];

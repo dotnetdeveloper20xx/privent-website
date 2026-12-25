@@ -8,12 +8,24 @@ export const COMMON_PROBLEMS: readonly Point[] = [
     text: 'We work out how it was put together, write it down and make safe what is not.',
   },
   {
+    title: 'Half our privileged accounts are still outside the vault.',
+    text: 'We find them, rank them by risk and bring them in, a manageable group at a time.',
+  },
+  {
     title: 'Password changes keep failing, and nobody knows why.',
     text: 'We trace each failure to its cause: a setting, a permission, or a system that needs its own plugin.',
   },
   {
+    title: 'Our admins have found ways around it.',
+    text: 'We make the secure route the quick one, so there is no reason to avoid it.',
+  },
+  {
     title: 'We are several versions behind and afraid to touch it.',
     text: 'We rehearse the upgrade first and keep a tested way back.',
+  },
+  {
+    title: 'The auditors are coming.',
+    text: 'We close the findings with you and have the evidence ready before they ask.',
   },
 ];
 
