@@ -1,0 +1,75 @@
+<app-page-intro
+  title="A clear path from first look to daily running"
+  lead="Join at any stage. Some clients need a full implementation, others only need one problem fixed."
+/>
+
+<section class="section">
+  <ol class="wrap">
+    @for (stage of stages; track stage.title) {
+      <li
+        class="fit-grid gap-x-10 gap-y-3 border-x border-b border-line bg-white px-[clamp(18px,2.3vw,30px)] py-8 [--fit:250px] first:rounded-t-card first:border-t last:rounded-b-card"
+      >
+        <h2 class="text-[30px] leading-[1.15]">
+          <span class="mr-2 text-brand">{{ $index + 1 }}</span>
+          {{ stage.title }}
+        </h2>
+        <p class="text-muted">{{ stage.text }}</p>
+        <p class="flex flex-col gap-1">
+          <span class="text-muted">You receive</span>
+          <strong class="text-lg leading-[1.4] font-semibold">{{ stage.deliverable }}</strong>
+        </p>
+      </li>
+    }
+  </ol>
+</section>
+
+<section class="section">
+  <div class="wrap flex flex-col gap-7">
+    <app-section-heading title="Three ways to work with us" />
+    <app-point-cards [points]="ways" />
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap flex flex-col gap-7">
+    <app-section-heading title="Where PAM projects go wrong, and what we do about it" />
+    <app-point-rows [points]="risks" />
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="panel flex flex-col gap-8 bg-navy">
+      <h2>What you can hold us to</h2>
+      <div class="fit-grid gap-10">
+        @for (promise of promises; track promise.title) {
+          <div class="flex flex-col gap-3">
+            <h3>{{ promise.title }}</h3>
+            <p class="text-[17px] text-on-navy">{{ promise.text }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap flex flex-col gap-7">
+    <app-section-heading
+      title="How we prioritise support requests"
+      lead="You always know how urgent we consider an issue and when you will hear from us."
+    />
+    <div class="fit-grid gap-6 [--fit:240px]">
+      @for (priority of priorities; track priority.severity) {
+        <div class="card flex flex-col gap-2.5">
+          <h3><app-severity [level]="priority.severity" /></h3>
+          <p class="text-muted">{{ priority.text }}</p>
+          <p><app-copy [value]="priority.response" /></p>
+        </div>
+      }
+    </div>
+    <p><app-copy [value]="supportHours" /></p>
+  </div>
+</section>
+
+<app-band />

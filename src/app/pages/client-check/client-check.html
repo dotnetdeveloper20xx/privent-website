@@ -1,0 +1,168 @@
+<app-page-intro
+  title="See what needs fixing in Privilege Cloud"
+  lead="PRiVENT Client Check is the app we built for reviewing an Idira Privilege Cloud setup. It reads, checks and ranks what it finds. It never changes anything."
+>
+  <a matButton="filled" routerLink="/assessment">Ask for a demo</a>
+</app-page-intro>
+
+<section class="section">
+  <h2 class="sr-only">Examples from the app</h2>
+  <div class="wrap">
+    <app-client-check-frame>
+      <div ngTabs class="flex flex-col gap-4">
+        <ul
+          ngTabList
+          aria-label="Examples from the app"
+          selectionMode="follow"
+          class="flex flex-wrap gap-1.5"
+          [(selectedTab)]="selected"
+        >
+          @for (tab of tabs; track tab.value) {
+            <li
+              ngTab
+              class="pill min-h-12 px-[18px] text-white hover:bg-white/10 aria-selected:bg-white aria-selected:font-semibold aria-selected:text-navy"
+              [value]="tab.value"
+            >
+              {{ tab.label }}
+            </li>
+          }
+        </ul>
+
+        <div ngTabPanel value="access" class="rounded-card inert:hidden md:min-h-[360px]">
+          <ng-template ngTabContent>
+            <div class="fit-grid gap-4 [--fit:270px]">
+              @for (metric of accessMetrics; track metric.title) {
+                <app-metric-card [metric]="metric" />
+              }
+            </div>
+          </ng-template>
+        </div>
+
+        <div ngTabPanel value="health" class="rounded-card inert:hidden md:min-h-[360px]">
+          <ng-template ngTabContent>
+            <div class="fit-grid gap-4 [--fit:270px]">
+              <app-metric-card [metric]="connectors" />
+              <div class="card flex flex-col gap-3.5 p-[22px]! text-navy">
+                <h3>Versions</h3>
+                <ul class="flex flex-col gap-3.5">
+                  @for (version of versions; track version.label) {
+                    <li
+                      class="grid grid-cols-[116px_minmax(0,1fr)_28px] items-center gap-3 text-body"
+                    >
+                      <span>{{ version.label }}</span>
+                      <span
+                        aria-hidden="true"
+                        class="h-[18px] min-w-1 rounded"
+                        [class]="version.bad ? 'bg-critical' : 'bg-brand'"
+                        [style.width.%]="(100 * version.count) / mostVersions"
+                      ></span>
+                      <strong class="text-right text-navy">{{ version.count }}</strong>
+                    </li>
+                  }
+                </ul>
+              </div>
+              <div class="card flex flex-col gap-3.5 p-[22px]! text-navy">
+                <h3>Good to know</h3>
+                <ul>
+                  @for (fact of goodToKnow; track fact) {
+                    <li class="border-t border-line py-3 leading-[1.45] text-body">{{ fact }}</li>
+                  }
+                </ul>
+              </div>
+            </div>
+          </ng-template>
+        </div>
+
+        <div ngTabPanel value="fix" class="rounded-card inert:hidden md:min-h-[360px]">
+          <ng-template ngTabContent>
+            <div class="card flex flex-col gap-2 p-[22px]! text-navy">
+              <h3>Fix first</h3>
+              <ul>
+                @for (finding of findings; track finding.title) {
+                  <li
+                    class="flex flex-wrap items-baseline gap-x-5 gap-y-1.5 border-t border-line py-[15px] text-body first:border-t-0"
+                  >
+                    <app-severity class="w-24 font-semibold" [level]="finding.severity" />
+                    <span class="flex flex-[1_1_220px] flex-col gap-0.5">
+                      <strong class="text-[17px]">{{ finding.title }}</strong>
+                      <span class="text-muted">{{ finding.text }}</span>
+                    </span>
+                    <span>{{ finding.due }}</span>
+                  </li>
+                }
+              </ul>
+            </div>
+          </ng-template>
+        </div>
+
+        <div ngTabPanel value="reports" class="rounded-card inert:hidden md:min-h-[360px]">
+          <ng-template ngTabContent>
+            <div class="card flex flex-col gap-4 p-[22px]! text-navy">
+              <h3>Each report answers one question</h3>
+              <ul class="fit-grid gap-3.5">
+                @for (report of reports; track report.title) {
+                  <li
+                    class="flex flex-col gap-[3px] rounded-control border border-line px-[18px] py-4"
+                  >
+                    <strong class="text-[17px] text-body">{{ report.title }}</strong>
+                    <span class="text-muted">{{ report.text }}</span>
+                  </li>
+                }
+              </ul>
+            </div>
+          </ng-template>
+        </div>
+      </div>
+    </app-client-check-frame>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap flex flex-col gap-7">
+    <app-section-heading title="What it looks at" />
+    <app-point-cards [points]="looksAt" />
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap flex flex-col gap-7">
+    <app-section-heading title="How a review runs" />
+    <ol class="card fit-grid gap-6 [--fit:190px]">
+      @for (step of steps; track step.title) {
+        <li class="flex flex-col gap-1.5">
+          <strong class="text-h3"
+            ><span class="mr-2 text-brand">{{ $index + 1 }}</span
+            >{{ step.title }}</strong
+          >
+          <span class="text-muted">{{ step.text }}</span>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap fit-grid gap-6 [--fit:400px]">
+    <div
+      class="flex flex-col gap-3.5 rounded-card border border-ok-line bg-ok-panel p-[clamp(22px,3vw,36px)] text-ok-ink"
+    >
+      <h2>Why it is safe to run</h2>
+      <ul class="flex list-disc flex-col gap-2.5 pl-5 text-[17px] leading-[1.55]">
+        @for (reason of safety; track reason) {
+          <li>{{ reason }}</li>
+        }
+      </ul>
+    </div>
+    <div class="card flex flex-col gap-3.5 p-[clamp(22px,3vw,36px)]!">
+      <h2>How you get it</h2>
+      @for (line of availability; track line) {
+        <p><app-copy [value]="line" /></p>
+      }
+    </div>
+  </div>
+</section>
+
+<app-band
+  title="See it with example data"
+  text="Ask for a demo when you book your free assessment."
+/>

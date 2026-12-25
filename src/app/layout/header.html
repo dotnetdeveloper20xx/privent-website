@@ -1,0 +1,35 @@
+<div class="wrap relative flex items-center justify-between gap-4 py-3.5">
+  <app-logo />
+
+  <button
+    type="button"
+    class="pill gap-2 bg-tint font-semibold text-brand nav:hidden"
+    aria-controls="site-menu"
+    [attr.aria-expanded]="open()"
+    (click)="toggle()"
+  >
+    <app-icon [name]="open() ? 'close' : 'menu'" />
+    Menu
+  </button>
+
+  <nav
+    id="site-menu"
+    aria-label="Main"
+    class="absolute inset-x-4 top-full mt-2 flex-col gap-1 rounded-card border border-line bg-white p-3 shadow-[0_12px_32px_rgb(24_35_93/0.16)] nav:static nav:mt-0 nav:flex nav:flex-row nav:items-center nav:border-0 nav:p-0 nav:shadow-none"
+    [class.flex]="open()"
+    [class.hidden]="!open()"
+  >
+    @for (item of nav; track item.path) {
+      <a
+        class="pill whitespace-nowrap text-body hover:bg-canvas"
+        [routerLink]="item.path"
+        routerLinkActive="bg-tint! font-semibold! text-brand!"
+        ariaCurrentWhenActive="page"
+        >{{ item.label }}</a
+      >
+    }
+    <a matButton="filled" class="compact mt-1.5 nav:mt-0 nav:ml-2.5" routerLink="/assessment"
+      >Free assessment</a
+    >
+  </nav>
+</div>

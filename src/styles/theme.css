@@ -1,0 +1,133 @@
+/*
+ * PRiVENT design system. Every colour, size and radius lives here, and
+ * material.scss reads the same variables, so a rebrand is a change to this file only.
+ */
+@import 'tailwindcss';
+@source '../app';
+
+@theme static {
+  --color-navy: #18235d;
+  --color-brand: #3456e3;
+  --color-canvas: #eef1f7;
+  --color-tint: #ebf0fe;
+  --color-line: #dfe4ee;
+  --color-body: #1c2440;
+  --color-muted: #565e78;
+  --color-on-navy: #d7def8;
+  --color-field: #858ca6;
+  --color-lilac: #b9c6fa;
+  --color-critical: #a3151f;
+  --color-high: #a85507;
+  --color-ok: #17653a;
+  --color-ok-soft: #e1f5e8;
+  --color-ok-panel: #e6f6ec;
+  --color-ok-line: #b5dfc4;
+  --color-ok-ink: #14532f;
+  --color-placeholder: #ffef8a;
+
+  --font-sans: 'Noto Sans Variable', 'Noto Sans', 'Segoe UI', Arial, sans-serif;
+
+  --text-display: clamp(33px, 4.2vw, 54px);
+  --text-display--line-height: 1.1;
+  --text-h2: clamp(25px, 2.7vw, 36px);
+  --text-h2--line-height: 1.18;
+  --text-h3: 19px;
+  --text-h3--line-height: 1.35;
+  --text-lead: clamp(17px, 1.4vw, 19px);
+  --text-lead--line-height: 1.6;
+  --text-copy: 16px;
+  --text-copy--line-height: 1.6;
+
+  --radius-control: 12px;
+  --radius-card: 18px;
+  --radius-panel: 22px;
+
+  --breakpoint-nav: 961px;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 96px;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-copy text-navy;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-bold text-balance;
+  }
+
+  h1 {
+    @apply text-display tracking-[-0.02em];
+  }
+
+  h2 {
+    @apply text-h2 tracking-[-0.015em];
+  }
+
+  h3 {
+    @apply text-h3;
+  }
+
+  p {
+    @apply text-pretty;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  :where(a, button, input, [tabindex]):focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 7px #ffffff;
+  }
+}
+
+/* Page container. */
+@utility wrap {
+  @apply mx-auto w-full max-w-[1200px] px-[clamp(20px,4vw,40px)];
+}
+
+/* Vertical rhythm of a page section. */
+@utility section {
+  @apply py-[clamp(17px,3.4vw,44px)];
+}
+
+@utility card {
+  @apply rounded-card border border-line bg-white p-[clamp(18px,2.3vw,30px)];
+}
+
+@utility panel {
+  @apply rounded-panel p-[clamp(28px,4.4vw,56px)] text-white;
+}
+
+/* Equal columns that wrap by themselves. Set the smallest column with [--fit:250px]. */
+@utility fit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--fit, 280px), 100%), 1fr));
+}
+
+@utility text-link {
+  @apply inline-flex min-h-11 items-center gap-1.5 text-[17px] font-semibold text-brand underline-offset-4 hover:underline;
+}
+
+/* Pill used by the menu, tabs and filters. */
+@utility pill {
+  @apply inline-flex min-h-11 cursor-pointer items-center rounded-control px-3.5 text-copy font-medium transition-colors;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+    transition: none !important;
+  }
+}

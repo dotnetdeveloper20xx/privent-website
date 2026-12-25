@@ -1,0 +1,57 @@
+<app-page-intro
+  title="Specialist help at every stage of your platform"
+  lead="From a first look at an ageing vault to day-to-day operation. Take one service or combine several."
+/>
+
+<section class="section">
+  <div class="wrap grid items-start gap-6 nav:grid-cols-[340px_minmax(0,1fr)]">
+    <nav aria-label="Services" class="card flex flex-col gap-1.5 p-4! nav:sticky nav:top-24">
+      <p class="px-3.5 py-2 text-h3 font-bold">Services</p>
+      @for (item of areas; track item.slug) {
+        <a
+          class="pill min-h-12 gap-3 text-body hover:bg-canvas"
+          [routerLink]="['/services', item.slug]"
+          routerLinkActive="bg-tint! font-semibold! text-brand!"
+          ariaCurrentWhenActive="page"
+          scroll="manual"
+        >
+          <app-icon [name]="item.icon" />{{ item.title }}
+        </a>
+      }
+    </nav>
+
+    <div class="card flex min-h-[520px] flex-col gap-6 p-[clamp(22px,3vw,40px)]!">
+      <div class="flex flex-col gap-3.5">
+        <h2>{{ selected().title }}</h2>
+        <p class="max-w-[62ch] text-lead text-muted">{{ selected().audience }}</p>
+      </div>
+      <div>
+        @for (service of selected().services; track service.title) {
+          <div class="fit-grid gap-x-8 gap-y-2 border-t border-line py-5 [--fit:240px]">
+            <h3>{{ service.title }}</h3>
+            <p class="text-muted">{{ service.text }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap flex flex-col gap-[22px]">
+    <app-section-heading title="What we cover" />
+    <ul class="card fit-grid gap-x-8 [--fit:270px]">
+      @for (product of coverage; track product) {
+        <li class="flex items-center gap-3 py-3 text-[17px] leading-[1.4] font-medium text-body">
+          <app-icon class="text-brand" name="check_circle" />{{ product }}
+        </li>
+      }
+    </ul>
+    <p><app-copy [value]="coverageNote" /></p>
+  </div>
+</section>
+
+<app-band
+  title="Not sure which service you need?"
+  text="You do not have to know. The free assessment will tell us both."
+/>

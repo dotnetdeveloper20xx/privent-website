@@ -1,0 +1,95 @@
+@if (result(); as outcome) {
+  @if (outcome.status === 'sent') {
+    <h2 #title tabindex="-1" class="text-[28px] leading-[1.2] outline-none!">
+      Thank you. We have your request.
+    </h2>
+    <p class="text-muted"><app-copy [value]="responseTime" /></p>
+  } @else {
+    <h2 #title tabindex="-1" class="text-[28px] leading-[1.2] outline-none!">
+      Your request is ready to send
+    </h2>
+    <app-email-fallback [outcome]="outcome" />
+    <button matButton type="button" class="self-start" (click)="edit()">Change my answers</button>
+  }
+} @else {
+  <form class="flex flex-col gap-[26px]" novalidate (submit)="next($event)">
+    <p class="text-muted">Step {{ step() }} of 3</p>
+    @switch (step()) {
+      @case (1) {
+        <fieldset>
+          <legend class="mb-[26px]">
+            <h2 #title tabindex="-1" class="text-[28px] leading-[1.2] outline-none!">
+              What are you running today?
+            </h2>
+          </legend>
+          <div class="flex flex-col gap-3">
+            @for (option of setups; track option) {
+              <label [class]="optionClass">
+                <input
+                  type="radio"
+                  class="size-5 accent-brand"
+                  [value]="option"
+                  [formField]="fields.setup"
+                />
+                {{ option }}
+              </label>
+            }
+          </div>
+        </fieldset>
+      }
+      @case (2) {
+        <fieldset>
+          <legend class="mb-[26px]">
+            <h2 #title tabindex="-1" class="text-[28px] leading-[1.2] outline-none!">
+              What is prompting this?
+            </h2>
+          </legend>
+          <div class="flex flex-col gap-3">
+            @for (option of reasons; track option) {
+              <label [class]="optionClass">
+                <input
+                  type="radio"
+                  class="size-5 accent-brand"
+                  [value]="option"
+                  [formField]="fields.reason"
+                />
+                {{ option }}
+              </label>
+            }
+          </div>
+        </fieldset>
+      }
+      @case (3) {
+        <h2 #title tabindex="-1" class="text-[28px] leading-[1.2] outline-none!">
+          Who should we contact?
+        </h2>
+        <div class="flex flex-col gap-3">
+          <mat-form-field appearance="outline">
+            <mat-label>Your name</mat-label>
+            <input matInput autocomplete="name" [formField]="fields.name" />
+            <mat-error>{{ fields.name().errors()[0]?.message }}</mat-error>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Company</mat-label>
+            <input matInput autocomplete="organization" [formField]="fields.company" />
+            <mat-error>{{ fields.company().errors()[0]?.message }}</mat-error>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Work email</mat-label>
+            <input matInput type="email" autocomplete="email" [formField]="fields.email" />
+            <mat-error>{{ fields.email().errors()[0]?.message }}</mat-error>
+          </mat-form-field>
+          <p class="text-muted"><app-copy [value]="privacy" /></p>
+        </div>
+      }
+    }
+    <div class="flex flex-wrap gap-4">
+      <button matButton="filled" type="submit" [disabled]="fields().submitting()">
+        {{ step() === 3 ? 'Request my assessment' : 'Continue' }}
+      </button>
+      @if (step() > 1) {
+        <button matButton type="button" (click)="back()">Back</button>
+      }
+    </div>
+  </form>
+}
