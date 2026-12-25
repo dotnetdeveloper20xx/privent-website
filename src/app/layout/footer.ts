@@ -23,7 +23,7 @@ import { Icon } from '../ui/icon';
           <p
             class="max-w-[30ch] text-[clamp(21px,2vw,26px)] leading-[1.35] font-semibold text-white"
           >
-            Idira and CyberArk experts for organisations that cannot afford to get access wrong.
+            CyberArk (Idira) consultants for banks and regulated organisations.
           </p>
           <address class="flex flex-wrap gap-3 not-italic">
             <a class="text-link-dark" [href]="'mailto:' + site.email"

@@ -42,12 +42,4 @@ export const ASSESSMENT_FAQ: readonly Point[] = [
     title: 'Who from our side should join?',
     text: 'Someone who runs the platform day to day, and someone responsible for security or audit.',
   },
-  {
-    title: 'We are not sure we use it properly. Is that a problem?',
-    text: 'No. That is one of the best reasons to ask.',
-  },
-  {
-    title: 'We use self-hosted. Can you still help?',
-    text: 'Yes. We work with self-hosted and Privilege Cloud, and with organisations moving between them.',
-  },
 ];

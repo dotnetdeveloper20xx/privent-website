@@ -2,9 +2,8 @@ import { Component, computed, ElementRef, signal, viewChild } from '@angular/cor
 import { MatButton } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
 import { ARTICLES } from '../../content/articles';
-import { Answer, ANSWERS, Question, QUESTIONS, WHY_THESE } from '../../content/self-check';
+import { Answer, ANSWERS, Question, QUESTIONS } from '../../content/self-check';
 import { ArticleCards } from '../../ui/article-cards';
-import { PointCards } from '../../ui/point-cards';
 import { SectionHeading } from '../../ui/section-heading';
 
 /** Areas where the answer was anything but "Yes". */
@@ -24,7 +23,7 @@ export function resultHeadline(gaps: number): string {
 
 @Component({
   selector: 'app-self-check',
-  imports: [ArticleCards, MatButton, PointCards, RouterLink, SectionHeading],
+  imports: [ArticleCards, MatButton, RouterLink, SectionHeading],
   templateUrl: './self-check.html',
 })
 export class SelfCheck {
@@ -37,7 +36,6 @@ export class SelfCheck {
   protected readonly gaps = computed(() => findGaps(this.answers()));
   protected readonly headline = computed(() => resultHeadline(this.gaps().length));
 
-  protected readonly why = WHY_THESE;
   protected readonly articles = ARTICLES.slice(1, 3);
 
   protected choose(answer: Answer): void {
