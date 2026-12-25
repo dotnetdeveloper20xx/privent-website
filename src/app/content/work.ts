@@ -1,4 +1,4 @@
-import { Point } from './point';
+import { SceneName } from '../ui/scene';
 
 /** Shown beside the headline on the home page. */
 export const FEATURED_CLIENTS: readonly string[] = [
@@ -17,12 +17,17 @@ export const FEATURED_CLIENTS: readonly string[] = [
 
 export interface ClientGroup {
   readonly title: string;
+  readonly scene: SceneName;
+  /** What makes privileged access different in this kind of organisation. */
+  readonly text: string;
   readonly clients: readonly string[];
 }
 
 export const CLIENT_GROUPS: readonly ClientGroup[] = [
   {
     title: 'Banks and financial services',
+    scene: 'bank',
+    text: 'Every change needs approval, evidence and a way back. We plan around change windows, regulators and systems that cannot stop.',
     clients: [
       'LSEG (London Stock Exchange Group)',
       'Nationwide',
@@ -34,9 +39,16 @@ export const CLIENT_GROUPS: readonly ClientGroup[] = [
       'Qatar National Bank (QNB), Qatar',
     ],
   },
-  { title: 'Global brands', clients: ['GSK', 'Reckitt', 'Sky'] },
+  {
+    title: 'Global brands',
+    scene: 'globe',
+    text: 'Many sites, many suppliers and a mix of old and new systems. Access has to be protected without slowing down the people who keep it all running.',
+    clients: ['GSK', 'Reckitt', 'Sky'],
+  },
   {
     title: 'Consultancies and technology firms',
+    scene: 'partners',
+    text: 'Other security firms bring us in as their CyberArk specialists. We join the delivery team and work to its methods, under its lead.',
     clients: [
       'IC-Consult, UK and Germany',
       'ProofID',
@@ -47,61 +59,6 @@ export const CLIENT_GROUPS: readonly ClientGroup[] = [
       'InfoSec K2K',
       'Nera, Pakistan',
       'National Logistic Cell (NLC), Pakistan',
-    ],
-  },
-];
-
-export const SECTORS: readonly Point[] = [
-  {
-    title: 'Banking and capital markets',
-    text: 'Heavily audited estates where every change needs approval and evidence. We plan around change windows and regulators.',
-  },
-  {
-    title: 'Pharmaceuticals and consumer goods',
-    text: 'Global operations with many sites, suppliers and older systems that still need protected access.',
-  },
-  {
-    title: 'Media and telecoms',
-    text: 'Large, fast-moving infrastructure where access controls must not slow engineers down.',
-  },
-  {
-    title: 'Consultancies and integrators',
-    text: 'We join your delivery team as the CyberArk specialists, working to your methods and under your lead.',
-  },
-];
-
-export interface ProjectStory {
-  readonly title: string;
-  readonly client: string;
-  readonly parts: readonly Point[];
-}
-
-export const PROJECT_STORIES: readonly ProjectStory[] = [
-  {
-    title: 'An upgrade or migration',
-    client: '[[Client name, or sector only]]',
-    parts: [
-      { title: 'The problem', text: '[[What was at risk or out of date]]' },
-      { title: 'What we did', text: '[[Scope, approach and how long it took]]' },
-      { title: 'The result', text: '[[A figure if you have one]]' },
-    ],
-  },
-  {
-    title: 'A rescue or audit finding',
-    client: '[[Client name, or sector only]]',
-    parts: [
-      { title: 'The problem', text: '[[What the audit or incident showed]]' },
-      { title: 'What we did', text: '[[How the team put it right]]' },
-      { title: 'The result', text: '[[Findings closed, accounts brought under control]]' },
-    ],
-  },
-  {
-    title: 'A difficult integration',
-    client: '[[Client name, or sector only]]',
-    parts: [
-      { title: 'The problem', text: '[[The system that had no standard connector]]' },
-      { title: 'What we did', text: '[[The plugin or connection built]]' },
-      { title: 'The result', text: '[[What the client can do now]]' },
     ],
   },
 ];

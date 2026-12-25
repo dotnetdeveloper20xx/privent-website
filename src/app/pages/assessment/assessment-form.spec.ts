@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { EnquiryService } from '../../core/enquiry';
 import { AssessmentForm } from './assessment-form';
 
@@ -6,7 +7,7 @@ describe('Assessment form', () => {
   it('sends the request only when the contact details are complete', async () => {
     const send = vi.fn().mockResolvedValue({ status: 'sent' });
     TestBed.configureTestingModule({
-      providers: [{ provide: EnquiryService, useValue: { send } }],
+      providers: [provideRouter([]), { provide: EnquiryService, useValue: { send } }],
     });
     const fixture = TestBed.createComponent(AssessmentForm);
     await fixture.whenStable();

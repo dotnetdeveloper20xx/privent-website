@@ -23,7 +23,6 @@
   --color-ok-panel: #e6f6ec;
   --color-ok-line: #b5dfc4;
   --color-ok-ink: #14532f;
-  --color-placeholder: #ffef8a;
 
   --font-sans: 'Noto Sans Variable', 'Noto Sans', 'Segoe UI', Arial, sans-serif;
 
@@ -43,6 +42,10 @@
   --radius-panel: 22px;
 
   --breakpoint-nav: 961px;
+
+  /* A quiet hexagon lattice behind navy areas and behind the page. */
+  --lattice-on-navy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='166' viewBox='0 0 96 166'%3E%3Cpath d='M48 0v28L0 55v56l48 27v28M48 28l48 27v56l-48 27' fill='none' stroke='%23ffffff' stroke-opacity='.06' stroke-width='1.5'/%3E%3Ccircle cx='48' cy='28' r='2.5' fill='%23ffffff' fill-opacity='.14'/%3E%3Ccircle cx='48' cy='138' r='2.5' fill='%23ffffff' fill-opacity='.14'/%3E%3C/svg%3E");
+  --lattice-on-canvas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='166' viewBox='0 0 96 166'%3E%3Cpath d='M48 0v28L0 55v56l48 27v28M48 28l48 27v56l-48 27' fill='none' stroke='%233456e3' stroke-opacity='.05' stroke-width='1.5'/%3E%3Ccircle cx='48' cy='28' r='2.5' fill='%233456e3' fill-opacity='.1'/%3E%3Ccircle cx='48' cy='138' r='2.5' fill='%233456e3' fill-opacity='.1'/%3E%3C/svg%3E");
 }
 
 @layer base {
@@ -52,6 +55,19 @@
 
   body {
     @apply bg-canvas font-sans text-copy text-navy;
+    background-image:
+      radial-gradient(
+        ellipse 60% 55% at 100% 0%,
+        color-mix(in srgb, var(--color-brand) 13%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 50% 55% at 0% 100%,
+        color-mix(in srgb, var(--color-brand) 10%, transparent),
+        transparent 70%
+      ),
+      var(--lattice-on-canvas);
+    background-attachment: fixed;
   }
 
   h1,
@@ -89,7 +105,7 @@
 
 /* Page container. */
 @utility wrap {
-  @apply mx-auto w-full max-w-[1200px] px-[clamp(20px,4vw,40px)];
+  @apply mx-auto w-full max-w-[1280px] px-[clamp(20px,4vw,40px)];
 }
 
 /* Vertical rhythm of a page section. */
@@ -112,7 +128,37 @@
 }
 
 @utility text-link {
-  @apply inline-flex min-h-11 items-center gap-1.5 text-[17px] font-semibold text-brand underline-offset-4 hover:underline;
+  @apply inline-flex min-h-11 items-center gap-2 rounded-control border border-line bg-white px-4 py-2 text-copy font-semibold text-brand transition-colors hover:border-brand hover:bg-brand hover:text-white;
+
+  & app-icon {
+    @apply transition-transform;
+  }
+
+  &:hover app-icon:last-child:not(:first-child) {
+    @apply translate-x-1;
+  }
+}
+
+/* The same link on a navy background. */
+@utility text-link-dark {
+  @apply inline-flex min-h-[52px] items-center gap-2 rounded-control border border-white/40 px-5 text-[17px] font-semibold text-white transition-colors hover:border-white hover:bg-white/10;
+}
+
+/* Navy with a soft light and a fine lattice, for heroes, panels and the footer. */
+@utility navy-field {
+  background-color: var(--color-navy);
+  background-image:
+    radial-gradient(
+      ellipse 70% 90% at 88% 0%,
+      color-mix(in srgb, var(--color-brand) 58%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 50% 70% at 0% 100%,
+      color-mix(in srgb, var(--color-brand) 26%, transparent),
+      transparent 70%
+    ),
+    var(--lattice-on-navy);
 }
 
 /* Pill used by the menu, tabs and filters. */

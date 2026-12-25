@@ -1,9 +1,8 @@
 <app-page-intro
-  title="See what needs fixing in Privilege Cloud"
-  lead="PRiVENT Client Check is the app we built for reviewing an Idira Privilege Cloud setup. It reads, checks and ranks what it finds. It never changes anything."
->
-  <a matButton="filled" routerLink="/assessment">Ask for a demo</a>
-</app-page-intro>
+  title="The app behind our assessments"
+  lead="Client Check is our own app. It helps our engineers assess an Idira Privilege Cloud setup, see what matters most and report back quickly."
+  scene="screen"
+/>
 
 <section class="section">
   <h2 class="sr-only">Examples from the app</h2>
@@ -118,51 +117,13 @@
 </section>
 
 <section class="section">
-  <div class="wrap flex flex-col gap-7">
-    <app-section-heading title="What it looks at" />
-    <app-point-cards [points]="looksAt" />
+  <h2 class="sr-only">Why we built it</h2>
+  <div class="wrap fit-grid gap-x-12 gap-y-6">
+    @for (point of hint; track point.title) {
+      <div class="flex flex-col gap-1.5 border-t-2 border-brand pt-4">
+        <h3>{{ point.title }}</h3>
+        <p class="text-muted">{{ point.text }}</p>
+      </div>
+    }
   </div>
 </section>
-
-<section class="section">
-  <div class="wrap flex flex-col gap-7">
-    <app-section-heading title="How a review runs" />
-    <ol class="card fit-grid gap-6 [--fit:190px]">
-      @for (step of steps; track step.title) {
-        <li class="flex flex-col gap-1.5">
-          <strong class="text-h3"
-            ><span class="mr-2 text-brand">{{ $index + 1 }}</span
-            >{{ step.title }}</strong
-          >
-          <span class="text-muted">{{ step.text }}</span>
-        </li>
-      }
-    </ol>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap fit-grid gap-6 [--fit:400px]">
-    <div
-      class="flex flex-col gap-3.5 rounded-card border border-ok-line bg-ok-panel p-[clamp(22px,3vw,36px)] text-ok-ink"
-    >
-      <h2>Why it is safe to run</h2>
-      <ul class="flex list-disc flex-col gap-2.5 pl-5 text-[17px] leading-[1.55]">
-        @for (reason of safety; track reason) {
-          <li>{{ reason }}</li>
-        }
-      </ul>
-    </div>
-    <div class="card flex flex-col gap-3.5 p-[clamp(22px,3vw,36px)]!">
-      <h2>How you get it</h2>
-      @for (line of availability; track line) {
-        <p><app-copy [value]="line" /></p>
-      }
-    </div>
-  </div>
-</section>
-
-<app-band
-  title="See it with example data"
-  text="Ask for a demo when you book your free assessment."
-/>

@@ -5,7 +5,9 @@ export interface ServiceArea {
   readonly slug: string;
   readonly title: string;
   readonly icon: IconName;
-  /** One or two sentences for the home page and search results. */
+  /** What a client would say when they need this, shown on the home page. */
+  readonly ask: string;
+  /** One or two sentences for search results. */
   readonly summary: string;
   /** Who this is for. */
   readonly audience: string;
@@ -17,6 +19,7 @@ export const SERVICE_AREAS: readonly ServiceArea[] = [
     slug: 'assess',
     title: 'Find out where you stand',
     icon: 'troubleshoot',
+    ask: '“Something is not right, and an audit is coming.”',
     summary:
       'Current state assessment, health check and audit remediation. We tell you what is wrong, what matters most and how to fix it.',
     audience:
@@ -40,6 +43,7 @@ export const SERVICE_AREAS: readonly ServiceArea[] = [
     slug: 'build',
     title: 'Build it and keep it current',
     icon: 'construction',
+    ask: '“We need this designed, built or upgraded properly.”',
     summary:
       'Solution design, installation, implementation and upgrades, for self-hosted and Privilege Cloud.',
     audience: 'For new deployments, major changes and versions that have fallen behind.',
@@ -62,6 +66,7 @@ export const SERVICE_AREAS: readonly ServiceArea[] = [
     slug: 'connect',
     title: 'Connect the difficult systems',
     icon: 'cable',
+    ask: '“Nothing standard connects to this system.”',
     summary:
       'Custom CPM plugins and PSM connections for the applications that standard connectors do not cover.',
     audience:
@@ -85,6 +90,7 @@ export const SERVICE_AREAS: readonly ServiceArea[] = [
     slug: 'operate',
     title: 'Run it with you',
     icon: 'support_agent',
+    ask: '“We want experienced hands beside our team.”',
     summary:
       'Operational support, account onboarding and training, so your own team grows more confident with the platform.',
     audience: 'For teams who want experienced hands, for a while or for good.',
@@ -121,5 +127,3 @@ export const COVERAGE: readonly string[] = [
   'Endpoint Privilege Manager',
   'Secrets Management',
 ];
-
-export const COVERAGE_NOTE = '[[Please confirm this list and add anything missing]]';

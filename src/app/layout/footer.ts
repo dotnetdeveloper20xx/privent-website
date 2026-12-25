@@ -6,7 +6,7 @@ import { FOOTER_NAV, SITE } from '../core/site';
   selector: 'app-footer',
   imports: [RouterLink],
   template: `
-    <footer class="mt-[clamp(22px,3.4vw,44px)] bg-navy py-12 text-[#cdd5f2]">
+    <footer class="mt-[clamp(22px,3.4vw,44px)] navy-field py-12 text-on-navy">
       <div class="wrap flex flex-wrap justify-between gap-8">
         <div class="flex flex-[1_1_320px] flex-col gap-2.5">
           <strong class="text-[21px] text-white">{{ site.name }}</strong>
@@ -23,7 +23,6 @@ import { FOOTER_NAV, SITE } from '../core/site';
         <address class="flex flex-col items-start not-italic">
           <a [href]="'mailto:' + site.email" [class]="link">{{ site.email }}</a>
           <a [href]="site.phoneHref" [class]="link">{{ site.phone }}</a>
-          <a [href]="site.youtube" [class]="link">YouTube</a>
           <span>{{ site.address }}</span>
         </address>
       </div>

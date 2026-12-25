@@ -1,3 +1,4 @@
+import { ViewportScroller } from '@angular/common';
 import { Component, ElementRef, inject, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
@@ -27,6 +28,9 @@ export class App {
   private readonly main = viewChild.required<ElementRef<HTMLElement>>('main');
 
   constructor() {
+    // Links to part of a page stop below the menu that stays at the top.
+    inject(ViewportScroller).setOffset([0, 96]);
+
     // After moving to another page, start keyboard and screen reader users at its content.
     const router = inject(Router);
     router.events

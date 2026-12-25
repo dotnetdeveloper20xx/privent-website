@@ -1,11 +1,5 @@
+import { IconName } from '../ui/icons';
 import { Point } from './point';
-
-export const KEY_FIGURES: readonly { readonly value: string; readonly label: string }[] = [
-  { value: '8+ years', label: 'of cybersecurity expertise' },
-  { value: '8', label: 'banks and financial institutions' },
-  { value: '6', label: 'CyberArk certifications' },
-  { value: '6', label: 'countries with clients' },
-];
 
 export const COMMON_PROBLEMS: readonly Point[] = [
   {
@@ -34,7 +28,39 @@ export const COMMON_PROBLEMS: readonly Point[] = [
   },
 ];
 
-export const CLIENT_QUOTE = {
-  quote: '[[A client quote about working with the team]]',
-  source: '[[Name, role and organisation, or sector only]]',
-} as const;
+/** What a client keeps at the end of an engagement. */
+export const HANDOVER_PACK: readonly Point[] = [
+  { title: 'Approved design', text: 'What was built, and why', icon: 'description' },
+  { title: 'Test records', text: 'What was checked before go-live', icon: 'task_alt' },
+  { title: 'Runbooks', text: 'How your team runs it from here', icon: 'menu_book' },
+  { title: 'Audit evidence', text: 'Who approved each change', icon: 'fact_check' },
+];
+
+export interface MapItem {
+  readonly label: string;
+  readonly icon: IconName;
+}
+
+/** The three parts of the platform map on the home page. */
+export const PLATFORM_MAP: {
+  readonly people: readonly MapItem[];
+  readonly platform: readonly MapItem[];
+  readonly systems: readonly MapItem[];
+} = {
+  people: [
+    { label: 'Admins', icon: 'person' },
+    { label: 'Suppliers', icon: 'storefront' },
+    { label: 'Apps and AI agents', icon: 'smart_toy' },
+  ],
+  platform: [
+    { label: 'Sessions isolated and recorded', icon: 'desktop_windows' },
+    { label: 'Credentials held in the vault', icon: 'lock' },
+    { label: 'Passwords rotated', icon: 'autorenew' },
+  ],
+  systems: [
+    { label: 'Servers', icon: 'dns' },
+    { label: 'Databases', icon: 'database' },
+    { label: 'Cloud', icon: 'cloud' },
+    { label: 'Network devices', icon: 'router' },
+  ],
+};

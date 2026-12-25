@@ -1,18 +1,13 @@
 import { Component } from '@angular/core';
-import { CLIENT_GROUPS, PROJECT_STORIES, SECTORS } from '../../content/work';
-import { Band } from '../../ui/band';
-import { Copy } from '../../ui/copy';
+import { CLIENT_GROUPS } from '../../content/work';
 import { PageIntro } from '../../ui/page-intro';
-import { PointCards } from '../../ui/point-cards';
-import { SectionHeading } from '../../ui/section-heading';
+import { Scene } from '../../ui/scene';
 
 @Component({
   selector: 'app-work',
-  imports: [Band, Copy, PageIntro, PointCards, SectionHeading],
+  imports: [PageIntro, Scene],
   templateUrl: './work.html',
 })
 export class Work {
   protected readonly groups = CLIENT_GROUPS;
-  protected readonly sectors = SECTORS;
-  protected readonly stories = PROJECT_STORIES;
 }

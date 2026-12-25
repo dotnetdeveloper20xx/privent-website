@@ -20,8 +20,12 @@ import { Icon } from './icon';
           >
         </h3>
         <p class="text-muted">{{ article.summary }}</p>
-        <span aria-hidden="true" class="text-link mt-auto group-hover:underline"
-          >Read the article<app-icon name="arrow_forward"
+        <span
+          aria-hidden="true"
+          class="mt-auto inline-flex items-center gap-2 pt-2 font-semibold text-brand"
+          >Read the article<app-icon
+            class="transition-transform group-hover:translate-x-1"
+            name="arrow_forward"
         /></span>
       </article>
     }

@@ -1,40 +1,25 @@
 import { Tab, TabContent, TabList, TabPanel, Tabs } from '@angular/aria/tabs';
 import { Component, signal } from '@angular/core';
-import { MatButton } from '@angular/material/button';
-import { RouterLink } from '@angular/router';
 import {
   ACCESS_METRICS,
-  AVAILABILITY,
+  APP_HINT,
   CONNECTORS,
   FINDINGS,
   GOOD_TO_KNOW,
-  LOOKS_AT,
   REPORTS,
-  REVIEW_STEPS,
-  SAFETY,
   VERSIONS,
 } from '../../content/client-check';
-import { Band } from '../../ui/band';
 import { ClientCheckFrame } from '../../ui/client-check-frame';
-import { Copy } from '../../ui/copy';
 import { MetricCard } from '../../ui/metric-card';
 import { PageIntro } from '../../ui/page-intro';
-import { PointCards } from '../../ui/point-cards';
-import { SectionHeading } from '../../ui/section-heading';
 import { Severity } from '../../ui/severity';
 
 @Component({
   selector: 'app-client-check',
   imports: [
-    Band,
     ClientCheckFrame,
-    Copy,
-    MatButton,
     MetricCard,
     PageIntro,
-    PointCards,
-    RouterLink,
-    SectionHeading,
     Severity,
     Tab,
     TabContent,
@@ -61,8 +46,5 @@ export class ClientCheck {
   protected readonly findings = FINDINGS;
   protected readonly reports = REPORTS;
 
-  protected readonly looksAt = LOOKS_AT;
-  protected readonly steps = REVIEW_STEPS;
-  protected readonly safety = SAFETY;
-  protected readonly availability = AVAILABILITY;
+  protected readonly hint = APP_HINT;
 }

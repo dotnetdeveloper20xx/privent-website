@@ -1,7 +1,6 @@
 import { ArticleBody } from '.';
 
 export const BODY: ArticleBody = {
-  byline: '[[Author and date]]',
   blocks: [
     {
       kind: 'paragraph',

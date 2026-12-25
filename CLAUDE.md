@@ -60,8 +60,8 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 ## This project
 
 - Wording lives in `src/app/content` as typed data. Components only lay it out.
-- Never invent facts about PRiVENT, its clients or its results. Write a missing fact as `[[what is needed]]`
-  and render it with `<app-copy>`.
+- Never invent facts about PRiVENT, its clients or its results. Leave a missing fact out and ask for it.
+  A made-up team member needs `sample: true`, which labels the profile on the page.
 - Colours, sizes and radii come from `src/styles/theme.css`. Do not hard-code new colours in components.
 - The Client Check examples use made-up data and must keep the note that says so.
 - Before finishing, run `npm run lint`, `npm test -- --watch=false` and `npm run build`.

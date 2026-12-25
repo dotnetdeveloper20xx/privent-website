@@ -8,7 +8,7 @@
     "test": "ng test",
     "lint": "ng lint",
     "build:preview": "ng build --configuration preview",
-    "placeholders": "grep -rno --include=*.ts --include=*.html --exclude=*.spec.ts \"\\[\\[[^]]*\\]\\]\" src/app",
+    "samples": "grep -rn -B 8 \"sample: true\" src/app/content | grep name:",
     "format": "prettier --write src"
   },
   "private": true,

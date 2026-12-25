@@ -1,6 +1,7 @@
 <app-page-intro
   title="A clear path from first look to daily running"
   lead="Join at any stage. Some clients need a full implementation, others only need one problem fixed."
+  scene="path"
 />
 
 <section class="section">
@@ -25,8 +26,27 @@
 
 <section class="section">
   <div class="wrap flex flex-col gap-7">
-    <app-section-heading title="Three ways to work with us" />
-    <app-point-cards [points]="ways" />
+    <app-section-heading
+      title="How much of it do you want us to do?"
+      lead="Pick the arrangement that fits your team today."
+    />
+    <div class="grid gap-6 nav:grid-cols-3 nav:grid-rows-[repeat(6,auto)]">
+      @for (way of ways; track way.title) {
+        <div
+          class="overflow-hidden rounded-card border border-line bg-white nav:row-span-6 nav:grid nav:grid-rows-subgrid nav:gap-0"
+        >
+          <h3 class="navy-field px-6 py-5 text-[21px] text-white">{{ way.title }}</h3>
+          <dl class="contents">
+            @for (term of way.terms; track term.label) {
+              <div class="flex flex-col gap-0.5 border-t border-line px-6 py-4 first:border-t-0">
+                <dt class="text-muted">{{ term.label }}</dt>
+                <dd class="text-[17px] leading-[1.45] font-medium text-body">{{ term.text }}</dd>
+              </div>
+            }
+          </dl>
+        </div>
+      }
+    </div>
   </div>
 </section>
 
@@ -39,7 +59,7 @@
 
 <section class="section">
   <div class="wrap">
-    <div class="panel flex flex-col gap-8 bg-navy">
+    <div class="panel navy-field flex flex-col gap-8">
       <h2>What you can hold us to</h2>
       <div class="fit-grid gap-10">
         @for (promise of promises; track promise.title) {
@@ -56,20 +76,25 @@
 <section class="section">
   <div class="wrap flex flex-col gap-7">
     <app-section-heading
-      title="How we prioritise support requests"
-      lead="You always know how urgent we consider an issue and when you will hear from us."
+      title="When something goes wrong"
+      lead="You always know how urgent we consider an issue, and what we do first."
     />
-    <div class="fit-grid gap-6 [--fit:240px]">
+    <ol class="card p-0!">
       @for (priority of priorities; track priority.severity) {
-        <div class="card flex flex-col gap-2.5">
-          <h3><app-severity [level]="priority.severity" /></h3>
+        <li
+          class="grid items-center gap-x-10 gap-y-2 border-t border-line px-[clamp(18px,2.3vw,30px)] py-6 first:border-t-0 nav:grid-cols-[220px_minmax(0,1fr)_minmax(0,1fr)]"
+        >
+          <div class="flex flex-col gap-2">
+            <h3 class="text-[21px]"><app-severity [level]="priority.severity" /></h3>
+            <app-severity-bar [level]="priority.severity" />
+          </div>
           <p class="text-muted">{{ priority.text }}</p>
-          <p><app-copy [value]="priority.response" /></p>
-        </div>
+          <p class="flex flex-col gap-0.5">
+            <span class="text-muted">What we do first</span>
+            <strong class="text-[17px] leading-[1.4] font-semibold">{{ priority.first }}</strong>
+          </p>
+        </li>
       }
-    </div>
-    <p><app-copy [value]="supportHours" /></p>
+    </ol>
   </div>
 </section>
-
-<app-band />

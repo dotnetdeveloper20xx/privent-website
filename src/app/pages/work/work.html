@@ -1,58 +1,33 @@
 <app-page-intro
   title="Trusted with privileged access at regulated organisations"
   lead="Our projects have included current state analysis, roadmap design and technical evaluation of PAM programmes already under way."
+  scene="vault"
 />
 
 <section class="section">
-  <div class="wrap fit-grid items-start gap-6 [--fit:300px]">
+  <h2 class="sr-only">Who we have worked with</h2>
+  <div class="wrap flex flex-col gap-7">
     @for (group of groups; track group.title) {
-      <div class="card flex flex-col gap-3.5">
-        <h2 class="text-h3 tracking-normal">{{ group.title }}</h2>
-        <ul>
-          @for (client of group.clients; track client) {
-            <li class="border-t border-line py-3 text-[17px] leading-[1.4] text-body">
-              {{ client }}
-            </li>
-          }
-        </ul>
-      </div>
-    }
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap flex flex-col gap-7">
-    <app-section-heading title="Different sectors, different pressures" />
-    <app-point-cards class="[--fit:250px]" [points]="sectors" />
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap flex flex-col gap-7">
-    <app-section-heading
-      title="What we did for them"
-      lead="Three short stories, each with the problem, the work and the result."
-    />
-    @for (story of stories; track story.title) {
-      <article class="card fit-grid gap-8 [--fit:300px]">
-        <div class="flex flex-col gap-3.5">
-          <h3 class="text-[28px] leading-[1.15] tracking-[-0.02em]">{{ story.title }}</h3>
-          <p><app-copy [value]="story.client" /></p>
+      <article
+        class="grid overflow-hidden rounded-panel border border-line bg-white nav:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
+      >
+        <div
+          class="navy-field flex flex-col justify-between gap-6 p-[clamp(22px,3vw,40px)] text-white"
+        >
+          <app-scene class="mx-auto w-full max-w-[340px]" [name]="group.scene" />
+          <h3 class="text-h2 tracking-[-0.015em]">{{ group.title }}</h3>
         </div>
-        <dl class="flex flex-col gap-5">
-          @for (part of story.parts; track part.title) {
-            <div class="flex flex-col gap-1.5">
-              <dt class="font-semibold">{{ part.title }}</dt>
-              <dd class="text-muted"><app-copy [value]="part.text" /></dd>
-            </div>
-          }
-        </dl>
+        <div class="flex flex-col justify-center gap-6 p-[clamp(22px,3vw,40px)]">
+          <p class="max-w-[60ch] text-lead text-body">{{ group.text }}</p>
+          <ul class="grid gap-x-8 sm:grid-cols-2">
+            @for (client of group.clients; track client) {
+              <li class="border-t border-line py-3 text-[17px] leading-[1.4] font-semibold">
+                {{ client }}
+              </li>
+            }
+          </ul>
+        </div>
       </article>
     }
   </div>
 </section>
-
-<app-band
-  title="Facing something similar?"
-  text="Tell us about your setup and we will show you where to start."
-/>

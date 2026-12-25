@@ -6,7 +6,6 @@ export const SITE = {
   phone: '+44 7889 476342',
   phoneHref: 'tel:+447889476342',
   address: 'PRiVENT Ltd, Milton Keynes, MK14 6GP',
-  youtube: 'https://www.youtube.com/@PRiVENT_PAMExperts/shorts',
 } as const;
 
 export interface NavItem {
@@ -27,4 +26,5 @@ export const FOOTER_NAV: readonly NavItem[] = [
   ...MAIN_NAV,
   { label: 'Self-check', path: '/self-check' },
   { label: 'Free assessment', path: '/assessment' },
+  { label: 'Privacy', path: '/privacy' },
 ];

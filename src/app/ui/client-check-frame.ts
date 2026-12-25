@@ -16,7 +16,8 @@ import { EXAMPLE_NOTE } from '../content/client-check';
     <p class="text-on-navy">{{ note }}</p>
   `,
   host: {
-    class: 'flex min-w-0 flex-col gap-4 rounded-panel bg-navy p-[clamp(14px,2vw,26px)] text-white',
+    class:
+      'flex min-w-0 flex-col gap-4 navy-field rounded-panel p-[clamp(14px,2vw,26px)] text-white',
   },
 })
 export class ClientCheckFrame {

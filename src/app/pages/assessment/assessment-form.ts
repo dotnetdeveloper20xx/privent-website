@@ -3,9 +3,9 @@ import { email, form, FormField, required, submit } from '@angular/forms/signals
 import { MatButton } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
-import { PRIVACY_NOTE, REASONS, RESPONSE_TIME, SETUPS } from '../../content/assessment';
+import { RouterLink } from '@angular/router';
+import { REASONS, SETUPS } from '../../content/assessment';
 import { EnquiryResult, EnquiryService } from '../../core/enquiry';
-import { Copy } from '../../ui/copy';
 import { EmailFallback } from '../../ui/email-fallback';
 
 const LAST_STEP = 3;
@@ -20,7 +20,7 @@ interface AssessmentRequest {
 
 @Component({
   selector: 'app-assessment-form',
-  imports: [Copy, EmailFallback, FormField, MatButton, MatFormFieldModule, MatInput],
+  imports: [EmailFallback, FormField, MatButton, MatFormFieldModule, MatInput, RouterLink],
   templateUrl: './assessment-form.html',
   host: { class: 'card flex min-h-[560px] flex-col gap-[26px] p-[clamp(22px,3vw,36px)]!' },
 })
@@ -30,8 +30,6 @@ export class AssessmentForm {
 
   protected readonly setups = SETUPS;
   protected readonly reasons = REASONS;
-  protected readonly responseTime = `A specialist will reply within ${RESPONSE_TIME} to arrange a call.`;
-  protected readonly privacy = `We use these details to reply to your request. ${PRIVACY_NOTE}`;
 
   protected readonly optionClass =
     'flex min-h-14 cursor-pointer items-center gap-3 rounded-control border-2 border-line bg-white px-[18px] py-3 text-[17px] font-medium transition-colors hover:border-brand has-checked:border-brand has-checked:bg-tint';

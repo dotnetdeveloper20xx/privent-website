@@ -2,7 +2,7 @@ import { Point } from './point';
 
 import { Severity } from './how-we-work';
 
-/** Everything on this page is example data for a made-up client. Never replace it with real data. */
+/** The figures below are example data for a made-up client. Never replace it with real data. */
 export const EXAMPLE_NOTE = 'Example data. Northwind Finance is a made-up client.';
 
 export interface Stat {
@@ -118,41 +118,18 @@ export const REPORTS: readonly Point[] = [
   { title: 'Coverage and limits', text: 'What could not be read, and what to say about it' },
 ];
 
-export const LOOKS_AT: readonly Point[] = [
+/** A hint of what the app is for. The site makes people aware of it and does not sell it. */
+export const APP_HINT: readonly Point[] = [
   {
-    title: 'Accounts and passwords',
-    text: 'Which accounts are under control, which passwords are overdue and which changes keep failing.',
-    icon: 'key',
+    title: 'Made for our engineers',
+    text: 'They work through it during a review, so every review covers the same ground.',
   },
   {
-    title: 'Safes and people',
-    text: 'Who can retrieve what, which Safes have no clear owner and who still has access but should not.',
-    icon: 'group',
+    title: 'Answers sooner',
+    text: 'It does the reading and sorting, so our time goes into what the results mean for you.',
   },
   {
-    title: 'Servers and versions',
-    text: 'Which connector servers are unhealthy, what depends on them and when support ends.',
-    icon: 'dns',
+    title: 'Growing with the work',
+    text: 'Assessments are read only. We are now building the part that helps our engineers carry out the fixes.',
   },
-];
-
-export const REVIEW_STEPS: readonly Point[] = [
-  { title: 'Sign in', text: 'with a service user that your team controls' },
-  { title: 'Plan', text: 'which areas to read' },
-  { title: 'Read', text: 'the setup, without changing it' },
-  { title: 'Check', text: 'it against good practice and your own policy' },
-  { title: 'Export', text: 'the findings, reports and action plan' },
-];
-
-export const SAFETY: readonly string[] = [
-  'It never creates, changes or deletes anything.',
-  'It never retrieves a password.',
-  'The sign-in secret stays in memory and is removed when the run ends.',
-  'If something could not be read, the report says so.',
-];
-
-export const AVAILABILITY: readonly string[] = [
-  '[[Used by us during the free assessment, included with our services, or sold separately]]',
-  '[[Which parts are ready for clients today]]',
-  '[[Who developed the app, if you want to say]]',
 ];

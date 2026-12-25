@@ -1,18 +1,16 @@
 import { Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ARTICLES } from '../../content/articles';
-import { SITE } from '../../core/site';
 import { ArticleCards } from '../../ui/article-cards';
 import { Icon } from '../../ui/icon';
 import { PageIntro } from '../../ui/page-intro';
-import { SelfCheckBand } from '../../ui/self-check-band';
 import { Newsletter } from './newsletter';
 
 const ALL = 'All articles';
 
 @Component({
   selector: 'app-blog',
-  imports: [ArticleCards, Icon, Newsletter, PageIntro, RouterLink, SelfCheckBand],
+  imports: [ArticleCards, Icon, Newsletter, PageIntro, RouterLink],
   templateUrl: './blog.html',
 })
 export class Blog {
@@ -24,5 +22,4 @@ export class Blog {
       ? ARTICLES.slice(1)
       : ARTICLES.filter(({ topic }) => topic === this.topic()),
   );
-  protected readonly youtube = SITE.youtube;
 }

@@ -32,7 +32,7 @@ export const routes: Routes = [
     title: 'Our work',
     data: {
       description:
-        'The banks, global brands and consultancies PRiVENT has worked with on privileged access, and what we did for them.',
+        'The banks, global brands and consultancies PRiVENT has worked with on privileged access.',
     },
   },
   {
@@ -58,7 +58,7 @@ export const routes: Routes = [
     title: 'PRiVENT Client Check',
     data: {
       description:
-        'Our read-only app reviews an Idira Privilege Cloud setup and lists what to fix first.',
+        'The app our engineers use to assess an Idira Privilege Cloud setup and report back quickly.',
     },
   },
   {
@@ -95,6 +95,13 @@ export const routes: Routes = [
       description:
         'Ask a specialist to review your Idira (CyberArk) setup and tell you what to fix first, for free.',
     },
+  },
+
+  {
+    path: 'privacy',
+    loadComponent: () => import('./pages/privacy/privacy').then((m) => m.Privacy),
+    title: 'Privacy',
+    data: { description: 'What PRiVENT collects through this website, why, and your rights.' },
   },
 
   // Addresses used by the previous website.

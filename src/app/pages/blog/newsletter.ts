@@ -10,8 +10,10 @@ import { EmailFallback } from '../../ui/email-fallback';
   selector: 'app-newsletter',
   imports: [EmailFallback, FormField, FormRoot, MatButton, MatFormFieldModule, MatInput],
   template: `
-    <h2>Get new articles by email</h2>
-    <p class="text-lead text-muted">One useful email when we publish something new.</p>
+    <div class="flex flex-col gap-2">
+      <h2>Get new articles by email</h2>
+      <p class="text-lead text-muted">One useful email when we publish something new.</p>
+    </div>
     @if (result(); as outcome) {
       <div role="status">
         @if (outcome.status === 'sent') {
@@ -33,7 +35,7 @@ import { EmailFallback } from '../../ui/email-fallback';
       </form>
     }
   `,
-  host: { class: 'card flex flex-col gap-3.5' },
+  host: { class: 'card fit-grid items-center gap-x-12 gap-y-5 [--fit:360px]' },
 })
 export class Newsletter {
   private readonly enquiries = inject(EnquiryService);

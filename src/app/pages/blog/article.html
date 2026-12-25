@@ -1,22 +1,31 @@
 <article>
-  <header class="wrap flex flex-col items-start gap-4 pt-[clamp(24px,3vw,40px)]">
-    <a class="text-link" routerLink="/blog">All articles</a>
-    <h1 class="max-w-[24ch] text-[clamp(31px,3.8vw,48px)] leading-[1.14]">{{ article().title }}</h1>
-    <p class="max-w-[62ch] text-lead text-muted">{{ article().summary }}</p>
-    <p class="text-muted">
-      {{ article().topic }}, {{ article().minutes }} min read.
-      <app-copy [value]="article().byline" />
-    </p>
+  <header class="navy-field text-white">
+    <div class="wrap flex flex-col items-start gap-5 py-[clamp(28px,4vw,56px)]">
+      <a
+        class="font-semibold text-white underline underline-offset-4 hover:no-underline"
+        routerLink="/blog"
+        >All articles</a
+      >
+      <h1 class="max-w-[24ch] text-[clamp(31px,3.8vw,48px)] leading-[1.14]">
+        {{ article().title }}
+      </h1>
+      <p class="max-w-[62ch] text-lead text-on-navy">{{ article().summary }}</p>
+      <p class="text-on-navy">
+        {{ byline }}. {{ article().topic }}, {{ article().minutes }} min read.
+      </p>
+    </div>
   </header>
 
   <div
-    class="wrap grid items-start gap-6 pt-[clamp(24px,3vw,40px)] pb-6 nav:grid-cols-[minmax(0,1fr)_350px]"
+    class="wrap grid grid-cols-1 items-start gap-6 pt-[clamp(24px,3vw,40px)] pb-6 nav:grid-cols-[minmax(0,1fr)_350px]"
   >
     <div class="card flex flex-col gap-5 p-[clamp(22px,4vw,52px)]! text-lg leading-[1.7] text-body">
       @for (block of article().blocks; track $index) {
         @switch (block.kind) {
           @case ('heading') {
-            <h2 class="mt-5 text-[28px] leading-[1.2] text-navy">{{ block.text }}</h2>
+            <h2 class="mt-5 text-[28px] leading-[1.2] text-navy" [id]="'part-' + $index">
+              {{ block.text }}
+            </h2>
           }
           @case ('paragraph') {
             <p class="max-w-[68ch]">{{ block.text }}</p>
@@ -31,14 +40,25 @@
         }
       }
       @if (article().sources.length) {
-        <footer class="mt-5 flex flex-col gap-2.5 border-t border-line pt-6">
-          <h2 class="text-h3 tracking-normal text-navy">Sources</h2>
-          <ul class="list-disc pl-[22px] text-[17px]">
-            @for (source of article().sources; track source.url) {
+        <footer class="mt-6 flex flex-col gap-4 border-t border-line pt-7">
+          <h2 class="text-h3 tracking-normal text-navy">Sources and further reading</h2>
+          <ul class="flex flex-col gap-3">
+            @for (source of sources(); track source.url) {
               <li>
-                <a class="text-brand underline [overflow-wrap:anywhere]" [href]="source.url">{{
-                  source.title
-                }}</a>
+                <a
+                  class="group flex items-center gap-4 rounded-control border border-line px-[18px] py-3.5 text-copy [overflow-wrap:anywhere] transition-colors hover:border-brand hover:bg-tint"
+                  [href]="source.url"
+                >
+                  <app-icon class="text-brand" name="description" />
+                  <span class="flex min-w-0 flex-1 flex-col">
+                    <strong class="leading-snug font-semibold text-navy">{{ source.title }}</strong>
+                    <span class="text-muted">{{ source.site }}</span>
+                  </span>
+                  <app-icon
+                    class="text-brand transition-transform group-hover:translate-x-1"
+                    name="arrow_forward"
+                  />
+                </a>
               </li>
             }
           </ul>
@@ -46,14 +66,22 @@
       }
     </div>
 
-    <aside class="card flex flex-col items-start gap-4 nav:sticky nav:top-24">
-      <h2 class="text-h3 tracking-normal">Want a second opinion?</h2>
-      <p class="text-muted">
-        A specialist can review your platform and tell you what to fix first. It is free.
-      </p>
-      <a matButton="filled" routerLink="/assessment">Book a free assessment</a>
-      <a class="text-link" routerLink="/self-check"
-        >Or take the self-check<app-icon name="arrow_forward"
+    <aside class="hidden flex-col gap-5 nav:sticky nav:top-24 nav:flex">
+      @if (parts().length) {
+        <nav aria-label="In this article" class="card flex flex-col gap-1">
+          <p class="pb-2 text-h3 font-bold">In this article</p>
+          @for (part of parts(); track part.id) {
+            <a
+              class="border-t border-line py-2.5 leading-snug font-medium text-body hover:text-brand"
+              [routerLink]="[]"
+              [fragment]="part.id"
+              >{{ part.text }}</a
+            >
+          }
+        </nav>
+      }
+      <a class="text-link self-start" routerLink="/self-check"
+        >Check your own platform<app-icon name="arrow_forward"
       /></a>
     </aside>
   </div>

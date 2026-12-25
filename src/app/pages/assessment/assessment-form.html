@@ -3,7 +3,7 @@
     <h2 #title tabindex="-1" class="text-[28px] leading-[1.2] outline-none!">
       Thank you. We have your request.
     </h2>
-    <p class="text-muted"><app-copy [value]="responseTime" /></p>
+    <p class="text-muted">A specialist will contact you to arrange a call.</p>
   } @else {
     <h2 #title tabindex="-1" class="text-[28px] leading-[1.2] outline-none!">
       Your request is ready to send
@@ -79,7 +79,10 @@
             <input matInput type="email" autocomplete="email" [formField]="fields.email" />
             <mat-error>{{ fields.email().errors()[0]?.message }}</mat-error>
           </mat-form-field>
-          <p class="text-muted"><app-copy [value]="privacy" /></p>
+          <p class="text-muted">
+            We use these details only to reply to your request. Read our
+            <a class="font-semibold text-brand underline" routerLink="/privacy">privacy notice</a>.
+          </p>
         </div>
       }
     }
