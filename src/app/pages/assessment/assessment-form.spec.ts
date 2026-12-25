@@ -33,7 +33,7 @@ describe('Assessment form', () => {
     });
     await next();
     expect(send).toHaveBeenCalledExactlyOnceWith({
-      subject: 'Free assessment request',
+      subject: 'Assessment request',
       fields: {
         Name: 'Sam Lee',
         Company: 'Example Bank',

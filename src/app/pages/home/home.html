@@ -10,7 +10,7 @@
         operate privileged access for banks and other regulated organisations.
       </p>
       <div class="flex flex-wrap items-center gap-3.5">
-        <a matButton="filled" class="on-dark" routerLink="/assessment">Book a free assessment</a>
+        <a matButton="filled" class="on-dark" routerLink="/assessment">Book an assessment</a>
         <a class="text-link-dark" routerLink="/team">Meet the team</a>
       </div>
     </div>
@@ -52,11 +52,33 @@
 <section class="section">
   <div class="wrap flex flex-col gap-7">
     <app-section-heading
-      title="Does any of this sound familiar?"
-      lead="These are common reasons for calling in a specialist."
+      title="Which of these do you recognise?"
+      lead="They are the usual reasons for calling in a specialist, and each one can be put right."
     />
-    <app-point-rows [points]="problems" />
+    <dl class="navy-field overflow-hidden rounded-panel border border-line">
+      @for (problem of problems; track problem.title) {
+        <div class="group grid nav:grid-cols-2">
+          <dt
+            class="flex items-center border-t border-white/15 px-[clamp(20px,2.8vw,38px)] py-5 text-[clamp(18px,1.6vw,21px)] leading-[1.35] font-semibold text-white group-first:border-t-0"
+          >
+            “{{ problem.title }}”
+          </dt>
+          <dd
+            class="flex items-center gap-4 border-line bg-white px-[clamp(20px,2.8vw,38px)] py-5 text-[17px] leading-[1.5] text-body nav:border-t nav:group-first:border-t-0"
+          >
+            <span class="grid size-10 shrink-0 place-items-center rounded-full bg-tint text-brand">
+              <app-icon name="arrow_forward" />
+            </span>
+            {{ problem.text }}
+          </dd>
+        </div>
+      }
+    </dl>
   </div>
+</section>
+
+<section class="section">
+  <div class="wrap"><app-certifications /></div>
 </section>
 
 <section class="section">
@@ -100,37 +122,6 @@
         </ul>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap flex flex-col gap-6">
-    <app-section-heading
-      title="The people who will do the work"
-      link="/team"
-      linkText="Meet the whole team"
-    />
-    <app-people class="[--fit:220px]" />
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap"><app-certifications /></div>
-</section>
-
-<section class="section">
-  <div class="wrap fit-grid items-center gap-12 [--fit:400px]">
-    <div class="flex flex-col items-start gap-4">
-      <h2>We built our own app too</h2>
-      <p class="max-w-[62ch] text-lead text-muted">
-        Our engineers use Client Check to assess an Idira Privilege Cloud setup and report back
-        quickly, with the most urgent fixes at the top.
-      </p>
-      <a class="text-link" routerLink="/client-check"
-        >Take a look at the app<app-icon name="arrow_forward"
-      /></a>
-    </div>
-    <app-client-check-frame><app-metric-card [metric]="accounts" /></app-client-check-frame>
   </div>
 </section>
 

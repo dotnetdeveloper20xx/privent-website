@@ -5,20 +5,52 @@
 />
 
 <section class="section">
-  <ol class="wrap">
+  <h2 class="sr-only">The five stages</h2>
+  <ol class="wrap flex flex-col">
     @for (stage of stages; track stage.title) {
-      <li
-        class="fit-grid gap-x-10 gap-y-3 border-x border-b border-line bg-white px-[clamp(18px,2.3vw,30px)] py-8 [--fit:250px] first:rounded-t-card first:border-t last:rounded-b-card"
-      >
-        <h2 class="text-[30px] leading-[1.15]">
-          <span class="mr-2 text-brand">{{ $index + 1 }}</span>
-          {{ stage.title }}
-        </h2>
-        <p class="text-muted">{{ stage.text }}</p>
-        <p class="flex flex-col gap-1">
-          <span class="text-muted">You receive</span>
-          <strong class="text-lg leading-[1.4] font-semibold">{{ stage.deliverable }}</strong>
-        </p>
+      <li class="group">
+        <div
+          class="grid overflow-hidden rounded-panel border border-line bg-white nav:grid-cols-[280px_minmax(0,1fr)_290px]"
+        >
+          <div
+            class="stage-field flex items-center justify-between gap-4 p-[clamp(20px,2.4vw,32px)] text-white nav:flex-col nav:items-start"
+            [style.--stage]="$index / (stages.length - 1)"
+          >
+            <span
+              class="grid size-14 place-items-center rounded-control border border-white/30 bg-white/10"
+            >
+              <app-icon [name]="stage.icon" />
+            </span>
+            <h3 class="flex flex-1 flex-col text-[30px] leading-[1.15] nav:flex-none">
+              <span class="text-copy font-semibold tracking-normal">Stage {{ $index + 1 }}</span>
+              {{ stage.title }}
+            </h3>
+          </div>
+
+          <div class="flex flex-col justify-center gap-4 p-[clamp(20px,2.6vw,36px)]">
+            <p class="text-lead text-body">{{ stage.text }}</p>
+            <ul class="flex flex-col gap-2">
+              @for (part of stage.parts; track part) {
+                <li class="flex gap-2.5 text-[17px] leading-[1.5] text-body">
+                  <app-icon class="text-brand" name="check_circle" />{{ part }}
+                </li>
+              }
+            </ul>
+          </div>
+
+          <p
+            class="flex flex-col justify-center gap-1.5 bg-tint p-[clamp(20px,2.4vw,32px)] text-body"
+          >
+            <span>You receive</span>
+            <strong class="text-[21px] leading-[1.35] font-bold text-navy">{{
+              stage.deliverable
+            }}</strong>
+          </p>
+        </div>
+        <span
+          aria-hidden="true"
+          class="ml-[46px] block h-7 w-1 bg-brand/40 group-last:hidden"
+        ></span>
       </li>
     }
   </ol>

@@ -62,7 +62,7 @@ export class AssessmentForm {
         const { setup, reason, name, company, email } = this.request();
         this.result.set(
           await this.enquiries.send({
-            subject: 'Free assessment request',
+            subject: 'Assessment request',
             fields: {
               Name: name,
               Company: company,

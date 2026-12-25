@@ -1,25 +1,30 @@
 import { Component, computed, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { ARTICLES } from '../../content/articles';
 import { ArticleCards } from '../../ui/article-cards';
-import { Icon } from '../../ui/icon';
 import { PageIntro } from '../../ui/page-intro';
+import { FeaturedArticle } from './featured-article';
 import { Newsletter } from './newsletter';
 
 const ALL = 'All articles';
 
 @Component({
   selector: 'app-blog',
-  imports: [ArticleCards, Icon, Newsletter, PageIntro, RouterLink],
+  imports: [ArticleCards, FeaturedArticle, Newsletter, PageIntro],
   templateUrl: './blog.html',
 })
 export class Blog {
+  protected readonly all = ALL;
   protected readonly topics = [ALL, ...new Set(ARTICLES.map(({ topic }) => topic))];
   protected readonly topic = signal(ALL);
-  protected readonly featured = computed(() => (this.topic() === ALL ? ARTICLES[0] : undefined));
-  protected readonly articles = computed(() =>
+  /** Shown large: the two newest, or everything on the chosen topic. */
+  protected readonly featured = computed(() =>
     this.topic() === ALL
-      ? ARTICLES.slice(1)
+      ? ARTICLES.slice(0, 2)
       : ARTICLES.filter(({ topic }) => topic === this.topic()),
   );
+  /** Shown as cards: all the others, or a few from other topics. */
+  protected readonly more = computed(() => {
+    const others = ARTICLES.filter((article) => !this.featured().includes(article));
+    return this.topic() === ALL ? others : others.slice(0, 3);
+  });
 }

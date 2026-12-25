@@ -22,19 +22,19 @@ describe('Pages', () => {
   const heading = () => harness.routeNativeElement?.querySelector('h1')?.textContent?.trim();
 
   it.each([
-    ['/work', 'Trusted with privileged access at regulated organisations'],
-    ['/services', 'Specialist help at every stage of your platform'],
+    ['/work', 'Trusted where access matters most'],
+    ['/services', 'A team of experts behind your platform'],
     ['/how-we-work', 'A clear path from first look to daily running'],
     ['/team', 'Meet the people behind the work'],
-    ['/client-check', 'The app behind our assessments'],
+    ['/client-check', 'We build our own tools for this work'],
     ['/blog', 'Practical notes on running Idira and CyberArk well'],
     ['/blog/cyberark-is-now-idira', 'CyberArk is now Idira: what changes, and what to do about it'],
     ['/privacy', 'How we look after your information'],
     ['/self-check', 'How healthy is your platform?'],
-    ['/assessment', 'Find out how healthy your platform is, for free'],
+    ['/assessment', 'Get an expert view of your platform'],
     // Addresses from the previous website.
-    ['/customers', 'Trusted with privileged access at regulated organisations'],
-    ['/contact-us', 'Find out how healthy your platform is, for free'],
+    ['/customers', 'Trusted where access matters most'],
+    ['/contact-us', 'Get an expert view of your platform'],
     // Addresses that do not exist.
     ['/services/unknown', 'We could not find that page'],
     ['/blog/unknown', 'We could not find that page'],

@@ -144,6 +144,16 @@
   @apply inline-flex min-h-[52px] items-center gap-2 rounded-control border border-white/40 px-5 text-[17px] font-semibold text-white transition-colors hover:border-white hover:bg-white/10;
 }
 
+/* Moves from navy to the brand blue as --stage goes from 0 to 1. */
+@utility stage-field {
+  background-color: color-mix(
+    in srgb,
+    var(--color-brand) calc(var(--stage, 0) * 100%),
+    var(--color-navy)
+  );
+  background-image: var(--lattice-on-navy);
+}
+
 /* Navy with a soft light and a fine lattice, for heroes, panels and the footer. */
 @utility navy-field {
   background-color: var(--color-navy);

@@ -2,16 +2,18 @@ import { Tab, TabContent, TabList, TabPanel, Tabs } from '@angular/aria/tabs';
 import { Component, signal } from '@angular/core';
 import {
   ACCESS_METRICS,
-  APP_HINT,
   CONNECTORS,
   FINDINGS,
   GOOD_TO_KNOW,
   REPORTS,
+  TOOL_REASONS,
   VERSIONS,
 } from '../../content/client-check';
 import { ClientCheckFrame } from '../../ui/client-check-frame';
 import { MetricCard } from '../../ui/metric-card';
 import { PageIntro } from '../../ui/page-intro';
+import { PointCards } from '../../ui/point-cards';
+import { SectionHeading } from '../../ui/section-heading';
 import { Severity } from '../../ui/severity';
 
 @Component({
@@ -20,6 +22,8 @@ import { Severity } from '../../ui/severity';
     ClientCheckFrame,
     MetricCard,
     PageIntro,
+    PointCards,
+    SectionHeading,
     Severity,
     Tab,
     TabContent,
@@ -46,5 +50,5 @@ export class ClientCheck {
   protected readonly findings = FINDINGS;
   protected readonly reports = REPORTS;
 
-  protected readonly hint = APP_HINT;
+  protected readonly reasons = TOOL_REASONS;
 }

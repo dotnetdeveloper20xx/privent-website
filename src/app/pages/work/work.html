@@ -1,6 +1,6 @@
 <app-page-intro
-  title="Trusted with privileged access at regulated organisations"
-  lead="Our projects have included current state analysis, roadmap design and technical evaluation of PAM programmes already under way."
+  title="Trusted where access matters most"
+  lead="Banks, global brands and other security firms have asked us to review the platform they have, plan what comes next and check that a PAM programme is on the right track."
   scene="vault"
 />
 
@@ -17,7 +17,9 @@
           <app-scene class="mx-auto w-full max-w-[340px]" [name]="group.scene" />
           <h3 class="text-h2 tracking-[-0.015em]">{{ group.title }}</h3>
         </div>
-        <div class="flex flex-col justify-center gap-6 p-[clamp(22px,3vw,40px)]">
+        <div
+          class="flex flex-col justify-center gap-6 bg-linear-to-br from-white to-tint p-[clamp(22px,3vw,40px)]"
+        >
           <p class="max-w-[60ch] text-lead text-body">{{ group.text }}</p>
           <ul class="grid gap-x-8 sm:grid-cols-2">
             @for (client of group.clients; track client) {

@@ -58,7 +58,7 @@ export const routes: Routes = [
     title: 'PRiVENT Client Check',
     data: {
       description:
-        'The app our engineers use to assess an Idira Privilege Cloud setup and report back quickly.',
+        'PRiVENT Client Check: our own safe, read-only tool for assessing an Idira Privilege Cloud setup.',
     },
   },
   {
@@ -90,10 +90,10 @@ export const routes: Routes = [
   {
     path: 'assessment',
     loadComponent: () => import('./pages/assessment/assessment').then((m) => m.Assessment),
-    title: 'Free assessment',
+    title: 'Request an assessment',
     data: {
       description:
-        'Ask a specialist to review your Idira (CyberArk) setup and tell you what to fix first, for free.',
+        'Ask a specialist to review your Idira (CyberArk) setup and tell you what to fix first.',
     },
   },
 

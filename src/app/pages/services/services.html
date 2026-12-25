@@ -1,6 +1,6 @@
 <app-page-intro
-  title="Specialist help at every stage of your platform"
-  lead="From a first look at an ageing vault to day-to-day operation. Take one service or combine several."
+  title="A team of experts behind your platform"
+  lead="People with more than ten years in the industry, from the first look at an ageing vault to running it every day. Take one service or combine several."
   scene="path"
 />
 
@@ -21,19 +21,31 @@
       }
     </nav>
 
-    <div class="card flex min-h-[520px] flex-col gap-6 p-[clamp(22px,3vw,40px)]!">
-      <div class="flex flex-col gap-3.5">
-        <h2>{{ selected().title }}</h2>
-        <p class="max-w-[62ch] text-lead text-muted">{{ selected().audience }}</p>
-      </div>
-      <div>
-        @for (service of selected().services; track service.title) {
-          <div class="fit-grid gap-x-8 gap-y-2 border-t border-line py-5 [--fit:240px]">
-            <h3>{{ service.title }}</h3>
-            <p class="text-muted">{{ service.text }}</p>
+    <!-- Every service shares one grid cell, so the page keeps its height when you switch. -->
+    <div class="card grid p-[clamp(22px,3vw,40px)]!">
+      @for (item of areas; track item.slug) {
+        <div
+          class="[grid-area:1/1]"
+          [class]="
+            item === selected()
+              ? 'flex flex-col gap-6'
+              : 'hidden nav:invisible nav:flex nav:flex-col nav:gap-6'
+          "
+        >
+          <div class="flex flex-col gap-3.5">
+            <h2>{{ item.title }}</h2>
+            <p class="max-w-[62ch] text-lead text-muted">{{ item.audience }}</p>
           </div>
-        }
-      </div>
+          <div>
+            @for (service of item.services; track service.title) {
+              <div class="fit-grid gap-x-8 gap-y-2 border-t border-line py-5 [--fit:240px]">
+                <h3>{{ service.title }}</h3>
+                <p class="text-muted">{{ service.text }}</p>
+              </div>
+            }
+          </div>
+        </div>
+      }
     </div>
   </div>
 </section>

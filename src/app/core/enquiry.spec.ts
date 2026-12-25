@@ -3,7 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import { ENQUIRY_ENDPOINT, EnquiryService } from './enquiry';
 
-const ENQUIRY = { subject: 'Free assessment request', fields: { Name: 'Sam & Co' } };
+const ENQUIRY = { subject: 'Assessment request', fields: { Name: 'Sam & Co' } };
 
 function setUp(endpoint: string) {
   TestBed.configureTestingModule({
@@ -25,7 +25,7 @@ describe('EnquiryService', () => {
       status: 'email',
       text: 'Name: Sam & Co',
       mailto:
-        'mailto:info@privent.co.uk?subject=Free%20assessment%20request&body=Name%3A%20Sam%20%26%20Co',
+        'mailto:info@privent.co.uk?subject=Assessment%20request&body=Name%3A%20Sam%20%26%20Co',
     });
   });
 

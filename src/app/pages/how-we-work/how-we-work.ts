@@ -6,6 +6,7 @@ import {
   SUPPORT_PRIORITIES,
   WAYS_TO_WORK,
 } from '../../content/how-we-work';
+import { Icon } from '../../ui/icon';
 import { PageIntro } from '../../ui/page-intro';
 import { PointRows } from '../../ui/point-rows';
 import { SectionHeading } from '../../ui/section-heading';
@@ -13,7 +14,7 @@ import { Severity, SeverityBar } from '../../ui/severity';
 
 @Component({
   selector: 'app-how-we-work',
-  imports: [PageIntro, PointRows, SectionHeading, Severity, SeverityBar],
+  imports: [Icon, PageIntro, PointRows, SectionHeading, Severity, SeverityBar],
   templateUrl: './how-we-work.html',
 })
 export class HowWeWork {

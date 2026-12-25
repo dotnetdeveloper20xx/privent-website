@@ -19,31 +19,13 @@
     }
   </div>
 
-  @if (featured(); as article) {
-    <article class="card fit-grid items-center gap-9 p-5! [--fit:400px]">
-      <div
-        aria-hidden="true"
-        class="flex min-h-[clamp(200px,28vw,320px)] flex-col justify-center gap-1.5 navy-field rounded-control p-[clamp(28px,4vw,48px)] text-[clamp(38px,5vw,64px)] leading-[1.05] font-bold tracking-[-0.03em] text-white"
-      >
-        <span class="text-lilac line-through decoration-3">CyberArk</span>
-        <span>Idira</span>
-      </div>
-      <div class="flex flex-col items-start gap-4">
-        <p class="text-muted">{{ article.topic }}, {{ article.minutes }} min read</p>
-        <h3 class="text-h2 tracking-[-0.015em]">
-          <a class="hover:text-brand" [routerLink]="['/blog', article.slug]">{{ article.title }}</a>
-        </h3>
-        <p class="text-lead text-muted">{{ article.summary }}</p>
-        <a
-          class="text-link"
-          [routerLink]="['/blog', article.slug]"
-          [attr.aria-label]="'Read the article: ' + article.title"
-          >Read the article<app-icon name="arrow_forward"
-        /></a>
-      </div>
-    </article>
+  @for (article of featured(); track article.slug) {
+    <app-featured-article [article]="article" [flipped]="$odd" />
   }
-  <app-article-cards [articles]="articles()" />
+  @if (topic() !== all) {
+    <h2 class="mt-4">Also worth reading</h2>
+  }
+  <app-article-cards [articles]="more()" />
 </section>
 
 <section class="section">

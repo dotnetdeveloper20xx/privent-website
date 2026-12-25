@@ -1,10 +1,22 @@
 import { Point } from './point';
 
 export const ASSESSMENT_SCOPE: readonly Point[] = [
-  { title: 'Platform health', text: 'Version, configuration, performance and resilience' },
-  { title: 'Coverage', text: 'Which privileged accounts are protected and which are not' },
-  { title: 'Everyday use', text: 'Onboarding, rotation, sessions and how teams work around them' },
-  { title: 'Audit readiness', text: 'Whether you could show evidence today' },
+  {
+    title: 'Platform health',
+    text: 'Version, configuration, performance and resilience',
+    icon: 'troubleshoot',
+  },
+  {
+    title: 'Coverage',
+    text: 'Which privileged accounts are protected and which are not',
+    icon: 'shield',
+  },
+  {
+    title: 'Everyday use',
+    text: 'Onboarding, rotation, sessions and how teams work around them',
+    icon: 'autorenew',
+  },
+  { title: 'Audit readiness', text: 'Whether you could show evidence today', icon: 'fact_check' },
 ];
 
 export const SETUPS = [
@@ -23,8 +35,8 @@ export const REASONS = [
 
 export const ASSESSMENT_FAQ: readonly Point[] = [
   {
-    title: 'Is it really free?',
-    text: 'Yes. The assessment costs nothing and does not commit you to further work.',
+    title: 'What does it cost?',
+    text: 'An initial assessment carries no charge. If you need a deeper review, we agree the scope and the price with you before any work starts.',
   },
   {
     title: 'Who from our side should join?',

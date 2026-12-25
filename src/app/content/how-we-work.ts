@@ -1,6 +1,10 @@
+import { IconName } from '../ui/icons';
 import { Point } from './point';
 
 export interface Stage extends Point {
+  readonly icon: IconName;
+  /** The parts of the stage, in the order they happen. */
+  readonly parts: readonly string[];
   /** What the client receives at the end of the stage. */
   readonly deliverable: string;
 }
@@ -8,27 +12,57 @@ export interface Stage extends Point {
 export const STAGES: readonly Stage[] = [
   {
     title: 'Assess',
-    text: 'We review your current state: health, coverage, configuration and audit gaps.',
+    icon: 'troubleshoot',
+    text: 'We look at the platform and at how people really use it, then tell you what matters most.',
+    parts: [
+      'Platform health, versions and configuration',
+      'Which privileged accounts are covered, and which are not',
+      'Audit findings, processes and ownership',
+    ],
     deliverable: 'A written view of where you stand',
   },
   {
     title: 'Design',
-    text: 'We document the target design, including high availability and disaster recovery, and agree it with you.',
+    icon: 'description',
+    text: 'We document the target before anything is built, and agree it with the people who will live with it.',
+    parts: [
+      'Architecture, high availability and disaster recovery',
+      'Safes, roles and approvals',
+      'Connections to your SIEM, ITSM and IAM tools',
+    ],
     deliverable: 'An approved design, with checkpoints',
   },
   {
     title: 'Build and test',
-    text: 'We work from secure configuration baselines, integrate with your SIEM, ITSM and IAM tools, and test formally.',
+    icon: 'construction',
+    text: 'We build to the design, prove it works, and only then let the business depend on it.',
+    parts: [
+      'Secure configuration baselines',
+      'Integrations, connectors and account onboarding',
+      'Formal testing, with a way back agreed first',
+    ],
     deliverable: 'Test and validation records',
   },
   {
     title: 'Hand over',
-    text: 'We transfer knowledge to your team and write down how everything runs.',
+    icon: 'menu_book',
+    text: 'Your team learns the platform by working beside ours, not from a folder on the last day.',
+    parts: [
+      'Working sessions with your administrators',
+      'Everyday tasks and recovery steps written down',
+      'Open questions answered before we step back',
+    ],
     deliverable: 'Runbooks your team can use',
   },
   {
     title: 'Operate',
-    text: 'If you want us to stay, we handle onboarding, health checks and platform operations.',
+    icon: 'support_agent',
+    text: 'If you want us to stay, we keep the platform healthy while your team gets on with its work.',
+    parts: [
+      'Account onboarding and lifecycle',
+      'Proactive health checks',
+      'Platform operations and reporting',
+    ],
     deliverable: 'Audit-ready reports and evidence',
   },
 ];

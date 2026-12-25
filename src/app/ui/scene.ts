@@ -1,6 +1,20 @@
 import { Component, input } from '@angular/core';
 
-export type SceneName = 'bank' | 'globe' | 'partners' | 'vault' | 'path' | 'screen' | 'pages';
+export type SceneName =
+  | 'bank'
+  | 'globe'
+  | 'partners'
+  | 'vault'
+  | 'path'
+  | 'screen'
+  | 'pages'
+  | 'rename'
+  | 'cloud'
+  | 'agents'
+  | 'plugin'
+  | 'steps'
+  | 'pulse'
+  | 'evidence';
 
 /** Decorative line drawings for navy backgrounds. */
 @Component({
@@ -179,6 +193,178 @@ export type SceneName = 'bank' | 'globe' | 'partners' | 'vault' | 'path' | 'scre
             stroke="currentColor"
           />
           <path class="text-white" stroke="currentColor" d="M104 136h120M104 156h120M104 176h76" />
+        }
+        @case ('rename') {
+          <rect
+            x="34"
+            y="54"
+            width="122"
+            height="122"
+            rx="22"
+            class="text-lilac/70"
+            stroke="currentColor"
+            stroke-dasharray="3 10"
+          />
+          <circle cx="95" cy="104" r="19" class="text-lilac/70" stroke="currentColor" />
+          <path class="text-lilac/70" stroke="currentColor" d="M95 123v26" />
+          <path class="text-white" stroke="currentColor" d="M170 115h32m-12-12 12 12-12 12" />
+          <rect
+            x="216"
+            y="54"
+            width="122"
+            height="122"
+            rx="22"
+            class="fill-brand text-white"
+            stroke="currentColor"
+          />
+          <circle cx="277" cy="104" r="19" class="text-white" stroke="currentColor" />
+          <path class="text-white" stroke="currentColor" d="M277 123v26" />
+        }
+        @case ('cloud') {
+          <g class="text-lilac/70" stroke="currentColor">
+            <rect x="34" y="96" width="92" height="34" rx="8" />
+            <rect x="34" y="138" width="92" height="34" rx="8" />
+            <rect x="34" y="180" width="92" height="34" rx="8" />
+            <path d="M50 113h1M50 155h1M50 197h1M76 113h34M76 155h34M76 197h34" />
+          </g>
+          <path
+            class="text-white"
+            stroke="currentColor"
+            stroke-dasharray="2 9"
+            d="M142 150q34-6 44-40"
+          />
+          <path class="text-white" stroke="currentColor" d="m176 118 11-12 8 14" />
+          <path
+            class="fill-brand text-white"
+            stroke="currentColor"
+            d="M212 132a36 36 0 0 1 4-71 48 48 0 0 1 90 10 31 31 0 0 1 2 61z"
+          />
+          <path class="text-white" stroke="currentColor" d="m244 98 13 13 26-28" />
+        }
+        @case ('agents') {
+          <path
+            class="text-lilac/70"
+            stroke="currentColor"
+            d="M180 74v40M180 114H74v30M180 114h106v30M180 114v30"
+          />
+          <circle cx="180" cy="46" r="28" class="fill-brand text-white" stroke="currentColor" />
+          <circle cx="180" cy="39" r="8" class="text-white" stroke="currentColor" />
+          <path class="text-white" stroke="currentColor" d="M166 60q14-16 28 0" />
+          <g class="text-white" stroke="currentColor">
+            <rect x="44" y="146" width="60" height="50" rx="12" />
+            <rect x="150" y="146" width="60" height="50" rx="12" />
+            <rect x="256" y="146" width="60" height="50" rx="12" />
+            <path
+              d="M63 166v4M85 166v4M169 166v4M191 166v4M275 166v4M297 166v4M66 184h16M172 184h16M278 184h16"
+            />
+          </g>
+        }
+        @case ('plugin') {
+          <rect
+            x="30"
+            y="66"
+            width="104"
+            height="108"
+            rx="18"
+            class="text-white"
+            stroke="currentColor"
+          />
+          <path class="text-lilac/70" stroke="currentColor" d="M50 92h64M50 112h64M50 132h40" />
+          <path
+            class="text-white"
+            stroke="currentColor"
+            d="M134 120h30M164 92v56h22a28 28 0 0 0 0-56zM214 108h16M214 132h16"
+          />
+          <rect
+            x="246"
+            y="66"
+            width="84"
+            height="108"
+            rx="18"
+            class="fill-brand text-white"
+            stroke="currentColor"
+          />
+          <path
+            class="text-white"
+            stroke="currentColor"
+            d="M230 98h16M230 142h16M230 98v44M272 112v16M304 112v16"
+          />
+        }
+        @case ('steps') {
+          <path class="text-lilac/70" stroke="currentColor" d="M40 204h280" />
+          <g class="text-white" stroke="currentColor">
+            <rect x="52" y="158" width="58" height="46" rx="8" />
+            <rect x="124" y="124" width="58" height="80" rx="8" />
+            <rect x="196" y="90" width="58" height="114" rx="8" />
+          </g>
+          <rect
+            x="268"
+            y="50"
+            width="58"
+            height="154"
+            rx="8"
+            class="fill-brand text-white"
+            stroke="currentColor"
+          />
+          <path class="text-white" stroke="currentColor" d="M297 104V76m-11 11 11-11 11 11" />
+          <path
+            class="text-lilac/70"
+            stroke="currentColor"
+            stroke-dasharray="2 9"
+            d="M80 140q80-20 170-94"
+          />
+        }
+        @case ('pulse') {
+          <rect
+            x="44"
+            y="40"
+            width="272"
+            height="150"
+            rx="18"
+            class="text-white"
+            stroke="currentColor"
+          />
+          <path
+            class="text-lilac/70"
+            stroke="currentColor"
+            d="M64 84h232M64 146h232"
+            stroke-dasharray="2 9"
+          />
+          <path
+            class="text-white"
+            stroke="currentColor"
+            d="M64 116h50l16-38 24 74 20-48 12 12h30"
+          />
+          <circle cx="258" cy="116" r="30" class="fill-brand text-white" stroke="currentColor" />
+          <path class="text-white" stroke="currentColor" d="M258 102v16M258 129v1" />
+        }
+        @case ('evidence') {
+          <rect
+            x="70"
+            y="30"
+            width="164"
+            height="184"
+            rx="16"
+            class="text-white"
+            stroke="currentColor"
+          />
+          <rect
+            x="116"
+            y="18"
+            width="72"
+            height="26"
+            rx="9"
+            class="fill-brand text-white"
+            stroke="currentColor"
+          />
+          <path
+            class="text-white"
+            stroke="currentColor"
+            d="m92 78 7 7 13-15M92 118l7 7 13-15M92 158l7 7 13-15"
+          />
+          <path class="text-lilac/70" stroke="currentColor" d="M130 80h80M130 120h80M130 160h44" />
+          <circle cx="244" cy="152" r="36" class="fill-brand text-white" stroke="currentColor" />
+          <path class="text-white" stroke="currentColor" d="m270 178 34 34M230 152l10 10 19-22" />
         }
       }
     </svg>

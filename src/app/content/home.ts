@@ -1,30 +1,31 @@
 import { IconName } from '../ui/icons';
 import { Point } from './point';
 
+/** Common reasons for calling in a specialist, put in the words of the person who has the problem. */
 export const COMMON_PROBLEMS: readonly Point[] = [
   {
-    title: 'We inherited it and nobody knows how it was set up',
-    text: 'We document what is there, explain it to your team and fix what is unsafe.',
+    title: 'The people who built it have left.',
+    text: 'We work out how it was put together, write it down and make safe what is not.',
   },
   {
-    title: 'Half our privileged accounts are still outside it',
-    text: 'We find the gaps, rank them by risk and onboard them in manageable waves.',
+    title: 'Half our privileged accounts are still outside the vault.',
+    text: 'We find them, rank them by risk and bring them in, a manageable group at a time.',
   },
   {
-    title: 'Password rotation keeps failing',
-    text: 'We trace the cause, whether it is a platform setting, a permission or a system that needs its own plugin.',
+    title: 'Password changes keep failing, and nobody knows why.',
+    text: 'We trace each failure to its cause: a setting, a permission, or a system that needs its own plugin.',
   },
   {
-    title: 'Our admins work around it',
-    text: 'We look at why. Usually the secure route is slower than it needs to be, and that can be fixed.',
+    title: 'Our admins have found ways around it.',
+    text: 'We make the secure route the quick one, so there is no reason to avoid it.',
   },
   {
-    title: 'We are several versions behind',
-    text: 'We plan and rehearse the upgrade, with a tested way back.',
+    title: 'We are several versions behind and afraid to touch it.',
+    text: 'We rehearse the upgrade first and keep a tested way back.',
   },
   {
-    title: 'The auditors are coming',
-    text: 'We help you close findings and gather evidence before you are asked for it.',
+    title: 'The auditors are coming.',
+    text: 'We close the findings with you and have the evidence ready before they ask.',
   },
 ];
 

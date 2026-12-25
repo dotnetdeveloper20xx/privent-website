@@ -1,3 +1,5 @@
+import { SERVICE_AREAS } from '../content/services';
+
 /** Company facts used across the site. */
 export const SITE = {
   name: 'PRiVENT',
@@ -22,9 +24,27 @@ export const MAIN_NAV: readonly NavItem[] = [
   { label: 'Blog', path: '/blog' },
 ];
 
-export const FOOTER_NAV: readonly NavItem[] = [
-  ...MAIN_NAV,
-  { label: 'Self-check', path: '/self-check' },
-  { label: 'Free assessment', path: '/assessment' },
-  { label: 'Privacy', path: '/privacy' },
-];
+export const FOOTER_NAV: readonly { readonly title: string; readonly items: readonly NavItem[] }[] =
+  [
+    {
+      title: 'What we do',
+      items: SERVICE_AREAS.map(({ slug, title }) => ({ label: title, path: `/services/${slug}` })),
+    },
+    {
+      title: 'Who we are',
+      items: [
+        { label: 'Our work', path: '/work' },
+        { label: 'How we work', path: '/how-we-work' },
+        { label: 'Team', path: '/team' },
+        { label: 'Our app', path: '/client-check' },
+      ],
+    },
+    {
+      title: 'Where to start',
+      items: [
+        { label: 'Book an assessment', path: '/assessment' },
+        { label: 'Take the self-check', path: '/self-check' },
+        { label: 'Read the blog', path: '/blog' },
+      ],
+    },
+  ];

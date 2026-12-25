@@ -118,18 +118,21 @@ export const REPORTS: readonly Point[] = [
   { title: 'Coverage and limits', text: 'What could not be read, and what to say about it' },
 ];
 
-/** A hint of what the app is for. The site makes people aware of it and does not sell it. */
-export const APP_HINT: readonly Point[] = [
+/** The site shows that we invest in our own tools. It does not sell them. */
+export const TOOL_REASONS: readonly Point[] = [
   {
-    title: 'Made for our engineers',
-    text: 'They work through it during a review, so every review covers the same ground.',
+    title: 'Safe to run',
+    text: 'It reads and reports. It never changes a setting, and it never retrieves a password.',
+    icon: 'verified_user',
   },
   {
-    title: 'Answers sooner',
-    text: 'It does the reading and sorting, so our time goes into what the results mean for you.',
+    title: 'Made by specialists',
+    text: 'We design and build it ourselves, around the questions we ask on every assessment.',
+    icon: 'construction',
   },
   {
-    title: 'Growing with the work',
-    text: 'Assessments are read only. We are now building the part that helps our engineers carry out the fixes.',
+    title: 'More time on the answers',
+    text: 'The tool gathers and checks. Our people spend their time on what it means for you.',
+    icon: 'task_alt',
   },
 ];

@@ -1,3 +1,5 @@
+import { SceneName } from '../../ui/scene';
+
 /** What lists and search engines need to know about an article. */
 export interface ArticleSummary {
   /** Address of the article under /blog, and the name of its file in this folder. */
@@ -6,6 +8,8 @@ export interface ArticleSummary {
   readonly summary: string;
   readonly topic: string;
   readonly minutes: number;
+  /** Drawing beside the article when it is shown large. */
+  readonly scene: SceneName;
 }
 
 export type ArticleBlock =
@@ -31,6 +35,7 @@ export const ARTICLES: readonly ArticleSummary[] = [
       'The name is the easy part. Support, training and certifications have moved too. Here is what your team should check.',
     topic: 'Idira news',
     minutes: 3,
+    scene: 'rename',
   },
   {
     slug: 'self-hosted-or-saas-what-really-changes',
@@ -39,6 +44,7 @@ export const ARTICLES: readonly ArticleSummary[] = [
       'Some work disappears, some stays with you, and a few familiar tools stop working. Find out which before you plan the dates.',
     topic: 'Planning and upgrades',
     minutes: 3,
+    scene: 'cloud',
   },
   {
     slug: 'who-owns-your-machine-and-ai-identities',
@@ -47,6 +53,7 @@ export const ARTICLES: readonly ArticleSummary[] = [
       'Most of the accounts in your organisation do not belong to a person. AI agents are adding more. Start with ownership.',
     topic: 'Machine identities',
     minutes: 2,
+    scene: 'agents',
   },
   {
     slug: 'onboard-privileged-accounts-in-waves',
@@ -55,6 +62,7 @@ export const ARTICLES: readonly ArticleSummary[] = [
       'Onboarding everything at once is how projects stall. Start with the accounts that matter most, and make each wave easier than the last.',
     topic: 'Running PAM well',
     minutes: 2,
+    scene: 'path',
   },
   {
     slug: 'when-a-system-needs-its-own-cpm-plugin',
@@ -63,6 +71,7 @@ export const ARTICLES: readonly ArticleSummary[] = [
       'The password that nobody rotates is usually on the system with no standard connector. Here is how we decide what to build, and how to keep it working.',
     topic: 'Integrations',
     minutes: 3,
+    scene: 'plugin',
   },
   {
     slug: 'prepare-for-a-self-hosted-upgrade',
@@ -71,6 +80,7 @@ export const ARTICLES: readonly ArticleSummary[] = [
       'Upgrades go wrong in the weeks before, not on the night. This is the preparation we would want to see.',
     topic: 'Planning and upgrades',
     minutes: 3,
+    scene: 'steps',
   },
   {
     slug: 'signs-your-pam-platform-needs-a-health-check',
@@ -79,6 +89,7 @@ export const ARTICLES: readonly ArticleSummary[] = [
       'Most platforms do not fail loudly. They drift. These are the signs we would look for first.',
     topic: 'Running PAM well',
     minutes: 2,
+    scene: 'pulse',
   },
   {
     slug: 'what-auditors-ask-about-privileged-access',
@@ -87,6 +98,7 @@ export const ARTICLES: readonly ArticleSummary[] = [
       'The questions behind DORA and ISO 27001, in plain English, and the evidence worth having ready.',
     topic: 'Audit and compliance',
     minutes: 2,
+    scene: 'evidence',
   },
 ];
 
