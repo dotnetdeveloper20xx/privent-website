@@ -6,20 +6,20 @@ import { BANKS_PAGE, SERVICE_PAGES } from '../../content/service-pages';
 import { CERTIFICATIONS } from '../../content/team';
 import { Icon } from '../../ui/icon';
 import { Section, SectionTabs } from '../../ui/section-tabs';
-import { SelfCheckBand } from '../../ui/self-check-band';
 import { ServiceLinks } from '../../ui/service-links';
+import { HiddenProblems } from './hidden-problems';
 import { PlatformMap } from './platform-map';
 
 @Component({
   selector: 'app-home',
   imports: [
+    HiddenProblems,
     Icon,
     MatButton,
     PlatformMap,
     RouterLink,
     Section,
     SectionTabs,
-    SelfCheckBand,
     ServiceLinks,
   ],
   templateUrl: './home.html',

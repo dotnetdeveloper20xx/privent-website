@@ -199,3 +199,31 @@ export const REPORT_LIMITS: readonly Point[] = [
     text: 'In working days for one engineer, without waiting time for approvals and change windows.',
   },
 ];
+
+/** Four findings of the example report, each led by its figure, for the Home page. */
+export const HIDDEN_PROBLEMS: readonly {
+  readonly figure: string;
+  readonly label: string;
+  readonly finding: ReportFinding;
+}[] = [
+  {
+    figure: '1,090',
+    label: 'accounts depend on a single server',
+    finding: REPORT_FINDINGS[1],
+  },
+  {
+    figure: '19',
+    label: 'people have left and can still sign in',
+    finding: REPORT_FINDINGS[2],
+  },
+  {
+    figure: '60',
+    label: 'people sign in with only a password',
+    finding: REPORT_FINDINGS[3],
+  },
+  {
+    figure: '3',
+    label: 'servers are offline and nobody was told',
+    finding: REPORT_FINDINGS[0],
+  },
+];
