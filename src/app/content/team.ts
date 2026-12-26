@@ -37,13 +37,6 @@ export const TEAM: readonly TeamMember[] = [
     name: 'Abdur Rehman',
     photo: 'images/team-abdur-rehman.webp',
   },
-  {
-    name: 'Sudipta Chakraborty',
-    role: 'Security Project and Program Manager',
-    photo: 'images/team-sudipta-chakraborty.webp',
-    intro:
-      'Sudipta keeps security projects moving. Scope, approvals, change windows and reporting all run through Sudipta, so you always know what is happening and what comes next.',
-  },
 ];
 
 export interface Certification {
