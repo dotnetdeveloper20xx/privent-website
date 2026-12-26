@@ -1,27 +1,26 @@
 export interface TeamMember {
   readonly name: string;
-  readonly role: string;
+  /** Left out until we have it. */
+  readonly role?: string;
   readonly photo: string;
-  /** A short introduction for the team page. */
-  readonly intro: string;
+  /** A short introduction for the team page. Left out until we have it. */
+  readonly intro?: string;
   /** A made-up person that holds a place until the real details arrive. Shown with a label. */
   readonly sample?: true;
 }
 
+/** In the order they are shown. */
 export const TEAM: readonly TeamMember[] = [
   {
     name: 'Aamir Khan',
     role: 'Founder, CyberArk Guardian',
     photo: 'images/team-aamir-khan.webp',
     intro:
-      'Aamir founded PRiVENT and leads its technical direction. Bring Aamir the big questions: whether a design will hold up, what to fix first, and how to get a difficult platform back on track.',
+      'Aamir Khan founded PRiVENT and leads its technical direction. Bring Aamir Khan the big questions: whether a design will hold up, what to fix first, and how to get a difficult platform back on track.',
   },
   {
-    name: 'Sudipta Chakraborty',
-    role: 'Security Project and Program Manager',
-    photo: 'images/team-sudipta-chakraborty.webp',
-    intro:
-      'Sudipta keeps security projects moving. Scope, approvals, change windows and reporting all run through Sudipta, so you always know what is happening and what comes next.',
+    name: 'Afzal Ahmed',
+    photo: 'images/team-afzal-ahmed.webp',
   },
   {
     name: 'Mustajab Nasir',
@@ -31,28 +30,19 @@ export const TEAM: readonly TeamMember[] = [
       'Mustajab works hands-on with the platform: configuring components, onboarding accounts and finding out why a rotation or a session fails when it should not.',
   },
   {
-    name: 'Daniel Hartley',
-    role: 'Integration Developer',
-    photo: 'images/team-sample-1.webp',
-    intro:
-      'Daniel builds the custom CPM plugins and PSM connections that bring unusual applications and devices under control.',
-    sample: true,
+    name: 'Aamir Shahzad',
+    photo: 'images/team-aamir-shahzad.webp',
   },
   {
-    name: 'Priya Raman',
-    role: 'Identity Security Consultant',
-    photo: 'images/team-sample-2.webp',
-    intro:
-      'Priya reviews how people really use the platform, then turns audit findings and policy into steps a busy team can follow.',
-    sample: true,
+    name: 'Abdur Rehman',
+    photo: 'images/team-abdur-rehman.webp',
   },
   {
-    name: 'Leo Marchetti',
-    role: 'Platform Support Engineer',
-    photo: 'images/team-sample-3.webp',
+    name: 'Sudipta Chakraborty',
+    role: 'Security Project and Program Manager',
+    photo: 'images/team-sudipta-chakraborty.webp',
     intro:
-      'Leo looks after live platforms: health checks, upgrades and the quiet maintenance that prevents a bad morning.',
-    sample: true,
+      'Sudipta keeps security projects moving. Scope, approvals, change windows and reporting all run through Sudipta, so you always know what is happening and what comes next.',
   },
 ];
 

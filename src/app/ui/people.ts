@@ -10,20 +10,24 @@ import { TEAM } from '../content/team';
       <div class="card flex items-start gap-4 p-4!">
         <img
           class="size-[104px] shrink-0 rounded-control bg-canvas object-cover sm:size-[124px]"
-          width="600"
-          height="600"
+          width="504"
+          height="504"
           [ngSrc]="person.photo"
           [alt]="person.name"
         />
         <div class="flex min-w-0 flex-col gap-0.5">
           <h3 class="text-[20px]">{{ person.name }}</h3>
-          <p class="leading-snug font-medium text-brand">{{ person.role }}</p>
+          @if (person.role) {
+            <p class="leading-snug font-medium text-brand">{{ person.role }}</p>
+          }
           @if (person.sample) {
             <p class="self-start rounded-full bg-tint px-3 text-[14px] leading-6 font-semibold">
               Sample profile
             </p>
           }
-          <p class="mt-1 text-[15px] leading-[1.5] text-muted">{{ person.intro }}</p>
+          @if (person.intro) {
+            <p class="mt-1 text-[15px] leading-[1.5] text-muted">{{ person.intro }}</p>
+          }
         </div>
       </div>
     }
