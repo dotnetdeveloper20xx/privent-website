@@ -15,6 +15,7 @@ import { SITE } from '../core/site';
 import { Icon } from '../ui/icon';
 import { BotFace } from './bot-face';
 import { ChatBot } from './chat-bot';
+import { ChatWindow } from './chat-window';
 
 /** The chat box: the conversation, a field for the next question and the way to a person. */
 @Component({
@@ -32,6 +33,7 @@ export class ChatPanel {
   readonly closed = output();
 
   private readonly bot = inject(ChatBot);
+  private readonly chat = inject(ChatWindow);
   private readonly field = viewChild.required<ElementRef<HTMLInputElement>>('field');
   private readonly log = viewChild.required<ElementRef<HTMLElement>>('log');
 
@@ -52,7 +54,11 @@ export class ChatPanel {
   });
 
   constructor() {
-    afterNextRender(() => this.field().nativeElement.focus({ preventScroll: true }));
+    afterNextRender(() => {
+      if (this.chat.asked) {
+        this.field().nativeElement.focus({ preventScroll: true });
+      }
+    });
 
     // Shows the latest question at the top, so a long answer is read from its start.
     afterRenderEffect(() => {

@@ -15,65 +15,77 @@
   <form class="flex flex-1 flex-col gap-5" novalidate (submit)="next($event)">
     <div class="flex flex-col gap-2">
       <p class="flex flex-wrap justify-between gap-x-4 text-muted">
-        <span>Step {{ step() }} of {{ lastStep }}</span>
         @if (step() < lastStep) {
-          <span>Tick all that apply, or none</span>
+          <span>Question {{ step() }} of {{ lastStep - 1 }}</span>
+          <span>You can leave it open</span>
+        } @else {
+          <span>Last step</span>
         }
       </p>
-      <span aria-hidden="true" class="block h-2 overflow-hidden rounded-full bg-line">
+      <span aria-hidden="true" class="flex gap-1.5">
+        @for (part of steps; track part.title) {
+          <span
+            class="h-2 flex-1 rounded-full transition-colors duration-300"
+            [class]="$index < step() ? 'bg-brand' : 'bg-line'"
+          ></span>
+        }
         <span
-          class="block h-full rounded-full bg-brand transition-[width] duration-300"
-          [style.width.%]="(100 * step()) / lastStep"
+          class="h-2 flex-1 rounded-full transition-colors duration-300"
+          [class]="step() === lastStep ? 'bg-brand' : 'bg-line'"
         ></span>
       </span>
     </div>
 
-    @for (part of steps; track part.title) {
-      @if (step() === $index + 1) {
-        <h2 #title tabindex="-1" class="text-[27px] leading-[1.2] outline-none!">
-          {{ part.title }}
-        </h2>
-        @if ($last) {
-          <div class="grid gap-x-3 sm:grid-cols-2">
-            @for (name of listNames; track name) {
-              <mat-form-field appearance="outline">
-                <mat-label>{{ lists[name].title }}</mat-label>
-                <select matNativeControl [formField]="fields[name]">
-                  <option value=""></option>
-                  @for (option of lists[name].options; track option) {
-                    <option [value]="option">{{ option }}</option>
-                  }
-                </select>
-              </mat-form-field>
+    @if (current(); as part) {
+      <h2 #title tabindex="-1" class="text-[29px] leading-[1.2] outline-none!">
+        {{ part.title }}
+      </h2>
+      @if (part.question; as question) {
+        <fieldset>
+          <legend class="mb-3 text-[17px] text-body">Tick what fits.</legend>
+          <div class="grid gap-2.5 sm:grid-cols-2">
+            @for (option of options(); track option) {
+              <label
+                class="flex min-h-14 cursor-pointer items-center gap-3 rounded-control border border-line bg-white px-4 py-2 text-[17px] leading-snug font-medium transition-colors hover:border-brand has-checked:border-brand has-checked:bg-tint"
+              >
+                <input
+                  type="checkbox"
+                  class="size-5 shrink-0 accent-brand"
+                  [checked]="isTicked(question.title, option)"
+                  (change)="tick(question.title, option)"
+                />
+                {{ option }}
+              </label>
             }
           </div>
+        </fieldset>
+        @if (options().length < question.options.length) {
+          <button
+            type="button"
+            class="min-h-11 cursor-pointer self-start font-semibold text-brand underline underline-offset-4"
+            (click)="showAll()"
+          >
+            Show {{ question.options.length - options().length }} more answers
+          </button>
         }
-        @for (question of part.choices; track question.title) {
-          <fieldset>
-            <legend class="mb-2.5 text-[17px] font-bold">{{ question.title }}</legend>
-            <div class="grid gap-2 sm:grid-cols-2">
-              @for (option of question.options; track option) {
-                <label
-                  class="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-control border border-line bg-white px-3 py-1.5 leading-snug font-medium transition-colors hover:border-brand has-checked:border-brand has-checked:bg-tint"
-                >
-                  <input
-                    type="checkbox"
-                    class="size-[18px] shrink-0 accent-brand"
-                    [checked]="isTicked(question.title, option)"
-                    (change)="tick(question.title, option)"
-                  />
-                  {{ option }}
-                </label>
-              }
-            </div>
-          </fieldset>
-        }
+      } @else {
+        <div class="grid gap-x-3 sm:grid-cols-2">
+          @for (name of listNames(); track name) {
+            <mat-form-field appearance="outline">
+              <mat-label>{{ lists[name].title }}</mat-label>
+              <select matNativeControl [formField]="fields[name]">
+                <option value=""></option>
+                @for (option of lists[name].options; track option) {
+                  <option [value]="option">{{ option }}</option>
+                }
+              </select>
+            </mat-form-field>
+          }
+        </div>
       }
-    }
-
-    @if (step() === lastStep) {
-      <h2 #title tabindex="-1" class="text-[27px] leading-[1.2] outline-none!">
-        Who should we contact?
+    } @else {
+      <h2 #title tabindex="-1" class="text-[29px] leading-[1.2] outline-none!">
+        Where can we reach you?
       </h2>
       <div class="flex flex-col gap-2.5">
         <mat-form-field appearance="outline">
@@ -91,16 +103,26 @@
           <input matInput type="email" autocomplete="email" [formField]="fields.email" />
           <mat-error>{{ fields.email().errors()[0]?.message }}</mat-error>
         </mat-form-field>
-        <mat-form-field appearance="outline">
-          <mat-label>Anything else we should know? (optional)</mat-label>
-          <textarea matInput rows="3" [formField]="fields.message"></textarea>
-          <mat-hint>Please leave out passwords and other secrets.</mat-hint>
-          <mat-error>{{ fields.message().errors()[0]?.message }}</mat-error>
-        </mat-form-field>
-        <mat-form-field appearance="outline">
-          <mat-label>How did you hear about us? (optional)</mat-label>
-          <input matInput [formField]="fields.source" />
-        </mat-form-field>
+        @if (noteOpen()) {
+          <mat-form-field appearance="outline">
+            <mat-label>Anything else we should know? (optional)</mat-label>
+            <textarea matInput rows="3" [formField]="fields.message"></textarea>
+            <mat-hint>Please leave out passwords and other secrets.</mat-hint>
+            <mat-error>{{ fields.message().errors()[0]?.message }}</mat-error>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>How did you hear about us? (optional)</mat-label>
+            <input matInput [formField]="fields.source" />
+          </mat-form-field>
+        } @else {
+          <button
+            type="button"
+            class="min-h-11 cursor-pointer self-start font-semibold text-brand underline underline-offset-4"
+            (click)="noteOpen.set(true)"
+          >
+            Add a note
+          </button>
+        }
         <p class="text-muted">
           We use these details only to reply to your request. Read our
           <a class="font-semibold text-brand underline" routerLink="/privacy">privacy notice</a>.

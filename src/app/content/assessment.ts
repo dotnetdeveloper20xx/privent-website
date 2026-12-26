@@ -21,99 +21,106 @@ export const ASSESSMENT_SCOPE: readonly Point[] = [
 
 /** Several answers can be ticked. */
 export interface Choices {
+  /** Name of the answer in the request we receive. */
   readonly title: string;
+  /** The most usual first. Only the first six are shown until the visitor asks for more. */
   readonly options: readonly string[];
 }
 
 export interface AssessmentStep {
   readonly title: string;
-  readonly choices: readonly Choices[];
+  /** Without one, the step shows the lists below. */
+  readonly question?: Choices;
 }
 
-/** Every question here can be left open. Only the contact details, in the last step, are needed. */
+/**
+ * One question at a time, the easiest first. Every question can be left open. Only the contact
+ * details, in the last step, are needed.
+ */
 export const ASSESSMENT_STEPS: readonly AssessmentStep[] = [
   {
-    title: 'What do you have today?',
-    choices: [
-      {
-        title: 'Products in use',
-        options: [
-          'Self-hosted PAM',
-          'Privilege Cloud',
-          'Endpoint Privilege Manager',
-          'Secrets Management',
-          'Secure Infrastructure Access',
-          'Workforce or Identity',
-          'Another PAM product',
-          'Nothing yet',
-        ],
-      },
-      {
-        title: 'What it protects, or should protect',
-        options: [
-          'Windows servers',
-          'Linux and Unix',
-          'Databases',
-          'Network devices',
-          'Cloud accounts',
-          'Mainframe or AS400',
-          'Applications and scripts',
-          'AI agents',
-        ],
-      },
-    ],
+    title: 'What brings you here?',
+    question: {
+      title: 'What is prompting this',
+      options: [
+        'A general health check',
+        'An audit or a deadline',
+        'An upgrade',
+        'A move to the cloud',
+        'A new implementation',
+        'A project that has stalled',
+        'An incident or a near miss',
+        'The expert has left',
+        'A renewal is coming',
+      ],
+    },
   },
   {
-    title: 'What would you like help with?',
-    choices: [
-      {
-        title: 'What is prompting this',
-        options: [
-          'An audit or a deadline',
-          'An upgrade',
-          'A move to the cloud',
-          'A new implementation',
-          'A project that has stalled',
-          'An incident or a near miss',
-          'The expert has left',
-          'A renewal is coming',
-          'A general health check',
-        ],
-      },
-      {
-        title: 'What does not work as it should',
-        options: [
-          'Password changes fail',
-          'Sessions are slow or drop',
-          'Accounts not onboarded',
-          'People go round the platform',
-          'Safes without an owner',
-          'A plugin or connector',
-          'Hard to show evidence',
-          'Too few trained people',
-          'Not sure',
-        ],
-      },
-    ],
+    title: 'Which products do you use?',
+    question: {
+      title: 'Products in use',
+      options: [
+        'Self-hosted PAM',
+        'Privilege Cloud',
+        'Nothing yet',
+        'Endpoint Privilege Manager',
+        'Secrets Management',
+        'Secure Infrastructure Access',
+        'Workforce or Identity',
+        'Another PAM product',
+      ],
+    },
   },
   {
-    title: 'How big is it, and how soon?',
-    choices: [
-      {
-        title: 'Rules you answer to',
-        options: [
-          'ISO 27001',
-          'DORA',
-          'NIS2',
-          'PCI DSS',
-          'SOX',
-          'Cyber Essentials',
-          'Our own policy',
-          'Something else',
-        ],
-      },
-    ],
+    title: 'Does anything not work as it should?',
+    question: {
+      title: 'What does not work as it should',
+      options: [
+        'Password changes fail',
+        'Sessions are slow or drop',
+        'Accounts not onboarded',
+        'People go round the platform',
+        'Not sure',
+        'Safes without an owner',
+        'A plugin or connector',
+        'Hard to show evidence',
+        'Too few trained people',
+      ],
+    },
   },
+  {
+    title: 'What should it protect?',
+    question: {
+      title: 'What it protects, or should protect',
+      options: [
+        'Windows servers',
+        'Linux and Unix',
+        'Databases',
+        'Network devices',
+        'Cloud accounts',
+        'Mainframe or AS400',
+        'Applications and scripts',
+        'AI agents',
+      ],
+    },
+  },
+  {
+    title: 'Which rules do you answer to?',
+    question: {
+      title: 'Rules you answer to',
+      options: [
+        'ISO 27001',
+        'DORA',
+        'NIS2',
+        'PCI DSS',
+        'SOX',
+        'Cyber Essentials',
+        'Our own policy',
+        'Something else',
+      ],
+    },
+  },
+  { title: 'How big is it, and how soon?' },
 ];
 
 /** One answer each, chosen from a list. Shown in the step about size. */

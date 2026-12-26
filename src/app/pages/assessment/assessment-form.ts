@@ -1,4 +1,4 @@
-import { Component, ElementRef, inject, signal, viewChild } from '@angular/core';
+import { Component, computed, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { email, form, FormField, maxLength, required, submit } from '@angular/forms/signals';
 import { MatButton } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -10,6 +10,9 @@ import { EmailFallback } from '../../ui/email-fallback';
 
 /** The contact details come after the questions. */
 const LAST_STEP = ASSESSMENT_STEPS.length + 1;
+
+/** More answers than this wait behind a button. */
+const FIRST_ANSWERS = 6;
 
 type ListName = keyof typeof ASSESSMENT_LISTS;
 
@@ -25,7 +28,7 @@ interface AssessmentRequest extends Record<ListName, string> {
   selector: 'app-assessment-form',
   imports: [EmailFallback, FormField, MatButton, MatFormFieldModule, MatInput, RouterLink],
   templateUrl: './assessment-form.html',
-  host: { class: 'card flex min-h-[620px] flex-col gap-5 p-[clamp(20px,2.6vw,32px)]!' },
+  host: { class: 'card flex min-h-[500px] flex-col gap-5 p-[clamp(20px,2.6vw,32px)]!' },
 })
 export class AssessmentForm {
   private readonly enquiries = inject(EnquiryService);
@@ -33,13 +36,27 @@ export class AssessmentForm {
 
   protected readonly steps = ASSESSMENT_STEPS;
   protected readonly lists = ASSESSMENT_LISTS;
-  protected readonly listNames = Object.keys(ASSESSMENT_LISTS) as ListName[];
   protected readonly lastStep = LAST_STEP;
 
   protected readonly step = signal(1);
   protected readonly result = signal<EnquiryResult | undefined>(undefined);
+  /** The question on the page. There is none in the last step. */
+  protected readonly current = computed(() => ASSESSMENT_STEPS.at(this.step() - 1));
+  /** Steps where the visitor asked for more answers. */
+  private readonly expanded = signal<readonly number[]>([]);
+  protected readonly options = computed(() => {
+    const options = this.current()?.question?.options ?? [];
+    return this.expanded().includes(this.step()) ? options : options.slice(0, FIRST_ANSWERS);
+  });
+  protected readonly noteOpen = signal(false);
   /** What was ticked, by question. */
   protected readonly ticked = signal<Readonly<Record<string, readonly string[]>>>({});
+  /** The version is only asked of those who said they run it themselves. */
+  protected readonly listNames = computed(() =>
+    (Object.keys(ASSESSMENT_LISTS) as ListName[]).filter(
+      (name) => name !== 'version' || this.isTicked('Products in use', 'Self-hosted PAM'),
+    ),
+  );
   protected readonly request = signal<AssessmentRequest>({
     version: '',
     accounts: '',
@@ -73,6 +90,10 @@ export class AssessmentForm {
           : [...before, option],
       };
     });
+  }
+
+  protected showAll(): void {
+    this.expanded.update((steps) => [...steps, this.step()]);
   }
 
   /** The submit button, or Enter, continues until the last step and then sends the request. */
@@ -112,13 +133,11 @@ export class AssessmentForm {
       ['Name', request.name],
       ['Company', request.company],
       ['Email', request.email],
-      ...ASSESSMENT_STEPS.flatMap(({ choices }) =>
-        choices.map(({ title, options }) => [
-          title,
-          options.filter((option) => this.isTicked(title, option)).join(', '),
-        ]),
-      ),
-      ...this.listNames.map((name) => [ASSESSMENT_LISTS[name].title, request[name]]),
+      ...ASSESSMENT_STEPS.flatMap(({ question }) => question ?? []).map(({ title, options }) => [
+        title,
+        options.filter((option) => this.isTicked(title, option)).join(', '),
+      ]),
+      ...this.listNames().map((name) => [ASSESSMENT_LISTS[name].title, request[name]]),
       ['Message', request.message.trim()],
       ['How they heard about us', request.source.trim()],
     ];

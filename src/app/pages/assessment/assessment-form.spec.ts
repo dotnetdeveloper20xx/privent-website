@@ -22,12 +22,23 @@ describe('Assessment form', () => {
         .find((label) => label.textContent.trim() === option)
         ?.click();
 
-    tick('Databases');
+    const press = async (name: string) => {
+      [...page.querySelectorAll('button')].find((b) => b.textContent.includes(name))?.click();
+      await fixture.whenStable();
+    };
+
+    expect(page.textContent).toContain('Question 1 of 6');
+    tick('An audit or a deadline');
+    await press('more answers');
+    tick('A renewal is coming');
+    await next();
     tick('Privilege Cloud');
     tick('Self-hosted PAM');
+    await next();
+    await next();
+    tick('Databases');
     tick('Databases');
     await next();
-    tick('An audit or a deadline');
     await next();
     const version = page.querySelector('select');
     if (version) {
@@ -36,7 +47,8 @@ describe('Assessment form', () => {
       version.dispatchEvent(new Event('change'));
     }
     await next();
-    expect(page.textContent).toContain('Step 4 of 4');
+    expect(page.textContent).toContain('Last step');
+    await press('Add a note');
 
     await next();
     expect(send).not.toHaveBeenCalled();
@@ -55,7 +67,7 @@ describe('Assessment form', () => {
         Company: 'Example Bank',
         Email: 'sam@example.com',
         'Products in use': 'Self-hosted PAM, Privilege Cloud',
-        'What is prompting this': 'An audit or a deadline',
+        'What is prompting this': 'An audit or a deadline, A renewal is coming',
         'Self-hosted version': '14.4',
         Message: 'We start in May.',
         'How they heard about us': 'LinkedIn',

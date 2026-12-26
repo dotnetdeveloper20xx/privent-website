@@ -4,12 +4,13 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map, pairwise } from 'rxjs';
 import { Chat } from './chat/chat';
+import { CookieMessage } from './layout/cookie-message';
 import { Footer } from './layout/footer';
 import { Header } from './layout/header';
 
 @Component({
   selector: 'app-root',
-  imports: [Chat, RouterOutlet, Header, Footer],
+  imports: [Chat, CookieMessage, Footer, Header, RouterOutlet],
   template: `
     <button
       type="button"
@@ -23,6 +24,7 @@ import { Header } from './layout/header';
       <router-outlet />
     </main>
     <app-footer class="print:hidden" />
+    <app-cookie-message class="print:hidden" />
     @defer (on idle) {
       <app-chat class="print:hidden" />
     }
