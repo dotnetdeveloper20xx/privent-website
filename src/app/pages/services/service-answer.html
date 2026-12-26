@@ -1,0 +1,83 @@
+<div class="flex flex-col gap-1.5">
+  <h2 class="text-[26px] leading-[1.25] font-semibold">{{ service().name }}</h2>
+  <p class="max-w-[74ch] text-body">{{ detail().opening }}</p>
+</div>
+
+<div ngTabs class="stage flex flex-col gap-5">
+  <ol
+    ngTabList
+    selectionMode="follow"
+    class="track"
+    [attr.aria-label]="forBanks() ? 'What we plan around' : 'What we do, step by step'"
+    [(selectedTab)]="step"
+  >
+    @for (item of detail().steps; track item.title) {
+      <li ngTab class="track-stop" [value]="item.title">
+        <span class="track-dot">
+          @if (forBanks()) {
+            <app-icon class="scale-[0.8]" name="check_circle" />
+          } @else {
+            {{ $index + 1 }}
+          }
+        </span>
+        <span class="max-md:sr-only">{{ item.title }}</span>
+      </li>
+    }
+  </ol>
+  <div class="grid">
+    @for (item of detail().steps; track item.title) {
+      <div
+        ngTabPanel
+        class="answer flex flex-col gap-1 rounded-control text-center [grid-area:1/1] inert:invisible max-md:text-left"
+        [value]="item.title"
+      >
+        <h3 class="font-semibold md:sr-only">{{ item.title }}</h3>
+        <p class="mx-auto max-w-[62ch] text-[18px] leading-[1.55] text-navy max-md:mx-0">
+          {{ item.text }}
+        </p>
+      </div>
+    }
+  </div>
+</div>
+
+<div class="grid gap-x-10 gap-y-6 lg:grid-cols-3">
+  <section>
+    <h3 class="quiet-title">You receive</h3>
+    <ul>
+      @for (thing of detail().receive; track thing) {
+        <li class="flex gap-2.5 py-1.5 leading-[1.45]">
+          <app-icon class="text-ok" name="check_circle" />{{ thing }}
+        </li>
+      }
+    </ul>
+  </section>
+  <section>
+    <h3 class="quiet-title">We need from you</h3>
+    <ul>
+      @for (thing of detail().need; track thing) {
+        <li class="flex gap-2.5 py-1.5 leading-[1.45]">
+          <app-icon class="text-lilac" name="person" />{{ thing }}
+        </li>
+      }
+    </ul>
+  </section>
+  <section>
+    <h3 class="quiet-title">Questions people ask</h3>
+    @for (question of detail().questions; track question.title) {
+      <details class="question" [attr.name]="service().slug">
+        <summary>
+          <span>{{ question.title }}</span><app-icon name="keyboard_arrow_down" />
+        </summary>
+        <p class="pb-3 text-body">{{ question.text }}</p>
+      </details>
+    }
+  </section>
+</div>
+
+<div class="flex flex-wrap items-center gap-x-6 gap-y-1">
+  <a matButton="filled" class="compact" routerLink="/assessment">Book an assessment</a>
+  <a class="quiet-link inline-flex min-h-11 items-center" [routerLink]="service().path"
+    >More about {{ service().short === 'For banks' ? 'our work for banks' : 'this service' }}</a
+  >
+  <span class="text-muted">The first assessment carries no charge.</span>
+</div>

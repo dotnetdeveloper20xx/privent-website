@@ -6,10 +6,11 @@ import { filter, map, pairwise } from 'rxjs';
 import { Chat } from './chat/chat';
 import { Footer } from './layout/footer';
 import { Header } from './layout/header';
+import { PrivacyNote } from './layout/privacy-note';
 
 @Component({
   selector: 'app-root',
-  imports: [Chat, RouterOutlet, Header, Footer],
+  imports: [Chat, Footer, Header, PrivacyNote, RouterOutlet],
   template: `
     <button
       type="button"
@@ -23,6 +24,7 @@ import { Header } from './layout/header';
       <router-outlet />
     </main>
     <app-footer class="print:hidden" />
+    <app-privacy-note class="print:hidden" />
     @defer (on idle) {
       <app-chat class="print:hidden" />
     }

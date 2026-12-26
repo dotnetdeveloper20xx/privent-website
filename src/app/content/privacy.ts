@@ -24,7 +24,7 @@ export const PRIVACY: readonly Point[] = [
   },
   {
     title: 'Cookies and tracking',
-    text: 'This website does not set advertising or tracking cookies.',
+    text: 'This website does not set advertising or tracking cookies. If you close the small privacy note, your browser remembers that, and nothing is sent to us.',
   },
   {
     title: 'Your rights',

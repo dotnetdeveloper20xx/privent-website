@@ -6,6 +6,8 @@ export interface ServicePage {
   readonly slug: string;
   readonly path: string;
   readonly name: string;
+  /** The name in a list where the product is already clear. */
+  readonly short: string;
   readonly icon: IconName;
   readonly scene: SceneName;
   /** A few words under the name in lists. */
@@ -21,6 +23,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     slug: 'cyberark-health-check',
     path: '/services/cyberark-health-check',
     name: 'Idira (CyberArk) health check',
+    short: 'Health check',
     icon: 'troubleshoot',
     scene: 'pulse',
     brief: 'What is wrong, and what to fix first',
@@ -32,6 +35,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     slug: 'cyberark-upgrades',
     path: '/services/cyberark-upgrades',
     name: 'Idira (CyberArk) upgrades',
+    short: 'Upgrades',
     icon: 'upgrade',
     scene: 'steps',
     brief: 'Rehearsed first, with a tested way back',
@@ -43,6 +47,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     slug: 'privilege-cloud-migration',
     path: '/services/privilege-cloud-migration',
     name: 'Privilege Cloud migration',
+    short: 'Privilege Cloud migration',
     icon: 'cloud_upload',
     scene: 'cloud',
     brief: 'From self-hosted to SaaS, in groups',
@@ -54,6 +59,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     slug: 'cyberark-implementation',
     path: '/services/cyberark-implementation',
     name: 'Idira (CyberArk) implementation and design',
+    short: 'Design and implementation',
     icon: 'construction',
     scene: 'vault',
     brief: 'Designed, built, tested and handed over',
@@ -65,6 +71,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     slug: 'cpm-plugins-psm-connectors',
     path: '/services/cpm-plugins-psm-connectors',
     name: 'CPM plugins and PSM connectors',
+    short: 'Plugins and connectors',
     icon: 'cable',
     scene: 'plugin',
     brief: 'For systems nothing standard supports',
@@ -76,6 +83,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     slug: 'cyberark-managed-service',
     path: '/services/cyberark-managed-service',
     name: 'Idira (CyberArk) managed service and support',
+    short: 'Managed service and support',
     icon: 'support_agent',
     scene: 'screen',
     brief: 'We run it, or we back up your team',
@@ -87,6 +95,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     slug: 'cyberark-audit-remediation',
     path: '/services/cyberark-audit-remediation',
     name: 'Idira (CyberArk) audit findings',
+    short: 'Audit findings',
     icon: 'fact_check',
     scene: 'evidence',
     brief: 'Fixed, with the evidence to close them',
@@ -100,6 +109,7 @@ export const BANKS_PAGE: ServicePage = {
   slug: 'cyberark-for-banks',
   path: '/cyberark-for-banks',
   name: 'Idira (CyberArk) for banks and financial services',
+  short: 'For banks',
   icon: 'account_balance',
   scene: 'bank',
   brief: 'Change windows, regulators and systems that cannot stop',

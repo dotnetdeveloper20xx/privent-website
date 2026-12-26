@@ -6,6 +6,7 @@ import { routes } from './app.routes';
 import { ARTICLES, loadArticle, TOPICS } from './content/articles';
 import { SERVICE_DETAILS } from './content/service-details';
 import { BANKS_PAGE, SERVICE_PAGES } from './content/service-pages';
+import { SITUATIONS } from './content/situations';
 import { TEAM } from './content/team';
 import { ArticleSearch } from './core/article-search';
 import { SeoTitleStrategy } from './core/seo-title-strategy';
@@ -28,7 +29,7 @@ describe('Pages', () => {
 
   it.each([
     ['/work', 'Trusted where access matters most'],
-    ['/services', 'A team of experts behind your platform'],
+    ['/services', 'Idira (CyberArk) services'],
     ['/services/cyberark-health-check', 'Idira (CyberArk) health check'],
     ['/cyberark-for-banks', 'Idira (CyberArk) for banks and financial services'],
     ['/cyberark-health-check-checklist', 'Idira (CyberArk) health check checklist'],
@@ -161,5 +162,36 @@ describe('Pages', () => {
     expect(Object.keys(SERVICE_DETAILS).sort()).toEqual(
       [...SERVICE_PAGES, BANKS_PAGE].map(({ slug }) => slug).sort(),
     );
+  });
+
+  it('answers every situation on the home page, and links to a known service', async () => {
+    await harness.navigateByUrl('/');
+    const page = harness.routeNativeElement;
+    expect(page?.querySelectorAll('[role="tab"]').length).toBe(SITUATIONS.length);
+    for (const { title, service, marks } of SITUATIONS) {
+      expect(page?.textContent, title).toContain(title);
+      expect(
+        SERVICE_PAGES.map(({ slug }) => slug),
+        title,
+      ).toContain(service);
+      // The words on the map are also there for screen readers.
+      for (const words of Object.values(marks)) {
+        expect(page?.textContent, title).toContain(words);
+      }
+    }
+  });
+
+  it('opens the service in the address', async () => {
+    const chosen = () =>
+      harness.routeNativeElement
+        ?.querySelector('[role="tab"][aria-selected="true"]')
+        ?.textContent?.trim();
+
+    await harness.navigateByUrl('/services');
+    expect(chosen()).toBe('Health check');
+    await harness.navigateByUrl('/services?show=cyberark-for-banks');
+    expect(chosen()).toBe('For banks');
+    await harness.navigateByUrl('/services?show=unknown');
+    expect(chosen()).toBe('Health check');
   });
 });

@@ -1,92 +1,118 @@
-<section class="navy-field overflow-hidden text-white">
-  <div
-    class="wrap grid items-end gap-x-14 gap-y-5 py-[clamp(28px,3.8vw,54px)] nav:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]"
-  >
-    <h1 class="text-[clamp(33px,4.1vw,56px)] leading-[1.1]">
-      <span
-        class="mb-3 block text-[clamp(16px,1.4vw,19px)] leading-snug font-semibold tracking-normal text-on-navy"
-        >Idira (CyberArk) consultants in the UK</span
-      >
-      <span class="block">You know Idira.</span>
-      <span class="block text-lilac">We know how to run it.</span>
-    </h1>
-    <div class="flex flex-col items-start gap-5">
-      <p class="max-w-[52ch] text-lead text-on-navy">
-        PRiVENT is a team of certified Idira (CyberArk) specialists. We design, repair, upgrade and
-        operate privileged access for banks and other regulated organisations.
-      </p>
-      <div class="flex flex-wrap items-center gap-3.5">
-        <a matButton="filled" class="on-dark" routerLink="/assessment">Book an assessment</a>
-        <a class="text-link-dark" routerLink="/team">Meet the team</a>
-      </div>
+<div
+  class="wrap-wide grid flex-1 content-center items-start gap-x-[clamp(28px,4vw,72px)] gap-y-7 py-[clamp(18px,2.4vw,34px)] nav:grid-cols-[minmax(290px,360px)_minmax(0,1fr)]"
+  ngTabs
+>
+  <div class="flex flex-col gap-4">
+    <div class="flex flex-col gap-1.5">
+      <h1 class="text-title font-semibold">
+        <span class="block">You know Idira.</span>
+        <span class="block text-brand">We know how to run it.</span>
+      </h1>
+      <p class="text-muted">Certified Idira (CyberArk) consultants in the UK</p>
     </div>
-  </div>
 
-  <div class="border-t border-white/15 bg-white/8">
-    <div class="wrap flex flex-wrap items-center gap-x-8 gap-y-2 py-3.5">
-      <h2 class="text-copy tracking-normal text-lilac">Certified by CyberArk</h2>
-      <ul class="flex flex-wrap items-center gap-x-8 gap-y-2 font-semibold">
-        @for (item of certifications; track item.name) {
-          <li>{{ item.name }}</li>
+    <div>
+      <h2 id="situations" class="pb-1.5 text-copy font-semibold tracking-normal">
+        What brings you here?
+      </h2>
+      <ul
+        ngTabList
+        aria-labelledby="situations"
+        orientation="vertical"
+        selectionMode="follow"
+        class="border-b border-line"
+        [(selectedTab)]="selected"
+      >
+        @for (item of situations; track item.slug) {
+          <li ngTab class="choice" [value]="item.slug" [appReveals]="answer">
+            <app-icon class="scale-[0.85]" [name]="item.icon" />
+            <span class="flex-1">{{ item.label }}</span>
+            <app-icon class="choice-arrow scale-[0.8]" name="arrow_forward" />
+          </li>
         }
       </ul>
+      <p class="pt-3 text-muted">
+        Not sure?
+        <a class="quiet-link" routerLink="/self-check">Answer six quick questions</a>
+      </p>
     </div>
   </div>
-</section>
 
-<section class="section pt-[clamp(28px,3.6vw,48px)]!">
-  <app-section-tabs class="wrap" label="What we do">
-    <ng-template appSection="where" label="Where clients bring us in">
-      <app-platform-map />
-    </ng-template>
+  <div #answer class="stage flex flex-col gap-5 scroll-mt-20">
+    <app-platform-map
+      class="max-nav:order-2"
+      [marks]="current().marks"
+      [turn]="45 * situations.indexOf(current())"
+    />
 
-    <ng-template appSection="services" label="Our Idira (CyberArk) services">
-      <app-service-links class="[--fit:270px]" [services]="services" />
-    </ng-template>
-
-    <ng-template appSection="problems" label="Which of these do you recognise?">
-      <dl class="fit-grid gap-4 [--fit:330px]">
-        @for (problem of problems; track problem.title) {
-          <div class="card flex flex-col gap-2 border-l-4! border-l-brand! p-5!">
-            <dt class="text-h3 font-bold">“{{ problem.title }}”</dt>
-            <dd class="text-body">{{ problem.text }}</dd>
+    <!-- Every answer shares one grid cell, so nothing jumps when you choose another. -->
+    <div class="grid lg:border-t lg:border-lilac/60 lg:pt-4">
+      @for (item of situations; track item.slug) {
+        <div
+          ngTabPanel
+          class="answer grid gap-x-10 gap-y-4 rounded-control [grid-area:1/1] inert:invisible max-nav:inert:hidden lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]"
+          [value]="item.slug"
+        >
+          <div class="flex flex-col items-start gap-2">
+            <h3 class="text-[22px] leading-[1.3] font-semibold">{{ item.title }}</h3>
+            <p class="max-w-[56ch] text-body">{{ item.text }}</p>
+            <div class="mt-auto flex flex-wrap items-center gap-x-6 gap-y-1 pt-2">
+              <a matButton="filled" class="compact" routerLink="/assessment"
+                >Talk to a specialist</a
+              >
+              <a
+                class="quiet-link inline-flex min-h-11 items-center"
+                routerLink="/services"
+                [queryParams]="{ show: item.service }"
+                >How we do it</a
+              >
+            </div>
           </div>
-        }
-      </dl>
-    </ng-template>
-
-    <ng-template appSection="handover" label="What stays with you">
-      <div class="card fit-grid items-center gap-x-12 gap-y-6 [--fit:360px]">
-        <div class="flex flex-col items-start gap-4">
-          <h3 class="text-h2">Work that stands up to an audit</h3>
-          <p class="max-w-[62ch] text-lead text-muted">
-            Every engagement has a documented design, approval checkpoints, formal testing and a
-            proper handover. You always know what changed, who approved it and how to run it
-            afterwards.
-          </p>
-          <a class="text-link" routerLink="/how-we-work"
-            >See how we work<app-icon name="arrow_forward"
-          /></a>
+          <div>
+            <h4 class="pb-1 text-muted">You receive</h4>
+            <ul>
+              @for (thing of item.receive; track thing) {
+                <li class="flex gap-2.5 py-1.5 font-medium">
+                  <app-icon class="text-ok" name="check_circle" />{{ thing }}
+                </li>
+              }
+            </ul>
+          </div>
+          <ul class="sr-only" aria-label="What we look at">
+            @for (mark of item.looks; track mark.label) {
+              <li>{{ mark.label }}: {{ mark.text }}</li>
+            }
+          </ul>
         </div>
-        <ul>
-          @for (item of handover; track item.title) {
-            <li class="flex items-center gap-4 border-t border-line py-3 first:border-t-0">
-              <span class="grid size-11 place-items-center rounded-control bg-tint text-brand">
-                @if (item.icon; as icon) {
-                  <app-icon [name]="icon" />
-                }
-              </span>
-              <span class="flex flex-1 flex-col">
-                <strong class="text-[17px]">{{ item.title }}</strong>
-                <span class="text-muted">{{ item.text }}</span>
-              </span>
-              <app-icon class="text-ok" name="check_circle" />
-            </li>
-          }
-        </ul>
-      </div>
-    </ng-template>
-  </app-section-tabs>
-</section>
+      }
+    </div>
+  </div>
+</div>
 
-<app-self-check-band />
+<!-- The space on the right is for the chat button. -->
+<div class="border-t border-line bg-white">
+  <div
+    class="wrap-wide strip flex flex-wrap items-center gap-x-[clamp(24px,4vw,64px)] gap-y-3 py-3"
+  >
+    <a class="group flex flex-wrap items-center gap-x-4 gap-y-2" routerLink="/team">
+      <span class="text-muted group-hover:text-brand">Certified by CyberArk</span>
+      <span class="flex gap-1.5">
+        @for (item of certifications; track item.name) {
+          <img
+            class="size-10 object-contain"
+            width="40"
+            height="40"
+            [alt]="item.name"
+            [title]="item.name"
+            [ngSrc]="item.image"
+          />
+        }
+      </span>
+    </a>
+    <p class="text-muted">
+      We have worked with
+      <span class="font-semibold text-navy">LSEG, Nationwide, MUFG, Mizuho, GSK and Sky</span>.
+      <a class="quiet-link" routerLink="/work">All {{ clients }} clients and partners</a>
+    </p>
+  </div>
+</div>

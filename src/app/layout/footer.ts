@@ -1,50 +1,40 @@
-import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { NavigationStart, Router, RouterLink } from '@angular/router';
+import { filter } from 'rxjs';
 import { FOOTER_NAV, SITE } from '../core/site';
 import { Icon } from '../ui/icon';
 import { IconName } from '../ui/icons';
-import { Logo } from './logo';
 
 interface Contact {
   readonly href: string;
   readonly icon: IconName;
   readonly label: string;
-  /** Background of the icon. */
-  readonly colour: string;
 }
 
+/** One slim row. The other links open above it. */
 @Component({
   selector: 'app-footer',
-  imports: [Icon, Logo, RouterLink],
+  imports: [Icon, RouterLink],
   template: `
-    <footer
-      class="footer-field mt-[clamp(20px,3vw,40px)] rounded-t-[clamp(24px,3vw,40px)] text-on-navy"
-    >
-      <div
-        class="wrap grid gap-x-12 gap-y-8 pt-[clamp(28px,3.4vw,44px)] pb-7 md:max-nav:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] nav:grid-cols-[minmax(0,1.1fr)_minmax(0,1.25fr)_300px]"
-      >
-        <div class="flex flex-col items-start gap-5">
-          <app-logo onDark />
-          <p
-            class="max-w-[24ch] text-[clamp(20px,1.9vw,25px)] leading-[1.3] font-semibold text-white"
-          >
-            Idira (CyberArk) experts for organisations that cannot afford to get access wrong.
-          </p>
-        </div>
-
-        <nav aria-label="Footer" class="grid grid-cols-[1fr_1.35fr] gap-x-6">
+    <footer class="footer-field text-on-navy">
+      <div class="wrap-wide">
+        <nav
+          id="more-links"
+          aria-label="Footer"
+          class="flex-wrap gap-x-14 gap-y-5 border-b border-white/20 py-5"
+          [class.flex]="open()"
+          [class.hidden]="!open()"
+        >
           @for (group of nav; track group.title) {
-            <div>
-              <h2 class="mb-1.5 text-copy tracking-normal text-lilac">{{ group.title }}</h2>
-              <ul>
+            <div class="flex flex-col gap-1">
+              <h2 class="text-copy font-normal tracking-normal text-lilac">{{ group.title }}</h2>
+              <ul class="flex flex-wrap gap-x-6">
                 @for (item of group.items; track item.label) {
                   <li>
-                    <a
-                      class="inline-flex min-h-8 items-center leading-snug font-medium text-white underline-offset-4 hover:underline"
-                      [routerLink]="item.path"
-                      [fragment]="item.fragment"
-                      >{{ item.label }}</a
-                    >
+                    <a class="footer-link" [routerLink]="item.path" [fragment]="item.fragment">{{
+                      item.label
+                    }}</a>
                   </li>
                 }
               </ul>
@@ -52,40 +42,30 @@ interface Contact {
           }
         </nav>
 
-        <div
-          class="flex flex-col gap-1 self-start rounded-card bg-white p-4 text-navy md:max-nav:col-span-2"
-        >
-          <h2 class="px-1.5 pb-1 text-h3 tracking-normal">Talk to a specialist</h2>
-          <address class="grid gap-x-4 not-italic md:max-nav:grid-cols-3">
+        <!-- The space below, or on the right, is for the chat button. -->
+        <div class="flex flex-wrap items-center gap-x-6 pt-2 pb-20 sm:pr-[170px] sm:pb-2">
+          <address class="contents not-italic">
             @for (contact of contacts; track contact.href) {
-              <a
-                class="flex min-h-13 items-center gap-3 rounded-control px-1.5 font-semibold transition-colors hover:bg-canvas"
-                [href]="contact.href"
-              >
-                <span
-                  class="grid size-10 shrink-0 place-items-center rounded-control text-navy"
-                  [class]="contact.colour"
-                >
-                  <app-icon [name]="contact.icon" />
-                </span>
-                {{ contact.label }}
+              <a class="footer-link gap-2" [href]="contact.href">
+                <app-icon class="scale-[0.85]" [name]="contact.icon" />{{ contact.label }}
               </a>
             }
           </address>
-        </div>
-      </div>
-
-      <!-- The space below, or on the right, is for the chat button. -->
-      <div class="wrap">
-        <div
-          class="flex flex-wrap items-center gap-x-8 gap-y-1 border-t border-white/20 pt-3 pb-20 sm:pr-[170px] sm:pb-5"
-        >
-          <p>{{ site.address }}</p>
-          <a
-            class="inline-flex min-h-8 items-center text-white underline-offset-4 hover:underline"
-            routerLink="/privacy"
-            >Privacy</a
+          <a class="footer-link" routerLink="/privacy">Privacy</a>
+          <button
+            type="button"
+            class="footer-link cursor-pointer gap-1"
+            aria-controls="more-links"
+            [attr.aria-expanded]="open()"
+            (click)="toggle()"
           >
+            More<app-icon
+              class="transition-transform"
+              [class.rotate-180]="!open()"
+              name="keyboard_arrow_down"
+            />
+          </button>
+          <span class="py-2 lg:ml-auto">{{ site.address }}</span>
         </div>
       </div>
     </footer>
@@ -94,9 +74,23 @@ interface Contact {
 export class Footer {
   protected readonly site = SITE;
   protected readonly nav = FOOTER_NAV;
+  protected readonly open = signal(false);
   protected readonly contacts: readonly Contact[] = [
-    { href: SITE.whatsApp, icon: 'whatsapp', label: 'WhatsApp', colour: 'bg-wash-green' },
-    { href: `mailto:${SITE.email}`, icon: 'mail', label: SITE.email, colour: 'bg-wash-yellow' },
-    { href: SITE.linkedIn, icon: 'linkedin', label: 'LinkedIn', colour: 'bg-wash-blue' },
+    { href: SITE.whatsApp, icon: 'whatsapp', label: 'WhatsApp' },
+    { href: `mailto:${SITE.email}`, icon: 'mail', label: SITE.email },
+    { href: SITE.linkedIn, icon: 'linkedin', label: 'LinkedIn' },
   ];
+
+  constructor() {
+    inject(Router)
+      .events.pipe(
+        filter((event) => event instanceof NavigationStart),
+        takeUntilDestroyed(),
+      )
+      .subscribe(() => this.open.set(false));
+  }
+
+  protected toggle(): void {
+    this.open.update((open) => !open);
+  }
 }
