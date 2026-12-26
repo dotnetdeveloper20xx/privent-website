@@ -54,6 +54,15 @@ import { Icon } from './icon';
             <p class="text-[21px] leading-[1.35] font-bold">{{ person.name }}</p>
             <p class="leading-snug font-medium text-brand">{{ person.role }}</p>
             <p class="mt-2 text-[17px] leading-[1.6] text-body">{{ person.intro }}</p>
+            @if (person.qualifications; as qualifications) {
+              <ul class="flex flex-col gap-1.5 pb-2">
+                @for (item of qualifications; track item) {
+                  <li class="flex gap-2 leading-[1.4] font-medium text-navy">
+                    <app-icon class="text-ok" name="check_circle" />{{ item }}
+                  </li>
+                }
+              </ul>
+            }
             <p aria-hidden="true" class="mt-auto flex items-center gap-2 font-semibold text-brand">
               <app-icon name="autorenew" />Turn back
             </p>
