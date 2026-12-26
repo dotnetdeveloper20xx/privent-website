@@ -1,6 +1,6 @@
 <app-page-intro
   title="A team of experts behind your platform"
-  lead="People with more than ten years in the industry, from the first look at an ageing vault to running it every day. Take one service or combine several."
+  lead="People with more than ten years in the industry, from the first look at an ageing vault to running it every day. Take one Idira (CyberArk) service or combine several."
   scene="path"
 />
 
@@ -54,7 +54,7 @@
                 @for (page of area.pages; track page.slug) {
                   <li>
                     <a class="text-link" [routerLink]="page.path"
-                      >{{ page.name }}<app-icon name="arrow_forward"
+                      >{{ page.short }}<app-icon name="arrow_forward"
                     /></a>
                   </li>
                 }
@@ -65,7 +65,7 @@
       </div>
     </ng-template>
     <ng-template appSection="pages" label="Go straight to a service">
-      <app-service-links class="[--fit:270px]" [services]="pages" />
+      <app-service-links [services]="pages" />
     </ng-template>
     <ng-template appSection="coverage" label="What we cover">
       <ul class="card fit-grid gap-x-8 [--fit:270px]">
