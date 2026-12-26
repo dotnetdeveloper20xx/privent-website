@@ -1,10 +1,12 @@
+const PAM_SAAS_ENGINEER = 'Palo Alto Networks Certified Privileged Access Manager SaaS Engineer';
+
 export interface TeamMember {
   readonly name: string;
   readonly role: string;
   readonly photo: string;
   /** A short introduction, on the back of the photo. */
   readonly intro: string;
-  /** Certificates and degrees the person has shown us, under the introduction. */
+  /** Certificates and degrees that PRiVENT has confirmed, under the introduction. */
   readonly qualifications?: readonly string[];
   /** A made-up person that holds a place until the real details arrive. Shown with a label. */
   readonly sample?: true;
@@ -28,10 +30,7 @@ export const TEAM: readonly TeamMember[] = [
     photo: 'images/team-afzal-ahmed.webp',
     intro:
       'Afzal builds what the standard platform does not cover: custom PSM connectors and CPM plugins, including for a large European bank. With more than 15 years of software development, Afzal also connects applications and pipelines to Secrets Manager, so that passwords stay out of the code.',
-    qualifications: [
-      'Palo Alto Networks Certified Privileged Access Manager SaaS Engineer',
-      'Bachelor’s degree in Computer Science',
-    ],
+    qualifications: [PAM_SAAS_ENGINEER, 'Bachelor’s degree in Computer Science'],
   },
   {
     name: 'Mustajab Nasir',
@@ -39,6 +38,7 @@ export const TEAM: readonly TeamMember[] = [
     photo: 'images/team-mustajab-nasir.webp',
     intro:
       'Mustajab works hands-on with the platform: configuring components, onboarding accounts and finding out why a rotation or a session fails when it should not.',
+    qualifications: [PAM_SAAS_ENGINEER],
   },
   {
     name: 'Aamir Shahzad',
@@ -46,6 +46,7 @@ export const TEAM: readonly TeamMember[] = [
     photo: 'images/team-aamir-shahzad.webp',
     intro:
       'Aamir Shahzad works on how privileged access fits the rest of the business: who needs it, who approves it, and how to make the safe way the easy way.',
+    qualifications: [PAM_SAAS_ENGINEER],
   },
   {
     name: 'Abdur Rehman',
@@ -53,6 +54,7 @@ export const TEAM: readonly TeamMember[] = [
     photo: 'images/team-abdur-rehman.webp',
     intro:
       'Abdur works on the everyday running of the platform: keeping accounts under management, following up what failed, and writing things down so the next person can do them.',
+    qualifications: [PAM_SAAS_ENGINEER],
   },
   {
     name: 'Sudipta Chakraborty',
