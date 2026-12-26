@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { BotFace } from '../chat/bot-face';
+import { ChatWindow } from '../chat/chat-window';
 import { FOOTER_NAV, SITE } from '../core/site';
 import { Icon } from '../ui/icon';
 import { IconName } from '../ui/icons';
@@ -15,7 +17,7 @@ interface Contact {
 
 @Component({
   selector: 'app-footer',
-  imports: [Icon, Logo, RouterLink],
+  imports: [BotFace, Icon, Logo, RouterLink],
   template: `
     <footer
       class="footer-field mt-[clamp(20px,3vw,40px)] rounded-t-[clamp(24px,3vw,40px)] text-on-navy"
@@ -56,6 +58,19 @@ interface Contact {
         <div
           class="flex flex-col gap-1 self-start rounded-card bg-white p-4 text-navy md:max-nav:col-span-2"
         >
+          <button
+            #bot
+            type="button"
+            class="mb-2 flex cursor-pointer items-center gap-3 rounded-control bg-brand px-3 py-2.5 text-left text-white transition-colors hover:bg-navy"
+            [attr.aria-expanded]="chat.open()"
+            (click)="chat.show(bot)"
+          >
+            <app-bot-face class="size-10 shrink-0" />
+            <span class="flex flex-col leading-snug">
+              <strong class="text-[17px]">Ask our bot</strong>
+              <span class="text-[15px]">Automatic answers, day or night</span>
+            </span>
+          </button>
           <h2 class="px-1.5 pb-1 text-h3 tracking-normal">Talk to a specialist</h2>
           <address class="grid gap-x-4 not-italic md:max-nav:grid-cols-3">
             @for (contact of contacts; track contact.href) {
@@ -93,6 +108,7 @@ interface Contact {
   `,
 })
 export class Footer {
+  protected readonly chat = inject(ChatWindow);
   protected readonly site = SITE;
   protected readonly nav = FOOTER_NAV;
   protected readonly contacts: readonly Contact[] = [
