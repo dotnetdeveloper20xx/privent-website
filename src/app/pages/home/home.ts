@@ -5,7 +5,6 @@ import { MatButton } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
 import { MAP, SITUATIONS } from '../../content/situations';
 import { CERTIFICATIONS } from '../../content/team';
-import { CLIENT_GROUPS } from '../../content/work';
 import { Icon } from '../../ui/icon';
 import { Reveals } from '../../ui/reveals';
 import { PlatformMap } from './platform-map';
@@ -44,5 +43,4 @@ export class Home {
     () => this.situations.find(({ slug }) => slug === this.selected()) ?? this.situations[0],
   );
   protected readonly certifications = CERTIFICATIONS;
-  protected readonly clients = CLIENT_GROUPS.flatMap(({ clients }) => clients).length;
 }
