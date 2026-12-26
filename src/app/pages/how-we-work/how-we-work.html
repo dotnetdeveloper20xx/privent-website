@@ -5,56 +5,112 @@
 />
 
 <section class="section">
-  <app-section-tabs class="wrap" label="How we work">
-    <ng-template appSection="stages" label="The five stages"><app-stage-picker /></ng-template>
-
-    <ng-template appSection="ways" label="How much of it we do">
-      <div class="flex flex-col gap-5">
-        <p class="text-lead text-muted">Pick the arrangement that fits your team today.</p>
-        <app-ways-to-work class="grow" [ways]="ways" />
-      </div>
-    </ng-template>
-
-    <ng-template appSection="promises" label="What you can hold us to">
-      <div class="flex flex-col gap-6">
-        <div class="light-field fit-grid grow gap-8 rounded-panel p-[clamp(22px,3vw,40px)]">
-          @for (promise of promises; track promise.title) {
-            <div class="flex flex-col justify-center gap-2">
-              <h3>{{ promise.title }}</h3>
-              <p class="text-[17px] text-body">{{ promise.text }}</p>
-            </div>
-          }
-        </div>
-        <h3 class="text-[24px]">Where PAM projects go wrong, and what we do about it</h3>
-        <app-point-rows class="grow" [points]="risks" />
-      </div>
-    </ng-template>
-
-    <ng-template appSection="priorities" label="When something goes wrong">
-      <div class="flex flex-col gap-5">
-        <p class="text-lead text-muted">
-          You always know how urgent we consider an issue, and what we do first.
-        </p>
-        <ol class="card flex grow flex-col p-0!">
-          @for (priority of priorities; track priority.severity) {
-            <li
-              class="grid grow items-center gap-x-10 gap-y-2 border-t border-line px-[clamp(18px,2.3vw,30px)] py-4 first:border-t-0 nav:grid-cols-[220px_minmax(0,1fr)_minmax(0,1fr)]"
+  <div class="wrap">
+    <h2 class="sr-only">The five stages, and how we work with you</h2>
+    <div ngTabs class="overflow-hidden rounded-panel border border-line bg-white">
+      <ul
+        ngTabList
+        aria-label="How we work"
+        selectionMode="follow"
+        class="grid grid-cols-4 lg:grid-cols-8"
+        [(selectedTab)]="selected"
+      >
+        @for (tab of tabs; track tab.value) {
+          <li
+            ngTab
+            class="group flex cursor-pointer flex-col items-center gap-1.5 border-b border-line px-1.5 py-3.5 text-center transition-colors outline-offset-[-4px]! hover:text-brand aria-selected:border-b-white aria-selected:bg-white! aria-selected:text-brand aria-selected:shadow-[inset_0_4px_0_var(--color-brand)]"
+            [class]="tab.stage === undefined ? 'bg-canvas' : 'stage-field'"
+            [style.--stage]="tab.stage"
+            [value]="tab.value"
+          >
+            <span
+              class="grid size-10 place-items-center rounded-full bg-white text-brand group-aria-selected:bg-brand group-aria-selected:text-white"
             >
-              <div class="flex flex-col gap-2">
-                <h3 class="text-[21px]"><app-severity [level]="priority.severity" /></h3>
-                <app-severity-bar [level]="priority.severity" />
-              </div>
-              <p class="text-muted">{{ priority.text }}</p>
-              <p class="flex flex-col gap-0.5">
-                <span class="text-muted">What we do first</span>
-                <strong class="text-[17px] leading-[1.4] font-semibold">{{
-                  priority.first
-                }}</strong>
+              <app-icon [name]="tab.icon" />
+            </span>
+            <span class="flex flex-col leading-tight">
+              <span class="hidden text-[14px] text-body sm:block">{{ tab.group }}</span>
+              <strong class="text-[13px] sm:text-[16px] xl:text-[17px]">{{ tab.label }}</strong>
+            </span>
+          </li>
+        }
+      </ul>
+
+      <!-- Every tab shares one grid cell, so all of them have the same width and height. -->
+      <div class="grid grid-cols-[minmax(0,1fr)]">
+        @for (stage of stages; track stage.title) {
+          <div ngTabPanel [class]="panel" [value]="stage.title">
+            <app-stage-panel [stage]="stage" />
+          </div>
+        }
+        <div ngTabPanel [class]="panel" value="ways">
+          <div class="flex flex-col gap-1">
+            <h3 class="text-[26px]">Decide how much of it we do</h3>
+            <p class="text-lead text-body">Blue is our work, yellow is yours.</p>
+          </div>
+          <app-ways-to-work [ways]="ways" />
+        </div>
+
+        <div ngTabPanel [class]="panel" value="promises">
+          <div class="grid gap-x-10 gap-y-6 nav:grid-cols-2">
+            <div class="flex flex-col gap-4">
+              <h3 class="text-[26px]">What you can hold us to</h3>
+              <ul class="flex grow flex-col justify-between gap-4">
+                @for (promise of promises; track promise.title) {
+                  <li class="flex gap-4">
+                    <span
+                      class="grid size-11 shrink-0 place-items-center rounded-control bg-tint text-brand"
+                    >
+                      @if (promise.icon; as icon) {
+                        <app-icon [name]="icon" />
+                      }
+                    </span>
+                    <span class="flex flex-col gap-0.5">
+                      <strong class="text-[19px] leading-snug">{{ promise.title }}</strong>
+                      <span class="text-[17px] leading-[1.5] text-body">{{ promise.text }}</span>
+                    </span>
+                  </li>
+                }
+              </ul>
+            </div>
+            <app-stage-example
+              eyebrow="In practice"
+              title="One change, from approval to handover"
+              [example]="change"
+            />
+          </div>
+        </div>
+
+        <div ngTabPanel [class]="panel" value="priorities">
+          <div class="grid gap-x-10 gap-y-6 nav:grid-cols-2">
+            <div class="flex flex-col gap-4">
+              <h3 class="text-[26px]">When something goes wrong</h3>
+              <p class="text-lead text-body">
+                You always know how urgent we consider an issue, and what we do first.
               </p>
-            </li>
-          }
-        </ol>
+              <ol class="flex grow flex-col justify-between gap-4">
+                @for (priority of priorities; track priority.severity) {
+                  <li class="grid gap-x-5 gap-y-1 sm:grid-cols-[112px_minmax(0,1fr)]">
+                    <span class="flex flex-col gap-2 pt-0.5">
+                      <app-severity class="text-[18px] font-bold" [level]="priority.severity" />
+                      <app-severity-bar [level]="priority.severity" />
+                    </span>
+                    <span class="flex flex-col gap-0.5 text-[17px] leading-[1.5]">
+                      <span class="text-body">{{ priority.text }}</span>
+                      <strong class="font-semibold">{{ priority.first }}</strong>
+                    </span>
+                  </li>
+                }
+              </ol>
+            </div>
+            <app-stage-example
+              eyebrow="Step by step"
+              title="How we handle a critical problem"
+              [example]="incident"
+            />
+          </div>
+        </div>
       </div>
-    </ng-template>
-  </app-section-tabs>
+    </div>
+  </div>
 </section>

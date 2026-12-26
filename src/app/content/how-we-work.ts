@@ -191,75 +191,89 @@ export const STAGES: readonly Stage[] = [
 
 export interface WayToWork {
   readonly title: string;
-  readonly terms: readonly { readonly label: string; readonly text: string }[];
+  readonly icon: IconName;
+  /** When to choose it. */
+  readonly when: string;
+  readonly leads: string;
+  /** What we take care of. */
+  readonly ours: readonly string[];
+  /** What stays with the client. */
+  readonly yours: readonly string[];
+  readonly ends: string;
 }
 
-/** Every way answers the same five questions, in the same order, so they can be compared. */
+/** Every way answers the same questions, so they can be compared. */
 export const WAYS_TO_WORK: readonly WayToWork[] = [
   {
     title: 'We deliver a project',
-    terms: [
-      { label: 'Choose this when', text: 'You have a clear job: a design, an upgrade, a rescue.' },
-      { label: 'Who leads', text: 'We do, to a scope you have agreed.' },
-      { label: 'We take care of', text: 'Design, build, testing and handover.' },
-      { label: 'You keep', text: 'Approvals and change windows.' },
-      { label: 'It ends', text: 'When your team can run it without us.' },
-    ],
+    icon: 'construction',
+    when: 'You have a clear job: a design, an upgrade, a rescue.',
+    leads: 'We lead, to a scope you have agreed',
+    ours: ['Design', 'Build', 'Testing', 'Handover'],
+    yours: ['Approvals', 'Change windows'],
+    ends: 'When your team can run it without us.',
   },
   {
     title: 'We run it with you',
-    terms: [
-      {
-        label: 'Choose this when',
-        text: 'The platform needs daily attention your team cannot give.',
-      },
-      { label: 'Who leads', text: 'We run it, within rules you set.' },
-      { label: 'We take care of', text: 'Administration, onboarding, health checks and reports.' },
-      { label: 'You keep', text: 'Policy, priorities and approvals.' },
-      { label: 'It ends', text: 'When you choose to take it back, runbooks included.' },
-    ],
+    icon: 'autorenew',
+    when: 'The platform needs daily attention your team cannot give.',
+    leads: 'We run it, within rules you set',
+    ours: ['Administration', 'Onboarding', 'Health checks', 'Reports'],
+    yours: ['Policy', 'Priorities', 'Approvals'],
+    ends: 'When you choose to take it back, runbooks included.',
   },
   {
     title: 'We back up your team',
-    terms: [
-      { label: 'Choose this when', text: 'Your team is capable and wants an expert to call.' },
-      { label: 'Who leads', text: 'Your team does.' },
-      { label: 'We take care of', text: 'Hard problems, custom connectors and training.' },
-      { label: 'You keep', text: 'Daily running and every decision.' },
-      { label: 'It ends', text: 'When the problem is solved and explained.' },
-    ],
+    icon: 'support_agent',
+    when: 'Your team is capable and wants an expert to call.',
+    leads: 'Your team leads',
+    ours: ['Hard problems', 'Custom connectors', 'Training'],
+    yours: ['Daily running', 'Every decision'],
+    ends: 'When the problem is solved and explained.',
   },
 ];
 
-export const PROJECT_RISKS: readonly Point[] = [
-  {
-    title: 'People avoid the platform',
-    text: 'We involve the administrators early and design around how they really work.',
-  },
-  {
-    title: 'Go-live interrupts the business',
-    text: 'We onboard in waves, test each one and agree the way back before we start.',
-  },
-  {
-    title: 'Knowledge leaves with the consultants',
-    text: 'Your team works alongside ours and keeps the designs and runbooks.',
-  },
-];
-
+/** What a client can expect from us, each aimed at a usual reason for PAM projects to fail. */
 export const PROMISES: readonly Point[] = [
   {
     title: 'You deal with the specialists',
     text: 'The people who scope your work are the people who deliver it.',
+    icon: 'person',
+  },
+  {
+    title: 'Your administrators have a say',
+    text: 'We involve them early and design around how they really work, so nobody looks for a way round it.',
+    icon: 'task_alt',
   },
   {
     title: 'Nothing changes without approval',
     text: 'Designs and changes pass agreed checkpoints before they reach production.',
+    icon: 'fact_check',
+  },
+  {
+    title: 'Go-live does not stop the business',
+    text: 'We onboard in waves, test each one and agree the way back before we start.',
+    icon: 'autorenew',
   },
   {
     title: 'You can run it without us',
-    text: 'Knowledge transfer is part of the job, so staying with us is a choice.',
+    text: 'Your team works alongside ours and keeps the designs and runbooks. Staying with us is a choice.',
+    icon: 'menu_book',
   },
 ];
+
+/** The promises in practice, with a made-up change. */
+export const CHANGE_EXAMPLE: StageExample = {
+  kind: 'steps',
+  title: 'Change: add a second connector server',
+  steps: [
+    'Your platform owner approves the design',
+    'We try it, and the way back, on a test system',
+    'You choose the change window',
+    'The first accounts move, then we stop and check',
+    'Your administrator moves the rest while we watch',
+  ],
+};
 
 export type Severity = 'critical' | 'high' | 'medium' | 'low';
 
@@ -295,3 +309,16 @@ export const SUPPORT_PRIORITIES: readonly SupportPriority[] = [
     first: 'Answer it, and write it down for the next person who asks.',
   },
 ];
+
+/** What we do when the platform is down, with a made-up problem. */
+export const INCIDENT_EXAMPLE: StageExample = {
+  kind: 'steps',
+  title: 'Nobody can start a session',
+  steps: [
+    'Find out who is stopped and what still works',
+    'Get people working again, by the safest route there is',
+    'Keep the logs before anything is restarted',
+    'Find the cause and fix it in a planned change',
+    'Write down what happened, and what stops it coming back',
+  ],
+};

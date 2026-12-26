@@ -173,14 +173,13 @@
   @apply inline-flex min-h-[52px] items-center gap-2 rounded-button border border-white/40 px-5 text-[17px] font-semibold text-white transition-colors hover:border-white hover:bg-white/10;
 }
 
-/* Moves from navy to the brand blue as --stage goes from 0 to 1. */
+/* Moves from a pale to a slightly deeper blue as --stage goes from 0 to 1. */
 @utility stage-field {
   background-color: color-mix(
     in srgb,
-    var(--color-brand) calc(var(--stage, 0) * 100%),
-    var(--color-navy)
+    var(--color-lilac) calc(var(--stage, 0) * 65%),
+    var(--color-tint)
   );
-  background-image: var(--lattice-on-navy);
 }
 
 /* Navy with a soft light and a fine lattice, for the opening of a page and for panels. */

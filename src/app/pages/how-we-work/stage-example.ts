@@ -10,7 +10,7 @@ import { Severity } from '../../ui/severity';
   template: `
     <div class="flex items-start justify-between gap-4">
       <h4 class="flex min-w-0 flex-col">
-        <span class="text-muted">You receive</span>
+        <span class="text-muted">{{ eyebrow() }}</span>
         <span class="text-[21px] leading-[1.3] font-bold">{{ title() }}</span>
       </h4>
       <span class="rounded-full bg-white px-3 text-[14px] leading-7 font-semibold text-brand"
@@ -107,7 +107,9 @@ import { Severity } from '../../ui/severity';
   host: { class: 'light-field flex flex-col gap-4 rounded-card p-[clamp(16px,1.8vw,24px)]' },
 })
 export class StageExample {
-  /** What the client receives. */
+  /** Small line above the title. */
+  readonly eyebrow = input('You receive');
+  /** What the client receives, or what the example shows. */
   readonly title = input.required<string>();
   readonly example = input.required<Example>();
 }
