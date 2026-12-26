@@ -65,7 +65,8 @@ export const TEAM: readonly TeamMember[] = [
 
 export interface Certification {
   readonly name: string;
-  readonly image: string;
+  /** The badge of the vendor. Without one, a plain mark is shown. */
+  readonly image?: string;
   /** What the holder knows, in words a client can use. */
   readonly covers: string;
 }
@@ -100,5 +101,9 @@ export const CERTIFICATIONS: readonly Certification[] = [
     name: 'CDE Cert SaaS',
     image: 'images/badge-saas.webp',
     covers: 'Security for certificates and the machines that rely on them.',
+  },
+  {
+    name: 'Palo Alto Networks PAM SaaS Engineer',
+    covers: 'Privileged Access Manager SaaS, certified by the company that now owns CyberArk.',
   },
 ];
