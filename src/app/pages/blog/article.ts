@@ -30,9 +30,12 @@ export class ArticlePage {
       site: new URL(source.url).hostname.replace(/^www\./, ''),
     })),
   );
-  /** Articles that follow this one in the list, starting again from the top. */
+  /** Articles that follow this one in the list, those on the same topic first. */
   protected readonly others = computed(() => {
-    const position = ARTICLES.findIndex(({ slug }) => slug === this.article().slug);
-    return [...ARTICLES.slice(position + 1), ...ARTICLES.slice(0, position)].slice(0, 3);
+    const { slug, topic } = this.article();
+    const position = ARTICLES.findIndex((article) => article.slug === slug);
+    const following = [...ARTICLES.slice(position + 1), ...ARTICLES.slice(0, position)];
+    const related = following.filter((article) => article.topic === topic);
+    return [...new Set([...related, ...following])].slice(0, 3);
   });
 }

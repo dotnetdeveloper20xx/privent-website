@@ -6,7 +6,7 @@ export interface ArticleSummary {
   readonly slug: string;
   readonly title: string;
   readonly summary: string;
-  readonly topic: string;
+  readonly topic: (typeof TOPICS)[number]['name'];
   readonly minutes: number;
   /** Drawing beside the article when it is shown large. */
   readonly scene: SceneName;
@@ -28,33 +28,225 @@ export type ArticleBlock =
 export interface ArticleBody {
   readonly blocks: readonly ArticleBlock[];
   readonly sources: readonly { readonly title: string; readonly url: string }[];
-  /** Day the facts were last compared with the sources, for articles that depend on dates or versions. */
-  readonly checked?: string;
 }
 
 /** Shown under every article title. */
-export const BYLINE = 'By the PRiVENT team, December 2026';
+export const BYLINE = 'By the PRiVENT team';
 
 export type Article = ArticleSummary & ArticleBody;
 
-/** Newest first. The first article is featured at the top of the blog. */
+/** Groups on the blog, in the order they are shown. */
+export const TOPICS = [
+  {
+    name: 'Understanding the change',
+    about: 'Why CyberArk is now Idira, who is behind it, and what else they make.',
+  },
+  {
+    name: 'If you already run CyberArk',
+    about: 'What you have, what you can do next, and where to find help.',
+  },
+  {
+    name: 'Going deeper',
+    about: 'Where privileged access is going, and what auditors ask about it.',
+  },
+  {
+    name: 'Upgrades and moves',
+    about: 'Which version to aim for, what a move really asks of you, and how to get there calmly.',
+  },
+  {
+    name: 'Security and troubleshooting',
+    about: 'What to do after the patch, and what to try when something does not work.',
+  },
+] as const;
+
+/** The most useful first. The first two are shown large at the top of the blog. */
 export const ARTICLES: readonly ArticleSummary[] = [
   {
-    slug: 'your-next-step-is-15-2',
-    title: 'On CyberArk 15.0 or 14.4? Why Your Next Step Is 15.2',
+    slug: 'cyberark-is-now-idira',
+    title: 'Why CyberArk Is Now Idira, and What It Really Changes',
     summary:
-      'Both versions still have a support date. Neither will get another security fix. What the December advisories mean, and why 14.4 takes two steps.',
-    topic: 'Planning and upgrades',
+      'The reasons behind the purchase and the new name, what stays the same, and what we would watch.',
+    topic: 'Understanding the change',
+    minutes: 4,
+    scene: 'rename',
+    services: ['cyberark-managed-service'],
+  },
+  {
+    slug: 'what-you-get-with-idira',
+    title: 'What You Get with Idira, and What Costs Extra',
+    summary:
+      'It depends on the CyberArk licence you already have. What each one includes, and what to ask before a sales meeting.',
+    topic: 'If you already run CyberArk',
+    minutes: 4,
+    scene: 'vault',
+    services: ['cyberark-health-check', 'cyberark-managed-service'],
+  },
+  {
+    slug: 'cyberark-old-names-and-new-names',
+    title: 'CyberArk Product Names and Their New Idira Names',
+    summary:
+      'Old name, new name and the names from before that. Every product in one place, and the parts with no new name.',
+    topic: 'Understanding the change',
     minutes: 3,
+    scene: 'pages',
+    services: ['cyberark-managed-service'],
+  },
+  {
+    slug: 'idira-support-documents-training-community',
+    title: 'Where to Find Idira Support, Documents, Licences and Training',
+    summary:
+      'The old CyberArk community has closed. Where each thing went, and what stops people at the door.',
+    topic: 'If you already run CyberArk',
+    minutes: 4,
+    scene: 'globe',
+    services: ['cyberark-managed-service'],
+  },
+  {
+    slug: 'who-is-palo-alto-networks',
+    title: 'Who Is Palo Alto Networks, and Is It Good for Idira?',
+    summary:
+      'The company behind the platform you run. The real benefits, the open questions, and what to ask them.',
+    topic: 'Understanding the change',
+    minutes: 4,
+    scene: 'partners',
+    services: ['cyberark-managed-service'],
+  },
+  {
+    slug: 'palo-alto-networks-products-for-cyberark-people',
+    title: 'Palo Alto Networks Products, Explained for CyberArk People',
+    summary:
+      'Strata, Prisma, Cortex and the rest. What each one does, and where it meets privileged access.',
+    topic: 'Understanding the change',
+    minutes: 4,
+    scene: 'cloud',
+    services: ['cyberark-implementation'],
+  },
+  {
+    slug: 'stay-upgrade-or-move-to-the-cloud',
+    title: 'CyberArk Self-Hosted: Stay, Upgrade or Move to the Cloud?',
+    summary:
+      'Six questions that decide it, where the answers usually point, and how to defend your choice.',
+    topic: 'If you already run CyberArk',
+    minutes: 4,
+    scene: 'path',
+    services: ['privilege-cloud-migration', 'cyberark-upgrades', 'cyberark-for-banks'],
+  },
+  {
+    slug: 'ten-questions-before-you-renew',
+    title: 'Ten Questions to Ask Before You Renew CyberArk or Idira',
+    summary:
+      'For the engineer who will live with the result. What to ask, what a good answer sounds like, and when to start.',
+    topic: 'If you already run CyberArk',
+    minutes: 4,
+    scene: 'evidence',
+    services: ['cyberark-health-check', 'cyberark-for-banks'],
+  },
+  {
+    slug: 'zero-standing-privilege-in-a-cyberark-setup',
+    title: 'Zero Standing Privilege: What It Changes in a CyberArk Setup',
+    summary:
+      'A vaulted password is not the same thing. What happens in a session, what changes for you, and where to start.',
+    topic: 'Going deeper',
+    minutes: 6,
+    scene: 'agents',
+    services: ['cyberark-implementation'],
+  },
+  {
+    slug: 'who-owns-your-machine-and-ai-identities',
+    title: 'Securing AI Agents and Machine Accounts with Idira',
+    summary:
+      'An agent that can change things is a privileged user. NIST’s ten ideas in plain words, and which product does what.',
+    topic: 'Going deeper',
+    minutes: 4,
+    scene: 'agents',
+    services: ['cyberark-implementation'],
+  },
+  {
+    slug: 'what-auditors-ask-about-privileged-access',
+    title: 'Privileged Access Rights: What ISO 27001 and DORA Auditors Ask',
+    summary:
+      'Five questions, the evidence behind each one, and where to find it in a CyberArk platform.',
+    topic: 'Going deeper',
+    minutes: 3,
+    scene: 'evidence',
+    services: ['cyberark-audit-remediation', 'cyberark-for-banks', 'cyberark-health-check'],
+  },
+  {
+    slug: 'self-hosted-or-saas-what-really-changes',
+    title: 'CyberArk Self-Hosted vs Privilege Cloud: What Really Changes',
+    summary:
+      'What you stop doing, what stays with you, what does not come across, and the days when no password changes.',
+    topic: 'Upgrades and moves',
+    minutes: 4,
+    scene: 'cloud',
+    services: ['privilege-cloud-migration'],
+  },
+  {
+    slug: 'your-next-step-is-15-2',
+    title: 'CyberArk Support Dates: How to Choose Your Next Version',
+    summary:
+      'A version can be supported for a year and never get another security fix. How to read the policy, and why 15.0 and 14.4 lead to 15.2.',
+    topic: 'Upgrades and moves',
+    minutes: 4,
     scene: 'path',
     services: ['cyberark-upgrades', 'cyberark-for-banks'],
   },
   {
-    slug: 'pvwa-after-nemesiis',
-    title: 'Your PVWA Was Exposed to NemesIIS. What to Do After the Patch',
+    slug: 'four-things-that-can-stop-a-15-2-upgrade',
+    title: 'CyberArk 15.2 Upgrade: Four Things That Can Stop It, and How to Prepare',
     summary:
-      'There were two Microsoft fixes, not one. Check both, look for signs of a visitor, and change credentials in the right order.',
-    topic: 'Security updates',
+      'Old keys, a DNS name, the wrong order and an old Threat Analytics server. Then the preparation that makes any upgrade dull.',
+    topic: 'Upgrades and moves',
+    minutes: 4,
+    scene: 'steps',
+    services: ['cyberark-upgrades', 'cyberark-for-banks'],
+  },
+  {
+    slug: 'cpm-to-secrets-rotation-no-way-back',
+    title: 'Moving from CPM to Secrets Rotation Service: There Is No Way Back',
+    summary:
+      'You can run the move yourself, and you cannot undo it. The limits, one quiet change, and ten questions to ask first.',
+    topic: 'Upgrades and moves',
+    minutes: 3,
+    scene: 'agents',
+    services: ['privilege-cloud-migration'],
+  },
+  {
+    slug: 'windows-server-2016-connectors',
+    title: 'Replacing CyberArk Connector Servers When Windows Runs Out of Support',
+    summary:
+      'Windows Server 2016 is the current case. A safe order of work, and the list of things teams forget.',
+    topic: 'Upgrades and moves',
+    minutes: 3,
+    scene: 'cloud',
+    services: ['privilege-cloud-migration'],
+  },
+  {
+    slug: 'epm-is-moving-the-final-dates',
+    title: 'Endpoint Privilege Manager Moves to Idira: The Dates and What Breaks',
+    summary:
+      'Find the date for your region, and start with the agents. They take the longest, and activation cannot be undone.',
+    topic: 'Upgrades and moves',
+    minutes: 3,
+    scene: 'partners',
+    services: ['cyberark-implementation'],
+  },
+  {
+    slug: 'as400-and-mainframe-connectors-in-15-2',
+    title: 'CyberArk 15.2 Drops Its AS400 and Mainframe Connectors. Now What?',
+    summary:
+      'The vendor’s advice is not to upgrade PSM if you need them. Here are three choices, and how to pick one.',
+    topic: 'Upgrades and moves',
+    minutes: 3,
+    scene: 'plugin',
+    services: ['cpm-plugins-psm-connectors'],
+  },
+  {
+    slug: 'pvwa-after-nemesiis',
+    title: 'After a Web Server Flaw: What to Do on PVWA Once It Is Patched',
+    summary:
+      'A patch closes the door. It does not tell you who came in. What to look for, and which credentials to change first.',
+    topic: 'Security and troubleshooting',
     minutes: 4,
     scene: 'screen',
     services: ['cyberark-managed-service'],
@@ -63,191 +255,67 @@ export const ARTICLES: readonly ArticleSummary[] = [
     slug: 'the-secret-may-still-be-in-the-log',
     title: 'You Upgraded the Vault. The Secret May Still Be in the Log',
     summary:
-      'Three December advisories need work after the upgrade: change the passwords, then find the old logs and every copy of them.',
-    topic: 'Security updates',
+      'Three advisories need work after the upgrade: change the passwords, then find the old logs and every copy of them.',
+    topic: 'Security and troubleshooting',
     minutes: 3,
     scene: 'vault',
     services: ['cyberark-health-check'],
   },
   {
-    slug: 'windows-server-2016-connectors',
-    title: 'Your Privilege Cloud Connectors Still Run on Windows Server 2016',
-    summary:
-      'Support ends on 12 January 2027. What that changes, and what teams forget when they build the new servers.',
-    topic: 'Planning and upgrades',
-    minutes: 3,
-    scene: 'cloud',
-    services: ['privilege-cloud-migration'],
-  },
-  {
     slug: 'where-the-idira-documents-disagree',
-    title: 'Three Places the Idira Documents Disagree',
+    title: 'Four Places the Idira Documents Disagree',
     summary:
-      'Two official pages, two different answers. What each one said on 25 December 2026, and how to stay safe either way.',
-    topic: 'Troubleshooting',
+      'Two official pages, two different answers. What each one says, and how to stay safe either way.',
+    topic: 'Security and troubleshooting',
     minutes: 3,
     scene: 'pages',
     services: ['cpm-plugins-psm-connectors'],
   },
   {
-    slug: 'cpm-to-secrets-rotation-no-way-back',
-    title: 'Moving from CPM to Secrets Rotation Service: There Is No Way Back',
-    summary:
-      'You can run the move yourself, and you cannot undo it. The limits, one quiet change, and ten questions to ask first.',
-    topic: 'Planning and upgrades',
-    minutes: 3,
-    scene: 'agents',
-    services: ['privilege-cloud-migration'],
-  },
-  {
-    slug: 'as400-and-mainframe-connectors-in-15-2',
-    title: 'CyberArk 15.2 Drops Its AS400 and Mainframe Connectors. Now What?',
-    summary:
-      'The vendor’s advice is not to upgrade PSM if you need them. Here are three choices, and how to pick one.',
-    topic: 'Integrations',
-    minutes: 3,
-    scene: 'plugin',
-    services: ['cpm-plugins-psm-connectors'],
-  },
-  {
-    slug: 'four-things-that-can-stop-a-15-2-upgrade',
-    title: 'Four Things That Can Stop a CyberArk 15.2 Upgrade',
-    summary:
-      'Old keys, a DNS name, the wrong order and an old Threat Analytics server. Check all four before you book the date.',
-    topic: 'Planning and upgrades',
-    minutes: 3,
-    scene: 'steps',
-    services: ['cyberark-upgrades'],
-  },
-  {
-    slug: 'epm-is-moving-the-final-dates',
-    title: 'EPM Is Moving to Idira: The Final Dates and What Breaks',
-    summary:
-      'The last extension has been given. Find the date for your region, and start with the agents, because they take the longest.',
-    topic: 'Planning and upgrades',
-    minutes: 2,
-    scene: 'partners',
-    services: ['cyberark-implementation'],
-  },
-  {
-    slug: 'idira-this-month-december-2026',
-    title: 'Idira This Month: Only the Changes That Need You',
-    summary:
-      'December 2026. The notices with a deadline, in date order, and who each one affects. The rest can wait.',
-    topic: 'Idira news',
-    minutes: 2,
-    scene: 'globe',
-    services: ['cyberark-managed-service'],
-  },
-  {
-    slug: 'cyberark-is-now-idira',
-    title: 'Why CyberArk Is Now Idira, and What Your Team Should Do',
-    summary:
-      'The name is the easy part. Support, training and certifications have moved too. Here is what your team should check.',
-    topic: 'Idira news',
-    minutes: 3,
-    scene: 'rename',
-    services: ['cyberark-managed-service'],
-  },
-  {
-    slug: 'self-hosted-or-saas-what-really-changes',
-    title: 'CyberArk Self-Hosted vs Privilege Cloud: What Really Changes',
-    summary:
-      'Some work disappears, some stays with you, and a few familiar tools stop working. Find out which before you plan the dates.',
-    topic: 'Planning and upgrades',
-    minutes: 3,
-    scene: 'cloud',
-    services: ['privilege-cloud-migration'],
-  },
-  {
-    slug: 'who-owns-your-machine-and-ai-identities',
-    title: 'Machine Identity Security: Who Owns Your Machine and AI Accounts?',
-    summary:
-      'Most of the accounts in your organisation do not belong to a person. AI agents are adding more. Start with ownership.',
-    topic: 'Machine identities',
-    minutes: 2,
-    scene: 'agents',
-    services: ['cyberark-implementation'],
-  },
-  {
-    slug: 'onboard-privileged-accounts-in-waves',
-    title: 'CyberArk Onboarding Process: How to Do It in Waves',
-    summary:
-      'Onboarding everything at once is how projects stall. Start with the accounts that matter most, and make each wave easier than the last.',
-    topic: 'Running PAM well',
-    minutes: 2,
-    scene: 'path',
-    services: ['cyberark-implementation'],
-  },
-  {
     slug: 'when-a-system-needs-its-own-cpm-plugin',
     title: 'CyberArk CPM Plugins: When You Need a Custom One',
     summary:
-      'The password that nobody rotates is usually on the system with no standard connector. Here is how we decide what to build, and how to keep it working.',
-    topic: 'Integrations',
+      'The password that nobody rotates is usually on the system with no standard connector. How to decide, and how to build one that lasts.',
+    topic: 'Security and troubleshooting',
     minutes: 3,
     scene: 'plugin',
     services: ['cpm-plugins-psm-connectors'],
-  },
-  {
-    slug: 'prepare-for-a-self-hosted-upgrade',
-    title: 'CyberArk Upgrade Process: How to Prepare for a Calm One',
-    summary:
-      'Upgrades go wrong in the weeks before, not on the night. This is the preparation we would want to see.',
-    topic: 'Planning and upgrades',
-    minutes: 3,
-    scene: 'steps',
-    services: ['cyberark-upgrades', 'cyberark-for-banks'],
-  },
-  {
-    slug: 'signs-your-pam-platform-needs-a-health-check',
-    title: 'Seven Signs Your CyberArk Platform Needs Attention',
-    summary:
-      'Most platforms do not fail loudly. They drift. These are the signs we would look for first.',
-    topic: 'Running PAM well',
-    minutes: 2,
-    scene: 'pulse',
-    services: ['cyberark-health-check'],
-  },
-  {
-    slug: 'what-auditors-ask-about-privileged-access',
-    title: 'Privileged Access Rights: What ISO 27001 and DORA Auditors Ask',
-    summary:
-      'The questions behind DORA and ISO 27001, in plain English, and the evidence worth having ready.',
-    topic: 'Audit and compliance',
-    minutes: 2,
-    scene: 'evidence',
-    services: ['cyberark-audit-remediation', 'cyberark-for-banks', 'cyberark-health-check'],
   },
 ];
 
 /** Article text is loaded only when somebody opens the article. */
 const BODIES: Readonly<Record<string, () => Promise<{ readonly BODY: ArticleBody }>>> = {
   'cyberark-is-now-idira': () => import('./cyberark-is-now-idira'),
-  'self-hosted-or-saas-what-really-changes': () =>
-    import('./self-hosted-or-saas-what-really-changes'),
+  'what-you-get-with-idira': () => import('./what-you-get-with-idira'),
+  'cyberark-old-names-and-new-names': () => import('./cyberark-old-names-and-new-names'),
+  'idira-support-documents-training-community': () =>
+    import('./idira-support-documents-training-community'),
+  'who-is-palo-alto-networks': () => import('./who-is-palo-alto-networks'),
+  'palo-alto-networks-products-for-cyberark-people': () =>
+    import('./palo-alto-networks-products-for-cyberark-people'),
+  'stay-upgrade-or-move-to-the-cloud': () => import('./stay-upgrade-or-move-to-the-cloud'),
+  'ten-questions-before-you-renew': () => import('./ten-questions-before-you-renew'),
+  'zero-standing-privilege-in-a-cyberark-setup': () =>
+    import('./zero-standing-privilege-in-a-cyberark-setup'),
   'who-owns-your-machine-and-ai-identities': () =>
     import('./who-owns-your-machine-and-ai-identities'),
-  'onboard-privileged-accounts-in-waves': () => import('./onboard-privileged-accounts-in-waves'),
-  'when-a-system-needs-its-own-cpm-plugin': () =>
-    import('./when-a-system-needs-its-own-cpm-plugin'),
-  'prepare-for-a-self-hosted-upgrade': () => import('./prepare-for-a-self-hosted-upgrade'),
-  'signs-your-pam-platform-needs-a-health-check': () =>
-    import('./signs-your-pam-platform-needs-a-health-check'),
   'what-auditors-ask-about-privileged-access': () =>
     import('./what-auditors-ask-about-privileged-access'),
+  'self-hosted-or-saas-what-really-changes': () =>
+    import('./self-hosted-or-saas-what-really-changes'),
   'your-next-step-is-15-2': () => import('./your-next-step-is-15-2'),
-  'pvwa-after-nemesiis': () => import('./pvwa-after-nemesiis'),
-  'the-secret-may-still-be-in-the-log': () => import('./the-secret-may-still-be-in-the-log'),
-  'windows-server-2016-connectors': () => import('./windows-server-2016-connectors'),
-  'where-the-idira-documents-disagree': () => import('./where-the-idira-documents-disagree'),
-  'cpm-to-secrets-rotation-no-way-back': () => import('./cpm-to-secrets-rotation-no-way-back'),
-  'as400-and-mainframe-connectors-in-15-2': () =>
-    import('./as400-and-mainframe-connectors-in-15-2'),
   'four-things-that-can-stop-a-15-2-upgrade': () =>
     import('./four-things-that-can-stop-a-15-2-upgrade'),
+  'cpm-to-secrets-rotation-no-way-back': () => import('./cpm-to-secrets-rotation-no-way-back'),
+  'windows-server-2016-connectors': () => import('./windows-server-2016-connectors'),
   'epm-is-moving-the-final-dates': () => import('./epm-is-moving-the-final-dates'),
-  'idira-this-month-december-2026': () => import('./idira-this-month-december-2026'),
+  'as400-and-mainframe-connectors-in-15-2': () =>
+    import('./as400-and-mainframe-connectors-in-15-2'),
+  'pvwa-after-nemesiis': () => import('./pvwa-after-nemesiis'),
+  'the-secret-may-still-be-in-the-log': () => import('./the-secret-may-still-be-in-the-log'),
+  'where-the-idira-documents-disagree': () => import('./where-the-idira-documents-disagree'),
+  'when-a-system-needs-its-own-cpm-plugin': () =>
+    import('./when-a-system-needs-its-own-cpm-plugin'),
 };
 
 export function articleSummary(slug: string | undefined): ArticleSummary | undefined {

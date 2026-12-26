@@ -1,6 +1,6 @@
 <app-page-intro
-  title="Practical notes on running Idira and CyberArk well"
-  lead="Written by the people who do the work, for the people who run the platform."
+  title="Idira and CyberArk, explained expert to expert"
+  lead="What changed, why it matters and what you can do about it. Written by the people who do the work, for the people who run the platform."
   scene="pages"
 />
 
@@ -22,10 +22,13 @@
   @for (article of featured(); track article.slug) {
     <app-featured-article [article]="article" [flipped]="$odd" />
   }
-  @if (topic() !== all) {
-    <h2 class="mt-4">Also worth reading</h2>
+  @for (group of groups(); track group.name) {
+    <div class="mt-6 flex flex-col gap-1.5">
+      <h2>{{ group.name }}</h2>
+      <p class="max-w-[62ch] text-lead text-muted">{{ group.about }}</p>
+    </div>
+    <app-article-cards [articles]="group.articles" />
   }
-  <app-article-cards [articles]="more()" />
 </section>
 
 <section class="section">

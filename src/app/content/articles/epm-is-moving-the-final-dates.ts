@@ -4,7 +4,7 @@ export const BODY: ArticleBody = {
   blocks: [
     {
       kind: 'paragraph',
-      text: 'Endpoint Privilege Manager is moving from its own console into the shared Idira platform. On 23 December 2026 the vendor moved the deadlines back once more, and said there will be no further extension.',
+      text: 'Endpoint Privilege Manager is moving from its own console into the shared Idira platform. The vendor has moved the deadlines more than once, and now says there will be no further extension.',
     },
     {
       kind: 'paragraph',
@@ -57,18 +57,23 @@ export const BODY: ArticleBody = {
     { kind: 'heading', text: 'Activation cannot be undone' },
     {
       kind: 'paragraph',
-      text: 'You activate each set separately, and it is permanent. The console lets you go ahead even when some agents are too old, so do not take an enabled button as a sign that you are ready. Start with a test set, as the guide advises.',
+      text: 'You activate each set separately, and it is permanent. The console no longer checks how old your agents are, and lets you go ahead even when some will be lost, so do not take an enabled button as a sign that you are ready. Start with a test set, as the guide advises.',
     },
     {
       kind: 'paragraph',
       text: 'Two things behave differently afterwards. Deleting an endpoint becomes final, and that machine needs a new installation to come back. Licences are counted from the agents active in the last seven days.',
+    },
+    { kind: 'heading', text: 'Two operating systems to check as well' },
+    {
+      kind: 'paragraph',
+      text: 'Agent support is narrowing at the same time. The last agent for 32-bit Windows is version 26.10. Support for macOS Sonoma ends with version 26.12. If you have either, decide now whether those machines are replaced or keep an older agent.',
     },
     { kind: 'heading', text: 'Do not forget the scripts' },
     {
       kind: 'paragraph',
       text: 'If a script, a dashboard or a service desk tool reads from the old computer interfaces, it stops on your date. The same goes for groups loaded from a CSV file. Sign-in for scripts also changes with the move. Search for them now, while you can still compare old and new results side by side.',
     },
-    { kind: 'heading', text: 'A plan for January' },
+    { kind: 'heading', text: 'A four-week plan' },
     {
       kind: 'list',
       items: [
@@ -78,13 +83,13 @@ export const BODY: ArticleBody = {
         'Week 4: activate the rest, smallest first.',
       ],
     },
-    { kind: 'paragraph', text: 'If your date is 1 February, start with the agents today.' },
+    {
+      kind: 'paragraph',
+      text: 'Start with the agents, whatever your date is. Everything else can be done in an afternoon.',
+    },
   ],
   sources: [
-    {
-      title: 'What’s new in Idira, 23 December 2026',
-      url: 'https://docs.cyberark.com/whats-new/latest/en/',
-    },
+    { title: 'What’s new in Idira', url: 'https://docs.cyberark.com/whats-new/latest/en/' },
     {
       title: 'Enhanced endpoint management support',
       url: 'https://docs.cyberark.com/epm/latest/en/content/admin/endpoints-mgmnt-support.htm',
@@ -94,5 +99,4 @@ export const BODY: ArticleBody = {
       url: 'https://docs.cyberark.com/epm/latest/en/content/admin/onboard-epm-to-ispss.htm',
     },
   ],
-  checked: '25 December 2026',
 };

@@ -4,26 +4,26 @@ export const BODY: ArticleBody = {
   blocks: [
     {
       kind: 'paragraph',
-      text: 'NemesIIS is the name given to CVE-2026-142748, a flaw in Microsoft’s ASP.NET that lets an attacker run code on a web server without signing in. PVWA, the web page your administrators use to reach the Vault, runs on that technology.',
+      text: 'PVWA, the web page your administrators use to reach the Vault, runs on Microsoft’s web server. When that server has a serious flaw, PVWA has it too. NemesIIS, also known as CVE-2026-142748, was one: it let an attacker run code without signing in.',
     },
     {
       kind: 'paragraph',
-      text: 'Patching is the first half of the job. This article is mostly about the second half.',
+      text: 'It will not be the last. Patching is the first half of the job. This article is mostly about the second half, and it holds for the next flaw as well.',
     },
     { kind: 'heading', text: 'First, make sure it is really fixed' },
     {
       kind: 'paragraph',
-      text: 'Microsoft released the fix on 8 December 2026. Two days later it released a second one, for a separate flaw in its web server, IIS. That one is CVE-2026-105519. Microsoft says the second update does not replace the first, so confirm both.',
+      text: 'For NemesIIS, Microsoft released a fix on 8 December 2026. Two days later it released a second one, for a separate flaw in its web server, IIS. That one is CVE-2026-105519. Microsoft says the second update does not replace the first, so confirm both.',
     },
     {
       kind: 'paragraph',
-      text: 'The accepted answer on the vendor’s community forum, dated 15 December, mentions only the first update. If your team worked from that answer, go back and check for the second.',
+      text: 'The accepted answer on the vendor’s community forum mentions only the first update. If your team worked from that answer, go back and check for the second.',
     },
     {
       kind: 'list',
       items: [
-        'Install the December .NET Framework security update on every PVWA server.',
-        'Install the 10 December update for IIS.',
+        'Install the December 2026 .NET Framework security update on every PVWA server.',
+        'Install the separate update for IIS.',
         'Restart the whole server. Microsoft says restarting IIS or the application is not enough.',
         'Include the servers people forget: the recovery site, the test environment and any old PVWA that was never switched off.',
         'If you use Privilege Cloud, the same forum answer says the vendor is handling its own web servers and you have nothing to install for them. Your connector servers are still yours to patch.',
@@ -36,11 +36,11 @@ export const BODY: ArticleBody = {
     { kind: 'heading', text: 'Then ask how long you were open' },
     {
       kind: 'paragraph',
-      text: 'A patch closes the door. It does not tell you who came in. Microsoft has confirmed attacks, and on 15 December it added details of a worm that spreads from one web server to the next without anybody driving it.',
+      text: 'A patch closes the door. It does not tell you who came in. Microsoft has confirmed attacks, and has described a worm that spreads from one web server to the next without anybody driving it.',
     },
     {
       kind: 'paragraph',
-      text: 'Work out one period: from the day attacks were first reported, around 9 December, to the moment each server restarted with both fixes. Then write down who could reach PVWA in that time. A page open to the internet is the worst case. A page open to the whole company network is not safe either, because a worm only needs one machine inside.',
+      text: 'Work out one period: from the day attacks were first reported, around 9 December 2026 in this case, to the moment each server restarted with both fixes. Then write down who could reach PVWA in that time. A page open to the internet is the worst case. A page open to the whole company network is not safe either, because a worm only needs one machine inside.',
     },
     { kind: 'heading', text: 'What to look for' },
     {
@@ -87,7 +87,18 @@ export const BODY: ArticleBody = {
     { kind: 'heading', text: 'If you find nothing' },
     {
       kind: 'paragraph',
-      text: 'Write that down too: when you patched, when you restarted, what you searched and who looked. Somebody will ask in the spring.',
+      text: 'Write that down too: when you patched, when you restarted, what you searched and who looked. Somebody will ask, usually months later.',
+    },
+    { kind: 'heading', text: 'Make the next one easier' },
+    {
+      kind: 'list',
+      items: [
+        'Put PVWA behind a sign-in or a network limit, so that the open internet never reaches it directly.',
+        'Know every server that runs it, including the ones for recovery and testing.',
+        'Send its web logs to your central log store, and keep them long enough to look back.',
+        'Record which file versions a healthy server has. It is the quickest way to prove a patch worked.',
+        'Practise the order above once, on a test server, before you need it.',
+      ],
     },
   ],
   sources: [
@@ -104,5 +115,4 @@ export const BODY: ArticleBody = {
       url: 'https://richardpreisinger.com/posts/nemesiis-cyberark-pvwa/',
     },
   ],
-  checked: '25 December 2026',
 };

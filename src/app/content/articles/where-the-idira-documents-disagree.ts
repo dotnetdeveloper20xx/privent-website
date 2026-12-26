@@ -4,11 +4,11 @@ export const BODY: ArticleBody = {
   blocks: [
     {
       kind: 'paragraph',
-      text: 'Vendor documents are written by many people over many years, so pages drift apart. Usually it does not matter. In these three cases it could cost you an evening.',
+      text: 'Vendor documents are written by many people over many years, so pages drift apart. Usually it does not matter. In these four cases it could cost you an evening.',
     },
     {
       kind: 'paragraph',
-      text: 'We read every page below on 25 December 2026. We report what each one said that day. We have not tested which is right, and any of them may have been corrected since. Check the page, and ask support when the answer matters.',
+      text: 'We report what each page said when we compared them. We have not tested which is right, and any of them may have been corrected since. The method at the end is the part that lasts.',
     },
     { kind: 'heading', text: '1. Unix accounts: which setting, and how many?' },
     {
@@ -68,7 +68,7 @@ export const BODY: ArticleBody = {
       rows: [
         ['Getting started with onboarding', 'You can use both consoles until 31 December 2026'],
         [
-          'What’s new, 23 December 2026',
+          'What’s new',
           'Limited from February or March 2027, depending on region. Closed everywhere on 1 May 2027',
         ],
       ],
@@ -77,12 +77,33 @@ export const BODY: ArticleBody = {
       kind: 'paragraph',
       text: 'Here the pages themselves give a good hint. The later notice says it replaces all the dates published before it. So the first page looks out of date, but we would still work to your region’s earlier date and not to the last one.',
     },
+    { kind: 'heading', text: '4. PSM for SSH: is ticketing ready in the replacement?' },
+    {
+      kind: 'paragraph',
+      text: 'PSM for SSH is being replaced in Privilege Cloud by a service called SIA for SSH. If your administrators have to give a ticket number before they connect, this one matters.',
+    },
+    {
+      kind: 'table',
+      caption: 'Ticketing in the replacement, as described on two pages',
+      head: ['Page', 'What it says'],
+      rows: [
+        ['Questions and answers', 'Ticket checks set on the platform apply automatically'],
+        [
+          'Checklist for administrators',
+          'Ticketing was still to come. Plan the switch for after it arrives',
+        ],
+      ],
+    },
+    {
+      kind: 'paragraph',
+      text: 'What to do: treat it as not ready until you have seen it work. Set up one test platform with your real ticketing system. Try a valid ticket, a closed one and no ticket at all.',
+    },
     { kind: 'heading', text: 'How to protect yourself' },
     {
       kind: 'list',
       items: [
         'Read the release notes and the page for the feature. One alone is not enough.',
-        'Note the date you read them. Pages change without a new version number.',
+        'Note the day you read them. Pages change without a new version number.',
         'Trust the software over the page. A test environment settles most questions in ten minutes.',
         'When you open a support case, send both links. It is hard to give a vague answer to two pages that disagree.',
       ],
@@ -106,7 +127,14 @@ export const BODY: ArticleBody = {
       title: 'Getting started with onboarding for Endpoint Privilege Manager',
       url: 'https://docs.cyberark.com/epm/latest/en/content/admin/onboard-epm-to-ispss.htm',
     },
+    {
+      title: 'PSM for SSH migration: questions and answers',
+      url: 'https://live.paloaltonetworks.com/t5/pam-saas-articles/upgrading-your-privilege-cloud-service-privilege-session-manager/ta-p/1432238',
+    },
+    {
+      title: 'PSM for SSH migration: checklist for administrators',
+      url: 'https://live.paloaltonetworks.com/t5/pam-saas-articles/psmp-sia-ssh-migration-admin-checklist/ta-p/1432252',
+    },
     { title: 'What’s new in Idira', url: 'https://docs.cyberark.com/whats-new/latest/en/' },
   ],
-  checked: '25 December 2026',
 };

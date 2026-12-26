@@ -106,8 +106,11 @@ export const routes: Routes = [
     path: 'blog',
     pathMatch: 'full',
     loadComponent: () => import('./pages/blog/blog').then((m) => m.Blog),
-    title: 'Blog',
-    data: { description: 'Practical notes on running Idira and CyberArk well.' },
+    title: 'CyberArk and Idira Blog: Expert Guides',
+    data: {
+      description:
+        'Why CyberArk is now Idira, what existing clients can do, and how to upgrade, move and fix the platform. From a team of certified engineers.',
+    },
   },
   {
     path: 'blog/:slug',

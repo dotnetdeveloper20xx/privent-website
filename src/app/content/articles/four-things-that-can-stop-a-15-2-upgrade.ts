@@ -82,9 +82,46 @@ export const BODY: ArticleBody = {
         'Clear out the old PSM component logs before you upgrade. The vendor says it saves time and helps the upgrade finish.',
       ],
     },
+    { kind: 'heading', text: 'How to prepare, whatever the version' },
     {
       kind: 'paragraph',
-      text: 'None of this is a reason to avoid 15.2. It is a reason to spend an afternoon on it a month before, not at midnight.',
+      text: 'A good upgrade is dull. These steps make it so, and they do not change from one version to the next.',
+    },
+    {
+      kind: 'paragraph',
+      text: 'Know what you have. List every component, its version, its server and its operating system. Include the parts people forget: the recovery Vault, the second connector server, the backup tool, the custom plugins. The list often shows a problem before the upgrade does.',
+    },
+    {
+      kind: 'paragraph',
+      text: 'Prove the backup. Restore it somewhere safe. Confirm that you can find the recovery keys, and that more than one person knows the procedure.',
+    },
+    {
+      kind: 'paragraph',
+      text: 'Rehearse. Run the whole upgrade in a test environment with the same plugins and the same integrations. Time each step. The rehearsal is where you learn that the change window is an hour too short.',
+    },
+    {
+      kind: 'paragraph',
+      text: 'Use the recovery site. One approach from the user community is to upgrade it first, test it, fail over, upgrade the main site, and then fail back. It takes longer to plan. It also gives users somewhere to go if the main site has a bad evening.',
+    },
+    {
+      kind: 'paragraph',
+      text: 'Agree the point of no return. Decide in advance at what time, and for what reason, you will go back. Name the person who makes that call. Nobody decides this well at three in the morning.',
+    },
+    { kind: 'heading', text: 'Test like a user, not like an installer' },
+    {
+      kind: 'list',
+      items: [
+        'Sign in with multi-factor authentication.',
+        'Open a recorded session to a server, a database and one awkward application.',
+        'Retrieve a password that needs approval.',
+        'Verify, change and reconcile one account of each important type.',
+        'Check that events still reach your SIEM.',
+        'Fail over, and fail back.',
+      ],
+    },
+    {
+      kind: 'paragraph',
+      text: 'Keep the results. They are the evidence your auditor will ask for, and the starting point for the next upgrade.',
     },
   ],
   sources: [
@@ -97,9 +134,12 @@ export const BODY: ArticleBody = {
       url: 'https://docs.cyberark.com/pam-self-hosted/latest/en/content/pas%20inst/considerations-before-upgrading.htm',
     },
     {
+      title: 'Community discussion: upgrading recovery components',
+      url: 'https://live.paloaltonetworks.com/t5/pam-self-hosted-discussions/dr-components-upgrade/td-p/1423328',
+    },
+    {
       title: 'Migrate or upgrade the PTA server',
       url: 'https://docs.cyberark.com/pam-self-hosted/latest/en/content/pta/upgrading-pta-server.htm',
     },
   ],
-  checked: '25 December 2026',
 };

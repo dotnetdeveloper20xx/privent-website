@@ -13,7 +13,31 @@ export const BODY: ArticleBody = {
     { kind: 'heading', text: 'First, check that you need one' },
     {
       kind: 'paragraph',
-      text: 'Look for an existing platform before writing anything. Check the vendor marketplace, then ask whether the system can use a directory account instead of its own. The best plugin is the one you did not have to maintain.',
+      text: 'Look for an existing platform before writing anything. Check the vendor marketplace, which now lives inside the Idira platform, then ask whether the system can use a directory account instead of its own. The best plugin is the one you did not have to maintain.',
+    },
+    {
+      kind: 'table',
+      caption: 'Before you decide to build',
+      head: ['If this is true', 'Consider this first'],
+      rows: [
+        [
+          'The system can use Active Directory',
+          'Move the account there, and use a standard platform',
+        ],
+        [
+          'It runs on Linux and uses normal accounts',
+          'The standard Unix platform, with its settings adjusted',
+        ],
+        [
+          'It has an API for changing passwords',
+          'A plugin that calls the API. It breaks less than one that reads a screen',
+        ],
+        [
+          'It has only a web page or a terminal screen',
+          'A custom plugin, and an owner who will test it at every upgrade',
+        ],
+        ['Nobody can say who uses the account', 'Do not build yet. Find out first'],
+      ],
     },
     { kind: 'heading', text: 'What a plugin must do' },
     {
@@ -29,6 +53,20 @@ export const BODY: ArticleBody = {
       ],
     },
     { kind: 'paragraph', text: 'Skip the third and every mismatch becomes a phone call at night.' },
+    { kind: 'heading', text: 'Design for the moment it fails halfway' },
+    {
+      kind: 'paragraph',
+      text: 'The dangerous failure is not the one that changes nothing. It is the one where the target accepts the new password and the plugin then stops, so the vault keeps the old one. Now nobody has the right password.',
+    },
+    {
+      kind: 'list',
+      items: [
+        'Check everything that can be checked before the change: the connection, the rights, the path to each command.',
+        'Put as little as possible between the change and the confirmation.',
+        'Return a different error code for each cause. “Failed” tells the person on call nothing.',
+        'Never write the password to a log, even in debug mode. Check this by reading the log yourself.',
+      ],
+    },
     { kind: 'heading', text: 'If you still have PMTerminal plugins' },
     {
       kind: 'paragraph',
@@ -47,6 +85,15 @@ export const BODY: ArticleBody = {
         'Move in batches, not all at once.',
       ],
     },
+    {
+      kind: 'paragraph',
+      text: 'Go to TPC 15.2.2 or later while you are there. In earlier versions, one target that was slow to answer over SSH could hold up password changes on all the others.',
+    },
+    { kind: 'heading', text: 'Think about where it will run next' },
+    {
+      kind: 'paragraph',
+      text: 'Many customers will move from the CPM to the cloud Secrets Rotation Service one day. A plugin you wrote is the part most likely to need work, so make that move easier now. Keep server paths and names in settings and not in the script. Avoid anything that depends on one particular server. Note which parts you would have to test again.',
+    },
     { kind: 'heading', text: 'Build it to be inherited' },
     {
       kind: 'paragraph',
@@ -55,13 +102,17 @@ export const BODY: ArticleBody = {
     { kind: 'heading', text: 'When it breaks' },
     {
       kind: 'paragraph',
-      text: 'Plugins usually fail because the target changed: a new prompt, a new version, a longer login message. Test yours whenever that system is upgraded, before the change reaches production.',
+      text: 'Plugins usually fail because the target changed: a new prompt, a new version, a longer login message. Test yours whenever that system is upgraded, before the change reaches production. Ask the owner of that system to put your name on their change list. It is the cheapest monitoring you can buy.',
     },
   ],
   sources: [
     {
       title: 'PMTerminal to TPC migration best practices, Palo Alto Networks',
       url: 'https://live.paloaltonetworks.com/t5/pam-self-hosted-articles/cpm-pmterminal-to-tpc-migration-best-practices/ta-p/1429166',
+    },
+    {
+      title: 'Unix plugin: an example of error codes and checks',
+      url: 'https://docs.cyberark.com/plugins-pam-sh/latest/en/pam-sh/pasimp/plugin-unix/',
     },
   ],
 };

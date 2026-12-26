@@ -4,7 +4,7 @@ export const BODY: ArticleBody = {
   blocks: [
     {
       kind: 'paragraph',
-      text: 'Most security updates are finished when the new version is running. Three of the advisories published on 9 December 2026 are not. If you installed your platform with the vendor’s deployment automation, a secret may be sitting in a log file, and the upgrade leaves it there.',
+      text: 'Most security updates are finished when the new version is running. Three of the advisories for CyberArk self-hosted are not. If you installed your platform with the vendor’s deployment automation, a secret may be sitting in a log file, and the upgrade leaves it there.',
     },
     { kind: 'heading', text: 'What the advisories say' },
     {
@@ -98,5 +98,4 @@ export const BODY: ArticleBody = {
       url: 'https://security.paloaltonetworks.com/CVE-2026-0337',
     },
   ],
-  checked: '25 December 2026',
 };

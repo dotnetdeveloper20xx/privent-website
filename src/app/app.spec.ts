@@ -35,8 +35,8 @@ describe('Pages', () => {
     ['/how-we-work', 'A clear path from first look to daily running'],
     ['/team', 'Meet the people behind the work'],
     ['/client-check', 'We build our own tools for this work'],
-    ['/blog', 'Practical notes on running Idira and CyberArk well'],
-    ['/blog/cyberark-is-now-idira', 'Why CyberArk Is Now Idira, and What Your Team Should Do'],
+    ['/blog', 'Idira and CyberArk, explained expert to expert'],
+    ['/blog/cyberark-is-now-idira', 'Why CyberArk Is Now Idira, and What It Really Changes'],
     ['/privacy', 'How we look after your information'],
     ['/self-check', 'How healthy is your platform?'],
     ['/assessment', 'Get an expert view of your platform'],
@@ -90,9 +90,9 @@ describe('Pages', () => {
   it('has the text and a known service for every article', async () => {
     const known = [...SERVICE_PAGES, BANKS_PAGE].map(({ slug }) => slug);
     for (const { slug, services } of ARTICLES) {
-      const { blocks, sources, checked } = await loadArticle(slug);
+      const { blocks, sources } = await loadArticle(slug);
       expect(blocks.length, slug).toBeGreaterThan(5);
-      expect(!checked || sources.length > 0, slug).toBe(true);
+      expect(sources.length, slug).toBeGreaterThan(0);
       expect(known, slug).toEqual(expect.arrayContaining([...services]));
       for (const block of blocks) {
         if (block.kind === 'table') {

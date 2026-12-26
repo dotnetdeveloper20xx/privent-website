@@ -26,7 +26,25 @@ export const BODY: ArticleBody = {
     { kind: 'paragraph', text: 'If nobody has used them for a year, remove them and move on.' },
     {
       kind: 'paragraph',
-      text: 'Password changes are a separate matter. The notice is about sessions through PSM, not about the plugins that rotate passwords on these systems. Test those as well, as with any upgrade.',
+      text: 'Password changes are a separate matter. The notice is about sessions through PSM, not about the plugins that rotate passwords on these systems. They have their own trap, described next.',
+    },
+    { kind: 'heading', text: 'The password plugin for IBM i needs attention too' },
+    {
+      kind: 'paragraph',
+      text: 'IBM i 7.5 needs version 21.0.1 or later of the AS400 plugin. Installing it is not enough. In the platform, two settings have to point to the new plugin.',
+    },
+    {
+      kind: 'table',
+      caption: 'The two settings to change on every copy of the platform',
+      head: ['Setting', 'New value'],
+      rows: [
+        ['ExeName', 'CANetPluginInvoker.exe'],
+        ['DllName', 'CyberArk.Extensions.Plugin.PMAS400.dll'],
+      ],
+    },
+    {
+      kind: 'paragraph',
+      text: 'Do it on every platform that was copied from the original. Those copies are the ones people forget, and the ones that fail.',
     },
     { kind: 'heading', text: 'Choice 1: wait on 14.6' },
     {
@@ -86,10 +104,10 @@ export const BODY: ArticleBody = {
       title: 'End of life policy for self-hosted products',
       url: 'https://docs.cyberark.com/end-of-life-policy/latest/en/content/eol-self-hosted-products.htm',
     },
+    { title: 'What’s new in Idira', url: 'https://docs.cyberark.com/whats-new/latest/en/' },
     {
       title: 'Configure a custom universal connector',
       url: 'https://docs.cyberark.com/plugins-pam-sh/latest/en/pam-sh/pasimp/psm_configure_universal_connector/',
     },
   ],
-  checked: '25 December 2026',
 };

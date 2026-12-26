@@ -19,7 +19,9 @@
   <div
     class="wrap grid grid-cols-1 items-start gap-6 pt-[clamp(24px,3vw,40px)] pb-6 nav:grid-cols-[minmax(0,1fr)_350px]"
   >
-    <div class="card flex flex-col gap-5 p-[clamp(22px,4vw,52px)]! text-lg leading-[1.7] text-body">
+    <div
+      class="card flex flex-col gap-5 p-[clamp(22px,4vw,52px)]! text-lg leading-[1.7] [overflow-wrap:anywhere] text-body"
+    >
       @for (block of article().blocks; track $index) {
         @switch (block.kind) {
           @case ('heading') {
@@ -64,12 +66,9 @@
       @if (article().sources.length) {
         <footer class="mt-6 flex flex-col gap-4 border-t border-line pt-7">
           <h2 class="text-h3 tracking-normal text-navy">Sources and further reading</h2>
-          @if (article().checked; as day) {
-            <p class="max-w-[68ch] text-copy">
-              We read these pages on {{ day }}. They change without notice, so check them again
-              before you act.
-            </p>
-          }
+          <p class="max-w-[68ch] text-copy">
+            These pages can change without notice, so check them again before you act.
+          </p>
           <ul class="flex flex-col gap-3">
             @for (source of sources(); track source.url) {
               <li>

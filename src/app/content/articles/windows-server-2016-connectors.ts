@@ -4,16 +4,20 @@ export const BODY: ArticleBody = {
   blocks: [
     {
       kind: 'paragraph',
-      text: 'Privilege Cloud takes the Vault off your hands. It does not take the connector servers. If yours still run Windows Server 2016, you have until 12 January 2027.',
-    },
-    { kind: 'heading', text: 'What ends on 12 January' },
-    {
-      kind: 'paragraph',
-      text: 'The Privilege Cloud release notes for version 15.1 say that support for Windows Server 2016 as a host for PSM and CPM ends on that day. Microsoft’s own extended support for Windows Server 2016 ends at the same time, so the server also stops getting its regular security updates.',
+      text: 'Privilege Cloud takes the Vault off your hands. It does not take the connector servers. Every few years Windows itself runs out of support, and you have to replace them.',
     },
     {
       kind: 'paragraph',
-      text: 'Nothing switches off that morning. Password changes and sessions should carry on. What you lose is help when they do not, on a server that sits between your administrators and everything they manage.',
+      text: 'Windows Server 2016 is the current case. This is how to do it without a bad week, and the list of things people forget is the same for every version.',
+    },
+    { kind: 'heading', text: 'What ends for Windows Server 2016' },
+    {
+      kind: 'paragraph',
+      text: 'The Privilege Cloud release notes for version 15.1 say that support for Windows Server 2016 as a host for PSM and CPM ends on 12 January 2027. Microsoft’s own extended support for Windows Server 2016 ends at the same time, so the server also stops getting its regular security updates.',
+    },
+    {
+      kind: 'paragraph',
+      text: 'Nothing switches off on the day. Password changes and sessions should carry on. What you lose is help when they do not, on a server that sits between your administrators and everything they manage.',
     },
     {
       kind: 'paragraph',
@@ -21,7 +25,7 @@ export const BODY: ArticleBody = {
     },
     {
       kind: 'paragraph',
-      text: 'One warning: on 25 December 2026, the vendor’s page of connector requirements still listed 2016 as supported. Go by the release notes. They carry the date.',
+      text: 'One warning: when we compared them, the vendor’s page of connector requirements still listed 2016 as supported. Go by the release notes. They carry the date.',
     },
     { kind: 'heading', text: 'Does it apply to self-hosted?' },
     {
@@ -57,7 +61,7 @@ export const BODY: ArticleBody = {
         'Move the rest, then switch the old servers off for a week before you delete them.',
       ],
     },
-    { kind: 'heading', text: 'If you will miss the date' },
+    { kind: 'heading', text: 'If you miss the date' },
     {
       kind: 'paragraph',
       text: 'Many teams will. Then make it a decision, not an accident. Record the risk with an owner and an end date. Ask Microsoft or your reseller about paid security updates. Limit who and what can reach those servers, and do the ones that face the most users first.',
@@ -77,5 +81,4 @@ export const BODY: ArticleBody = {
       url: 'https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2016',
     },
   ],
-  checked: '25 December 2026',
 };

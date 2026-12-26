@@ -26,7 +26,10 @@ export const BODY: ArticleBody = {
       text: 'Notice what a passed check means. It says your data is ready to copy. It does not say that the new service does everything you use today.',
     },
     { kind: 'heading', text: 'What the new service does not do' },
-    { kind: 'paragraph', text: 'These limits were on the vendor’s page on 25 December 2026.' },
+    {
+      kind: 'paragraph',
+      text: 'These limits come from the vendor’s own page. It is updated often, so read it again before you decide.',
+    },
     {
       kind: 'table',
       caption: 'Limits of the Secrets Rotation Service',
@@ -89,5 +92,4 @@ export const BODY: ArticleBody = {
       url: 'https://docs.cyberark.com/privilege-cloud-secrets-rotation/latest/en/content/privilege%20cloud/privcloud-srs-limitations.htm',
     },
   ],
-  checked: '25 December 2026',
 };
