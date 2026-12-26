@@ -8,6 +8,8 @@ export interface ArticleSummary {
   readonly title: string;
   readonly summary: string;
   readonly topic: (typeof TOPICS)[number]['name'];
+  /** The moment somebody needs this article. An article without one has no reason to exist. */
+  readonly when: string;
   readonly minutes: number;
   /** What is drawn on the board beside the article. */
   readonly doodle: DoodleName;
@@ -36,42 +38,51 @@ export const BYLINE = 'By the PRiVENT team';
 
 export type Article = ArticleSummary & ArticleBody;
 
-/** The menu of the blog, in the order it is shown. The slug is the topic in the address. */
+/** The menu of the blog, by the job the reader has to do. The slug is the topic in the address. */
 export const TOPICS = [
   {
-    slug: 'understanding-the-change',
-    name: 'Understanding the change',
-    icon: 'autorenew',
-    wash: 'wash-yellow',
-    about: 'Why CyberArk is now Idira, who is behind it, and what else they make.',
-  },
-  {
-    slug: 'already-run-cyberark',
-    name: 'If you already run Idira (CyberArk)',
-    icon: 'dns',
+    slug: 'upgrade-self-hosted',
+    name: 'Upgrade self-hosted',
+    icon: 'upgrade',
     wash: 'wash-blue',
-    about: 'What you have, what you can do next, and where to find help.',
+    about: 'Which version to choose, what stops an upgrade, and what each version drops.',
   },
   {
-    slug: 'going-deeper',
-    name: 'Going deeper',
-    icon: 'school',
-    wash: 'wash-green',
-    about: 'Where privileged access is going, and what auditors ask about it.',
-  },
-  {
-    slug: 'upgrades-and-moves',
-    name: 'Upgrades and moves',
+    slug: 'move-to-the-cloud',
+    name: 'Move to the cloud',
     icon: 'cloud_upload',
     wash: 'wash-lilac',
-    about: 'Which version to aim for, what a move really asks of you, and how to get there calmly.',
+    about:
+      'Privilege Cloud, connector servers and Endpoint Privilege Manager, with the traps on the way.',
   },
   {
-    slug: 'security-and-troubleshooting',
-    name: 'Security and troubleshooting',
+    slug: 'fix-and-secure',
+    name: 'Fix and secure',
     icon: 'troubleshoot',
     wash: 'wash-peach',
-    about: 'What to do after the patch, and what to try when something does not work.',
+    about:
+      'What to check after a patch, and what to do when a password change or a document lets you down.',
+  },
+  {
+    slug: 'design-and-audit',
+    name: 'Design and audit',
+    icon: 'fact_check',
+    wash: 'wash-green',
+    about: 'Standing rights, machine identities and the evidence that auditors ask for.',
+  },
+  {
+    slug: 'licences-and-support',
+    name: 'Licences and support',
+    icon: 'description',
+    wash: 'wash-yellow',
+    about: 'What you already pay for, what to ask before you renew, and where to find help.',
+  },
+  {
+    slug: 'cyberark-is-now-idira',
+    name: 'CyberArk is now Idira',
+    icon: 'autorenew',
+    wash: 'tint',
+    about: 'The new names, the new owner and what it means for your platform.',
   },
 ] as const satisfies readonly {
   readonly slug: string;
@@ -89,7 +100,8 @@ export const ARTICLES: readonly ArticleSummary[] = [
     title: 'Why CyberArk Is Now Idira, and What It Really Changes',
     summary:
       'The reasons behind the purchase and the new name, what stays the same, and what we would watch.',
-    topic: 'Understanding the change',
+    topic: 'CyberArk is now Idira',
+    when: 'Somebody asks you why the name changed',
     minutes: 4,
     doodle: 'rename',
     services: ['cyberark-managed-service'],
@@ -99,7 +111,8 @@ export const ARTICLES: readonly ArticleSummary[] = [
     title: 'What You Get with Idira, and What Costs Extra',
     summary:
       'It depends on the CyberArk licence you already have. What each one includes, and what to ask before a sales meeting.',
-    topic: 'If you already run Idira (CyberArk)',
+    topic: 'Licences and support',
+    when: 'You want to know what your licence already includes',
     minutes: 4,
     doodle: 'licence',
     services: ['cyberark-health-check', 'cyberark-managed-service'],
@@ -109,7 +122,8 @@ export const ARTICLES: readonly ArticleSummary[] = [
     title: 'CyberArk Product Names and Their New Idira Names',
     summary:
       'Old name, new name and the names from before that. Every product in one place, and the parts with no new name.',
-    topic: 'Understanding the change',
+    topic: 'CyberArk is now Idira',
+    when: 'A document uses a name you do not recognise',
     minutes: 3,
     doodle: 'names',
     services: ['cyberark-managed-service'],
@@ -119,7 +133,8 @@ export const ARTICLES: readonly ArticleSummary[] = [
     title: 'Where to Find Idira Support, Documents, Licences and Training',
     summary:
       'The old CyberArk community has closed. Where each thing went, and what stops people at the door.',
-    topic: 'If you already run Idira (CyberArk)',
+    topic: 'Licences and support',
+    when: 'You need a support case, a licence file or a manual',
     minutes: 4,
     doodle: 'signpost',
     services: ['cyberark-managed-service'],
@@ -129,7 +144,8 @@ export const ARTICLES: readonly ArticleSummary[] = [
     title: 'Who Is Palo Alto Networks, and Is It Good for Idira?',
     summary:
       'The company behind the platform you run. The real benefits, the open questions, and what to ask them.',
-    topic: 'Understanding the change',
+    topic: 'CyberArk is now Idira',
+    when: 'You want to know who owns your platform now',
     minutes: 4,
     doodle: 'company',
     services: ['cyberark-managed-service'],
@@ -139,7 +155,8 @@ export const ARTICLES: readonly ArticleSummary[] = [
     title: 'Palo Alto Networks Products, Explained for Idira (CyberArk) People',
     summary:
       'Strata, Prisma, Cortex and the rest. What each one does, and where it meets privileged access.',
-    topic: 'Understanding the change',
+    topic: 'CyberArk is now Idira',
+    when: 'Strata, Prisma or Cortex comes up in a meeting',
     minutes: 4,
     doodle: 'products',
     services: ['cyberark-implementation'],
@@ -149,7 +166,8 @@ export const ARTICLES: readonly ArticleSummary[] = [
     title: 'Idira (CyberArk) Self-Hosted: Stay, Upgrade or Move to the Cloud?',
     summary:
       'Six questions that decide it, where the answers usually point, and how to defend your choice.',
-    topic: 'If you already run Idira (CyberArk)',
+    topic: 'Upgrade self-hosted',
+    when: 'You have to defend staying, upgrading or moving',
     minutes: 4,
     doodle: 'fork',
     services: ['privilege-cloud-migration', 'cyberark-upgrades', 'cyberark-for-banks'],
@@ -159,7 +177,8 @@ export const ARTICLES: readonly ArticleSummary[] = [
     title: 'Ten Questions to Ask Before You Renew Idira (CyberArk)',
     summary:
       'For the engineer who will live with the result. What to ask, what a good answer sounds like, and when to start.',
-    topic: 'If you already run Idira (CyberArk)',
+    topic: 'Licences and support',
+    when: 'Your renewal is coming',
     minutes: 4,
     doodle: 'questions',
     services: ['cyberark-health-check', 'cyberark-for-banks'],
@@ -169,7 +188,8 @@ export const ARTICLES: readonly ArticleSummary[] = [
     title: 'Zero Standing Privilege: What It Changes in an Idira (CyberArk) Setup',
     summary:
       'A vaulted password is not the same thing. What happens in a session, what changes for you, and where to start.',
-    topic: 'Going deeper',
+    topic: 'Design and audit',
+    when: 'You are asked to remove standing rights',
     minutes: 6,
     doodle: 'minutes',
     services: ['cyberark-implementation'],
@@ -179,7 +199,8 @@ export const ARTICLES: readonly ArticleSummary[] = [
     title: 'Securing AI Agents and Machine Accounts with Idira',
     summary:
       'An agent that can change things is a privileged user. NIST’s ten ideas in plain words, and which product does what.',
-    topic: 'Going deeper',
+    topic: 'Design and audit',
+    when: 'A team wants to give an AI agent access',
     minutes: 4,
     doodle: 'robot',
     services: ['cyberark-implementation'],
@@ -189,7 +210,8 @@ export const ARTICLES: readonly ArticleSummary[] = [
     title: 'Privileged Access Rights: What ISO 27001 and DORA Auditors Ask',
     summary:
       'Five questions, the evidence behind each one, and where to find it in an Idira (CyberArk) platform.',
-    topic: 'Going deeper',
+    topic: 'Design and audit',
+    when: 'An ISO 27001 or DORA audit is on the calendar',
     minutes: 3,
     doodle: 'audit',
     services: ['cyberark-audit-remediation', 'cyberark-for-banks', 'cyberark-health-check'],
@@ -199,7 +221,8 @@ export const ARTICLES: readonly ArticleSummary[] = [
     title: 'Idira (CyberArk) Self-Hosted vs Privilege Cloud: What Really Changes',
     summary:
       'What you stop doing, what stays with you, what does not come across, and the days when no password changes.',
-    topic: 'Upgrades and moves',
+    topic: 'Move to the cloud',
+    when: 'You are planning a move to Privilege Cloud',
     minutes: 4,
     doodle: 'cloud',
     services: ['privilege-cloud-migration'],
@@ -209,7 +232,8 @@ export const ARTICLES: readonly ArticleSummary[] = [
     title: 'Idira (CyberArk) Support Dates: How to Choose Your Next Version',
     summary:
       'A version can be supported for a year and never get another security fix. How to read the policy, and why 15.0 and 14.4 lead to 15.2.',
-    topic: 'Upgrades and moves',
+    topic: 'Upgrade self-hosted',
+    when: 'You are on 14.x or 15.0 and must pick a version',
     minutes: 4,
     doodle: 'versions',
     services: ['cyberark-upgrades', 'cyberark-for-banks'],
@@ -219,7 +243,8 @@ export const ARTICLES: readonly ArticleSummary[] = [
     title: 'Idira (CyberArk) 15.2 Upgrade: Four Things That Can Stop It',
     summary:
       'Old keys, a DNS name, the wrong order and an old Threat Analytics server. Then the preparation that makes any upgrade dull.',
-    topic: 'Upgrades and moves',
+    topic: 'Upgrade self-hosted',
+    when: 'You are about to book the change window for 15.2',
     minutes: 4,
     doodle: 'barrier',
     services: ['cyberark-upgrades', 'cyberark-for-banks'],
@@ -229,7 +254,8 @@ export const ARTICLES: readonly ArticleSummary[] = [
     title: 'Moving from CPM to Secrets Rotation Service: There Is No Way Back',
     summary:
       'You can run the move yourself, and you cannot undo it. The limits, one quiet change, and ten questions to ask first.',
-    topic: 'Upgrades and moves',
+    topic: 'Move to the cloud',
+    when: 'You are about to press Migrate',
     minutes: 3,
     doodle: 'oneway',
     services: ['privilege-cloud-migration'],
@@ -239,7 +265,8 @@ export const ARTICLES: readonly ArticleSummary[] = [
     title: 'Replacing Idira (CyberArk) Connector Servers When Windows Runs Out of Support',
     summary:
       'Windows Server 2016 is the current case. A safe order of work, and the list of things teams forget.',
-    topic: 'Upgrades and moves',
+    topic: 'Move to the cloud',
+    when: 'Your connectors still run on Windows Server 2016',
     minutes: 3,
     doodle: 'server',
     services: ['privilege-cloud-migration'],
@@ -249,7 +276,8 @@ export const ARTICLES: readonly ArticleSummary[] = [
     title: 'Endpoint Privilege Manager Moves to Idira: The Dates and What Breaks',
     summary:
       'Find the date for your region, and start with the agents. They take the longest, and activation cannot be undone.',
-    topic: 'Upgrades and moves',
+    topic: 'Move to the cloud',
+    when: 'You use Endpoint Privilege Manager on the old console',
     minutes: 3,
     doodle: 'calendar',
     services: ['cyberark-implementation'],
@@ -259,7 +287,8 @@ export const ARTICLES: readonly ArticleSummary[] = [
     title: 'Idira (CyberArk) 15.2 Drops Its AS400 and Mainframe Connectors. Now What?',
     summary:
       'The vendor’s advice is not to upgrade PSM if you need them. Here are three choices, and how to pick one.',
-    topic: 'Upgrades and moves',
+    topic: 'Upgrade self-hosted',
+    when: 'You reach AS400 or a mainframe through PSM',
     minutes: 3,
     doodle: 'mainframe',
     services: ['cpm-plugins-psm-connectors'],
@@ -269,7 +298,8 @@ export const ARTICLES: readonly ArticleSummary[] = [
     title: 'After a Web Server Flaw: What to Do on PVWA Once It Is Patched',
     summary:
       'A patch closes the door. It does not tell you who came in. What to look for, and which credentials to change first.',
-    topic: 'Security and troubleshooting',
+    topic: 'Fix and secure',
+    when: 'You patched PVWA and wonder who came in before',
     minutes: 4,
     doodle: 'patch',
     services: ['cyberark-managed-service'],
@@ -279,7 +309,8 @@ export const ARTICLES: readonly ArticleSummary[] = [
     title: 'You Upgraded the Vault. The Secret May Still Be in the Log',
     summary:
       'Three advisories need work after the upgrade: change the passwords, then find the old logs and every copy of them.',
-    topic: 'Security and troubleshooting',
+    topic: 'Fix and secure',
+    when: 'You upgraded, but the old logs are still there',
     minutes: 3,
     doodle: 'log',
     services: ['cyberark-health-check'],
@@ -289,7 +320,8 @@ export const ARTICLES: readonly ArticleSummary[] = [
     title: 'Four Places the Idira Documents Disagree',
     summary:
       'Two official pages, two different answers. What each one says, and how to stay safe either way.',
-    topic: 'Security and troubleshooting',
+    topic: 'Fix and secure',
+    when: 'Two official pages give you two answers',
     minutes: 3,
     doodle: 'disagree',
     services: ['cpm-plugins-psm-connectors'],
@@ -299,7 +331,8 @@ export const ARTICLES: readonly ArticleSummary[] = [
     title: 'Idira (CyberArk) CPM Plugins: When You Need a Custom One',
     summary:
       'The password that nobody rotates is usually on the system with no standard connector. How to decide, and how to build one that lasts.',
-    topic: 'Security and troubleshooting',
+    topic: 'Fix and secure',
+    when: 'No standard plugin fits the system',
     minutes: 3,
     doodle: 'plugin',
     services: ['cpm-plugins-psm-connectors'],

@@ -92,9 +92,11 @@ describe('Pages', () => {
 
   it('shows one topic, or the articles with the words of a search', async () => {
     const titles = () =>
-      [...(harness.routeNativeElement?.querySelectorAll('app-article-list h3') ?? [])].map(
-        (title) => title.textContent?.trim(),
-      );
+      [
+        ...(harness.routeNativeElement?.querySelectorAll(
+          'app-article-list h3, app-article-index h3',
+        ) ?? []),
+      ].map((title) => title.textContent?.trim());
     const current = () =>
       harness.routeNativeElement?.querySelector('app-blog-menu [aria-current]')?.textContent;
 
@@ -135,7 +137,7 @@ describe('Pages', () => {
     await harness.navigateByUrl('/blog/your-next-step-is-15-2');
     const links = harness.routeNativeElement?.querySelectorAll('app-blog-menu li li a') ?? [];
     expect(links.length).toBe(
-      ARTICLES.filter(({ topic }) => topic === 'Upgrades and moves').length,
+      ARTICLES.filter(({ topic }) => topic === 'Upgrade self-hosted').length,
     );
     expect([...links].filter((link) => link.getAttribute('aria-current') === 'page').length).toBe(
       1,

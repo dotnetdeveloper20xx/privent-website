@@ -31,14 +31,15 @@ import { Doodle } from '../../ui/doodle';
             </svg>
           </span>
           <div class="flex min-w-0 flex-1 flex-col gap-1 py-1.5">
-            <h3 class="text-[18px] leading-[1.3]">
+            <p class="text-[15px] leading-snug font-semibold text-brand">{{ article.when }}</p>
+            <h3 class="text-[19px] leading-[1.3]">
               <a
                 class="underline-offset-4 group-hover:text-brand after:absolute after:inset-0"
                 [routerLink]="['/blog', article.slug]"
                 >{{ article.title }}</a
               >
             </h3>
-            <p class="text-[15px] leading-normal text-muted max-sm:sr-only">
+            <p class="text-copy leading-normal text-body max-sm:sr-only">
               {{ article.summary }}
             </p>
             <p class="mt-auto pt-1 text-[15px] text-muted">

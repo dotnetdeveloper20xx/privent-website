@@ -42,8 +42,8 @@ export class ArticleSearch {
   }
 }
 
-function intro({ title, summary, topic }: ArticleSummary): string {
-  return plain(`${title} ${summary} ${topic}`);
+function intro({ title, summary, topic, when }: ArticleSummary): string {
+  return plain(`${title} ${summary} ${topic} ${when}`);
 }
 
 function wording(block: ArticleBlock): readonly string[] {

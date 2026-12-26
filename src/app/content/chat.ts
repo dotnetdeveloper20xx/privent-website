@@ -299,7 +299,7 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
       {
         question: 'What can I read on your blog?',
         words: ['blog', 'article', 'articles', 'read about', 'guides', 'news'],
-        text: 'There are 22 articles in five topics: the change from CyberArk to Idira, what existing clients can do, upgrades and moves, security and troubleshooting, and where privileged access is going. Ask me about one, or search the blog.',
+        text: 'The articles are sorted by the job in front of you: upgrade self-hosted, move to the cloud, fix and secure, design and audit, licences and support, and the change from CyberArk to Idira. Ask me about one, or search the blog.',
         links: [{ label: 'Open the blog', path: '/blog' }],
         next: [
           'Why is CyberArk now called Idira?',
