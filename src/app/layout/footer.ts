@@ -26,9 +26,10 @@ interface Contact {
         <div class="flex flex-col items-start gap-5">
           <app-logo onDark />
           <p
-            class="max-w-[24ch] text-[clamp(20px,1.9vw,25px)] leading-[1.3] font-semibold text-white"
+            class="max-w-[34ch] text-[clamp(18px,1.6vw,21px)] leading-[1.45] font-medium text-white"
           >
-            Idira (CyberArk) experts for organisations that cannot afford to get access wrong.
+            We design, upgrade and support privileged access for banks and other regulated
+            organisations.
           </p>
         </div>
 
