@@ -533,7 +533,13 @@ export const SERVICE_DETAILS: Readonly<Record<string, ServiceDetail>> = {
       label: 'Who we have worked with',
       title: 'Banks and market operators we have worked with',
       lead: 'Banks, a building society and a stock exchange group, in the UK and abroad.',
-      lists: [{ items: CLIENT_GROUPS[0].clients }],
+      lists: [
+        {
+          items: CLIENT_GROUPS[0].clients.map(({ name, detail }) =>
+            detail ? `${name}, ${detail}` : name,
+          ),
+        },
+      ],
     },
     questions: [
       {

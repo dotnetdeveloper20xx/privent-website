@@ -14,11 +14,11 @@ import { Severity } from '../../ui/severity';
     <section class="section" aria-labelledby="hidden-problems-title">
       <div class="wrap">
         <div
-          class="navy-field flex flex-col gap-[clamp(22px,2.6vw,36px)] rounded-panel p-[clamp(20px,3.4vw,48px)] text-white"
+          class="light-field flex flex-col gap-[clamp(22px,2.6vw,36px)] rounded-panel p-[clamp(20px,3.4vw,48px)]"
         >
           <div class="flex flex-col gap-3">
             <h2 id="hidden-problems-title">Would you know if this was happening on yours?</h2>
-            <p class="max-w-[64ch] text-lead text-on-navy">
+            <p class="max-w-[64ch] text-lead text-body">
               A platform can look healthy and still hide problems like these. Pick a figure to see
               what we would tell you.
             </p>
@@ -36,23 +36,26 @@ import { Severity } from '../../ui/severity';
               @for (problem of problems; track problem.figure) {
                 <li
                   ngTab
-                  class="group flex flex-1 cursor-pointer items-center gap-4 rounded-card border border-white/20 px-5 py-3 transition-colors hover:bg-white/10 focus-visible:outline-white! aria-selected:border-white aria-selected:bg-white aria-selected:text-navy"
+                  class="group flex flex-1 cursor-pointer items-center gap-4 rounded-card border border-line bg-white px-5 py-3 transition-colors hover:border-brand aria-selected:border-brand aria-selected:shadow-[inset_5px_0_0_var(--color-brand)]"
                   [value]="problem.figure"
                 >
                   <strong
-                    class="w-[2.7em] shrink-0 text-[clamp(26px,3vw,38px)] leading-none text-lilac group-aria-selected:text-brand"
+                    class="w-[2.7em] shrink-0 text-[clamp(26px,3vw,38px)] leading-none text-brand"
                     >{{ problem.figure }}</strong
                   >
                   <span class="flex-1 text-[17px] leading-snug font-semibold">{{
                     problem.label
                   }}</span>
-                  <app-icon class="max-sm:hidden" name="arrow_forward" />
+                  <app-icon
+                    class="text-brand opacity-0 transition-opacity group-aria-selected:opacity-100 max-sm:hidden"
+                    name="arrow_forward"
+                  />
                 </li>
               }
             </ul>
 
             <!-- Every finding shares one grid cell, so the panel keeps its height on a computer. -->
-            <div class="grid rounded-card bg-white text-body">
+            <div class="grid rounded-card border border-line bg-white text-body">
               @for (problem of problems; track problem.figure) {
                 <div
                   ngTabPanel
@@ -82,10 +85,10 @@ import { Severity } from '../../ui/severity';
 
           <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
             <div class="flex flex-wrap items-center gap-3.5">
-              <a matButton="filled" class="on-dark" routerLink="/assessment">Check my platform</a>
-              <a class="text-link-dark" routerLink="/sample-report">See the full sample report</a>
+              <a matButton="filled" routerLink="/assessment">Check my platform</a>
+              <a class="text-link" routerLink="/sample-report">See the full sample report</a>
             </div>
-            <p class="text-on-navy">Example findings. {{ report.client }} is a made-up company.</p>
+            <p class="text-body">Example findings. {{ report.client }} is a made-up company.</p>
           </div>
         </div>
       </div>

@@ -19,9 +19,11 @@ import { Scene } from './scene';
             class="group flex h-full items-center overflow-hidden rounded-card border border-line bg-white transition-colors hover:border-brand sm:flex-col sm:items-stretch"
             [routerLink]="service.path"
           >
-            <span class="navy-field grid sm:flex-1 place-items-center px-6 py-4 max-sm:hidden">
+            <span
+              class="grid bg-linear-to-br from-tint to-wash-blue sm:flex-1 place-items-center px-6 py-4 max-sm:hidden"
+            >
               <app-scene
-                class="w-full max-w-[150px] transition-transform duration-300 group-hover:scale-105 motion-reduce:transform-none"
+                class="scene-light w-full max-w-[150px] transition-transform duration-300 group-hover:scale-105 motion-reduce:transform-none"
                 [name]="service.scene"
               />
             </span>

@@ -1,40 +1,68 @@
 <app-page-intro
   title="Trusted where access matters most"
-  lead="Banks, global brands and other security firms have asked us to review the platform they have, plan what comes next and check that a PAM programme is on the right track."
+  lead="Banks, global brands and other security firms ask us to review the platform they have and plan what comes next."
   scene="vault"
 />
 
 <section class="section">
-  <h2 class="sr-only">Who we have worked with</h2>
   <div class="wrap flex flex-col gap-5">
-    @for (group of groups; track group.title) {
-      <article
-        class="grid overflow-hidden rounded-panel border border-line bg-white nav:grid-cols-[250px_minmax(0,1fr)]"
-      >
-        <div
-          class="navy-field flex items-center gap-5 p-5 text-white nav:flex-col nav:items-start nav:justify-center nav:gap-3 nav:p-6"
+    <h2 class="sr-only">Who we have worked with</h2>
+
+    <ul class="grid gap-4 nav:grid-cols-3">
+      @for (group of groups; track group.title) {
+        <li>
+          <button
+            type="button"
+            class="group flex h-full w-full cursor-pointer flex-col gap-3 rounded-card border-2 border-transparent bg-(--wash) p-[clamp(18px,2vw,26px)] text-left transition-colors hover:border-brand aria-pressed:border-brand"
+            [style.--wash]="'var(--color-wash-' + group.wash + ')'"
+            [attr.aria-pressed]="picked() === group.title"
+            (click)="pick(group.title)"
+          >
+            <span class="flex w-full items-center gap-4">
+              <app-scene class="scene-light w-[84px] shrink-0" [name]="group.scene" />
+              <strong class="text-[23px] leading-[1.2]">{{ group.title }}</strong>
+            </span>
+            <span class="text-[18px] leading-[1.55] text-body">{{ group.text }}</span>
+            <span class="mt-auto inline-flex items-center gap-2 pt-1 font-semibold text-navy">
+              <app-icon [name]="group.icon" />
+              {{
+                picked() === group.title ? 'Show everyone' : 'Show these ' + group.clients.length
+              }}
+            </span>
+          </button>
+        </li>
+      }
+    </ul>
+
+    <!-- Twenty names fill four or five columns without a gap. Check this when you add one. -->
+    <ul class="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-5">
+      @for (client of clients; track client.name) {
+        <li
+          class="flex min-h-[104px] flex-col justify-center gap-0.5 rounded-card border border-line p-4 transition-colors"
+          [class]="
+            !picked() || picked() === client.group.title
+              ? 'bg-(--wash) text-navy'
+              : 'bg-white text-muted'
+          "
+          [style.--wash]="'var(--color-wash-' + client.group.wash + ')'"
         >
-          <app-scene class="w-[104px] shrink-0 nav:w-[132px]" [name]="group.scene" />
-          <h3 class="text-[23px] leading-[1.2]">{{ group.title }}</h3>
-        </div>
-        <div
-          class="flex flex-col justify-center gap-4 bg-linear-to-br from-white to-tint p-[clamp(20px,2.4vw,30px)]"
-        >
-          <p class="max-w-[76ch] text-[17px] text-body">{{ group.text }}</p>
-          <ul class="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
-            @for (client of group.clients; track client) {
-              <li class="border-t border-line py-2.5 leading-[1.4] font-semibold">
-                {{ client }}
-              </li>
-            }
-          </ul>
-          @if (group.page; as page) {
-            <a class="text-link self-start" [routerLink]="page.path"
-              >{{ page.label }}<app-icon name="arrow_forward"
-            /></a>
+          <strong class="text-[clamp(18px,1.6vw,21px)] leading-tight">{{ client.name }}</strong>
+          @if (client.detail; as detail) {
+            <span>{{ detail }}</span>
           }
-        </div>
-      </article>
-    }
+          <span class="sr-only">{{ client.group.title }}</span>
+        </li>
+      }
+    </ul>
+
+    <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 pt-2">
+      <p class="text-[21px] font-semibold">Is your organisation like one of these?</p>
+      <div class="flex flex-wrap items-center gap-3.5">
+        <a class="text-link" routerLink="/cyberark-for-banks"
+          >How we work with banks<app-icon name="arrow_forward"
+        /></a>
+        <a matButton="filled" routerLink="/assessment">Book an assessment</a>
+      </div>
+    </div>
   </div>
 </section>

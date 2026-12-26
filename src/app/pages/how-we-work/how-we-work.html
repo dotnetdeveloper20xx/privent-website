@@ -17,11 +17,11 @@
 
     <ng-template appSection="promises" label="What you can hold us to">
       <div class="flex flex-col gap-6">
-        <div class="panel navy-field fit-grid grow gap-8 p-[clamp(22px,3vw,40px)]!">
+        <div class="light-field fit-grid grow gap-8 rounded-panel p-[clamp(22px,3vw,40px)]">
           @for (promise of promises; track promise.title) {
             <div class="flex flex-col justify-center gap-2">
               <h3>{{ promise.title }}</h3>
-              <p class="text-on-navy">{{ promise.text }}</p>
+              <p class="text-[17px] text-body">{{ promise.text }}</p>
             </div>
           }
         </div>

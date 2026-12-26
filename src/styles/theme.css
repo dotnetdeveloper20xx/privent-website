@@ -200,6 +200,25 @@
     var(--lattice-on-navy);
 }
 
+/* app-scene on a light background: navy lines with pale fills. */
+@utility scene-light {
+  & .text-white {
+    color: var(--color-navy);
+  }
+
+  & [class*='text-lilac'] {
+    color: color-mix(in srgb, var(--color-brand) 45%, var(--color-lilac));
+  }
+
+  & .fill-navy {
+    fill: #ffffff;
+  }
+
+  & .fill-brand {
+    fill: var(--color-lilac);
+  }
+}
+
 /* A light panel for an invitation in the middle of a page. */
 @utility light-field {
   border: 1px solid color-mix(in srgb, var(--color-lilac) 70%, transparent);

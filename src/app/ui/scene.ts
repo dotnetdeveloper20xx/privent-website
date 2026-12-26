@@ -16,7 +16,7 @@ export type SceneName =
   | 'pulse'
   | 'evidence';
 
-/** Decorative line drawings for navy backgrounds. */
+/** Decorative line drawings for navy backgrounds. Add the class scene-light on a light one. */
 @Component({
   selector: 'app-scene',
   template: `
