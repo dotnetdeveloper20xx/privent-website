@@ -4,7 +4,7 @@ export const BODY: ArticleBody = {
   blocks: [
     {
       kind: 'paragraph',
-      text: 'Audit questions about privileged access can sound technical. Underneath, they are nearly always the same five questions. If you run CyberArk, most of the answers are already in the platform. The work is in finding them before you are asked.',
+      text: 'Audit questions about privileged access can sound technical. Underneath, they are nearly always the same five questions. If you run Idira (CyberArk), most of the answers are already in the platform. The work is in finding them before you are asked.',
     },
     { kind: 'heading', text: 'Who has privileged access, and why?' },
     {
@@ -50,7 +50,7 @@ export const BODY: ArticleBody = {
     {
       kind: 'table',
       caption: 'The evidence to have ready, and where it usually is',
-      head: ['Evidence', 'Where to look in a CyberArk platform'],
+      head: ['Evidence', 'Where to look in an Idira (CyberArk) platform'],
       rows: [
         [
           'A list of privileged accounts, with owners',

@@ -101,7 +101,7 @@ export const SERVICE_AREAS: readonly ServiceArea[] = [
       },
       {
         title: 'Training',
-        text: 'Practical CyberArk training for administrators and engineers, shaped around the way you use the platform.',
+        text: 'Practical Idira (CyberArk) training for administrators and engineers, shaped around the way you use the platform.',
       },
     ],
   },

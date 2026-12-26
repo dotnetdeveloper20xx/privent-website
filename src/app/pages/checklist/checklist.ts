@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
 import { CHECK_COUNT, CHECKLIST, FIX_ORDER } from '../../content/checklist';
@@ -17,4 +17,6 @@ export class Checklist {
   protected readonly areas = CHECKLIST;
   protected readonly count = CHECK_COUNT;
   protected readonly order = FIX_ORDER;
+  /** Whether each check says how to tell if it is right. Print always does. */
+  protected readonly explained = signal(false);
 }

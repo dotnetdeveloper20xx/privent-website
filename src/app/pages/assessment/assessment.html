@@ -12,7 +12,7 @@
         @for (item of scope; track item.title) {
           <li class="flex flex-col gap-2 rounded-card border border-white/20 bg-navy/60 p-5">
             @if (item.icon; as icon) {
-              <app-icon class="text-lilac" [name]="icon" />
+              <app-icon class="text-sky" [name]="icon" />
             }
             <strong class="text-h3 font-semibold">{{ item.title }}</strong>
             <span class="leading-normal text-on-navy">{{ item.text }}</span>
@@ -21,9 +21,6 @@
       </ul>
       <div class="flex flex-wrap items-center gap-3">
         <p class="w-full text-on-navy">Prefer to speak to someone first?</p>
-        <a class="text-link-dark" [href]="site.phoneHref"
-          ><app-icon name="call" />{{ site.phone }}</a
-        >
         <a class="text-link-dark" [href]="site.whatsApp"
           ><app-icon name="whatsapp" />Message us on WhatsApp</a
         >

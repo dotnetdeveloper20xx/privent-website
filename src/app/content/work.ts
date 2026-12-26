@@ -1,20 +1,5 @@
 import { SceneName } from '../ui/scene';
 
-/** Shown beside the headline on the home page. */
-export const FEATURED_CLIENTS: readonly string[] = [
-  'LSEG',
-  'Nationwide',
-  'MUFG',
-  'Mizuho',
-  'GSK',
-  'Reckitt',
-  'Sky',
-  'SMBC Nikko',
-  'QNB',
-  'Belfius',
-  'DKB',
-];
-
 export interface ClientGroup {
   readonly title: string;
   readonly scene: SceneName;
@@ -51,7 +36,7 @@ export const CLIENT_GROUPS: readonly ClientGroup[] = [
   {
     title: 'Consultancies and technology firms',
     scene: 'partners',
-    text: 'Other security firms bring us in as their CyberArk specialists. We join the delivery team and work to its methods, under its lead.',
+    text: 'Other security firms bring us in as their Idira (CyberArk) specialists. We join the delivery team and work to its methods, under its lead.',
     clients: [
       'IC-Consult, UK and Germany',
       'ProofID',

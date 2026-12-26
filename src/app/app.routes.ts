@@ -13,20 +13,20 @@ export const routes: Routes = [
     path: '',
     pathMatch: 'full',
     loadComponent: () => import('./pages/home/home').then((m) => m.Home),
-    title: 'CyberArk Consultants UK | Idira Specialists',
+    title: 'Idira (CyberArk) Consultants UK',
     data: {
       description:
-        'Certified CyberArk (Idira) consultants for banks and regulated firms. We assess, upgrade, fix and run privileged access. Book an assessment.',
+        'Certified Idira (CyberArk) consultants for banks and regulated firms. We assess, upgrade, fix and run privileged access. Book an assessment.',
     },
   },
   {
     path: 'services',
     pathMatch: 'full',
     loadComponent: () => import('./pages/services/services').then((m) => m.Services),
-    title: 'CyberArk Consulting Services',
+    title: 'Idira (CyberArk) Consulting Services',
     data: {
       description:
-        'Health checks, upgrades, Privilege Cloud migration, custom plugins and managed support for CyberArk (now Idira), from certified engineers.',
+        'Health checks, upgrades, Privilege Cloud migration, custom plugins and managed support for Idira (CyberArk), from certified engineers.',
     },
   },
   {
@@ -48,46 +48,46 @@ export const routes: Routes = [
   {
     path: 'cyberark-health-check-checklist',
     loadComponent: () => import('./pages/checklist/checklist').then((m) => m.Checklist),
-    title: 'CyberArk Health Check Checklist (PDF)',
+    title: 'Idira (CyberArk) Health Check Checklist (PDF)',
     data: {
       description:
-        'What to check on a CyberArk (Idira) platform, and how to tell whether each part is right. A two-page checklist from certified engineers. No sign-up.',
+        'What to check on an Idira (CyberArk) platform, and how to tell whether each part is right. A two-page checklist from certified engineers. No sign-up.',
     },
   },
   {
     path: 'sample-report',
     loadComponent: () => import('./pages/sample-report/sample-report').then((m) => m.SampleReport),
-    title: 'Sample CyberArk Assessment Report',
+    title: 'Sample Idira (CyberArk) Assessment Report',
     data: {
       description:
-        'See what a CyberArk assessment from PRiVENT looks like: findings, risks and a 90-day plan. An example report for a made-up company.',
+        'See what an Idira (CyberArk) assessment from PRiVENT looks like: findings, risks and a 90-day plan. An example report for a made-up company.',
     },
   },
   {
     path: 'work',
     loadComponent: () => import('./pages/work/work').then((m) => m.Work),
-    title: 'Our CyberArk Work: Banks and Global Brands',
+    title: 'Our Idira (CyberArk) Work: Banks and Global Brands',
     data: {
       description:
-        'The banks, global brands and consultancies PRiVENT has worked with on CyberArk (Idira) and privileged access.',
+        'The banks, global brands and consultancies PRiVENT has worked with on Idira (CyberArk) and privileged access.',
     },
   },
   {
     path: 'how-we-work',
     loadComponent: () => import('./pages/how-we-work/how-we-work').then((m) => m.HowWeWork),
-    title: 'How We Run a CyberArk Project, Step by Step',
+    title: 'How We Run an Idira (CyberArk) Project, Step by Step',
     data: {
       description:
-        'Assess, design, build, hand over, operate. See what happens at each stage of a CyberArk project with PRiVENT and what you keep at the end.',
+        'Assess, design, build, hand over, operate. See what happens at each stage of an Idira (CyberArk) project with PRiVENT and what you keep at the end.',
     },
   },
   {
     path: 'team',
     loadComponent: () => import('./pages/team/team').then((m) => m.Team),
-    title: 'Certified CyberArk Engineers: Meet the Team',
+    title: 'Certified Idira (CyberArk) Engineers: Meet the Team',
     data: {
       description:
-        'Meet the certified CyberArk (Idira) engineers who scope and deliver your work, led by founder Aamir Khan.',
+        'Meet the certified Idira (CyberArk) engineers who scope and deliver your work, led by founder Aamir Khan.',
     },
     resolve: {
       people: () => import('./content/team').then((m) => m.TEAM.filter(({ sample }) => !sample)),
@@ -106,7 +106,7 @@ export const routes: Routes = [
     path: 'blog',
     pathMatch: 'full',
     loadComponent: () => import('./pages/blog/blog').then((m) => m.Blog),
-    title: 'CyberArk and Idira Blog: Expert Guides',
+    title: 'Idira (CyberArk) Blog: Expert Guides',
     data: {
       description:
         'Why CyberArk is now Idira, what existing clients can do, and how to upgrade, move and fix the platform. From a team of certified engineers.',
@@ -125,19 +125,19 @@ export const routes: Routes = [
   {
     path: 'self-check',
     loadComponent: () => import('./pages/self-check/self-check').then((m) => m.SelfCheck),
-    title: 'CyberArk Self-Check: Six Quick Questions',
+    title: 'Idira (CyberArk) Self-Check: Six Quick Questions',
     data: {
       description:
-        'Six quick questions show which parts of your CyberArk (Idira) platform need a closer look. No sign-up, and your answers stay on the page.',
+        'Six quick questions show which parts of your Idira (CyberArk) platform need a closer look. No sign-up, and your answers stay on the page.',
     },
   },
   {
     path: 'assessment',
     loadComponent: () => import('./pages/assessment/assessment').then((m) => m.Assessment),
-    title: 'Book a CyberArk Assessment',
+    title: 'Book an Idira (CyberArk) Assessment',
     data: {
       description:
-        'Ask a certified specialist to review your CyberArk (Idira) setup and tell you what is working, what is not and what to fix first.',
+        'Ask a certified specialist to review your Idira (CyberArk) setup and tell you what is working, what is not and what to fix first.',
     },
   },
 

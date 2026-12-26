@@ -3,7 +3,12 @@ import { Router, RouterLink } from '@angular/router';
 import { ArticleSummary, ARTICLES, TOPICS } from '../../content/articles';
 import { Icon } from '../../ui/icon';
 
-const ALL = { slug: undefined, name: 'All articles', icon: 'menu_book' } as const;
+const ALL = {
+  slug: undefined,
+  name: 'All articles',
+  icon: 'menu_book',
+  wash: 'wash-pink',
+} as const;
 
 /** Search and topics, beside the list of articles and beside each article. */
 @Component({

@@ -32,7 +32,7 @@ export type SceneName =
     >
       @switch (name()) {
         @case ('bank') {
-          <g class="text-lilac/45" stroke="currentColor">
+          <g class="text-sky/45" stroke="currentColor">
             <path
               d="M20 214V120h44v94M40 138v1M40 158v1M40 178v1M64 214V84h34v130M81 102v1M81 122v1"
             />
@@ -56,7 +56,7 @@ export type SceneName =
             <ellipse cx="180" cy="122" rx="40" ry="92" />
             <path d="M88 122h184M101 76h158M101 168h158" />
           </g>
-          <g class="text-lilac" stroke="currentColor">
+          <g class="text-sky" stroke="currentColor">
             <path
               d="M118 92Q176 22 246 84M246 84Q290 128 222 176M118 92Q92 150 150 182"
               stroke-dasharray="2 9"
@@ -71,7 +71,7 @@ export type SceneName =
         }
         @case ('partners') {
           <path
-            class="text-lilac/70"
+            class="text-sky/70"
             stroke="currentColor"
             d="M180 120 76 62M180 120 284 62M180 120 76 182M180 120l104 62M76 62v120M284 62v120"
           />
@@ -104,7 +104,7 @@ export type SceneName =
             width="160"
             height="148"
             rx="12"
-            class="text-lilac/60"
+            class="text-sky/60"
             stroke="currentColor"
           />
           <g class="text-white" stroke="currentColor">
@@ -115,7 +115,7 @@ export type SceneName =
             />
           </g>
           <path
-            class="text-lilac/60"
+            class="text-sky/60"
             stroke="currentColor"
             stroke-dasharray="2 9"
             d="M20 118h48M292 118h48"
@@ -123,7 +123,7 @@ export type SceneName =
         }
         @case ('path') {
           <path
-            class="text-lilac/70"
+            class="text-sky/70"
             stroke="currentColor"
             d="M30 206h64v-42h64v-42h64V80h64V38h48"
           />
@@ -150,13 +150,13 @@ export type SceneName =
             class="text-white"
             stroke="currentColor"
           />
-          <path class="text-lilac/60" stroke="currentColor" d="M54 58h252M110 58v128" />
+          <path class="text-sky/60" stroke="currentColor" d="M54 58h252M110 58v128" />
           <path
             class="text-white"
             stroke="currentColor"
             d="M150 212h60M180 186v26M70 43h1M82 43h1M94 43h1"
           />
-          <path class="text-lilac" stroke="currentColor" d="M70 80h24M70 98h24M70 116h24" />
+          <path class="text-sky" stroke="currentColor" d="M70 80h24M70 98h24M70 116h24" />
           <g class="fill-brand text-white" stroke="currentColor">
             <rect x="132" y="126" width="22" height="42" rx="4" />
             <rect x="168" y="104" width="22" height="64" rx="4" />
@@ -171,7 +171,7 @@ export type SceneName =
             width="150"
             height="176"
             rx="14"
-            class="text-lilac/60"
+            class="text-sky/60"
             stroke="currentColor"
           />
           <rect
@@ -201,12 +201,12 @@ export type SceneName =
             width="122"
             height="122"
             rx="22"
-            class="text-lilac/70"
+            class="text-sky/70"
             stroke="currentColor"
             stroke-dasharray="3 10"
           />
-          <circle cx="95" cy="104" r="19" class="text-lilac/70" stroke="currentColor" />
-          <path class="text-lilac/70" stroke="currentColor" d="M95 123v26" />
+          <circle cx="95" cy="104" r="19" class="text-sky/70" stroke="currentColor" />
+          <path class="text-sky/70" stroke="currentColor" d="M95 123v26" />
           <path class="text-white" stroke="currentColor" d="M170 115h32m-12-12 12 12-12 12" />
           <rect
             x="216"
@@ -221,7 +221,7 @@ export type SceneName =
           <path class="text-white" stroke="currentColor" d="M277 123v26" />
         }
         @case ('cloud') {
-          <g class="text-lilac/70" stroke="currentColor">
+          <g class="text-sky/70" stroke="currentColor">
             <rect x="34" y="96" width="92" height="34" rx="8" />
             <rect x="34" y="138" width="92" height="34" rx="8" />
             <rect x="34" y="180" width="92" height="34" rx="8" />
@@ -243,7 +243,7 @@ export type SceneName =
         }
         @case ('agents') {
           <path
-            class="text-lilac/70"
+            class="text-sky/70"
             stroke="currentColor"
             d="M180 74v40M180 114H74v30M180 114h106v30M180 114v30"
           />
@@ -269,7 +269,7 @@ export type SceneName =
             class="text-white"
             stroke="currentColor"
           />
-          <path class="text-lilac/70" stroke="currentColor" d="M50 92h64M50 112h64M50 132h40" />
+          <path class="text-sky/70" stroke="currentColor" d="M50 92h64M50 112h64M50 132h40" />
           <path
             class="text-white"
             stroke="currentColor"
@@ -291,7 +291,7 @@ export type SceneName =
           />
         }
         @case ('steps') {
-          <path class="text-lilac/70" stroke="currentColor" d="M40 204h280" />
+          <path class="text-sky/70" stroke="currentColor" d="M40 204h280" />
           <g class="text-white" stroke="currentColor">
             <rect x="52" y="158" width="58" height="46" rx="8" />
             <rect x="124" y="124" width="58" height="80" rx="8" />
@@ -308,7 +308,7 @@ export type SceneName =
           />
           <path class="text-white" stroke="currentColor" d="M297 104V76m-11 11 11-11 11 11" />
           <path
-            class="text-lilac/70"
+            class="text-sky/70"
             stroke="currentColor"
             stroke-dasharray="2 9"
             d="M80 140q80-20 170-94"
@@ -325,7 +325,7 @@ export type SceneName =
             stroke="currentColor"
           />
           <path
-            class="text-lilac/70"
+            class="text-sky/70"
             stroke="currentColor"
             d="M64 84h232M64 146h232"
             stroke-dasharray="2 9"
@@ -362,7 +362,7 @@ export type SceneName =
             stroke="currentColor"
             d="m92 78 7 7 13-15M92 118l7 7 13-15M92 158l7 7 13-15"
           />
-          <path class="text-lilac/70" stroke="currentColor" d="M130 80h80M130 120h80M130 160h44" />
+          <path class="text-sky/70" stroke="currentColor" d="M130 80h80M130 120h80M130 160h44" />
           <circle cx="244" cy="152" r="36" class="fill-brand text-white" stroke="currentColor" />
           <path class="text-white" stroke="currentColor" d="m270 178 34 34M230 152l10 10 19-22" />
         }

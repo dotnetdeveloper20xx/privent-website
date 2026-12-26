@@ -82,7 +82,7 @@ import { VersionCheck } from './version-check';
       }
     }
   `,
-  host: { id: 'exhibit', class: 'flex flex-col gap-7' },
+  host: { class: 'flex flex-col gap-5' },
 })
 export class Exhibit {
   readonly content = input.required<ExhibitContent>();

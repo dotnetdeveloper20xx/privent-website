@@ -1,0 +1,160 @@
+import { Component, input } from '@angular/core';
+
+export type DoodleName =
+  | 'platform'
+  | 'rename'
+  | 'names'
+  | 'company'
+  | 'licence'
+  | 'signpost'
+  | 'fork'
+  | 'questions'
+  | 'versions'
+  | 'minutes'
+  | 'robot'
+  | 'audit';
+
+/** What the expert has drawn on the board: 240 wide and 160 high. One for each article. */
+@Component({
+  // Only an SVG group can hold a drawing inside another drawing, so this is not an element of its own.
+  // eslint-disable-next-line @angular-eslint/component-selector
+  selector: 'svg:g[appDoodle]',
+  template: `
+    @switch (name()) {
+      @case ('platform') {
+        <svg:path class="wash" d="M88 42h66v78H88z" />
+        <svg:path d="M85 40h68v80H85zM92 47h54v66H92zM98 120v8M140 120v8" />
+        <svg:circle cx="119" cy="80" r="15" />
+        <svg:path d="M119 80l9-7M119 65v-5M119 100v-5M104 80h-5M139 80h-5" />
+        <svg:circle cx="28" cy="66" r="9" />
+        <svg:path d="M13 98c1-14 7-20 15-20s14 6 15 20M50 80h26M70 74l7 6-7 6" />
+        <svg:path d="M184 30h42v26h-42zM184 67h42v26h-42zM184 104h42v26h-42z" />
+        <svg:path d="M192 43h1M192 80h1M192 117h1M202 43h16M202 80h16M202 117h16" />
+        <svg:path d="M160 72l18-24M160 80h18M160 88l18 24" />
+        <svg:text x="28" y="122">you</svg:text>
+        <svg:text x="119" y="147">vault</svg:text>
+        <svg:text x="205" y="150">servers</svg:text>
+      }
+      @case ('rename') {
+        <svg:path class="wash" d="M136 58h84v44h-84z" />
+        <svg:path d="M28 48h76v40H28L12 68zM26 68h1M133 56h84v44h-84l-16-22z" />
+        <svg:circle cx="131" cy="78" r="3" />
+        <svg:text class="mid" x="66" y="74">CyberArk</svg:text>
+        <svg:text class="big" x="177" y="87">Idira</svg:text>
+        <svg:path class="accent" d="M32 62l68 13M33 74l66-11" />
+        <svg:path d="M66 40c14-24 72-28 100-1M157 38l10 3 3-11M62 116h112M78 128h80" />
+      }
+      @case ('names') {
+        <svg:path class="wash" d="M138 34h82v24h-82zM138 70h82v24h-82zM138 106h82v24h-82z" />
+        <svg:path d="M20 32h72v24H20zM20 68h72v24H20zM20 104h72v24H20z" />
+        <svg:path d="M136 32h82v24h-82zM136 68h82v24h-82zM136 104h82v24h-82z" />
+        <svg:path d="M30 44h40M30 80h50M30 116h34M146 44h54M146 80h44M146 116h60" />
+        <svg:path
+          d="M100 44h26M120 39l7 5-7 5M100 80h26M120 75l7 5-7 5M100 116h26M120 111l7 5-7 5"
+        />
+        <svg:text x="56" y="22">before</svg:text>
+        <svg:text x="177" y="22">now</svg:text>
+      }
+      @case ('company') {
+        <svg:path class="wash" d="M126 90h48v34h-48z" />
+        <svg:path d="M92 16h58v34H92zM120 50v18M35 88V68h172v20M92 68v20M150 68v20" />
+        <svg:path d="M12 88h48v34H12zM68 88h48v34H68zM124 88h48v34h-48zM182 88h48v34h-48z" />
+        <svg:path d="M100 34h42M104 26h20" />
+        <svg:text class="small" x="36" y="109">network</svg:text>
+        <svg:text class="small" x="92" y="109">Cortex</svg:text>
+        <svg:text class="mid" x="148" y="111">Idira</svg:text>
+        <svg:text class="small" x="206" y="109">Unit 42</svg:text>
+        <svg:path class="accent" d="M118 82c20-10 52-8 62 8 8 16 0 40-28 42-32 2-46-20-38-40" />
+      }
+      @case ('licence') {
+        <svg:path class="wash" d="M32 36h84v96H32z" />
+        <svg:path d="M28 32h84v98H28zM42 52l5 6 9-12M42 78l5 6 9-12M42 104l5 6 9-12" />
+        <svg:path d="M66 53h34M66 79h28M66 105h32" />
+        <svg:path d="M140 32h76v98h-76zM154 48h10v10h-10zM154 74h10v10h-10zM154 100h10v10h-10z" />
+        <svg:path d="M174 53h28M174 79h32M174 105h22" />
+        <svg:text x="70" y="22">included</svg:text>
+        <svg:text x="178" y="22">extra?</svg:text>
+        <svg:path class="accent" d="M196 118c18-4 30 4 28 14s-26 14-36 6-2-18 14-20" />
+      }
+      @case ('signpost') {
+        <svg:path class="wash" d="M96 26h90l14 13-14 13H96z" />
+        <svg:path
+          d="M116 14v10M124 14v10M116 50v10M124 50v10M116 86v10M124 86v10M116 122v22M124 122v22M92 24h90l14 13-14 13H92z"
+        />
+        <svg:path d="M148 60H56L42 73l14 13h92zM96 96h84l14 13-14 13H96z" />
+        <svg:text x="140" y="43">support</svg:text>
+        <svg:text x="98" y="79">documents</svg:text>
+        <svg:text x="142" y="115">training</svg:text>
+        <svg:path d="M84 144c18-6 52-6 72 0M36 144c8-3 14-3 22 0M184 144c8-3 16-3 26 0" />
+      }
+      @case ('fork') {
+        <svg:path
+          class="wash"
+          d="M106 152c0-32-6-44-30-66l12-10c16 14 24 24 32 40 8-16 16-26 32-40l12 10c-24 22-30 34-30 66z"
+        />
+        <svg:path d="M104 152c0-32-6-46-54-84M136 152c0-32 6-46 54-84M112 96V44M128 96V44" />
+        <svg:path
+          d="M112 96C104 82 92 70 66 54M128 96c8-14 20-26 46-42M120 146v-8M120 126v-8M120 106v-8"
+        />
+        <svg:text x="38" y="50">stay</svg:text>
+        <svg:text x="120" y="30">upgrade</svg:text>
+        <svg:text x="202" y="50">move</svg:text>
+        <svg:path d="M186 34c-8 0-10-12 0-13 2-10 18-12 22-2 12-2 14 14 2 15z" />
+      }
+      @case ('questions') {
+        <svg:path class="wash" d="M24 26h92v112H24z" />
+        <svg:path d="M20 22h92v112H20zM34 42h8M34 60h8M34 78h8M34 96h8M34 114h8" />
+        <svg:path d="M52 42h46M52 60h36M52 78h44M52 96h30M52 114h40" />
+        <svg:path class="thick" d="M148 62c-2-26 48-32 50-4 1 20-24 20-24 42M174 118v2" />
+        <svg:path class="accent" d="M214 34l10-8M218 52l12-1M136 30l-8-8" />
+      }
+      @case ('versions') {
+        <svg:path class="wash" d="M154 52h66v92h-66z" />
+        <svg:path d="M14 144v-32h66V82h68V50h70v94zM80 112v32M148 82v62" />
+        <svg:text class="mid" x="47" y="133">14.4</svg:text>
+        <svg:text class="mid" x="114" y="120">15.0</svg:text>
+        <svg:text class="big" x="184" y="106">15.2</svg:text>
+        <svg:path d="M184 50V16l26 9-26 9" />
+        <svg:path class="accent" d="M34 98c12-46 74-74 122-66M146 25l11 7-9 9" />
+      }
+      @case ('minutes') {
+        <svg:circle class="wash" cx="74" cy="82" r="46" />
+        <svg:circle cx="70" cy="80" r="47" />
+        <svg:path
+          d="M70 80V48M70 80l20 13M70 38v-4M70 126v-4M28 80h-4M116 80h-4M58 22h24M70 22v10"
+        />
+        <svg:circle cx="154" cy="62" r="15" />
+        <svg:path d="M168 66l44 14-3 11M200 77l-3 10M190 74l-3 9" />
+        <svg:path stroke-dasharray="5 7" d="M150 112c18 10 40 12 62 2" />
+        <svg:text x="180" y="142">then gone</svg:text>
+      }
+      @case ('robot') {
+        <svg:path class="wash" d="M56 44h68v46H56zM64 98h56v40H64z" />
+        <svg:path
+          d="M52 40h70v48H52zM87 40V26M60 96h56v42H60zM60 104H42v22M116 104h20v-10M74 138v8M102 138v8"
+        />
+        <svg:circle cx="87" cy="22" r="4" />
+        <svg:circle cx="73" cy="60" r="5" />
+        <svg:circle cx="101" cy="60" r="5" />
+        <svg:path d="M74 76c8 5 18 5 26 0M76 108h24v16H76zM81 114h6M81 119h14" />
+        <svg:circle cx="150" cy="86" r="11" />
+        <svg:path d="M161 86h36v9M186 86v8" />
+        <svg:path class="accent" d="M206 40c0-18 26-18 24-2-1 10-12 9-12 20M218 70v1" />
+        <svg:text x="186" y="126">who owns it?</svg:text>
+      }
+      @case ('audit') {
+        <svg:path class="wash" d="M42 24h92v116H42z" />
+        <svg:path d="M38 20h72l22 22v96H38zM110 20v22h22" />
+        <svg:path
+          d="M52 48l5 6 9-12M52 74l5 6 9-12M52 100l5 6 9-12M76 50h28M76 76h40M76 102h22M54 124h50"
+        />
+        <svg:circle cx="160" cy="88" r="30" />
+        <svg:path class="thick" d="M182 110l30 30" />
+        <svg:path d="M146 80c4-8 12-12 20-10" />
+      }
+    }
+  `,
+})
+export class Doodle {
+  readonly name = input.required<DoodleName>({ alias: 'appDoodle' });
+}

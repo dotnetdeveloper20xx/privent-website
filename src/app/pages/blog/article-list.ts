@@ -1,33 +1,42 @@
 import { booleanAttribute, Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ArticleSummary } from '../../content/articles';
-import { Icon } from '../../ui/icon';
-import { Scene } from '../../ui/scene';
+import { ArticleSummary, topicOf } from '../../content/articles';
+import { Doodle } from '../../ui/doodle';
 
-/** Articles under each other in one card, each with its drawing. */
+/** Articles as cards, each with the drawing that belongs to it. */
 @Component({
   selector: 'app-article-list',
-  imports: [Icon, RouterLink, Scene],
+  imports: [Doodle, RouterLink],
   template: `
-    <ul class="card divide-y divide-line p-0!">
+    <ul class="grid gap-4 lg:grid-cols-2">
       @for (article of articles(); track article.slug) {
         <li
-          class="group relative flex items-center gap-5 p-4 transition-colors first:rounded-t-card last:rounded-b-card hover:bg-tint sm:pr-6"
+          class="card group relative flex gap-4 p-4! lg:last:odd:col-span-2 transition-[background-color,translate] hover:-translate-y-0.5 hover:bg-(--wash)"
+          [style.--wash]="'var(--color-' + topicOf(article).wash + ')'"
         >
-          <div
-            class="navy-field hidden w-[112px] shrink-0 self-start rounded-control p-2 sm:block lg:w-[148px] lg:px-4"
+          <svg
+            viewBox="0 0 240 160"
+            class="sketch h-auto w-[104px] shrink-0 self-start sm:w-[150px]"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
           >
-            <app-scene [name]="article.scene" />
-          </div>
-          <div class="flex min-w-0 flex-1 flex-col gap-1.5">
-            <h3 class="text-[20px] leading-[1.3]">
+            <g filter="url(#pencil)" [appDoodle]="article.doodle" />
+          </svg>
+          <div class="flex min-w-0 flex-1 flex-col gap-1">
+            <h3 class="text-[19px] leading-[1.3]">
               <a
-                class="after:absolute after:inset-0 after:rounded-card group-hover:text-brand"
+                class="underline-offset-4 group-hover:underline after:absolute after:inset-0"
                 [routerLink]="['/blog', article.slug]"
                 >{{ article.title }}</a
               >
             </h3>
-            <p class="max-w-[68ch] text-muted">{{ article.summary }}</p>
+            <p class="text-[15px] leading-normal text-muted max-sm:sr-only">
+              {{ article.summary }}
+            </p>
             <p class="text-[15px] text-muted">
               @if (topicShown()) {
                 {{ article.topic }},
@@ -35,10 +44,6 @@ import { Scene } from '../../ui/scene';
               {{ article.minutes }} min read
             </p>
           </div>
-          <app-icon
-            class="text-brand transition-transform group-hover:translate-x-1 max-lg:hidden"
-            name="arrow_forward"
-          />
         </li>
       }
     </ul>
@@ -48,4 +53,5 @@ import { Scene } from '../../ui/scene';
 export class ArticleList {
   readonly articles = input.required<readonly ArticleSummary[]>();
   readonly topicShown = input(false, { transform: booleanAttribute });
+  protected readonly topicOf = topicOf;
 }

@@ -9,7 +9,7 @@ import { Icon } from './icon';
   template: `
     @for (article of articles(); track article.slug) {
       <article
-        class="card group relative flex flex-col gap-3 transition-[border-color,box-shadow] hover:border-brand hover:shadow-[0_8px_24px_rgb(24_35_93/0.08)]"
+        class="card group relative flex flex-col gap-3 transition-[border-color,box-shadow] hover:border-brand hover:shadow-[0_8px_24px_rgb(9_29_88/0.08)]"
       >
         <p class="text-muted">{{ article.topic }}, {{ article.minutes }} min read</p>
         <h3 class="text-[21px] leading-[1.3]">

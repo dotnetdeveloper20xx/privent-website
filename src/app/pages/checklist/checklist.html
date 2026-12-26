@@ -1,10 +1,10 @@
 <app-page-intro
   class="print:hidden"
-  title="CyberArk health check checklist"
+  title="Idira (CyberArk) health check checklist"
   [lead]="
     'The ' +
     count +
-    ' things we would check on a CyberArk (Idira) platform, and how to tell whether each one is right. Two pages, no sign-up.'
+    ' things we would check on an Idira (CyberArk) platform, and how to tell whether each one is right. Two pages, no sign-up.'
   "
   scene="evidence"
 >
@@ -23,14 +23,24 @@
 </app-page-intro>
 
 <div class="hidden items-end justify-between border-b-2 border-navy pb-2 print:flex">
-  <p class="text-[21px] leading-tight font-bold">CyberArk (Idira) health check checklist</p>
+  <p class="text-[21px] leading-tight font-bold">Idira (CyberArk) health check checklist</p>
   <p class="text-[13px]">
     <strong>{{ site.name }}</strong> · privent.co.uk
   </p>
 </div>
 
 <section class="section print:p-0!">
-  <h2 class="sr-only">What to check</h2>
+  <div class="wrap mb-5 flex flex-wrap items-center justify-between gap-4 print:hidden">
+    <h2 class="text-[26px]">What to check</h2>
+    <button
+      type="button"
+      class="text-link cursor-pointer"
+      [attr.aria-expanded]="explained()"
+      (click)="explained.set(!explained())"
+    >
+      {{ explained() ? 'Hide' : 'Show' }} how to tell if each one is right
+    </button>
+  </div>
   <div
     class="wrap gap-6 nav:columns-2 print:max-w-none print:columns-2 print:gap-6 print:p-0! print:pt-2!"
   >
@@ -46,7 +56,7 @@
         <ul class="px-[clamp(18px,2.3vw,30px)] py-1 print:px-2.5 print:py-0.5">
           @for (check of area.checks; track check.title) {
             <li
-              class="flex gap-3.5 border-t border-line py-4 first:border-t-0 print:gap-2 print:py-[8px]"
+              class="flex gap-3.5 border-t border-line py-2.5 first:border-t-0 print:gap-2 print:py-[8px]"
             >
               <span
                 aria-hidden="true"
@@ -64,7 +74,12 @@
                     >
                   }
                 </h4>
-                <p class="text-muted print:text-[12px] print:leading-[1.45]">{{ check.text }}</p>
+                <p
+                  class="text-muted print:block print:text-[12px] print:leading-[1.45]"
+                  [class.hidden]="!explained()"
+                >
+                  {{ check.text }}
+                </p>
               </div>
             </li>
           }

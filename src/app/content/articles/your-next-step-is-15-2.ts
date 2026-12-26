@@ -4,7 +4,7 @@ export const BODY: ArticleBody = {
   blocks: [
     {
       kind: 'paragraph',
-      text: 'Most upgrade plans start with the date support ends. For CyberArk self-hosted, that is the wrong date to start with. A version can be supported for a year and never receive another security fix.',
+      text: 'Most upgrade plans start with the date support ends. For Idira (CyberArk) self-hosted, that is the wrong date to start with. A version can be supported for a year and never receive another security fix.',
     },
     {
       kind: 'paragraph',

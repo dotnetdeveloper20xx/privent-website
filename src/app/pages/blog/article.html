@@ -1,13 +1,17 @@
+<app-pencil-filter />
 <article>
-  <header class="navy-field text-white">
-    <div class="wrap flex flex-col items-start gap-5 py-[clamp(28px,4vw,56px)]">
+  <header
+    class="wrap grid items-center gap-x-10 gap-y-4 pt-[clamp(18px,2.6vw,34px)] md:grid-cols-[1.35fr_1fr]"
+    [style.--wash]="'var(--color-' + topic().wash + ')'"
+  >
+    <div class="flex flex-col items-start gap-4">
       <nav aria-label="Breadcrumb">
         <ol class="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-semibold">
           <li>
             <a class="underline underline-offset-4 hover:no-underline" routerLink="/blog">Blog</a>
           </li>
           <li>
-            <span aria-hidden="true" class="mr-2.5 text-on-navy">/</span>
+            <span aria-hidden="true" class="mr-2.5 text-muted">/</span>
             <a
               class="underline underline-offset-4 hover:no-underline"
               routerLink="/blog"
@@ -17,16 +21,21 @@
           </li>
         </ol>
       </nav>
-      <h1 class="max-w-[32ch] text-[clamp(31px,3.8vw,48px)] leading-[1.14]">
+      <h1 class="max-w-[32ch] text-[clamp(30px,3.5vw,44px)] leading-[1.18]">
         {{ article().title }}
       </h1>
-      <p class="max-w-[62ch] text-lead text-on-navy">{{ article().summary }}</p>
-      <p class="text-on-navy">{{ byline }}. {{ article().minutes }} min read.</p>
+      <p class="max-w-[62ch] text-lead">{{ article().summary }}</p>
+      <p class="text-muted">{{ byline }}. {{ article().minutes }} min read.</p>
     </div>
+    <app-sketch
+      class="mx-auto w-full max-w-[420px]"
+      [name]="article().doodle"
+      [person]="person()"
+    />
   </header>
 
   <div
-    class="wrap grid grid-cols-1 items-start gap-5 pt-[clamp(24px,3vw,40px)] pb-6 md:grid-cols-[250px_minmax(0,1fr)] md:grid-rows-[auto_1fr] lg:grid-cols-[280px_minmax(0,1fr)] xl:grid-cols-[270px_minmax(0,1fr)_220px] xl:grid-rows-1"
+    class="wrap grid grid-cols-1 items-start gap-5 pt-5 pb-6 md:grid-cols-[250px_minmax(0,1fr)] md:grid-rows-[auto_1fr] lg:grid-cols-[280px_minmax(0,1fr)] xl:grid-cols-[270px_minmax(0,1fr)_220px] xl:grid-rows-1"
   >
     <app-blog-menu
       class="max-h-[calc(100dvh-120px)] overflow-y-auto max-md:max-h-none md:sticky md:top-24 md:row-span-2 xl:row-span-1"
@@ -76,7 +85,7 @@
       @if (service(); as item) {
         <aside
           aria-labelledby="service-help"
-          class="mt-6 flex flex-col items-start gap-3 rounded-card bg-tint p-[clamp(20px,2.6vw,30px)]"
+          class="mt-6 flex flex-col items-start gap-3 sketch-edge bg-wash-pink p-[clamp(20px,2.6vw,30px)]"
         >
           <h2 id="service-help" class="text-[24px] leading-[1.25] text-navy">
             Would you like help with this?
@@ -120,8 +129,8 @@
 </article>
 
 <section class="section">
-  <div class="wrap flex flex-col gap-6">
-    <app-section-heading title="Read next" />
-    <app-article-cards [articles]="others()" />
+  <div class="wrap flex flex-col gap-4">
+    <h2>Read next</h2>
+    <app-article-list [articles]="others()" topicShown />
   </div>
 </section>

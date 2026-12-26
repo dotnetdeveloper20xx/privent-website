@@ -1,25 +1,38 @@
 import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Article, ARTICLES, BYLINE, TOPICS } from '../../content/articles';
+import { Article, ARTICLES, BYLINE, topicOf } from '../../content/articles';
 import { servicePage } from '../../content/service-pages';
-import { ArticleCards } from '../../ui/article-cards';
 import { DataTable } from '../../ui/data-table';
 import { Icon } from '../../ui/icon';
-import { SectionHeading } from '../../ui/section-heading';
+import { PencilFilter } from '../../ui/pencil-filter';
+import { Sketch } from '../../ui/sketch';
 import { ArticleContents } from './article-contents';
+import { ArticleList } from './article-list';
 import { BlogMenu } from './blog-menu';
 
 @Component({
   selector: 'app-article',
-  imports: [ArticleCards, ArticleContents, BlogMenu, DataTable, Icon, RouterLink, SectionHeading],
+  imports: [
+    ArticleContents,
+    ArticleList,
+    BlogMenu,
+    DataTable,
+    Icon,
+    PencilFilter,
+    RouterLink,
+    Sketch,
+  ],
   templateUrl: './article.html',
+  host: { class: 'paper block' },
 })
 export class ArticlePage {
   readonly article = input.required<Article>();
 
   protected readonly byline = BYLINE;
-  protected readonly topic = computed(
-    () => TOPICS.find(({ name }) => name === this.article().topic) ?? TOPICS[0],
+  protected readonly topic = computed(() => topicOf(this.article()));
+  /** The two drawn people take turns. */
+  protected readonly person = computed(() =>
+    ARTICLES.findIndex(({ slug }) => slug === this.article().slug) % 2 ? 'one' : 'two',
   );
   /** The service that helps with the subject of the article. */
   protected readonly service = computed(() => servicePage(this.article().services[0]));
@@ -41,6 +54,6 @@ export class ArticlePage {
     const position = ARTICLES.findIndex((article) => article.slug === slug);
     const following = [...ARTICLES.slice(position + 1), ...ARTICLES.slice(0, position)];
     const related = following.filter((article) => article.topic === topic);
-    return [...new Set([...related, ...following])].slice(0, 3);
+    return [...new Set([...related, ...following])].slice(0, 2);
   });
 }

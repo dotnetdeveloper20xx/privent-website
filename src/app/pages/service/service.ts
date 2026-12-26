@@ -8,7 +8,7 @@ import { ArticleCards } from '../../ui/article-cards';
 import { Icon } from '../../ui/icon';
 import { PageIntro } from '../../ui/page-intro';
 import { PointRows } from '../../ui/point-rows';
-import { SectionHeading } from '../../ui/section-heading';
+import { Section, SectionTabs } from '../../ui/section-tabs';
 import { Exhibit } from './exhibit';
 
 /** One service on its own page, in the order a buyer asks: what, how, what I get, what you need. */
@@ -22,7 +22,8 @@ import { Exhibit } from './exhibit';
     PageIntro,
     PointRows,
     RouterLink,
-    SectionHeading,
+    Section,
+    SectionTabs,
   ],
   templateUrl: './service.html',
 })

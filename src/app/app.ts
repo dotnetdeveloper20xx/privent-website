@@ -3,12 +3,13 @@ import { Component, ElementRef, inject, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map, pairwise } from 'rxjs';
+import { Chat } from './chat/chat';
 import { Footer } from './layout/footer';
 import { Header } from './layout/header';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Header, Footer],
+  imports: [Chat, RouterOutlet, Header, Footer],
   template: `
     <button
       type="button"
@@ -22,6 +23,9 @@ import { Header } from './layout/header';
       <router-outlet />
     </main>
     <app-footer class="print:hidden" />
+    @defer (on idle) {
+      <app-chat class="print:hidden" />
+    }
   `,
 })
 export class App {

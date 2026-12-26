@@ -4,7 +4,12 @@ import { Point } from './point';
 import { CLIENT_GROUPS } from './work';
 
 /** The part of a service page that is particular to that service. */
-export type Exhibit = { readonly title: string; readonly lead: string } & (
+export type Exhibit = {
+  /** Name of its tab. */
+  readonly label: string;
+  readonly title: string;
+  readonly lead: string;
+} & (
   | { readonly kind: 'findings' | 'versions' }
   | { readonly kind: 'rows' | 'cards'; readonly points: readonly Point[] }
   | {
@@ -74,6 +79,7 @@ export const SERVICE_DETAILS: Readonly<Record<string, ServiceDetail>> = {
     ],
     exhibit: {
       kind: 'findings',
+      label: 'See a finding',
       title: 'What a finding looks like',
       lead: 'Each one says how serious it is, what to do and by when.',
     },
@@ -132,6 +138,7 @@ export const SERVICE_DETAILS: Readonly<Record<string, ServiceDetail>> = {
     ],
     exhibit: {
       kind: 'versions',
+      label: 'Version dates',
       title: 'Which versions lose support next',
       lead: 'Self-hosted versions, the month their security fixes stop and the month their standard support ends. Paid support does not bring new fixes. Dates can change, so check the vendor’s policy before you commit to a plan.',
     },
@@ -189,6 +196,7 @@ export const SERVICE_DETAILS: Readonly<Record<string, ServiceDetail>> = {
     ],
     exhibit: {
       kind: 'lists',
+      label: 'What changes',
       title: 'What changes hands, and what does not',
       lead: 'These three lists settle most of the arguments before a date is agreed.',
       lists: [
@@ -229,7 +237,7 @@ export const SERVICE_DETAILS: Readonly<Record<string, ServiceDetail>> = {
 
   'cyberark-implementation': {
     opening:
-      'We design, build and test CyberArk with your team, then hand over the design, test records and runbooks.',
+      'We design, build and test Idira (CyberArk) with your team, then hand over the design, test records and runbooks.',
     problem: 'We need this designed and built properly, the first time.',
     steps: [
       {
@@ -265,6 +273,7 @@ export const SERVICE_DETAILS: Readonly<Record<string, ServiceDetail>> = {
     ],
     exhibit: {
       kind: 'cards',
+      label: 'What stays with you',
       title: 'What stays with you',
       lead: 'The documents matter as much as the build. They are what your team will use.',
       points: HANDOVER_PACK,
@@ -319,6 +328,7 @@ export const SERVICE_DETAILS: Readonly<Record<string, ServiceDetail>> = {
     ],
     exhibit: {
       kind: 'cards',
+      label: 'What a plugin must do',
       title: 'Three things every plugin must do',
       lead: 'Changing the password is only a third of the job. We test all three.',
       points: [
@@ -353,7 +363,7 @@ export const SERVICE_DETAILS: Readonly<Record<string, ServiceDetail>> = {
 
   'cyberark-managed-service': {
     opening:
-      'We run CyberArk for you day to day, or take on the hard problems your own team passes to us.',
+      'We run Idira (CyberArk) for you day to day, or take on the hard problems your own team passes to us.',
     problem: 'We want experienced hands beside our team.',
     steps: [
       {
@@ -389,6 +399,7 @@ export const SERVICE_DETAILS: Readonly<Record<string, ServiceDetail>> = {
     ],
     exhibit: {
       kind: 'ways',
+      label: 'Two ways to do it',
       title: 'Two ways to do it',
       lead: 'Start with either, and change when your team does.',
       ways: [runItWithYou, backUpYourTeam],
@@ -443,6 +454,7 @@ export const SERVICE_DETAILS: Readonly<Record<string, ServiceDetail>> = {
     ],
     exhibit: {
       kind: 'rows',
+      label: 'What auditors ask',
       title: 'What auditors ask, and what to have ready',
       lead: 'ISO 27001 and DORA put it in different words. Underneath, the questions are much the same.',
       points: [
@@ -518,6 +530,7 @@ export const SERVICE_DETAILS: Readonly<Record<string, ServiceDetail>> = {
     ],
     exhibit: {
       kind: 'lists',
+      label: 'Who we have worked with',
       title: 'Banks and market operators we have worked with',
       lead: 'Banks, a building society and a stock exchange group, in the UK and abroad.',
       lists: [{ items: CLIENT_GROUPS[0].clients }],

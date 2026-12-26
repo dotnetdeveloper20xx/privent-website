@@ -5,7 +5,7 @@ import { articleSummary } from '../../content/articles';
 import { Answer, ANSWERS, Question, QUESTIONS, WHY_THESE } from '../../content/self-check';
 import { ArticleCards } from '../../ui/article-cards';
 import { PointCards } from '../../ui/point-cards';
-import { SectionHeading } from '../../ui/section-heading';
+import { Section, SectionTabs } from '../../ui/section-tabs';
 
 /** Areas where the answer was anything but "Yes". */
 export function findGaps(answers: readonly Answer[]): Question[] {
@@ -24,7 +24,7 @@ export function resultHeadline(gaps: number): string {
 
 @Component({
   selector: 'app-self-check',
-  imports: [ArticleCards, MatButton, PointCards, RouterLink, SectionHeading],
+  imports: [ArticleCards, MatButton, PointCards, RouterLink, Section, SectionTabs],
   templateUrl: './self-check.html',
 })
 export class SelfCheck {

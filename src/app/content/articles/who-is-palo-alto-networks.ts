@@ -37,6 +37,59 @@ export const BODY: ArticleBody = {
       kind: 'paragraph',
       text: 'Its strategy has a name of its own, platformization. In plain words: buy more from one supplier, and let the parts work together.',
     },
+    { kind: 'heading', text: 'What else they make, and where it meets you' },
+    {
+      kind: 'table',
+      caption: 'The main products, from the point of view of the vault',
+      head: ['Product', 'What it does', 'Where it meets you'],
+      rows: [
+        [
+          'PAN-OS firewalls and Panorama',
+          'Decide which traffic may pass. Panorama manages many of them',
+          'Their administrator accounts belong in your vault',
+        ],
+        [
+          'GlobalProtect and Prisma Access',
+          'Remote access for staff, from your own firewalls or from the cloud',
+          'They ask an identity service who the user is',
+        ],
+        [
+          'Prisma Browser',
+          'A browser the company controls, also for devices it does not own',
+          'A route for suppliers and contractors',
+        ],
+        [
+          'Cortex XDR',
+          'Watches laptops and servers for attacks',
+          'Can work with Endpoint Privilege Manager to remove rights',
+        ],
+        [
+          'Cortex XSIAM',
+          'The security team’s main screen, where events come together',
+          'Takes in the audit records of the Idira platform',
+        ],
+        [
+          'Cortex Cloud',
+          'Finds weak settings and risky rights in the cloud',
+          'Shows you which cloud rights are too wide',
+        ],
+        [
+          'Prisma AIRS',
+          'Protects AI applications and agents',
+          'Uses Idira for the identity of the agents',
+        ],
+        [
+          'Next-Generation Trust Security',
+          'Manages certificates and keys. Once Venafi',
+          'Renews the certificates your platform depends on',
+        ],
+        ['Unit 42', 'Researchers and incident response', 'You may meet them on a bad day'],
+      ],
+    },
+    {
+      kind: 'paragraph',
+      text: 'You will also see the word Strata. It is the family name for the firewall side, and Strata Cloud Manager is its management console.',
+    },
     { kind: 'heading', text: 'Why this can be good for Idira' },
     {
       kind: 'paragraph',
@@ -144,6 +197,10 @@ export const BODY: ArticleBody = {
     {
       title: 'Palo Alto closes privileged access gap with CyberArk acquisition, CSO',
       url: 'https://www.csoonline.com/article/4131325/palo-alto-closes-privileged-access-gap-with-25b-cyberark-acquisition.html',
+    },
+    {
+      title: 'Products A to Z, Palo Alto Networks',
+      url: 'https://www.paloaltonetworks.com/products/products-a-z',
     },
     {
       title: 'Cortex and Idira Endpoint Privilege Manager',

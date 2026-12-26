@@ -5,7 +5,7 @@ import { SERVICE_PAGES } from '../../content/service-pages';
 import { COVERAGE, SERVICE_AREAS } from '../../content/services';
 import { Icon } from '../../ui/icon';
 import { PageIntro } from '../../ui/page-intro';
-import { SectionHeading } from '../../ui/section-heading';
+import { Section, SectionTabs } from '../../ui/section-tabs';
 import { ServiceLinks } from '../../ui/service-links';
 
 @Component({
@@ -14,7 +14,8 @@ import { ServiceLinks } from '../../ui/service-links';
     Icon,
     PageIntro,
     RouterLink,
-    SectionHeading,
+    Section,
+    SectionTabs,
     ServiceLinks,
     Tab,
     TabList,

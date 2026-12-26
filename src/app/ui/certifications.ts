@@ -7,7 +7,7 @@ import { CERTIFICATIONS } from '../content/team';
   selector: 'app-certifications',
   imports: [NgOptimizedImage],
   template: `
-    <div class="panel navy-field flex flex-col gap-8 p-[clamp(22px,3.6vw,48px)]!">
+    <div class="panel navy-field flex flex-col gap-6 p-[clamp(20px,2.8vw,36px)]!">
       <div class="flex flex-col gap-3">
         <h2>Certified across the whole platform</h2>
         <p class="max-w-[62ch] text-lead text-on-navy">
@@ -15,20 +15,20 @@ import { CERTIFICATIONS } from '../content/team';
           Delivery Engineers are tested on building it, not only on knowing it.
         </p>
       </div>
-      <ul class="fit-grid gap-4 [--fit:310px]">
+      <ul class="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-6">
         @for (item of certifications; track item.name) {
-          <li class="flex items-center gap-5 rounded-card bg-white p-5 text-navy">
+          <li
+            class="flex flex-col items-center gap-2 rounded-card bg-white p-4 text-center text-navy"
+          >
             <img
-              class="size-[104px] shrink-0 object-contain"
+              class="size-[84px] object-contain"
               width="104"
               height="104"
               alt=""
               [ngSrc]="item.image"
             />
-            <div class="flex flex-col gap-1">
-              <h3>{{ item.name }}</h3>
-              <p class="leading-normal text-muted">{{ item.covers }}</p>
-            </div>
+            <h3 class="text-[17px]">{{ item.name }}</h3>
+            <p class="text-[15px] leading-snug text-muted">{{ item.covers }}</p>
           </li>
         }
       </ul>

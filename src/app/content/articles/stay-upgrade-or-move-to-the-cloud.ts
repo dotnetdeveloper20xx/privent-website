@@ -4,7 +4,7 @@ export const BODY: ArticleBody = {
   blocks: [
     {
       kind: 'paragraph',
-      text: 'Every CyberArk self-hosted customer has the same three choices now. Stay where you are. Upgrade and keep running it yourself. Or move to the cloud version and let the vendor run the vault.',
+      text: 'Every Idira (CyberArk) self-hosted customer has the same three choices now. Stay where you are. Upgrade and keep running it yourself. Or move to the cloud version and let the vendor run the vault.',
     },
     {
       kind: 'paragraph',

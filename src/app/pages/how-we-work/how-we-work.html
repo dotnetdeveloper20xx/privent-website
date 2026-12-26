@@ -5,112 +5,56 @@
 />
 
 <section class="section">
-  <h2 class="sr-only">The five stages</h2>
-  <ol class="wrap flex flex-col">
-    @for (stage of stages; track stage.title) {
-      <li class="group">
-        <div
-          class="grid overflow-hidden rounded-panel border border-line bg-white nav:grid-cols-[280px_minmax(0,1fr)_290px]"
-        >
-          <div
-            class="stage-field flex items-center justify-between gap-4 p-[clamp(20px,2.4vw,32px)] text-white nav:flex-col nav:items-start"
-            [style.--stage]="$index / (stages.length - 1)"
-          >
-            <span
-              class="grid size-14 place-items-center rounded-control border border-white/30 bg-white/10"
-            >
-              <app-icon [name]="stage.icon" />
-            </span>
-            <h3 class="flex flex-1 flex-col text-[30px] leading-[1.15] nav:flex-none">
-              <span class="text-copy font-semibold tracking-normal">Stage {{ $index + 1 }}</span>
-              {{ stage.title }}
-            </h3>
-          </div>
+  <app-section-tabs class="wrap" label="How we work">
+    <ng-template appSection="stages" label="The five stages"><app-stage-picker /></ng-template>
 
-          <div class="flex flex-col justify-center gap-4 p-[clamp(20px,2.6vw,36px)]">
-            <p class="text-lead text-body">{{ stage.text }}</p>
-            <ul class="flex flex-col gap-2">
-              @for (part of stage.parts; track part) {
-                <li class="flex gap-2.5 text-[17px] leading-[1.5] text-body">
-                  <app-icon class="text-brand" name="check_circle" />{{ part }}
-                </li>
-              }
-            </ul>
-          </div>
-
-          <p
-            class="flex flex-col justify-center gap-1.5 bg-tint p-[clamp(20px,2.4vw,32px)] text-body"
-          >
-            <span>You receive</span>
-            <strong class="text-[21px] leading-[1.35] font-bold text-navy">{{
-              stage.deliverable
-            }}</strong>
-          </p>
-        </div>
-        <span
-          aria-hidden="true"
-          class="ml-[46px] block h-7 w-1 bg-brand/40 group-last:hidden"
-        ></span>
-      </li>
-    }
-  </ol>
-</section>
-
-<section class="section">
-  <div class="wrap flex flex-col gap-7">
-    <app-section-heading
-      title="How much of it do you want us to do?"
-      lead="Pick the arrangement that fits your team today."
-    />
-    <app-ways-to-work [ways]="ways" />
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap flex flex-col gap-7">
-    <app-section-heading title="Where PAM projects go wrong, and what we do about it" />
-    <app-point-rows [points]="risks" />
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="panel navy-field flex flex-col gap-8">
-      <h2>What you can hold us to</h2>
-      <div class="fit-grid gap-10">
-        @for (promise of promises; track promise.title) {
-          <div class="flex flex-col gap-3">
-            <h3>{{ promise.title }}</h3>
-            <p class="text-[17px] text-on-navy">{{ promise.text }}</p>
-          </div>
-        }
+    <ng-template appSection="ways" label="How much of it we do">
+      <div class="flex flex-col gap-5">
+        <p class="text-lead text-muted">Pick the arrangement that fits your team today.</p>
+        <app-ways-to-work [ways]="ways" />
       </div>
-    </div>
-  </div>
-</section>
+    </ng-template>
 
-<section class="section">
-  <div class="wrap flex flex-col gap-7">
-    <app-section-heading
-      title="When something goes wrong"
-      lead="You always know how urgent we consider an issue, and what we do first."
-    />
-    <ol class="card p-0!">
-      @for (priority of priorities; track priority.severity) {
-        <li
-          class="grid items-center gap-x-10 gap-y-2 border-t border-line px-[clamp(18px,2.3vw,30px)] py-6 first:border-t-0 nav:grid-cols-[220px_minmax(0,1fr)_minmax(0,1fr)]"
-        >
-          <div class="flex flex-col gap-2">
-            <h3 class="text-[21px]"><app-severity [level]="priority.severity" /></h3>
-            <app-severity-bar [level]="priority.severity" />
-          </div>
-          <p class="text-muted">{{ priority.text }}</p>
-          <p class="flex flex-col gap-0.5">
-            <span class="text-muted">What we do first</span>
-            <strong class="text-[17px] leading-[1.4] font-semibold">{{ priority.first }}</strong>
-          </p>
-        </li>
-      }
-    </ol>
-  </div>
+    <ng-template appSection="promises" label="What you can hold us to">
+      <div class="flex flex-col gap-6">
+        <div class="panel navy-field fit-grid gap-8 p-[clamp(22px,3vw,40px)]!">
+          @for (promise of promises; track promise.title) {
+            <div class="flex flex-col gap-2">
+              <h3>{{ promise.title }}</h3>
+              <p class="text-on-navy">{{ promise.text }}</p>
+            </div>
+          }
+        </div>
+        <h3 class="text-[24px]">Where PAM projects go wrong, and what we do about it</h3>
+        <app-point-rows [points]="risks" />
+      </div>
+    </ng-template>
+
+    <ng-template appSection="priorities" label="When something goes wrong">
+      <div class="flex flex-col gap-5">
+        <p class="text-lead text-muted">
+          You always know how urgent we consider an issue, and what we do first.
+        </p>
+        <ol class="card p-0!">
+          @for (priority of priorities; track priority.severity) {
+            <li
+              class="grid items-center gap-x-10 gap-y-2 border-t border-line px-[clamp(18px,2.3vw,30px)] py-4 first:border-t-0 nav:grid-cols-[220px_minmax(0,1fr)_minmax(0,1fr)]"
+            >
+              <div class="flex flex-col gap-2">
+                <h3 class="text-[21px]"><app-severity [level]="priority.severity" /></h3>
+                <app-severity-bar [level]="priority.severity" />
+              </div>
+              <p class="text-muted">{{ priority.text }}</p>
+              <p class="flex flex-col gap-0.5">
+                <span class="text-muted">What we do first</span>
+                <strong class="text-[17px] leading-[1.4] font-semibold">{{
+                  priority.first
+                }}</strong>
+              </p>
+            </li>
+          }
+        </ol>
+      </div>
+    </ng-template>
+  </app-section-tabs>
 </section>

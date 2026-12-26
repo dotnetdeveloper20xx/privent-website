@@ -7,26 +7,23 @@ import { TEAM } from '../content/team';
   imports: [NgOptimizedImage],
   template: `
     @for (person of people; track person.name) {
-      <div class="card flex flex-col gap-4 p-3.5!">
-        <div class="relative">
-          <img
-            class="aspect-square w-full rounded-control bg-canvas object-cover"
-            width="600"
-            height="600"
-            [ngSrc]="person.photo"
-            [alt]="person.name"
-          />
+      <div class="card flex items-start gap-4 p-4!">
+        <img
+          class="size-[104px] shrink-0 rounded-control bg-canvas object-cover sm:size-[124px]"
+          width="600"
+          height="600"
+          [ngSrc]="person.photo"
+          [alt]="person.name"
+        />
+        <div class="flex min-w-0 flex-col gap-0.5">
+          <h3 class="text-[20px]">{{ person.name }}</h3>
+          <p class="leading-snug font-medium text-brand">{{ person.role }}</p>
           @if (person.sample) {
-            <span
-              class="absolute top-3 left-3 rounded-full bg-white px-3 py-1 text-[14px] font-semibold text-brand"
-              >Sample profile</span
-            >
+            <p class="self-start rounded-full bg-tint px-3 text-[14px] leading-6 font-semibold">
+              Sample profile
+            </p>
           }
-        </div>
-        <div class="flex flex-col gap-1 px-1.5 pb-1.5">
-          <h3 class="text-[21px]">{{ person.name }}</h3>
-          <p class="font-medium text-brand">{{ person.role }}</p>
-          <p class="mt-2 text-muted">{{ person.intro }}</p>
+          <p class="mt-1 text-[15px] leading-[1.5] text-muted">{{ person.intro }}</p>
         </div>
       </div>
     }

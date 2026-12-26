@@ -15,7 +15,7 @@ export class SeoTitleStrategy extends TitleStrategy {
     const pageTitle = this.buildTitle(state);
     const title = pageTitle
       ? `${pageTitle} | ${SITE.name}`
-      : `${SITE.name}: Idira and CyberArk specialists`;
+      : `${SITE.name}: Idira (CyberArk) specialists`;
     const data = deepest(state.root).data;
     const description = String(data['description'] ?? '');
     const path = state.url.split(/[?#]/)[0];

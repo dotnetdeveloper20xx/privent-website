@@ -6,24 +6,20 @@
 
 <section class="section">
   <h2 class="sr-only">Who we have worked with</h2>
-  <div class="wrap flex flex-col gap-7">
+  <div class="wrap grid items-start gap-5 nav:grid-cols-2">
     @for (group of groups; track group.title) {
       <article
-        class="grid overflow-hidden rounded-panel border border-line bg-white nav:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
+        class="overflow-hidden rounded-panel border border-line bg-white nav:last:row-span-2 nav:last:row-start-1 nav:last:col-start-2"
       >
-        <div
-          class="navy-field flex flex-col justify-between gap-6 p-[clamp(22px,3vw,40px)] text-white"
-        >
-          <app-scene class="mx-auto w-full max-w-[340px]" [name]="group.scene" />
-          <h3 class="text-h2 tracking-[-0.015em]">{{ group.title }}</h3>
+        <div class="navy-field flex items-center gap-5 px-5 py-3 text-white">
+          <app-scene class="w-[112px] shrink-0" [name]="group.scene" />
+          <h3 class="text-[23px] leading-tight">{{ group.title }}</h3>
         </div>
-        <div
-          class="flex flex-col justify-center gap-6 bg-linear-to-br from-white to-tint p-[clamp(22px,3vw,40px)]"
-        >
-          <p class="max-w-[60ch] text-lead text-body">{{ group.text }}</p>
-          <ul class="grid gap-x-8 sm:grid-cols-2">
+        <div class="flex flex-col gap-4 p-5">
+          <p class="text-body">{{ group.text }}</p>
+          <ul class="flex flex-wrap gap-2">
             @for (client of group.clients; track client) {
-              <li class="border-t border-line py-3 text-[17px] leading-[1.4] font-semibold">
+              <li class="rounded-control bg-tint px-3.5 py-1.5 leading-snug font-semibold">
                 {{ client }}
               </li>
             }

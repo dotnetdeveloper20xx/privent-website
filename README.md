@@ -25,7 +25,7 @@ npm run share-images    # pictures shown when a page is shared, needs Google Chr
 
 | Folder                 | What it holds                                                   |
 | ---------------------- | --------------------------------------------------------------- |
-| `src/app/content`      | The words: services, clients, team, articles, questions         |
+| `src/app/content`      | The words: services, clients, team, articles, chat answers      |
 | `src/app/pages`        | One folder per page                                             |
 | `src/app/ui`           | Shared pieces such as cards, headings and line drawings         |
 | `src/app/layout`       | Header, menu and footer                                         |
@@ -38,7 +38,12 @@ npm run share-images    # pictures shown when a page is shared, needs Google Chr
   and carry a "Sample profile" label. Put in the real person and delete that line.
 - **Add an article.** Copy a file in `src/app/content/articles`, then add its summary to `ARTICLES` and
   its import to `BODIES` in `index.ts` in the same folder. Its page and sitemap entry follow from that.
+  Choose its drawing from `src/app/ui/doodle.ts`, or add a new one there.
+- **Change what the chat box says.** Edit `src/app/content/chat.ts`. Each answer has a question, the words
+  that lead to it, the text, links and the questions to offer next. The chat box answers from this list,
+  the version dates and the articles. It runs in the visitor's browser and sends nothing anywhere.
 - **Change the look.** Edit `src/styles/theme.css`. Angular Material reads the same values.
+  The blog has its own colours, under `.paper` in the same file.
 
 ## Search engines and sharing
 

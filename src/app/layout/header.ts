@@ -13,7 +13,7 @@ import { Logo } from './logo';
   templateUrl: './header.html',
   host: {
     role: 'banner',
-    class: 'sticky top-0 z-10 block border-b border-line bg-white',
+    class: 'sticky top-0 z-10 block border-b border-white/10 bg-ink text-white',
     '(keydown.escape)': 'close()',
   },
 })

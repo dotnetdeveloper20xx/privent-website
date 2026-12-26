@@ -1,4 +1,4 @@
-<section class="wrap fit-grid items-start gap-16 py-[clamp(48px,6vw,80px)] [--fit:400px]">
+<section class="wrap fit-grid items-start gap-16 py-[clamp(28px,4vw,56px)] [--fit:400px]">
   <div class="flex flex-col gap-[22px]">
     <h1>How healthy is your platform?</h1>
     <p class="max-w-[62ch] text-lead text-muted">
@@ -56,15 +56,12 @@
 </section>
 
 <section class="section">
-  <div class="wrap flex flex-col gap-7">
-    <app-section-heading title="Why these six?" />
-    <app-point-cards [points]="why" />
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap flex flex-col gap-6">
-    <app-section-heading title="Read more about it" />
-    <app-article-cards [articles]="articles" />
-  </div>
+  <app-section-tabs class="wrap" label="More about the self-check">
+    <ng-template appSection="why" label="Why these six?">
+      <app-point-cards [points]="why" />
+    </ng-template>
+    <ng-template appSection="read" label="Read more about it">
+      <app-article-cards [articles]="articles" />
+    </ng-template>
+  </app-section-tabs>
 </section>

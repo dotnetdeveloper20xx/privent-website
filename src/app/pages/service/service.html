@@ -18,91 +18,75 @@
 </app-page-intro>
 
 <section class="section">
-  <div class="wrap grid items-start gap-7 nav:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] nav:gap-12">
-    <div class="flex flex-col gap-4 nav:sticky nav:top-28">
-      <h2>{{ forBanks() ? 'What we plan around' : 'What we do' }}</h2>
-      <p class="border-l-4 border-brand pl-5 text-[21px] leading-[1.45] font-semibold text-body">
-        “{{ detail().problem }}”
-      </p>
-    </div>
-    <ol class="card py-1.5!">
-      @for (step of detail().steps; track step.title) {
-        <li class="flex gap-5 border-t border-line py-5 first:border-t-0">
-          @if (forBanks()) {
-            <app-icon class="mt-2 text-brand" name="check_circle" />
-          } @else {
-            <span
-              aria-hidden="true"
-              class="grid size-10 shrink-0 place-items-center rounded-full bg-navy text-lg font-bold text-white"
-              >{{ $index + 1 }}</span
-            >
-          }
-          <div class="flex flex-col gap-1.5 pt-1.5">
-            <h3>{{ step.title }}</h3>
-            <p class="text-[17px] leading-[1.6] text-body">{{ step.text }}</p>
-          </div>
-        </li>
-      }
-    </ol>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap"><app-exhibit [content]="detail().exhibit" /></div>
-</section>
-
-<section class="section">
-  <div class="wrap fit-grid gap-6 [--fit:340px]">
-    <div class="card flex flex-col gap-4">
-      <h2 class="text-[26px]">What you receive</h2>
-      <ul class="flex flex-col gap-3">
-        @for (item of detail().receive; track item) {
-          <li class="flex gap-3 text-[17px] leading-[1.5] text-body">
-            <app-icon class="text-ok" name="check_circle" />{{ item }}
-          </li>
-        }
-      </ul>
-    </div>
-    <div class="card flex flex-col gap-4">
-      <h2 class="text-[26px]">What we need from you</h2>
-      <ul class="flex flex-col gap-3">
-        @for (item of detail().need; track item) {
-          <li class="flex gap-3 text-[17px] leading-[1.5] text-body">
-            <app-icon class="text-brand" name="person" />{{ item }}
-          </li>
-        }
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap flex flex-col gap-7">
-    <app-section-heading title="Questions we would expect" />
-    <app-point-rows [points]="detail().questions" />
-  </div>
-</section>
-
-@if (articles().length) {
-  <section class="section">
-    <div class="wrap flex flex-col gap-7">
-      <app-section-heading title="Read more" link="/blog" linkText="All articles" />
-      <app-article-cards [articles]="articles()" />
-    </div>
-  </section>
-}
-
-<section class="section">
-  <div class="wrap">
-    <div class="panel navy-field flex flex-wrap items-center justify-between gap-7">
-      <div class="flex min-w-0 flex-[1_1_440px] flex-col gap-3">
-        <h2>Start with an assessment</h2>
-        <p class="max-w-[58ch] text-lg text-on-navy">
-          The first one carries no charge. If you need more, we agree the scope and the price with
-          you before any work starts.
+  <app-section-tabs class="wrap" [label]="service().name">
+    <ng-template appSection="what" [label]="forBanks() ? 'What we plan around' : 'What we do'">
+      <div class="flex flex-col gap-5">
+        <p class="border-l-4 border-brand pl-5 text-[20px] leading-[1.45] font-semibold text-body">
+          “{{ detail().problem }}”
         </p>
+        <ol class="card grid gap-x-10 py-1.5! nav:grid-cols-2">
+          @for (step of detail().steps; track step.title) {
+            <li class="flex gap-5 border-t border-line py-4 first:border-t-0 nav:nth-2:border-t-0">
+              @if (forBanks()) {
+                <app-icon class="mt-2 text-brand" name="check_circle" />
+              } @else {
+                <span
+                  aria-hidden="true"
+                  class="grid size-10 shrink-0 place-items-center rounded-full bg-navy text-lg font-bold text-white"
+                  >{{ $index + 1 }}</span
+                >
+              }
+              <div class="flex flex-col gap-1.5 pt-1.5">
+                <h3>{{ step.title }}</h3>
+                <p class="text-body">{{ step.text }}</p>
+              </div>
+            </li>
+          }
+        </ol>
       </div>
-      <a matButton="filled" class="on-dark" routerLink="/assessment">Book an assessment</a>
-    </div>
-  </div>
+    </ng-template>
+    <ng-template appSection="exhibit" [label]="detail().exhibit.label">
+      <app-exhibit [content]="detail().exhibit" />
+    </ng-template>
+    <ng-template appSection="receive" label="What you receive">
+      <div class="fit-grid gap-6 [--fit:340px]">
+        <div class="card flex flex-col gap-4">
+          <h3 class="text-[24px]">What you receive</h3>
+          <ul class="flex flex-col gap-3">
+            @for (item of detail().receive; track item) {
+              <li class="flex gap-3 text-[17px] leading-[1.5] text-body">
+                <app-icon class="text-ok" name="check_circle" />{{ item }}
+              </li>
+            }
+          </ul>
+        </div>
+        <div class="card flex flex-col gap-4">
+          <h3 class="text-[24px]">What we need from you</h3>
+          <ul class="flex flex-col gap-3">
+            @for (item of detail().need; track item) {
+              <li class="flex gap-3 text-[17px] leading-[1.5] text-body">
+                <app-icon class="text-brand" name="person" />{{ item }}
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+    </ng-template>
+    <ng-template appSection="questions" label="Questions">
+      <app-point-rows [points]="detail().questions" />
+    </ng-template>
+    @if (articles().length) {
+      <ng-template appSection="read" label="Read more">
+        <app-article-cards [articles]="articles()" />
+      </ng-template>
+    }
+  </app-section-tabs>
 </section>
+
+<p class="wrap text-muted">
+  The first assessment carries no charge. If you need more, we agree the scope and the price with
+  you before any work starts.
+  <a class="font-semibold text-brand underline underline-offset-4" routerLink="/assessment"
+    >Book an assessment</a
+  >
+</p>

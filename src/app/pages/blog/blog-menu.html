@@ -30,7 +30,8 @@
       <li>
         <a
           class="flex min-h-12 items-center gap-3 rounded-control px-3 py-2 leading-snug font-medium text-body transition-colors hover:bg-canvas"
-          [class]="topic.current ? 'bg-tint! font-semibold! text-brand!' : ''"
+          [class]="topic.current ? 'sketch-edge bg-(--wash)! font-semibold! text-navy!' : ''"
+          [style.--wash]="'var(--color-' + topic.wash + ')'"
           routerLink="/blog"
           [queryParams]="{ topic: topic.slug, find: search() || undefined }"
           [scroll]="article() ? undefined : 'manual'"

@@ -11,12 +11,13 @@ import {
 } from '../../content/sample-report';
 import { SITE } from '../../core/site';
 import { PageIntro } from '../../ui/page-intro';
+import { Section, SectionTabs } from '../../ui/section-tabs';
 import { Severity } from '../../ui/severity';
 
 /** An assessment report for a made-up client. Printing this page gives the PDF, see scripts/downloads.mjs. */
 @Component({
   selector: 'app-sample-report',
-  imports: [MatButton, PageIntro, RouterLink, Severity],
+  imports: [MatButton, PageIntro, RouterLink, Section, SectionTabs, Severity],
   templateUrl: './sample-report.html',
 })
 export class SampleReport {

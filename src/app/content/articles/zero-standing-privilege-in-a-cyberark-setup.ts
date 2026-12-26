@@ -8,7 +8,7 @@ export const BODY: ArticleBody = {
     },
     {
       kind: 'paragraph',
-      text: 'The idea is not new. The pressure is. Attacks move faster, auditors ask about permanent rights, and the tools can now do it for servers, databases and cloud. Here is what it changes in a CyberArk setup that already works, and how to start without stopping the business.',
+      text: 'The idea is not new. The pressure is. Attacks move faster, auditors ask about permanent rights, and the tools can now do it for servers, databases and cloud. Here is what it changes in an Idira (CyberArk) setup that already works, and how to start without stopping the business.',
     },
     { kind: 'heading', text: 'A vaulted password is not the same thing' },
     {
@@ -64,7 +64,7 @@ export const BODY: ArticleBody = {
     },
     {
       kind: 'paragraph',
-      text: 'So most CyberArk customers will run both ways side by side for years. That is a sensible design, not a failure.',
+      text: 'So most Idira (CyberArk) customers will run both ways side by side for years. That is a sensible design, not a failure.',
     },
     { kind: 'heading', text: 'What changes in your setup' },
     {

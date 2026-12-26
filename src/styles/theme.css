@@ -6,16 +6,21 @@
 @source '../app';
 
 @theme static {
-  --color-navy: #18235d;
-  --color-brand: #3456e3;
-  --color-canvas: #eef1f7;
-  --color-tint: #ebf0fe;
-  --color-line: #dfe4ee;
-  --color-body: #1c2440;
-  --color-muted: #565e78;
-  --color-on-navy: #d7def8;
-  --color-field: #858ca6;
-  --color-lilac: #b9c6fa;
+  /* Close to the colours of Idira's own website: near black, deep navy, its blue and light blues. */
+  --color-ink: #01050f;
+  --color-navy: #091d58;
+  --color-brand: #265bff;
+  /* Blue text is a shade darker, so that it is easy to read on white and on light blue. */
+  --text-color-brand: #003bf2;
+  --color-sky: #4ad1f0;
+  --color-frost: #a0e8f9;
+  --color-canvas: #f1f7fd;
+  --color-tint: #e3f3fd;
+  --color-line: #d3e2f1;
+  --color-body: #131b2b;
+  --color-muted: #4d5a75;
+  --color-on-navy: #c9d6ff;
+  --color-field: #77859f;
   --color-critical: #a3151f;
   --color-high: #a85507;
   --color-ok: #17653a;
@@ -24,7 +29,18 @@
   --color-ok-line: #b5dfc4;
   --color-ok-ink: #14532f;
 
-  --font-sans: 'Noto Sans Variable', 'Noto Sans', 'Segoe UI', Arial, sans-serif;
+  /* The blog: pencil on pale paper, with one pale crayon for each topic. */
+  --color-paper: #fcfaf3;
+  --color-pencil: #2f3440;
+  --color-pencil-soft: #565c69;
+  --color-crayon: #2b5aa8;
+  --color-wash-blue: #dbeaf5;
+  --color-wash-yellow: #fbefc3;
+  --color-wash-green: #dceeda;
+  --color-wash-pink: #f9e0db;
+
+  --font-sketch: 'Kalam', 'Segoe Print', 'Comic Sans MS', cursive;
+  --font-sans: 'Figtree Variable', Figtree, 'Segoe UI', Arial, sans-serif;
 
   --text-display: clamp(33px, 4.2vw, 54px);
   --text-display--line-height: 1.1;
@@ -37,6 +53,7 @@
   --text-copy: 16px;
   --text-copy--line-height: 1.6;
 
+  --radius-button: 36px;
   --radius-control: 12px;
   --radius-card: 18px;
   --radius-panel: 22px;
@@ -45,7 +62,26 @@
 
   /* A quiet hexagon lattice behind navy areas and behind the page. */
   --lattice-on-navy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='166' viewBox='0 0 96 166'%3E%3Cpath d='M48 0v28L0 55v56l48 27v28M48 28l48 27v56l-48 27' fill='none' stroke='%23ffffff' stroke-opacity='.06' stroke-width='1.5'/%3E%3Ccircle cx='48' cy='28' r='2.5' fill='%23ffffff' fill-opacity='.14'/%3E%3Ccircle cx='48' cy='138' r='2.5' fill='%23ffffff' fill-opacity='.14'/%3E%3C/svg%3E");
-  --lattice-on-canvas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='166' viewBox='0 0 96 166'%3E%3Cpath d='M48 0v28L0 55v56l48 27v28M48 28l48 27v56l-48 27' fill='none' stroke='%233456e3' stroke-opacity='.05' stroke-width='1.5'/%3E%3Ccircle cx='48' cy='28' r='2.5' fill='%233456e3' fill-opacity='.1'/%3E%3Ccircle cx='48' cy='138' r='2.5' fill='%233456e3' fill-opacity='.1'/%3E%3C/svg%3E");
+  --lattice-on-canvas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='166' viewBox='0 0 96 166'%3E%3Cpath d='M48 0v28L0 55v56l48 27v28M48 28l48 27v56l-48 27' fill='none' stroke='%23265bff' stroke-opacity='.05' stroke-width='1.5'/%3E%3Ccircle cx='48' cy='28' r='2.5' fill='%23265bff' fill-opacity='.1'/%3E%3Ccircle cx='48' cy='138' r='2.5' fill='%23265bff' fill-opacity='.1'/%3E%3C/svg%3E");
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+
+@keyframes blink {
+  0%,
+  94%,
+  100% {
+    scale: 1 1;
+  }
+
+  97% {
+    scale: 1 0.1;
+  }
 }
 
 @layer base {
@@ -110,7 +146,7 @@
 
 /* Vertical rhythm of a page section. */
 @utility section {
-  @apply py-[clamp(17px,3.4vw,44px)];
+  @apply py-[clamp(16px,2.6vw,34px)];
 }
 
 @utility card {
@@ -118,7 +154,7 @@
 }
 
 @utility panel {
-  @apply rounded-panel p-[clamp(28px,4.4vw,56px)] text-white;
+  @apply rounded-panel p-[clamp(22px,3vw,40px)] text-white;
 }
 
 /* Equal columns that wrap by themselves. Set the smallest column with [--fit:250px]. */
@@ -128,7 +164,7 @@
 }
 
 @utility text-link {
-  @apply inline-flex min-h-11 items-center gap-2 rounded-control border border-line bg-white px-4 py-2 text-copy font-semibold text-brand transition-colors hover:border-brand hover:bg-brand hover:text-white;
+  @apply inline-flex min-h-11 items-center gap-2 rounded-button border border-line bg-white px-4 py-2 text-copy font-semibold text-brand transition-colors hover:border-brand hover:bg-brand hover:text-white;
 
   & app-icon {
     @apply transition-transform;
@@ -141,7 +177,7 @@
 
 /* The same link on a navy background. */
 @utility text-link-dark {
-  @apply inline-flex min-h-[52px] items-center gap-2 rounded-control border border-white/40 px-5 text-[17px] font-semibold text-white transition-colors hover:border-white hover:bg-white/10;
+  @apply inline-flex min-h-[52px] items-center gap-2 rounded-button border border-white/40 px-5 text-[17px] font-semibold text-white transition-colors hover:border-white hover:bg-white/10;
 }
 
 /* Moves from navy to the brand blue as --stage goes from 0 to 1. */
@@ -154,26 +190,120 @@
   background-image: var(--lattice-on-navy);
 }
 
-/* Navy with a soft light and a fine lattice, for heroes, panels and the footer. */
+/* From near black to navy, with a blue light and a fine lattice, for heroes, panels and the footer. */
 @utility navy-field {
   background-color: var(--color-navy);
   background-image:
     radial-gradient(
-      ellipse 70% 90% at 88% 0%,
-      color-mix(in srgb, var(--color-brand) 58%, transparent),
-      transparent 70%
+      ellipse 62% 105% at 100% 12%,
+      color-mix(in srgb, var(--color-brand) 80%, transparent),
+      transparent 72%
     ),
-    radial-gradient(
-      ellipse 50% 70% at 0% 100%,
-      color-mix(in srgb, var(--color-brand) 26%, transparent),
-      transparent 70%
-    ),
-    var(--lattice-on-navy);
+    var(--lattice-on-navy), linear-gradient(100deg, var(--color-ink), var(--color-navy) 62%);
 }
 
 /* Pill used by the menu, tabs and filters. */
 @utility pill {
-  @apply inline-flex min-h-11 cursor-pointer items-center rounded-control px-3.5 text-copy font-medium transition-colors;
+  @apply inline-flex min-h-11 cursor-pointer items-center rounded-button px-3.5 text-copy font-medium transition-colors;
+}
+
+/*
+ * The blog has a look of its own. Every page of the blog holds an element with the class "paper", and
+ * the same components then read these colours instead of the ones above.
+ */
+body:has(.paper) {
+  --color-canvas: var(--color-paper);
+  --color-navy: var(--color-pencil);
+  --color-body: var(--color-pencil);
+  --color-muted: var(--color-pencil-soft);
+  --color-brand: var(--color-crayon);
+  --text-color-brand: var(--color-crayon);
+  --color-tint: var(--color-wash-blue);
+  --color-line: #c9c4b6;
+  --mat-sys-primary: var(--color-crayon);
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(rgb(47 52 64 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(47 52 64 / 0.035) 1px, transparent 1px);
+  background-size: 26px 26px;
+
+  & :is(app-header, app-footer) {
+    --color-ink: var(--color-paper);
+    --color-white: var(--color-pencil);
+    --color-sky: var(--color-crayon);
+    --color-on-navy: var(--color-pencil-soft);
+    --color-frost: #8fb4dc;
+  }
+
+  & main :is(h1, h2, h3, caption) {
+    font-family: var(--font-sketch);
+    letter-spacing: 0;
+  }
+
+  & main :is(.card, app-data-table) {
+    @apply sketch-edge;
+  }
+
+  & thead {
+    --color-white: var(--color-pencil);
+    background: var(--color-wash-yellow);
+  }
+}
+
+/* An edge drawn by hand. */
+@utility sketch-edge {
+  border: 1.75px solid color-mix(in srgb, var(--color-pencil) 72%, transparent);
+  border-radius: 22px 9px 26px 8px / 9px 24px 8px 22px;
+}
+
+/* A heading marked with a crayon. */
+@utility highlight {
+  box-decoration-break: clone;
+  padding-inline: 0.2em;
+  margin-inline: -0.2em;
+  background: linear-gradient(transparent 52%, var(--wash) 52% 92%, transparent 92%);
+}
+
+/* Pencil drawings: a crayon wash under the lines, writing by hand and one line in colour. */
+@utility sketch {
+  color: var(--color-pencil);
+
+  & .wash {
+    fill: var(--wash, var(--color-wash-blue));
+    stroke: none;
+  }
+
+  & .accent {
+    stroke: var(--color-crayon);
+  }
+
+  & .hatch {
+    stroke-width: 1.4;
+    stroke-opacity: 0.7;
+  }
+
+  & .thick {
+    stroke-width: 5;
+  }
+
+  & text {
+    font: 700 15px var(--font-sketch);
+    fill: currentColor;
+    stroke: none;
+    text-anchor: middle;
+  }
+
+  & .small {
+    font-size: 11.5px;
+  }
+
+  & .mid {
+    font-size: 17px;
+  }
+
+  & .big {
+    font-size: 26px;
+  }
 }
 
 /* The checklist and the sample report are printed to PDF. */

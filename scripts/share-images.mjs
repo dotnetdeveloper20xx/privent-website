@@ -27,7 +27,10 @@ async function draw(path) {
     .replace(/<[^>]+>/g, '')
     .trim();
   const text = path === '/' ? 'You know Idira.<br>We know how to run it.' : heading;
-  const scene = page.match(/<app-scene[\s\S]*?<\/app-scene>/)?.[0] ?? '';
+  const part = (name) => page.match(new RegExp(`<${name}[ >][\\s\\S]*?</${name}>`))?.[0] ?? '';
+  const scene = part('app-sketch') || part('app-scene');
+  // The blog has a look of its own.
+  const blog = path.startsWith('/blog');
   const name = path.slice(1).replaceAll('/', '-') || 'home';
   const file = join(work, `${name}.html`);
 
@@ -42,15 +45,17 @@ async function draw(path) {
       main { display: flex; align-items: center; justify-content: space-between; gap: 48px; }
       h1 { font-size: ${text.length > 60 ? 58 : 68}px; line-height: 1.12; max-width: ${scene ? 660 : 1000}px; }
       app-scene { display: block !important; width: 330px !important; flex: none; }
-      header, footer { display: flex; align-items: center; justify-content: space-between; font-size: 28px; }
-      b { display: flex; align-items: center; gap: 18px; font-size: 36px; }
-      b i { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 14px;
-        background: #fff; color: var(--color-navy); font-style: normal; }
+      app-sketch { width: 500px !important; max-width: none !important; flex: none; }
+      app-logo svg { height: 92px !important; }
+      body:has(.paper) { color: var(--color-pencil); }
+      body:has(.paper) h1 { font-family: var(--font-sketch); font-size: ${text.length > 60 ? 50 : 60}px;
+        max-width: 560px; letter-spacing: 0; }
+      footer { display: flex; align-items: center; justify-content: space-between; font-size: 28px; }
     </style>
-    <body class="navy-field">
-      <header><b><i>P</i>PRiVENT</b></header>
+    <body class="${blog ? '' : 'navy-field'}">
+      ${part('app-pencil-filter')}<app-header${blog ? ' class="paper"' : ''}>${part('app-logo')}</app-header>
       <main><h1>${text}</h1>${scene}</main>
-      <footer><span>CyberArk (Idira) specialists</span><span>privent.co.uk</span></footer>`,
+      <footer><span>Idira (CyberArk) specialists</span><span>privent.co.uk</span></footer>`,
   );
   await run(chrome, [
     '--headless',
