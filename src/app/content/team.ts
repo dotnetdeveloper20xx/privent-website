@@ -4,6 +4,8 @@ export interface TeamMember {
   readonly photo: string;
   /** A short introduction, on the back of the photo. */
   readonly intro: string;
+  /** Certificates and degrees the person has shown us, under the introduction. */
+  readonly qualifications?: readonly string[];
   /** A made-up person that holds a place until the real details arrive. Shown with a label. */
   readonly sample?: true;
 }
@@ -22,10 +24,14 @@ export const TEAM: readonly TeamMember[] = [
   },
   {
     name: 'Afzal Ahmed',
-    role: 'Idira (CyberArk) Consultant',
+    role: 'PAM SaaS Engineer and plugin developer',
     photo: 'images/team-afzal-ahmed.webp',
     intro:
-      'Afzal helps clients get from a list of problems to a clear plan. Talk to Afzal about where your platform stands today, what you need from it, and which step should come first.',
+      'Afzal builds what the standard platform does not cover: custom PSM connectors and CPM plugins, including for a large European bank. With more than 15 years of software development, Afzal also connects applications and pipelines to Secrets Manager, so that passwords stay out of the code.',
+    qualifications: [
+      'Palo Alto Networks Certified Privileged Access Manager SaaS Engineer',
+      'Bachelor’s degree in Computer Science',
+    ],
   },
   {
     name: 'Mustajab Nasir',
