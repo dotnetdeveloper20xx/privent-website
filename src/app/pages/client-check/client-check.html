@@ -1,0 +1,109 @@
+<app-page-intro
+  title="We build our own tools for this work"
+  lead="We have put years of platform knowledge into software. Client Check gives our engineers a safe, read-only way to assess an Idira Privilege Cloud setup."
+  scene="screen"
+/>
+
+<section class="section">
+  <h2 class="sr-only">Why we built it</h2>
+  <div class="wrap"><app-point-cards [points]="reasons" /></div>
+</section>
+
+<section class="section">
+  <div class="wrap flex flex-col gap-7">
+    <app-section-heading
+      title="A glimpse of what our engineers see"
+      lead="Every finding is ranked, so the conversation starts with what matters most."
+    />
+    <app-client-check-frame>
+      <div ngTabs class="flex flex-col gap-4">
+        <ul
+          ngTabList
+          aria-label="Examples from the app"
+          selectionMode="follow"
+          class="flex flex-wrap gap-1.5"
+          [(selectedTab)]="selected"
+        >
+          @for (tab of tabs; track tab.value) {
+            <li
+              ngTab
+              class="pill min-h-12 px-[18px] text-white hover:bg-white/10 aria-selected:bg-white aria-selected:font-semibold aria-selected:text-navy"
+              [value]="tab.value"
+            >
+              {{ tab.label }}
+            </li>
+          }
+        </ul>
+
+        <div ngTabPanel value="access" class="rounded-card inert:hidden md:min-h-[360px]">
+          <ng-template ngTabContent>
+            <div class="fit-grid gap-4 [--fit:270px]">
+              @for (metric of accessMetrics; track metric.title) {
+                <app-metric-card [metric]="metric" />
+              }
+            </div>
+          </ng-template>
+        </div>
+
+        <div ngTabPanel value="health" class="rounded-card inert:hidden md:min-h-[360px]">
+          <ng-template ngTabContent>
+            <div class="fit-grid gap-4 [--fit:270px]">
+              <app-metric-card [metric]="connectors" />
+              <div class="card flex flex-col gap-3.5 p-[22px]! text-navy">
+                <h3>Versions</h3>
+                <ul class="flex flex-col gap-3.5">
+                  @for (version of versions; track version.label) {
+                    <li
+                      class="grid grid-cols-[116px_minmax(0,1fr)_28px] items-center gap-3 text-body"
+                    >
+                      <span>{{ version.label }}</span>
+                      <span
+                        aria-hidden="true"
+                        class="h-[18px] min-w-1 rounded"
+                        [class]="version.bad ? 'bg-critical' : 'bg-brand'"
+                        [style.width.%]="(100 * version.count) / mostVersions"
+                      ></span>
+                      <strong class="text-right text-navy">{{ version.count }}</strong>
+                    </li>
+                  }
+                </ul>
+              </div>
+              <div class="card flex flex-col gap-3.5 p-[22px]! text-navy">
+                <h3>Good to know</h3>
+                <ul>
+                  @for (fact of goodToKnow; track fact) {
+                    <li class="border-t border-line py-3 leading-[1.45] text-body">{{ fact }}</li>
+                  }
+                </ul>
+              </div>
+            </div>
+          </ng-template>
+        </div>
+
+        <div ngTabPanel value="fix" class="rounded-card inert:hidden md:min-h-[360px]">
+          <ng-template ngTabContent>
+            <app-finding-list />
+          </ng-template>
+        </div>
+
+        <div ngTabPanel value="reports" class="rounded-card inert:hidden md:min-h-[360px]">
+          <ng-template ngTabContent>
+            <div class="card flex flex-col gap-4 p-[22px]! text-navy">
+              <h3>Each report answers one question</h3>
+              <ul class="fit-grid gap-3.5">
+                @for (report of reports; track report.title) {
+                  <li
+                    class="flex flex-col gap-[3px] rounded-control border border-line px-[18px] py-4"
+                  >
+                    <strong class="text-[17px] text-body">{{ report.title }}</strong>
+                    <span class="text-muted">{{ report.text }}</span>
+                  </li>
+                }
+              </ul>
+            </div>
+          </ng-template>
+        </div>
+      </div>
+    </app-client-check-frame>
+  </div>
+</section>

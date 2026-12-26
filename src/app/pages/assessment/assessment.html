@@ -1,0 +1,45 @@
+<section class="navy-field text-white">
+  <div
+    class="wrap fit-grid items-center gap-x-16 gap-y-10 py-[clamp(40px,5.4vw,80px)] [--fit:440px]"
+  >
+    <div class="flex flex-col gap-7">
+      <h1>Get an expert view of your platform</h1>
+      <p class="max-w-[56ch] text-lead text-on-navy">
+        One of our specialists looks at your Idira (CyberArk) setup and tells you plainly what is
+        working, what is not and what to fix first.
+      </p>
+      <ul class="fit-grid gap-3 [--fit:230px]">
+        @for (item of scope; track item.title) {
+          <li class="flex flex-col gap-2 rounded-card border border-white/20 bg-navy/60 p-5">
+            @if (item.icon; as icon) {
+              <app-icon class="text-sky" [name]="icon" />
+            }
+            <strong class="text-h3 font-semibold">{{ item.title }}</strong>
+            <span class="leading-normal text-on-navy">{{ item.text }}</span>
+          </li>
+        }
+      </ul>
+      <div class="flex flex-wrap items-center gap-3">
+        <p class="w-full text-on-navy">Prefer to speak to someone first?</p>
+        <a class="text-link-dark" [href]="site.whatsApp"
+          ><app-icon name="whatsapp" />Message us on WhatsApp</a
+        >
+        <a class="text-link-dark" [href]="'mailto:' + site.email"
+          ><app-icon name="mail" />{{ site.email }}</a
+        >
+      </div>
+    </div>
+    <app-assessment-form class="text-navy" />
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap flex flex-col gap-7">
+    <app-section-heading
+      title="Questions people ask first"
+      link="/sample-report"
+      linkText="See a sample report"
+    />
+    <app-point-rows [points]="faq" />
+  </div>
+</section>

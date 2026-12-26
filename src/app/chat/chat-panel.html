@@ -1,0 +1,113 @@
+<div class="navy-field flex items-center gap-3 py-3 pr-3 pl-4 text-white">
+  <app-bot-face class="size-12" />
+  <div class="flex-1 leading-snug">
+    <h2 class="text-h3 tracking-normal">Ask PRiVENT</h2>
+    <p class="text-[15px] text-on-navy">Automatic answers</p>
+  </div>
+  <button
+    type="button"
+    class="min-h-11 cursor-pointer rounded-button px-3 text-[15px] font-semibold hover:bg-white/15"
+    (click)="choose(browse)"
+  >
+    All questions
+  </button>
+  <button
+    type="button"
+    class="grid size-11 cursor-pointer place-items-center rounded-full hover:bg-white/15"
+    aria-label="Close the chat"
+    (click)="closed.emit()"
+  >
+    <app-icon name="close" />
+  </button>
+</div>
+
+<div
+  #log
+  role="log"
+  tabindex="0"
+  aria-label="Conversation"
+  class="flex flex-1 flex-col gap-3 overflow-y-auto bg-canvas p-4 outline-offset-[-3px]!"
+>
+  @for (message of messages(); track $index) {
+    @if (message.from === 'visitor') {
+      <p
+        data-from="visitor"
+        class="max-w-[85%] self-end rounded-card rounded-br-[4px] bg-brand px-4 py-2.5 [overflow-wrap:anywhere] text-white"
+      >
+        <span class="sr-only">You: </span>{{ message.text }}
+      </p>
+    } @else {
+      <div
+        class="flex max-w-[92%] animate-[appear_0.25s_ease-out] flex-col items-start gap-3 self-start rounded-card rounded-bl-[4px] border border-line bg-white px-4 py-3 text-body"
+      >
+        <p><span class="sr-only">PRiVENT: </span>{{ message.text }}</p>
+        @for (link of message.links; track link.label) {
+          <a
+            class="inline-flex items-center gap-2 font-semibold text-brand hover:underline"
+            [routerLink]="link.path"
+            [fragment]="link.fragment"
+            (click)="followed()"
+            >{{ link.label }}<app-icon name="arrow_forward"
+          /></a>
+        }
+        @if (message.person) {
+          <a class="text-link" [href]="whatsApp()"><app-icon name="whatsapp" />Ask on WhatsApp</a>
+        }
+      </div>
+      @if ($last && message.next) {
+        <ul class="flex flex-wrap gap-2" aria-label="Suggested questions">
+          @for (question of message.next; track question) {
+            <li>
+              <button
+                type="button"
+                class="min-h-10 cursor-pointer rounded-button border border-brand bg-white px-4 py-1.5 text-left text-[15px] leading-snug font-semibold text-brand hover:bg-tint"
+                (click)="choose(question)"
+              >
+                {{ question }}
+              </button>
+            </li>
+          }
+        </ul>
+      }
+    }
+  }
+  @if (busy()) {
+    <p
+      class="flex min-h-11 items-center gap-1.5 self-start rounded-card rounded-bl-[4px] border border-line bg-white px-4"
+    >
+      <span class="sr-only">Looking for the answer</span>
+      @for (delay of [0, 150, 300]; track delay) {
+        <span
+          class="size-2 animate-bounce rounded-full bg-brand"
+          [style.animation-delay.ms]="delay"
+        ></span>
+      }
+    </p>
+  }
+</div>
+
+<div class="flex flex-col gap-3 border-t border-line p-4">
+  <form class="flex gap-2" (submit)="$event.preventDefault(); send()">
+    <label class="sr-only" for="chat-question">Your question</label>
+    <input
+      #field
+      id="chat-question"
+      autocomplete="off"
+      maxlength="300"
+      placeholder="Type your question"
+      class="min-h-12 min-w-0 flex-1 rounded-button border border-field px-4 text-copy text-navy placeholder:text-muted"
+    />
+    <button
+      type="submit"
+      aria-label="Send"
+      class="grid size-12 shrink-0 cursor-pointer place-items-center rounded-full bg-brand text-white transition-colors hover:bg-navy"
+    >
+      <app-icon name="send" />
+    </button>
+  </form>
+  <a
+    class="inline-flex min-h-8 items-center justify-center gap-2 font-semibold text-brand hover:underline"
+    [href]="whatsApp()"
+    ><app-icon name="whatsapp" />Talk to a person on WhatsApp</a
+  >
+</div>

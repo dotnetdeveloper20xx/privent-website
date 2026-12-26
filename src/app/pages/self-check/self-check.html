@@ -1,0 +1,67 @@
+<section class="wrap fit-grid items-start gap-16 py-[clamp(28px,4vw,56px)] [--fit:400px]">
+  <div class="flex flex-col gap-[22px]">
+    <h1>How healthy is your platform?</h1>
+    <p class="max-w-[62ch] text-lead text-muted">
+      Six quick questions about your Idira (CyberArk) platform. Your answers stay on this page and
+      we do not ask for your details.
+    </p>
+    <p class="text-muted">
+      It is a starting point, not a full review. For that, ask one of our specialists for an
+      assessment.
+    </p>
+  </div>
+
+  <div class="card flex min-h-[480px] flex-col gap-6 p-[clamp(22px,3vw,36px)]!">
+    @if (question(); as current) {
+      <p class="text-muted">Question {{ answers().length + 1 }} of {{ total }}</p>
+      <div aria-hidden="true" class="h-2 overflow-hidden rounded-full bg-line">
+        <div
+          class="h-full bg-brand transition-[width]"
+          [style.width.%]="(100 * answers().length) / total"
+        ></div>
+      </div>
+      <h2 #title tabindex="-1" class="min-h-[68px] text-[28px] leading-[1.2] outline-none!">
+        {{ current.text }}
+      </h2>
+      <div class="flex flex-col gap-3">
+        @for (answer of choices; track answer) {
+          <button
+            type="button"
+            class="min-h-14 cursor-pointer rounded-control border-2 border-line bg-white px-[18px] py-3 text-left text-[17px] font-medium transition-colors hover:border-brand hover:bg-tint"
+            (click)="choose(answer)"
+          >
+            {{ answer }}
+          </button>
+        }
+      </div>
+      @if (answers().length) {
+        <div><button matButton type="button" (click)="back()">Back</button></div>
+      }
+    } @else {
+      <h2 #title tabindex="-1" class="text-[28px] leading-[1.2] outline-none!">{{ headline() }}</h2>
+      <ul>
+        @for (gap of gaps(); track gap.area) {
+          <li class="flex flex-col gap-1 border-t border-line py-4">
+            <h3 class="font-semibold">{{ gap.area }}</h3>
+            <p class="text-muted">{{ gap.tip }}</p>
+          </li>
+        }
+      </ul>
+      <div class="flex flex-wrap gap-4">
+        <a matButton="filled" routerLink="/assessment">Book an assessment</a>
+        <button matButton type="button" (click)="restart()">Start again</button>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="section">
+  <app-section-tabs class="wrap" label="More about the self-check">
+    <ng-template appSection="why" label="Why these six?">
+      <app-point-cards [points]="why" />
+    </ng-template>
+    <ng-template appSection="read" label="Read more about it">
+      <app-article-cards [articles]="articles" />
+    </ng-template>
+  </app-section-tabs>
+</section>

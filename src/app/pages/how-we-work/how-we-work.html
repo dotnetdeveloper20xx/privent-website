@@ -1,0 +1,60 @@
+<app-page-intro
+  title="A clear path from first look to daily running"
+  lead="Join at any stage. Some clients need a full implementation, others only need one problem fixed."
+  scene="path"
+/>
+
+<section class="section">
+  <app-section-tabs class="wrap" label="How we work">
+    <ng-template appSection="stages" label="The five stages"><app-stage-picker /></ng-template>
+
+    <ng-template appSection="ways" label="How much of it we do">
+      <div class="flex flex-col gap-5">
+        <p class="text-lead text-muted">Pick the arrangement that fits your team today.</p>
+        <app-ways-to-work [ways]="ways" />
+      </div>
+    </ng-template>
+
+    <ng-template appSection="promises" label="What you can hold us to">
+      <div class="flex flex-col gap-6">
+        <div class="panel navy-field fit-grid gap-8 p-[clamp(22px,3vw,40px)]!">
+          @for (promise of promises; track promise.title) {
+            <div class="flex flex-col gap-2">
+              <h3>{{ promise.title }}</h3>
+              <p class="text-on-navy">{{ promise.text }}</p>
+            </div>
+          }
+        </div>
+        <h3 class="text-[24px]">Where PAM projects go wrong, and what we do about it</h3>
+        <app-point-rows [points]="risks" />
+      </div>
+    </ng-template>
+
+    <ng-template appSection="priorities" label="When something goes wrong">
+      <div class="flex flex-col gap-5">
+        <p class="text-lead text-muted">
+          You always know how urgent we consider an issue, and what we do first.
+        </p>
+        <ol class="card p-0!">
+          @for (priority of priorities; track priority.severity) {
+            <li
+              class="grid items-center gap-x-10 gap-y-2 border-t border-line px-[clamp(18px,2.3vw,30px)] py-4 first:border-t-0 nav:grid-cols-[220px_minmax(0,1fr)_minmax(0,1fr)]"
+            >
+              <div class="flex flex-col gap-2">
+                <h3 class="text-[21px]"><app-severity [level]="priority.severity" /></h3>
+                <app-severity-bar [level]="priority.severity" />
+              </div>
+              <p class="text-muted">{{ priority.text }}</p>
+              <p class="flex flex-col gap-0.5">
+                <span class="text-muted">What we do first</span>
+                <strong class="text-[17px] leading-[1.4] font-semibold">{{
+                  priority.first
+                }}</strong>
+              </p>
+            </li>
+          }
+        </ol>
+      </div>
+    </ng-template>
+  </app-section-tabs>
+</section>

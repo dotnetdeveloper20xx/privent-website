@@ -1,0 +1,76 @@
+<div
+  aria-hidden="true"
+  class="card grid max-sm:hidden items-center gap-y-5 p-[clamp(16px,2.2vw,28px)]! sm:grid-cols-[minmax(0,1fr)_28px_minmax(0,1.5fr)_44px_minmax(0,1fr)]"
+>
+  <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-1">
+    <p class="col-span-full font-semibold text-muted">{{ columns[0].title }}</p>
+    @for (item of columns[0].items; track item.label) {
+      <p
+        class="flex min-h-14 items-center gap-2.5 rounded-control border border-line bg-white px-2.5 leading-tight font-medium text-body"
+      >
+        <app-icon class="text-brand" [name]="item.icon" />{{ item.label }}
+      </p>
+    }
+  </div>
+
+  <span class="mx-auto h-6 w-0.5 bg-brand sm:h-0.5 sm:w-full"></span>
+
+  <div class="navy-field relative flex flex-col gap-2.5 rounded-card p-4 pt-6 text-white">
+    <span class="absolute -top-4 left-4" [class]="pin(1)">1</span>
+    <span class="absolute -top-4 right-4" [class]="pin(2)">2</span>
+    <p class="text-h3 font-bold">Your Idira platform</p>
+    @for (item of platform; track item.label) {
+      <p
+        class="flex min-h-14 items-center gap-3 rounded-control border border-white/20 bg-white/10 px-3 leading-tight font-medium"
+      >
+        <app-icon class="text-sky" [name]="item.icon" />{{ item.label }}
+      </p>
+    }
+    <p class="flex items-center gap-2.5 pt-1 text-on-navy">
+      <span [class]="pin(4)">4</span>Running every day
+    </p>
+  </div>
+
+  <span class="relative mx-auto h-11 w-0.5 bg-brand sm:h-0.5 sm:w-full">
+    <span class="absolute top-1/2 left-1/2 -translate-1/2" [class]="pin(3)">3</span>
+  </span>
+
+  <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-1">
+    <p class="col-span-full font-semibold text-muted">{{ columns[1].title }}</p>
+    @for (item of columns[1].items; track item.label) {
+      <p
+        class="flex min-h-14 items-center gap-2.5 rounded-control border border-line bg-white px-2.5 leading-tight font-medium text-body"
+      >
+        <app-icon class="text-brand" [name]="item.icon" />{{ item.label }}
+      </p>
+    }
+  </div>
+</div>
+
+<ol class="flex flex-col justify-between">
+  @for (area of areas; track area.slug) {
+    <li class="border-t border-line first:border-t-0">
+      <a
+        class="group flex items-center gap-4 rounded-control px-3 py-4 transition-colors hover:bg-white"
+        [routerLink]="['/services', area.pages[0]]"
+        (mouseenter)="active.set($index + 1)"
+        (mouseleave)="active.set(undefined)"
+        (focus)="active.set($index + 1)"
+        (blur)="active.set(undefined)"
+      >
+        <span
+          class="grid size-10 shrink-0 place-items-center rounded-full bg-navy text-lg font-bold text-white transition-colors group-hover:bg-brand"
+          >{{ $index + 1 }}</span
+        >
+        <span class="flex flex-1 flex-col gap-0.5">
+          <strong class="text-h3">{{ area.title }}</strong>
+          <span class="text-muted">{{ area.ask }}</span>
+        </span>
+        <app-icon
+          class="text-brand transition-transform group-hover:translate-x-1"
+          name="arrow_forward"
+        />
+      </a>
+    </li>
+  }
+</ol>

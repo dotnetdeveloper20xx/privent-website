@@ -1,0 +1,30 @@
+import { Component } from '@angular/core';
+import { FINDINGS } from '../content/client-check';
+import { Severity } from './severity';
+
+/** Example findings from the Client Check app, most serious first. */
+@Component({
+  selector: 'app-finding-list',
+  imports: [Severity],
+  template: `
+    <h3>Fix first</h3>
+    <ul>
+      @for (finding of findings; track finding.title) {
+        <li
+          class="flex flex-wrap items-baseline gap-x-5 gap-y-1.5 border-t border-line py-[15px] text-body first:border-t-0"
+        >
+          <app-severity class="w-24 font-semibold" [level]="finding.severity" />
+          <span class="flex flex-[1_1_220px] flex-col gap-0.5">
+            <strong class="text-[17px]">{{ finding.title }}</strong>
+            <span class="text-muted">{{ finding.text }}</span>
+          </span>
+          <span>{{ finding.due }}</span>
+        </li>
+      }
+    </ul>
+  `,
+  host: { class: 'card flex flex-col gap-2 p-[22px]! text-navy' },
+})
+export class FindingList {
+  protected readonly findings = FINDINGS;
+}

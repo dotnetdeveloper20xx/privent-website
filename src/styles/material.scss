@@ -1,0 +1,70 @@
+@use '@angular/material' as mat;
+
+/* Angular Material, mapped on to the variables in theme.css. */
+html {
+  color-scheme: light;
+
+  @include mat.theme(
+    (
+      color: mat.$azure-palette,
+      typography: 'Figtree Variable, Figtree, Segoe UI, Arial, sans-serif',
+      density: 0,
+    )
+  );
+
+  @include mat.theme-overrides(
+    (
+      primary: var(--color-brand),
+      on-primary: #ffffff,
+      surface: #ffffff,
+      on-surface: var(--color-navy),
+      on-surface-variant: var(--color-muted),
+      outline: var(--color-field),
+      error: var(--color-critical),
+    )
+  );
+
+  @include mat.button-overrides(
+    (
+      filled-container-height: 52px,
+      filled-container-shape: var(--radius-button),
+      filled-horizontal-padding: 26px,
+      filled-label-text-size: 17px,
+      filled-label-text-weight: 600,
+      filled-label-text-tracking: 0,
+      text-container-height: 52px,
+      text-container-shape: var(--radius-button),
+      text-label-text-size: 17px,
+      text-label-text-weight: 600,
+      text-label-text-tracking: 0,
+    )
+  );
+
+  @include mat.form-field-overrides(
+    (
+      outlined-container-shape: var(--radius-control),
+      container-text-size: 17px,
+    )
+  );
+}
+
+/* White button for navy and blue panels. */
+.on-dark {
+  @include mat.button-overrides(
+    (
+      filled-container-color: #ffffff,
+      filled-label-text-color: var(--color-navy),
+      filled-state-layer-color: var(--color-navy),
+    )
+  );
+}
+
+.compact {
+  @include mat.button-overrides(
+    (
+      filled-container-height: 44px,
+      filled-horizontal-padding: 18px,
+      filled-label-text-size: 16px,
+    )
+  );
+}

@@ -1,0 +1,92 @@
+<section class="navy-field overflow-hidden text-white">
+  <div class="wrap fit-grid items-center gap-14 py-[clamp(28px,3.6vw,52px)] [--fit:420px]">
+    <div class="flex flex-col items-start gap-7">
+      <h1 class="text-[clamp(34px,4.4vw,60px)] leading-[1.08]">
+        <span
+          class="mb-4 block text-[clamp(17px,1.5vw,20px)] leading-snug font-semibold tracking-normal text-on-navy"
+          >Idira (CyberArk) consultants in the UK</span
+        >
+        <span class="block">You know Idira.</span>
+        <span class="block text-sky">We know how to run it.</span>
+      </h1>
+      <p class="max-w-[48ch] text-lead text-on-navy">
+        PRiVENT is a team of certified Idira (CyberArk) specialists. We design, repair, upgrade and
+        operate privileged access for banks and other regulated organisations.
+      </p>
+      <div class="flex flex-wrap items-center gap-3.5">
+        <a matButton="filled" class="on-dark" routerLink="/assessment">Book an assessment</a>
+        <a class="text-link-dark" routerLink="/team">Meet the team</a>
+      </div>
+    </div>
+
+    <app-support-timeline />
+  </div>
+
+  <div class="border-t border-white/10 bg-brand/20">
+    <div class="wrap flex flex-wrap items-center gap-x-8 gap-y-3 py-5">
+      <h2 class="text-copy tracking-normal text-sky">Certified by CyberArk</h2>
+      <ul class="flex flex-wrap items-center gap-x-8 gap-y-2 font-semibold">
+        @for (item of certifications; track item.name) {
+          <li>{{ item.name }}</li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-[clamp(28px,3.6vw,48px)]!">
+  <app-section-tabs class="wrap" label="What we do">
+    <ng-template appSection="where" label="Where clients bring us in">
+      <app-platform-map />
+    </ng-template>
+
+    <ng-template appSection="services" label="Our Idira (CyberArk) services">
+      <app-service-links class="[--fit:270px]" [services]="services" />
+    </ng-template>
+
+    <ng-template appSection="problems" label="Which of these do you recognise?">
+      <dl class="fit-grid gap-4 [--fit:330px]">
+        @for (problem of problems; track problem.title) {
+          <div class="card flex flex-col gap-2 border-l-4! border-l-brand! p-5!">
+            <dt class="text-h3 font-bold">“{{ problem.title }}”</dt>
+            <dd class="text-body">{{ problem.text }}</dd>
+          </div>
+        }
+      </dl>
+    </ng-template>
+
+    <ng-template appSection="handover" label="What stays with you">
+      <div class="card fit-grid items-center gap-x-12 gap-y-6 [--fit:360px]">
+        <div class="flex flex-col items-start gap-4">
+          <h3 class="text-h2">Work that stands up to an audit</h3>
+          <p class="max-w-[62ch] text-lead text-muted">
+            Every engagement has a documented design, approval checkpoints, formal testing and a
+            proper handover. You always know what changed, who approved it and how to run it
+            afterwards.
+          </p>
+          <a class="text-link" routerLink="/how-we-work"
+            >See how we work<app-icon name="arrow_forward"
+          /></a>
+        </div>
+        <ul>
+          @for (item of handover; track item.title) {
+            <li class="flex items-center gap-4 border-t border-line py-3 first:border-t-0">
+              <span class="grid size-11 place-items-center rounded-control bg-tint text-brand">
+                @if (item.icon; as icon) {
+                  <app-icon [name]="icon" />
+                }
+              </span>
+              <span class="flex flex-1 flex-col">
+                <strong class="text-[17px]">{{ item.title }}</strong>
+                <span class="text-muted">{{ item.text }}</span>
+              </span>
+              <app-icon class="text-ok" name="check_circle" />
+            </li>
+          }
+        </ul>
+      </div>
+    </ng-template>
+  </app-section-tabs>
+</section>
+
+<app-self-check-band />
