@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, signal } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { EnquiryResult } from '../core/enquiry';
 import { SITE } from '../core/site';
@@ -18,7 +18,11 @@ import { SITE } from '../core/site';
     <pre class="rounded-control bg-canvas p-4 font-sans whitespace-pre-wrap text-body">{{
       outcome().text
     }}</pre>
-    <a matButton="filled" [href]="outcome().mailto">Open the email</a>
+    <div class="flex flex-wrap items-center gap-3">
+      <a matButton="filled" [href]="outcome().mailto">Open the email</a>
+      <button matButton type="button" (click)="copy()">Copy the text</button>
+      <span role="status" class="font-semibold text-ok">{{ copied() ? 'Copied' : '' }}</span>
+    </div>
     <p class="text-muted">
       Or write to <strong class="font-semibold text-navy">{{ email }}</strong> yourself.
     </p>
@@ -28,4 +32,10 @@ import { SITE } from '../core/site';
 export class EmailFallback {
   readonly outcome = input.required<Exclude<EnquiryResult, { status: 'sent' }>>();
   protected readonly email = SITE.email;
+  protected readonly copied = signal(false);
+
+  protected async copy(): Promise<void> {
+    await navigator.clipboard.writeText(this.outcome().text);
+    this.copied.set(true);
+  }
 }

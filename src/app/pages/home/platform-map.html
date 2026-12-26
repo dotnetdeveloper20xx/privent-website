@@ -15,18 +15,20 @@
 
   <span class="mx-auto h-6 w-0.5 bg-brand sm:h-0.5 sm:w-full"></span>
 
-  <div class="navy-field relative flex flex-col gap-2.5 rounded-card p-4 pt-6 text-white">
+  <div
+    class="relative flex flex-col gap-2.5 rounded-card border border-lilac bg-linear-to-b from-tint to-wash-blue p-4 pt-6"
+  >
     <span class="absolute -top-4 left-4" [class]="pin(1)">1</span>
     <span class="absolute -top-4 right-4" [class]="pin(2)">2</span>
     <p class="text-h3 font-bold">Your Idira platform</p>
     @for (item of platform; track item.label) {
       <p
-        class="flex min-h-14 items-center gap-3 rounded-control border border-white/20 bg-white/10 px-3 leading-tight font-medium"
+        class="flex min-h-14 items-center gap-3 rounded-control border border-lilac/60 bg-white px-3 text-body leading-tight font-medium"
       >
-        <app-icon class="text-sky" [name]="item.icon" />{{ item.label }}
+        <app-icon class="text-brand" [name]="item.icon" />{{ item.label }}
       </p>
     }
-    <p class="flex items-center gap-2.5 pt-1 text-on-navy">
+    <p class="flex items-center gap-2.5 pt-1 text-body">
       <span [class]="pin(4)">4</span>Running every day
     </p>
   </div>
@@ -59,7 +61,7 @@
         (blur)="active.set(undefined)"
       >
         <span
-          class="grid size-10 shrink-0 place-items-center rounded-full bg-navy text-lg font-bold text-white transition-colors group-hover:bg-brand"
+          class="grid size-10 shrink-0 place-items-center rounded-full border border-lilac bg-white text-lg font-bold text-brand transition-colors group-hover:bg-brand group-hover:text-white"
           >{{ $index + 1 }}</span
         >
         <span class="flex flex-1 flex-col gap-0.5">

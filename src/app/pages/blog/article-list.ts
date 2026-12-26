@@ -11,25 +11,29 @@ import { Doodle } from '../../ui/doodle';
     <ul class="grid gap-4 lg:grid-cols-2">
       @for (article of articles(); track article.slug) {
         <li
-          class="card group relative flex gap-4 p-4! lg:last:odd:col-span-2 transition-[background-color,translate] hover:-translate-y-0.5 hover:bg-(--wash)"
+          class="group relative flex gap-4 rounded-card border border-line bg-white p-3 transition-[border-color,box-shadow,translate] hover:-translate-y-0.5 hover:border-brand hover:shadow-[0_12px_28px_rgb(24_35_93/0.1)] lg:last:odd:col-span-2"
           [style.--wash]="'var(--color-' + topicOf(article).wash + ')'"
         >
-          <svg
-            viewBox="0 0 240 160"
-            class="sketch h-auto w-[104px] shrink-0 self-start sm:w-[150px]"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="3"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+          <span
             aria-hidden="true"
+            class="grid w-[104px] shrink-0 place-items-center self-stretch rounded-control bg-(--wash)/55 p-2 sm:w-[148px]"
           >
-            <g filter="url(#pencil)" [appDoodle]="article.doodle" />
-          </svg>
-          <div class="flex min-w-0 flex-1 flex-col gap-1">
-            <h3 class="text-[19px] leading-[1.3]">
+            <svg
+              viewBox="0 0 240 160"
+              class="sketch h-auto w-full"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <g [appDoodle]="article.doodle" />
+            </svg>
+          </span>
+          <div class="flex min-w-0 flex-1 flex-col gap-1 py-1.5">
+            <h3 class="text-[18px] leading-[1.3]">
               <a
-                class="underline-offset-4 group-hover:underline after:absolute after:inset-0"
+                class="underline-offset-4 group-hover:text-brand after:absolute after:inset-0"
                 [routerLink]="['/blog', article.slug]"
                 >{{ article.title }}</a
               >
@@ -37,7 +41,7 @@ import { Doodle } from '../../ui/doodle';
             <p class="text-[15px] leading-normal text-muted max-sm:sr-only">
               {{ article.summary }}
             </p>
-            <p class="text-[15px] text-muted">
+            <p class="mt-auto pt-1 text-[15px] text-muted">
               @if (topicShown()) {
                 {{ article.topic }},
               }

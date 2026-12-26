@@ -1,39 +1,78 @@
 import { NgOptimizedImage } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { TEAM } from '../content/team';
+import { Icon } from './icon';
 
+/** The team as cards. A card turns over to show the introduction of the person. */
 @Component({
   selector: 'app-people',
-  imports: [NgOptimizedImage],
+  imports: [Icon, NgOptimizedImage],
   template: `
     @for (person of people; track person.name) {
-      <div class="card flex items-start gap-4 p-4!">
-        <img
-          class="size-[104px] shrink-0 rounded-control bg-canvas object-cover sm:size-[124px]"
-          width="504"
-          height="504"
-          [ngSrc]="person.photo"
-          [alt]="person.name"
-        />
-        <div class="flex min-w-0 flex-col gap-0.5">
-          <h3 class="text-[20px]">{{ person.name }}</h3>
-          @if (person.role) {
+      @let turned = person.name === open();
+      <div class="group relative perspective-[1400px]">
+        <!-- Both sides share one grid cell, so the card keeps its size when it turns. -->
+        <div
+          class="grid h-full transition-transform duration-500 transform-3d"
+          [class.rotate-y-180]="turned"
+        >
+          <div
+            class="card flex flex-col gap-3.5 p-3.5! backface-hidden [grid-area:1/1] group-hover:border-brand"
+            [attr.aria-hidden]="turned || null"
+          >
+            <div class="relative">
+              <img
+                class="aspect-[5/4] w-full rounded-control bg-canvas object-cover object-top"
+                width="504"
+                height="504"
+                [ngSrc]="person.photo"
+                [alt]="person.name"
+                [priority]="$first"
+              />
+              <span
+                class="absolute right-3 bottom-3 grid size-11 place-items-center rounded-full bg-white text-brand transition-colors group-hover:bg-brand group-hover:text-white"
+              >
+                <app-icon name="autorenew" />
+              </span>
+              @if (person.sample) {
+                <span
+                  class="absolute top-3 left-3 rounded-full bg-white px-3 py-1 text-[14px] font-semibold text-brand"
+                  >Sample profile</span
+                >
+              }
+            </div>
+            <div class="flex flex-col gap-0.5 px-1.5 pb-1.5">
+              <h3 class="text-[21px]">{{ person.name }}</h3>
+              <p class="leading-snug font-medium text-brand">{{ person.role }}</p>
+            </div>
+          </div>
+
+          <div
+            class="light-field flex rotate-y-180 flex-col gap-2 rounded-card p-[clamp(20px,2vw,28px)] backface-hidden [grid-area:1/1]"
+            [attr.aria-hidden]="!turned || null"
+          >
+            <p class="text-[21px] leading-[1.35] font-bold">{{ person.name }}</p>
             <p class="leading-snug font-medium text-brand">{{ person.role }}</p>
-          }
-          @if (person.sample) {
-            <p class="self-start rounded-full bg-tint px-3 text-[14px] leading-6 font-semibold">
-              Sample profile
+            <p class="mt-2 text-[17px] leading-[1.6] text-body">{{ person.intro }}</p>
+            <p aria-hidden="true" class="mt-auto flex items-center gap-2 font-semibold text-brand">
+              <app-icon name="autorenew" />Turn back
             </p>
-          }
-          @if (person.intro) {
-            <p class="mt-1 text-[15px] leading-[1.5] text-muted">{{ person.intro }}</p>
-          }
+          </div>
         </div>
+        <button
+          type="button"
+          class="absolute inset-0 cursor-pointer rounded-card"
+          [attr.aria-expanded]="turned"
+          [attr.aria-label]="'About ' + person.name"
+          (click)="open.set(turned ? undefined : person.name)"
+        ></button>
       </div>
     }
   `,
-  host: { class: 'fit-grid gap-5' },
+  host: { class: 'fit-grid gap-5 [--fit:300px]' },
 })
 export class People {
   protected readonly people = TEAM;
+  /** Name of the person whose card is turned over. */
+  protected readonly open = signal<string | undefined>(undefined);
 }

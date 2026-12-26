@@ -29,8 +29,10 @@ async function draw(path) {
   const text = path === '/' ? 'You know Idira.<br>We know how to run it.' : heading;
   const part = (name) => page.match(new RegExp(`<${name}[ >][\\s\\S]*?</${name}>`))?.[0] ?? '';
   const scene = part('app-sketch') || part('app-scene');
-  // The blog has a look of its own.
+  // The blog is light.
   const blog = path.startsWith('/blog');
+  // The footer has the logo for dark backgrounds.
+  const logo = page.match(/<app-logo[ >][\s\S]*?<\/app-logo>/g)?.at(blog ? 0 : -1) ?? '';
   const name = path.slice(1).replaceAll('/', '-') || 'home';
   const file = join(work, `${name}.html`);
 
@@ -46,14 +48,13 @@ async function draw(path) {
       h1 { font-size: ${text.length > 60 ? 58 : 68}px; line-height: 1.12; max-width: ${scene ? 660 : 1000}px; }
       app-scene { display: block !important; width: 330px !important; flex: none; }
       app-sketch { width: 500px !important; max-width: none !important; flex: none; }
-      app-logo svg { height: 92px !important; }
-      body:has(.paper) { color: var(--color-pencil); }
-      body:has(.paper) h1 { font-family: var(--font-sketch); font-size: ${text.length > 60 ? 50 : 60}px;
-        max-width: 560px; letter-spacing: 0; }
+      app-logo { zoom: 1.9; }
+      body:has(.blog) { color: var(--color-navy); }
+      body:has(.blog) h1 { font-size: ${text.length > 60 ? 50 : 58}px; max-width: 580px; }
       footer { display: flex; align-items: center; justify-content: space-between; font-size: 28px; }
     </style>
     <body class="${blog ? '' : 'navy-field'}">
-      ${part('app-pencil-filter')}<app-header${blog ? ' class="paper"' : ''}>${part('app-logo')}</app-header>
+      <div${blog ? ' class="blog"' : ''}>${logo}</div>
       <main><h1>${text}</h1>${scene}</main>
       <footer><span>Idira (CyberArk) specialists</span><span>privent.co.uk</span></footer>`,
   );

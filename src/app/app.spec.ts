@@ -135,7 +135,7 @@ describe('Pages', () => {
     await harness.navigateByUrl('/blog/your-next-step-is-15-2');
     const links = harness.routeNativeElement?.querySelectorAll('app-blog-menu li li a') ?? [];
     expect(links.length).toBe(
-      ARTICLES.filter(({ topic }) => topic === 'If you already run Idira (CyberArk)').length,
+      ARTICLES.filter(({ topic }) => topic === 'Upgrades and moves').length,
     );
     expect([...links].filter((link) => link.getAttribute('aria-current') === 'page').length).toBe(
       1,

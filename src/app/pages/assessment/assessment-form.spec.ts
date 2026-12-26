@@ -17,17 +17,33 @@ describe('Assessment form', () => {
       await fixture.whenStable();
     };
 
-    page.querySelectorAll<HTMLInputElement>('input[type=radio]')[1].click();
+    const tick = (option: string) =>
+      [...page.querySelectorAll('label')]
+        .find((label) => label.textContent.trim() === option)
+        ?.click();
+
+    tick('Databases');
+    tick('Privilege Cloud');
+    tick('Self-hosted PAM');
+    tick('Databases');
     await next();
+    tick('An audit or a deadline');
     await next();
-    expect(page.textContent).toContain('Step 3 of 3');
+    const version = page.querySelector('select');
+    if (version) {
+      version.value = '14.4';
+      version.dispatchEvent(new Event('input'));
+      version.dispatchEvent(new Event('change'));
+    }
+    await next();
+    expect(page.textContent).toContain('Step 4 of 4');
 
     await next();
     expect(send).not.toHaveBeenCalled();
     expect(page.textContent).toContain('Enter your name.');
 
-    const values = ['Sam Lee', 'Example Bank', 'sam@example.com', 'LinkedIn'];
-    page.querySelectorAll('input').forEach((input, index) => {
+    const values = ['Sam Lee', 'Example Bank', 'sam@example.com', 'We start in May.', 'LinkedIn'];
+    page.querySelectorAll<HTMLInputElement>('input, textarea').forEach((input, index) => {
       input.value = values[index];
       input.dispatchEvent(new Event('input'));
     });
@@ -38,8 +54,10 @@ describe('Assessment form', () => {
         Name: 'Sam Lee',
         Company: 'Example Bank',
         Email: 'sam@example.com',
-        'What we run today': 'Privilege Cloud',
-        'What is prompting this': 'An audit or compliance deadline',
+        'Products in use': 'Self-hosted PAM, Privilege Cloud',
+        'What is prompting this': 'An audit or a deadline',
+        'Self-hosted version': '14.4',
+        Message: 'We start in May.',
         'How they heard about us': 'LinkedIn',
       },
     });

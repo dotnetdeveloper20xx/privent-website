@@ -1,25 +1,28 @@
 <section class="navy-field text-white">
   <div
-    class="wrap fit-grid items-center gap-x-16 gap-y-10 py-[clamp(40px,5.4vw,80px)] [--fit:440px]"
+    class="wrap fit-grid items-center gap-x-16 gap-y-7 py-[clamp(28px,3.6vw,52px)] [--fit:440px]"
   >
-    <div class="flex flex-col gap-7">
-      <h1>Get an expert view of your platform</h1>
-      <p class="max-w-[56ch] text-lead text-on-navy">
-        One of our specialists looks at your Idira (CyberArk) setup and tells you plainly what is
-        working, what is not and what to fix first.
-      </p>
-      <ul class="fit-grid gap-3 [--fit:230px]">
+    <!-- In one column, the form comes straight after the heading. -->
+    <div class="flex flex-col gap-7 max-lg:contents">
+      <div class="flex flex-col gap-4 max-lg:order-1">
+        <h1 class="text-[clamp(30px,3.7vw,48px)]">Get an expert view of your platform</h1>
+        <p class="max-w-[56ch] text-lead text-on-navy">
+          One of our specialists looks at your Idira (CyberArk) setup and tells you plainly what is
+          working, what is not and what to fix first.
+        </p>
+      </div>
+      <ul class="fit-grid gap-3 [--fit:230px] max-lg:order-4">
         @for (item of scope; track item.title) {
-          <li class="flex flex-col gap-2 rounded-card border border-white/20 bg-navy/60 p-5">
+          <li class="flex flex-col gap-2 rounded-card border border-white/20 bg-white/10 p-5">
             @if (item.icon; as icon) {
-              <app-icon class="text-sky" [name]="icon" />
+              <app-icon class="text-lilac" [name]="icon" />
             }
             <strong class="text-h3 font-semibold">{{ item.title }}</strong>
             <span class="leading-normal text-on-navy">{{ item.text }}</span>
           </li>
         }
       </ul>
-      <div class="flex flex-wrap items-center gap-3">
+      <div class="flex flex-wrap items-center gap-3 max-lg:order-3">
         <p class="w-full text-on-navy">Prefer to speak to someone first?</p>
         <a class="text-link-dark" [href]="site.whatsApp"
           ><app-icon name="whatsapp" />Message us on WhatsApp</a
@@ -29,7 +32,7 @@
         >
       </div>
     </div>
-    <app-assessment-form class="text-navy" />
+    <app-assessment-form class="text-navy max-lg:order-2" />
   </div>
 </section>
 

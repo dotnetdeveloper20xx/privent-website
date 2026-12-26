@@ -87,6 +87,21 @@
 </div>
 
 <div class="flex flex-col gap-3 border-t border-line p-4">
+  @if (suggestions().length) {
+    <ul class="flex flex-col" aria-label="Questions like yours">
+      @for (question of suggestions(); track question) {
+        <li class="border-b border-line">
+          <button
+            type="button"
+            class="flex min-h-10 w-full cursor-pointer items-center justify-between gap-2 py-1.5 text-left text-[15px] leading-snug font-medium text-body hover:text-brand"
+            (click)="complete(question)"
+          >
+            {{ question }}<app-icon class="text-brand" name="arrow_forward" />
+          </button>
+        </li>
+      }
+    </ul>
+  }
   <form class="flex gap-2" (submit)="$event.preventDefault(); send()">
     <label class="sr-only" for="chat-question">Your question</label>
     <input
@@ -95,6 +110,7 @@
       autocomplete="off"
       maxlength="300"
       placeholder="Type your question"
+      (input)="typed.set(field.value)"
       class="min-h-12 min-w-0 flex-1 rounded-button border border-field px-4 text-copy text-navy placeholder:text-muted"
     />
     <button

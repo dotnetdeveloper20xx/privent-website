@@ -5,42 +5,88 @@ import { Icon } from '../ui/icon';
 import { IconName } from '../ui/icons';
 import { Logo } from './logo';
 
+interface Contact {
+  readonly href: string;
+  readonly icon: IconName;
+  readonly label: string;
+  /** Background of the icon. */
+  readonly colour: string;
+}
+
 @Component({
   selector: 'app-footer',
   imports: [Icon, Logo, RouterLink],
   template: `
-    <footer class="mt-[clamp(20px,3vw,40px)] bg-ink text-[15px] text-on-navy">
-      <div class="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-3 pt-5 pb-3">
-        <app-logo />
-        <address class="flex flex-wrap gap-x-6 gap-y-1 font-semibold not-italic">
-          @for (contact of contacts; track contact.href) {
-            <a
-              class="inline-flex min-h-9 items-center gap-2 text-white underline-offset-4 hover:underline"
-              [href]="contact.href"
-              ><app-icon [name]="contact.icon" />{{ contact.label }}</a
-            >
-          }
-        </address>
-      </div>
-      <!-- The space on the right is for the chat button. -->
+    <footer
+      class="footer-field mt-[clamp(20px,3vw,40px)] rounded-t-[clamp(24px,3vw,40px)] text-on-navy"
+    >
       <div
-        class="wrap flex flex-wrap items-center gap-x-6 gap-y-1 pb-10 max-sm:pr-20 sm:pr-[170px] sm:pb-5"
+        class="wrap grid gap-x-12 gap-y-8 pt-[clamp(28px,3.4vw,44px)] pb-7 md:max-nav:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] nav:grid-cols-[minmax(0,1.1fr)_minmax(0,1.25fr)_300px]"
       >
-        <nav aria-label="Footer">
-          <ul class="flex flex-wrap gap-x-5">
-            @for (item of nav; track item.label) {
-              <li>
-                <a
-                  class="inline-flex min-h-8 items-center underline-offset-4 hover:underline"
-                  [routerLink]="item.path"
-                  [fragment]="item.fragment"
-                  >{{ item.label }}</a
-                >
-              </li>
-            }
-          </ul>
+        <div class="flex flex-col items-start gap-5">
+          <app-logo onDark />
+          <p
+            class="max-w-[24ch] text-[clamp(20px,1.9vw,25px)] leading-[1.3] font-semibold text-white"
+          >
+            Idira (CyberArk) experts for organisations that cannot afford to get access wrong.
+          </p>
+        </div>
+
+        <nav aria-label="Footer" class="grid grid-cols-[1fr_1.35fr] gap-x-6">
+          @for (group of nav; track group.title) {
+            <div>
+              <h2 class="mb-1.5 text-copy tracking-normal text-lilac">{{ group.title }}</h2>
+              <ul>
+                @for (item of group.items; track item.label) {
+                  <li>
+                    <a
+                      class="inline-flex min-h-8 items-center leading-snug font-medium text-white underline-offset-4 hover:underline"
+                      [routerLink]="item.path"
+                      [fragment]="item.fragment"
+                      >{{ item.label }}</a
+                    >
+                  </li>
+                }
+              </ul>
+            </div>
+          }
         </nav>
-        <p>{{ site.address }}</p>
+
+        <div
+          class="flex flex-col gap-1 self-start rounded-card bg-white p-4 text-navy md:max-nav:col-span-2"
+        >
+          <h2 class="px-1.5 pb-1 text-h3 tracking-normal">Talk to a specialist</h2>
+          <address class="grid gap-x-4 not-italic md:max-nav:grid-cols-3">
+            @for (contact of contacts; track contact.href) {
+              <a
+                class="flex min-h-13 items-center gap-3 rounded-control px-1.5 font-semibold transition-colors hover:bg-canvas"
+                [href]="contact.href"
+              >
+                <span
+                  class="grid size-10 shrink-0 place-items-center rounded-control text-navy"
+                  [class]="contact.colour"
+                >
+                  <app-icon [name]="contact.icon" />
+                </span>
+                {{ contact.label }}
+              </a>
+            }
+          </address>
+        </div>
+      </div>
+
+      <!-- The space below, or on the right, is for the chat button. -->
+      <div class="wrap">
+        <div
+          class="flex flex-wrap items-center gap-x-8 gap-y-1 border-t border-white/20 pt-3 pb-20 sm:pr-[170px] sm:pb-5"
+        >
+          <p>{{ site.address }}</p>
+          <a
+            class="inline-flex min-h-8 items-center text-white underline-offset-4 hover:underline"
+            routerLink="/privacy"
+            >Privacy</a
+          >
+        </div>
       </div>
     </footer>
   `,
@@ -48,9 +94,9 @@ import { Logo } from './logo';
 export class Footer {
   protected readonly site = SITE;
   protected readonly nav = FOOTER_NAV;
-  protected readonly contacts: readonly { href: string; icon: IconName; label: string }[] = [
-    { href: `mailto:${SITE.email}`, icon: 'mail', label: SITE.email },
-    { href: SITE.whatsApp, icon: 'whatsapp', label: 'WhatsApp' },
-    { href: SITE.linkedIn, icon: 'linkedin', label: 'LinkedIn' },
+  protected readonly contacts: readonly Contact[] = [
+    { href: SITE.whatsApp, icon: 'whatsapp', label: 'WhatsApp', colour: 'bg-wash-green' },
+    { href: `mailto:${SITE.email}`, icon: 'mail', label: SITE.email, colour: 'bg-wash-yellow' },
+    { href: SITE.linkedIn, icon: 'linkedin', label: 'LinkedIn', colour: 'bg-wash-blue' },
   ];
 }

@@ -1,21 +1,23 @@
 import { Component, ElementRef, inject, signal, viewChild } from '@angular/core';
-import { email, form, FormField, required, submit } from '@angular/forms/signals';
+import { email, form, FormField, maxLength, required, submit } from '@angular/forms/signals';
 import { MatButton } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { RouterLink } from '@angular/router';
-import { REASONS, SETUPS } from '../../content/assessment';
+import { ASSESSMENT_LISTS, ASSESSMENT_STEPS } from '../../content/assessment';
 import { EnquiryResult, EnquiryService } from '../../core/enquiry';
 import { EmailFallback } from '../../ui/email-fallback';
 
-const LAST_STEP = 3;
+/** The contact details come after the questions. */
+const LAST_STEP = ASSESSMENT_STEPS.length + 1;
 
-interface AssessmentRequest {
-  setup: string;
-  reason: string;
+type ListName = keyof typeof ASSESSMENT_LISTS;
+
+interface AssessmentRequest extends Record<ListName, string> {
   name: string;
   company: string;
   email: string;
+  message: string;
   source: string;
 }
 
@@ -23,26 +25,30 @@ interface AssessmentRequest {
   selector: 'app-assessment-form',
   imports: [EmailFallback, FormField, MatButton, MatFormFieldModule, MatInput, RouterLink],
   templateUrl: './assessment-form.html',
-  host: { class: 'card flex min-h-[560px] flex-col gap-[26px] p-[clamp(22px,3vw,36px)]!' },
+  host: { class: 'card flex min-h-[620px] flex-col gap-5 p-[clamp(20px,2.6vw,32px)]!' },
 })
 export class AssessmentForm {
   private readonly enquiries = inject(EnquiryService);
   private readonly title = viewChild<ElementRef<HTMLElement>>('title');
 
-  protected readonly setups = SETUPS;
-  protected readonly reasons = REASONS;
-
-  protected readonly optionClass =
-    'flex min-h-14 cursor-pointer items-center gap-3 rounded-control border-2 border-line bg-white px-[18px] py-3 text-[17px] font-medium transition-colors hover:border-brand has-checked:border-brand has-checked:bg-tint';
+  protected readonly steps = ASSESSMENT_STEPS;
+  protected readonly lists = ASSESSMENT_LISTS;
+  protected readonly listNames = Object.keys(ASSESSMENT_LISTS) as ListName[];
+  protected readonly lastStep = LAST_STEP;
 
   protected readonly step = signal(1);
   protected readonly result = signal<EnquiryResult | undefined>(undefined);
+  /** What was ticked, by question. */
+  protected readonly ticked = signal<Readonly<Record<string, readonly string[]>>>({});
   protected readonly request = signal<AssessmentRequest>({
-    setup: SETUPS[0],
-    reason: REASONS[0],
+    version: '',
+    accounts: '',
+    team: '',
+    timing: '',
     name: '',
     company: '',
     email: '',
+    message: '',
     source: '',
   });
   protected readonly fields = form(this.request, (path) => {
@@ -50,7 +56,24 @@ export class AssessmentForm {
     required(path.company, { message: 'Enter your company.' });
     required(path.email, { message: 'Enter your work email.' });
     email(path.email, { message: 'Enter an email address like name@company.com.' });
+    maxLength(path.message, 1000, { message: 'Please keep it under 1,000 characters.' });
   });
+
+  protected isTicked(question: string, option: string): boolean {
+    return this.ticked()[question]?.includes(option) ?? false;
+  }
+
+  protected tick(question: string, option: string): void {
+    this.ticked.update((ticked) => {
+      const before = ticked[question] ?? [];
+      return {
+        ...ticked,
+        [question]: before.includes(option)
+          ? before.filter((item) => item !== option)
+          : [...before, option],
+      };
+    });
+  }
 
   /** The submit button, or Enter, continues until the last step and then sends the request. */
   protected async next(event: Event): Promise<void> {
@@ -61,19 +84,8 @@ export class AssessmentForm {
     }
     await submit(this.fields, {
       action: async () => {
-        const { setup, reason, name, company, email, source } = this.request();
         this.result.set(
-          await this.enquiries.send({
-            subject: 'Assessment request',
-            fields: {
-              Name: name,
-              Company: company,
-              Email: email,
-              'What we run today': setup,
-              'What is prompting this': reason,
-              ...(source && { 'How they heard about us': source }),
-            },
-          }),
+          await this.enquiries.send({ subject: 'Assessment request', fields: this.answers() }),
         );
         this.focusTitle();
         return undefined;
@@ -82,19 +94,35 @@ export class AssessmentForm {
     });
   }
 
-  protected back(): void {
-    this.goTo(this.step() - 1);
-  }
-
   /** Returns to the last step with everything the visitor typed still in place. */
   protected edit(): void {
     this.result.set(undefined);
     this.focusTitle();
   }
 
-  private goTo(step: number): void {
+  protected goTo(step: number): void {
     this.step.set(step);
     this.focusTitle();
+  }
+
+  /** Who is asking, and then every question that was answered. */
+  private answers(): Record<string, string> {
+    const request = this.request();
+    const answers = [
+      ['Name', request.name],
+      ['Company', request.company],
+      ['Email', request.email],
+      ...ASSESSMENT_STEPS.flatMap(({ choices }) =>
+        choices.map(({ title, options }) => [
+          title,
+          options.filter((option) => this.isTicked(title, option)).join(', '),
+        ]),
+      ),
+      ...this.listNames.map((name) => [ASSESSMENT_LISTS[name].title, request[name]]),
+      ['Message', request.message.trim()],
+      ['How they heard about us', request.source.trim()],
+    ];
+    return Object.fromEntries(answers.filter(([, answer]) => answer));
   }
 
   private focusTitle(): void {

@@ -2,7 +2,6 @@ import { Component, computed, effect, ElementRef, inject, input, viewChild } fro
 import { RouterLink } from '@angular/router';
 import { TOPICS } from '../../content/articles';
 import { ArticleSearch } from '../../core/article-search';
-import { PencilFilter } from '../../ui/pencil-filter';
 import { Sketch } from '../../ui/sketch';
 import { ArticleList } from './article-list';
 import { BlogMenu } from './blog-menu';
@@ -10,9 +9,9 @@ import { Newsletter } from './newsletter';
 
 @Component({
   selector: 'app-blog',
-  imports: [ArticleList, BlogMenu, Newsletter, PencilFilter, RouterLink, Sketch],
+  imports: [ArticleList, BlogMenu, Newsletter, RouterLink, Sketch],
   templateUrl: './blog.html',
-  host: { class: 'paper block' },
+  host: { class: 'blog block' },
 })
 export class Blog {
   /** Slug of the chosen topic, from the address. */

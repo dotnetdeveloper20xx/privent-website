@@ -2,11 +2,12 @@ import { Tab, TabList, TabPanel, Tabs } from '@angular/aria/tabs';
 import { Component, signal } from '@angular/core';
 import { STAGES } from '../../content/how-we-work';
 import { Icon } from '../../ui/icon';
+import { StageExample } from './stage-example';
 
 /** The five stages of our work. Pick one to see what happens in it and what you receive. */
 @Component({
   selector: 'app-stage-picker',
-  imports: [Icon, Tab, TabList, TabPanel, Tabs],
+  imports: [Icon, StageExample, Tab, TabList, TabPanel, Tabs],
   template: `
     <div ngTabs class="overflow-hidden rounded-panel border border-line bg-white">
       <ul
@@ -39,31 +40,39 @@ import { Icon } from '../../ui/icon';
           </li>
         }
       </ul>
-      <!-- Every stage shares one grid cell, so the height stays the same. -->
+      <!-- Every stage shares one grid cell, so the height stays the same on a computer. -->
       <div class="grid">
         @for (stage of stages; track stage.title) {
           <div
             ngTabPanel
-            class="grid items-center gap-x-10 gap-y-6 p-[clamp(20px,2.8vw,40px)] outline-offset-[-4px]! [grid-area:1/1] inert:invisible nav:grid-cols-[minmax(0,1fr)_300px]"
+            class="grid gap-x-10 gap-y-6 p-[clamp(18px,2.4vw,34px)] outline-offset-[-4px]! [grid-area:1/1] max-nav:inert:hidden nav:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] nav:inert:invisible"
             [value]="stage.title"
           >
             <div class="flex flex-col gap-4">
               <h3 class="text-[26px]">{{ stage.title }}</h3>
               <p class="max-w-[62ch] text-lead text-body">{{ stage.text }}</p>
-              <ul class="flex flex-col gap-2">
-                @for (part of stage.parts; track part) {
-                  <li class="flex gap-2.5 text-[17px] leading-[1.5] text-body">
-                    <app-icon class="text-brand" name="check_circle" />{{ part }}
-                  </li>
-                }
-              </ul>
+              <div class="flex flex-col gap-2">
+                <h4 class="font-bold">What we pay attention to</h4>
+                <ul class="flex flex-col gap-2">
+                  @for (item of stage.attention; track item) {
+                    <li class="flex gap-2.5 text-[17px] leading-[1.5] text-body">
+                      <app-icon class="text-brand" name="check_circle" />{{ item }}
+                    </li>
+                  }
+                </ul>
+              </div>
+              <dl class="mt-auto grid gap-x-6 gap-y-3 border-t border-line pt-4 sm:grid-cols-2">
+                <div>
+                  <dt class="font-bold">What we need from you</dt>
+                  <dd class="text-muted">{{ stage.need }}</dd>
+                </div>
+                <div>
+                  <dt class="font-bold">It is finished when</dt>
+                  <dd class="text-muted">{{ stage.done }}</dd>
+                </div>
+              </dl>
             </div>
-            <p class="flex flex-col gap-1.5 self-stretch rounded-card bg-tint p-6 text-body">
-              <span>You receive</span>
-              <strong class="text-[21px] leading-[1.35] font-bold text-navy">{{
-                stage.deliverable
-              }}</strong>
-            </p>
+            <app-stage-example [title]="stage.deliverable" [example]="stage.example" />
           </div>
         }
       </div>

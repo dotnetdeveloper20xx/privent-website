@@ -23,6 +23,7 @@ export const ACCOUNTS: Metric = {
   title: 'Accounts',
   value: '75%',
   text: 'of 1,956 accounts are under control. The client expects 90%.',
+  percent: 75,
   details: [
     { label: 'Password overdue', value: '359' },
     { label: 'Last action failed', value: '247' },
@@ -37,6 +38,7 @@ export const ACCESS_METRICS: readonly Metric[] = [
     title: 'Safes',
     value: '27',
     text: 'of 61 Safes are in good shape. 19 need work now.',
+    percent: 44,
     details: [
       { label: 'Too many people can retrieve passwords', value: '33' },
       { label: 'No identifiable owner', value: '22' },

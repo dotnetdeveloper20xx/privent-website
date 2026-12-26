@@ -1,7 +1,7 @@
 import { Component, input } from '@angular/core';
 import { Doodle, DoodleName } from './doodle';
 
-/** Decorative pencil drawing of somebody at a drawing board. The people are drawn, not real. */
+/** Decorative line drawing of somebody at a drawing board. The people are drawn, not real. */
 @Component({
   selector: 'app-sketch',
   imports: [Doodle],
@@ -16,7 +16,7 @@ import { Doodle, DoodleName } from './doodle';
       stroke-linejoin="round"
       aria-hidden="true"
     >
-      <g filter="url(#pencil)">
+      <g>
         <!-- The board on its stand -->
         <path d="M262 262l-18 60M452 262l20 60M356 262v50M352 30V14" />
         <path class="fill-white" d="M212 32l288-4 3 232-290 4z" />

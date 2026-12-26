@@ -1,15 +1,17 @@
 export interface TeamMember {
   readonly name: string;
-  /** Left out until we have it. */
-  readonly role?: string;
+  readonly role: string;
   readonly photo: string;
-  /** A short introduction for the team page. Left out until we have it. */
-  readonly intro?: string;
+  /** A short introduction, on the back of the photo. */
+  readonly intro: string;
   /** A made-up person that holds a place until the real details arrive. Shown with a label. */
   readonly sample?: true;
 }
 
-/** In the order they are shown. */
+/**
+ * In the order they are shown. Titles and introductions stay general, and claim no years, clients or
+ * certificates, until each person has given their own.
+ */
 export const TEAM: readonly TeamMember[] = [
   {
     name: 'Aamir Khan',
@@ -20,7 +22,10 @@ export const TEAM: readonly TeamMember[] = [
   },
   {
     name: 'Afzal Ahmed',
+    role: 'Idira (CyberArk) Consultant',
     photo: 'images/team-afzal-ahmed.webp',
+    intro:
+      'Afzal helps clients get from a list of problems to a clear plan. Talk to Afzal about where your platform stands today, what you need from it, and which step should come first.',
   },
   {
     name: 'Mustajab Nasir',
@@ -31,11 +36,24 @@ export const TEAM: readonly TeamMember[] = [
   },
   {
     name: 'Aamir Shahzad',
+    role: 'PAM Consultant',
     photo: 'images/team-aamir-shahzad.webp',
+    intro:
+      'Aamir Shahzad works on how privileged access fits the rest of the business: who needs it, who approves it, and how to make the safe way the easy way.',
   },
   {
     name: 'Abdur Rehman',
+    role: 'PAM Engineer',
     photo: 'images/team-abdur-rehman.webp',
+    intro:
+      'Abdur works on the everyday running of the platform: keeping accounts under management, following up what failed, and writing things down so the next person can do them.',
+  },
+  {
+    name: 'Sudipta Chakraborty',
+    role: 'Security Project and Program Manager',
+    photo: 'images/team-sudipta-chakraborty.webp',
+    intro:
+      'Sudipta keeps security projects moving. Scope, approvals, change windows and reporting all run through Sudipta, so you always know what is happening and what comes next.',
   },
 ];
 

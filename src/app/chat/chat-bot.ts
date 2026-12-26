@@ -46,6 +46,25 @@ export class ChatBot {
   /** Whether an answer is on its way. */
   readonly busy = computed(() => this.waiting() > 0);
 
+  /** Questions that look like what the visitor is typing. */
+  suggest(typed: string): readonly string[] {
+    const text = plain(typed);
+    const words = text.split(' ').filter((word) => word.length > 2 && !SMALL_WORDS.has(word));
+    if (!words.length) {
+      return [];
+    }
+    const scored = ANSWERS.map((answer) => {
+      const question = plain(answer.question);
+      const inQuestion = words.filter((word) => question.includes(` ${word}`)).length;
+      return { question: answer.question, score: 3 * inQuestion + score(answer, text) };
+    });
+    return scored
+      .filter((item) => item.score > 1)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 3)
+      .map(({ question }) => question);
+  }
+
   async ask(question: string): Promise<void> {
     this.add({ from: 'visitor', text: question });
     this.waiting.update((count) => count + 1);
@@ -144,16 +163,18 @@ function versionReply(major: string, minor: string | undefined): ChatReply {
   };
 }
 
+/** How well the words of an answer fit a question. */
+function score({ words }: ChatAnswer, text: string): number {
+  return words
+    .filter((word) => text.includes(plain(word).trimEnd()))
+    .reduce((sum, word) => sum + (/[ -]/.test(word) ? 3 : WEAK.has(word) ? 1 : 2), 0);
+}
+
 /** The answer whose words the question uses most. A phrase counts for more than a word. */
 function bestAnswer(text: string): ChatAnswer | undefined {
-  const scores = ANSWERS.map((answer) => {
-    if (plain(answer.question) === text) {
-      return Infinity;
-    }
-    return answer.words
-      .filter((word) => text.includes(plain(word).trimEnd()))
-      .reduce((score, word) => score + (/[ -]/.test(word) ? 3 : WEAK.has(word) ? 1 : 2), 0);
-  });
+  const scores = ANSWERS.map((answer) =>
+    plain(answer.question) === text ? Infinity : score(answer, text),
+  );
   const best = Math.max(...scores);
   return best > 0 ? ANSWERS[scores.indexOf(best)] : undefined;
 }
@@ -190,7 +211,7 @@ function isNear(typed: string, word: string): boolean {
 
 /** Words that are in many questions, so a more exact word wins over them. */
 const WEAK = new Set(
-  'help why name idira people version offer talk products data tool call book extra steps down issue problem machine finding assess assessment vault worked'.split(
+  'help why name idira people version offer talk products data tool call book extra steps down issue problem machine finding assess assessment vault worked failing fails failed error fix'.split(
     ' ',
   ),
 );

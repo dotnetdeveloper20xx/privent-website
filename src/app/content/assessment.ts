@@ -19,19 +19,122 @@ export const ASSESSMENT_SCOPE: readonly Point[] = [
   { title: 'Audit readiness', text: 'Whether you could show evidence today', icon: 'fact_check' },
 ];
 
-export const SETUPS = [
-  'Self-hosted',
-  'Privilege Cloud',
-  'A mix of both',
-  'Nothing deployed yet',
-] as const;
+/** Several answers can be ticked. */
+export interface Choices {
+  readonly title: string;
+  readonly options: readonly string[];
+}
 
-export const REASONS = [
-  'An audit or compliance deadline',
-  'An upgrade or migration',
-  'A project that has stalled',
-  'A general health check',
-] as const;
+export interface AssessmentStep {
+  readonly title: string;
+  readonly choices: readonly Choices[];
+}
+
+/** Every question here can be left open. Only the contact details, in the last step, are needed. */
+export const ASSESSMENT_STEPS: readonly AssessmentStep[] = [
+  {
+    title: 'What do you have today?',
+    choices: [
+      {
+        title: 'Products in use',
+        options: [
+          'Self-hosted PAM',
+          'Privilege Cloud',
+          'Endpoint Privilege Manager',
+          'Secrets Management',
+          'Secure Infrastructure Access',
+          'Workforce or Identity',
+          'Another PAM product',
+          'Nothing yet',
+        ],
+      },
+      {
+        title: 'What it protects, or should protect',
+        options: [
+          'Windows servers',
+          'Linux and Unix',
+          'Databases',
+          'Network devices',
+          'Cloud accounts',
+          'Mainframe or AS400',
+          'Applications and scripts',
+          'AI agents',
+        ],
+      },
+    ],
+  },
+  {
+    title: 'What would you like help with?',
+    choices: [
+      {
+        title: 'What is prompting this',
+        options: [
+          'An audit or a deadline',
+          'An upgrade',
+          'A move to the cloud',
+          'A new implementation',
+          'A project that has stalled',
+          'An incident or a near miss',
+          'The expert has left',
+          'A renewal is coming',
+          'A general health check',
+        ],
+      },
+      {
+        title: 'What does not work as it should',
+        options: [
+          'Password changes fail',
+          'Sessions are slow or drop',
+          'Accounts not onboarded',
+          'People go round the platform',
+          'Safes without an owner',
+          'A plugin or connector',
+          'Hard to show evidence',
+          'Too few trained people',
+          'Not sure',
+        ],
+      },
+    ],
+  },
+  {
+    title: 'How big is it, and how soon?',
+    choices: [
+      {
+        title: 'Rules you answer to',
+        options: [
+          'ISO 27001',
+          'DORA',
+          'NIS2',
+          'PCI DSS',
+          'SOX',
+          'Cyber Essentials',
+          'Our own policy',
+          'Something else',
+        ],
+      },
+    ],
+  },
+];
+
+/** One answer each, chosen from a list. Shown in the step about size. */
+export const ASSESSMENT_LISTS = {
+  version: {
+    title: 'Self-hosted version',
+    options: ['12 or older', '14.0', '14.2', '14.4', '14.6', '15.0', '15.2', 'Not sure'],
+  },
+  accounts: {
+    title: 'Privileged accounts',
+    options: ['Under 500', '500 to 2,000', '2,000 to 10,000', 'Over 10,000', 'Not sure'],
+  },
+  team: {
+    title: 'Size of your PAM team',
+    options: ['Nobody yet', 'One', 'Two to five', 'More than five', 'A supplier'],
+  },
+  timing: {
+    title: 'When to start',
+    options: ['As soon as possible', 'Within three months', 'Later than that', 'Just looking'],
+  },
+} as const satisfies Readonly<Record<string, Choices>>;
 
 export const ASSESSMENT_FAQ: readonly Point[] = [
   {

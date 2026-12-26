@@ -6,16 +6,16 @@ import { Component } from '@angular/core';
   template: `
     <svg viewBox="0 0 48 48" class="size-full" aria-hidden="true">
       <path
-        class="stroke-sky"
+        class="stroke-lilac"
         fill="none"
         stroke-width="2.5"
         stroke-linecap="round"
         d="M24 12V6M5 23v8M43 23v8"
       />
-      <circle class="fill-sky" cx="24" cy="5" r="3" />
+      <circle class="fill-lilac" cx="24" cy="5" r="3" />
       <rect class="fill-white" x="9" y="12" width="30" height="28" rx="10" />
       <rect class="fill-navy" x="13" y="17" width="22" height="13" rx="6.5" />
-      <g class="fill-sky origin-[24px_23.5px] animate-[blink_5s_infinite]">
+      <g class="fill-lilac origin-[24px_23.5px] animate-[blink_5s_infinite]">
         <circle cx="19" cy="23.5" r="2.6" />
         <circle cx="29" cy="23.5" r="2.6" />
       </g>

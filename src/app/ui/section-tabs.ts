@@ -35,14 +35,14 @@ export class Section {
       <ul
         ngTabList
         selectionMode="follow"
-        class="flex flex-wrap gap-1.5 self-start rounded-[26px] border border-line bg-white p-1.5 print:hidden"
+        class="flex flex-wrap gap-1.5 self-start rounded-card border border-line bg-white p-1.5 print:hidden"
         [attr.aria-label]="label()"
         [(selectedTab)]="selected"
       >
         @for (section of sections(); track section.name()) {
           <li
             ngTab
-            class="pill px-5 font-semibold text-body hover:bg-tint aria-selected:bg-navy aria-selected:text-white"
+            class="pill px-5 font-semibold text-body hover:bg-tint aria-selected:bg-brand aria-selected:text-white"
             [value]="section.name()"
           >
             {{ section.label() }}

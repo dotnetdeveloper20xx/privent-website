@@ -25,12 +25,21 @@ export const MAIN_NAV: readonly NavItem[] = [
   { label: 'Blog', path: '/blog' },
 ];
 
-/** Useful pages that are not in the menu at the top. */
-export const FOOTER_NAV: readonly NavItem[] = [
-  { label: 'Self-check', path: '/self-check' },
-  { label: 'Health check checklist', path: '/cyberark-health-check-checklist' },
-  { label: 'Sample report', path: '/sample-report' },
-  { label: 'Check your version', path: '/services/cyberark-upgrades', fragment: 'exhibit' },
-  { label: 'Idira (CyberArk) for banks', path: '/cyberark-for-banks' },
-  { label: 'Privacy', path: '/privacy' },
+export interface NavGroup {
+  readonly title: string;
+  readonly items: readonly NavItem[];
+}
+
+export const FOOTER_NAV: readonly NavGroup[] = [
+  { title: 'PRiVENT', items: MAIN_NAV },
+  {
+    title: 'Free to use',
+    items: [
+      { label: 'Self-check', path: '/self-check' },
+      { label: 'Health check checklist', path: '/cyberark-health-check-checklist' },
+      { label: 'Sample report', path: '/sample-report' },
+      { label: 'Check your version', path: '/services/cyberark-upgrades', fragment: 'exhibit' },
+      { label: 'Idira (CyberArk) for banks', path: '/cyberark-for-banks' },
+    ],
+  },
 ];

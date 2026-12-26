@@ -4,7 +4,6 @@ import { Article, ARTICLES, BYLINE, topicOf } from '../../content/articles';
 import { servicePage } from '../../content/service-pages';
 import { DataTable } from '../../ui/data-table';
 import { Icon } from '../../ui/icon';
-import { PencilFilter } from '../../ui/pencil-filter';
 import { Sketch } from '../../ui/sketch';
 import { ArticleContents } from './article-contents';
 import { ArticleList } from './article-list';
@@ -12,18 +11,9 @@ import { BlogMenu } from './blog-menu';
 
 @Component({
   selector: 'app-article',
-  imports: [
-    ArticleContents,
-    ArticleList,
-    BlogMenu,
-    DataTable,
-    Icon,
-    PencilFilter,
-    RouterLink,
-    Sketch,
-  ],
+  imports: [ArticleContents, ArticleList, BlogMenu, DataTable, Icon, RouterLink, Sketch],
   templateUrl: './article.html',
-  host: { class: 'paper block' },
+  host: { class: 'blog block' },
 })
 export class ArticlePage {
   readonly article = input.required<Article>();

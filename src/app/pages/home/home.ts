@@ -9,7 +9,6 @@ import { Section, SectionTabs } from '../../ui/section-tabs';
 import { SelfCheckBand } from '../../ui/self-check-band';
 import { ServiceLinks } from '../../ui/service-links';
 import { PlatformMap } from './platform-map';
-import { SupportTimeline } from './support-timeline';
 
 @Component({
   selector: 'app-home',
@@ -22,7 +21,6 @@ import { SupportTimeline } from './support-timeline';
     SectionTabs,
     SelfCheckBand,
     ServiceLinks,
-    SupportTimeline,
   ],
   templateUrl: './home.html',
 })

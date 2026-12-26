@@ -59,6 +59,20 @@ export const TOPICS = [
     wash: 'wash-green',
     about: 'Where privileged access is going, and what auditors ask about it.',
   },
+  {
+    slug: 'upgrades-and-moves',
+    name: 'Upgrades and moves',
+    icon: 'cloud_upload',
+    wash: 'wash-lilac',
+    about: 'Which version to aim for, what a move really asks of you, and how to get there calmly.',
+  },
+  {
+    slug: 'security-and-troubleshooting',
+    name: 'Security and troubleshooting',
+    icon: 'troubleshoot',
+    wash: 'wash-peach',
+    about: 'What to do after the patch, and what to try when something does not work.',
+  },
 ] as const satisfies readonly {
   readonly slug: string;
   readonly name: string;
@@ -114,11 +128,21 @@ export const ARTICLES: readonly ArticleSummary[] = [
     slug: 'who-is-palo-alto-networks',
     title: 'Who Is Palo Alto Networks, and Is It Good for Idira?',
     summary:
-      'The company behind the platform you run, what else it makes, the real benefits and the open questions.',
+      'The company behind the platform you run. The real benefits, the open questions, and what to ask them.',
     topic: 'Understanding the change',
-    minutes: 5,
+    minutes: 4,
     doodle: 'company',
     services: ['cyberark-managed-service'],
+  },
+  {
+    slug: 'palo-alto-networks-products-for-cyberark-people',
+    title: 'Palo Alto Networks Products, Explained for Idira (CyberArk) People',
+    summary:
+      'Strata, Prisma, Cortex and the rest. What each one does, and where it meets privileged access.',
+    topic: 'Understanding the change',
+    minutes: 4,
+    doodle: 'products',
+    services: ['cyberark-implementation'],
   },
   {
     slug: 'stay-upgrade-or-move-to-the-cloud',
@@ -171,14 +195,114 @@ export const ARTICLES: readonly ArticleSummary[] = [
     services: ['cyberark-audit-remediation', 'cyberark-for-banks', 'cyberark-health-check'],
   },
   {
+    slug: 'self-hosted-or-saas-what-really-changes',
+    title: 'Idira (CyberArk) Self-Hosted vs Privilege Cloud: What Really Changes',
+    summary:
+      'What you stop doing, what stays with you, what does not come across, and the days when no password changes.',
+    topic: 'Upgrades and moves',
+    minutes: 4,
+    doodle: 'cloud',
+    services: ['privilege-cloud-migration'],
+  },
+  {
     slug: 'your-next-step-is-15-2',
     title: 'Idira (CyberArk) Support Dates: How to Choose Your Next Version',
     summary:
       'A version can be supported for a year and never get another security fix. How to read the policy, and why 15.0 and 14.4 lead to 15.2.',
-    topic: 'If you already run Idira (CyberArk)',
+    topic: 'Upgrades and moves',
     minutes: 4,
     doodle: 'versions',
     services: ['cyberark-upgrades', 'cyberark-for-banks'],
+  },
+  {
+    slug: 'four-things-that-can-stop-a-15-2-upgrade',
+    title: 'Idira (CyberArk) 15.2 Upgrade: Four Things That Can Stop It',
+    summary:
+      'Old keys, a DNS name, the wrong order and an old Threat Analytics server. Then the preparation that makes any upgrade dull.',
+    topic: 'Upgrades and moves',
+    minutes: 4,
+    doodle: 'barrier',
+    services: ['cyberark-upgrades', 'cyberark-for-banks'],
+  },
+  {
+    slug: 'cpm-to-secrets-rotation-no-way-back',
+    title: 'Moving from CPM to Secrets Rotation Service: There Is No Way Back',
+    summary:
+      'You can run the move yourself, and you cannot undo it. The limits, one quiet change, and ten questions to ask first.',
+    topic: 'Upgrades and moves',
+    minutes: 3,
+    doodle: 'oneway',
+    services: ['privilege-cloud-migration'],
+  },
+  {
+    slug: 'windows-server-2016-connectors',
+    title: 'Replacing Idira (CyberArk) Connector Servers When Windows Runs Out of Support',
+    summary:
+      'Windows Server 2016 is the current case. A safe order of work, and the list of things teams forget.',
+    topic: 'Upgrades and moves',
+    minutes: 3,
+    doodle: 'server',
+    services: ['privilege-cloud-migration'],
+  },
+  {
+    slug: 'epm-is-moving-the-final-dates',
+    title: 'Endpoint Privilege Manager Moves to Idira: The Dates and What Breaks',
+    summary:
+      'Find the date for your region, and start with the agents. They take the longest, and activation cannot be undone.',
+    topic: 'Upgrades and moves',
+    minutes: 3,
+    doodle: 'calendar',
+    services: ['cyberark-implementation'],
+  },
+  {
+    slug: 'as400-and-mainframe-connectors-in-15-2',
+    title: 'Idira (CyberArk) 15.2 Drops Its AS400 and Mainframe Connectors. Now What?',
+    summary:
+      'The vendor’s advice is not to upgrade PSM if you need them. Here are three choices, and how to pick one.',
+    topic: 'Upgrades and moves',
+    minutes: 3,
+    doodle: 'mainframe',
+    services: ['cpm-plugins-psm-connectors'],
+  },
+  {
+    slug: 'pvwa-after-nemesiis',
+    title: 'After a Web Server Flaw: What to Do on PVWA Once It Is Patched',
+    summary:
+      'A patch closes the door. It does not tell you who came in. What to look for, and which credentials to change first.',
+    topic: 'Security and troubleshooting',
+    minutes: 4,
+    doodle: 'patch',
+    services: ['cyberark-managed-service'],
+  },
+  {
+    slug: 'the-secret-may-still-be-in-the-log',
+    title: 'You Upgraded the Vault. The Secret May Still Be in the Log',
+    summary:
+      'Three advisories need work after the upgrade: change the passwords, then find the old logs and every copy of them.',
+    topic: 'Security and troubleshooting',
+    minutes: 3,
+    doodle: 'log',
+    services: ['cyberark-health-check'],
+  },
+  {
+    slug: 'where-the-idira-documents-disagree',
+    title: 'Four Places the Idira Documents Disagree',
+    summary:
+      'Two official pages, two different answers. What each one says, and how to stay safe either way.',
+    topic: 'Security and troubleshooting',
+    minutes: 3,
+    doodle: 'disagree',
+    services: ['cpm-plugins-psm-connectors'],
+  },
+  {
+    slug: 'when-a-system-needs-its-own-cpm-plugin',
+    title: 'Idira (CyberArk) CPM Plugins: When You Need a Custom One',
+    summary:
+      'The password that nobody rotates is usually on the system with no standard connector. How to decide, and how to build one that lasts.',
+    topic: 'Security and troubleshooting',
+    minutes: 3,
+    doodle: 'plugin',
+    services: ['cpm-plugins-psm-connectors'],
   },
 ];
 
@@ -190,6 +314,8 @@ const BODIES: Readonly<Record<string, () => Promise<{ readonly BODY: ArticleBody
   'idira-support-documents-training-community': () =>
     import('./idira-support-documents-training-community'),
   'who-is-palo-alto-networks': () => import('./who-is-palo-alto-networks'),
+  'palo-alto-networks-products-for-cyberark-people': () =>
+    import('./palo-alto-networks-products-for-cyberark-people'),
   'stay-upgrade-or-move-to-the-cloud': () => import('./stay-upgrade-or-move-to-the-cloud'),
   'ten-questions-before-you-renew': () => import('./ten-questions-before-you-renew'),
   'zero-standing-privilege-in-a-cyberark-setup': () =>
@@ -198,7 +324,21 @@ const BODIES: Readonly<Record<string, () => Promise<{ readonly BODY: ArticleBody
     import('./who-owns-your-machine-and-ai-identities'),
   'what-auditors-ask-about-privileged-access': () =>
     import('./what-auditors-ask-about-privileged-access'),
+  'self-hosted-or-saas-what-really-changes': () =>
+    import('./self-hosted-or-saas-what-really-changes'),
   'your-next-step-is-15-2': () => import('./your-next-step-is-15-2'),
+  'four-things-that-can-stop-a-15-2-upgrade': () =>
+    import('./four-things-that-can-stop-a-15-2-upgrade'),
+  'cpm-to-secrets-rotation-no-way-back': () => import('./cpm-to-secrets-rotation-no-way-back'),
+  'windows-server-2016-connectors': () => import('./windows-server-2016-connectors'),
+  'epm-is-moving-the-final-dates': () => import('./epm-is-moving-the-final-dates'),
+  'as400-and-mainframe-connectors-in-15-2': () =>
+    import('./as400-and-mainframe-connectors-in-15-2'),
+  'pvwa-after-nemesiis': () => import('./pvwa-after-nemesiis'),
+  'the-secret-may-still-be-in-the-log': () => import('./the-secret-may-still-be-in-the-log'),
+  'where-the-idira-documents-disagree': () => import('./where-the-idira-documents-disagree'),
+  'when-a-system-needs-its-own-cpm-plugin': () =>
+    import('./when-a-system-needs-its-own-cpm-plugin'),
 };
 
 /** The topic that an article belongs to. */

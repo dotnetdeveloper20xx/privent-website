@@ -6,6 +6,7 @@ import {
   ElementRef,
   inject,
   output,
+  signal,
   viewChild,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -24,7 +25,7 @@ import { ChatBot } from './chat-bot';
     role: 'dialog',
     'aria-label': 'Chat with PRiVENT',
     class:
-      'fixed inset-x-2 bottom-2 z-20 flex h-[min(640px,calc(100dvh-16px))] flex-col overflow-hidden rounded-panel border border-line bg-white shadow-[0_18px_60px_rgb(9_29_88/0.4)] sm:left-auto sm:right-4 sm:bottom-4 sm:w-[400px] sm:max-h-[calc(100dvh-100px)]',
+      'fixed inset-x-2 bottom-2 z-20 flex h-[min(640px,calc(100dvh-16px))] flex-col overflow-hidden rounded-panel border border-line bg-white shadow-[0_18px_60px_rgb(24_35_93/0.4)] sm:left-auto sm:right-4 sm:bottom-4 sm:w-[400px] sm:max-h-[calc(100dvh-100px)]',
   },
 })
 export class ChatPanel {
@@ -36,6 +37,8 @@ export class ChatPanel {
 
   protected readonly messages = this.bot.messages;
   protected readonly busy = this.bot.busy;
+  protected readonly typed = signal('');
+  protected readonly suggestions = computed(() => this.bot.suggest(this.typed()));
   protected readonly browse = CHAT_BROWSE;
   /** WhatsApp, with the last question already typed. The visitor still has to send it. */
   protected readonly whatsApp = computed(() => {
@@ -66,9 +69,20 @@ export class ChatPanel {
     const field = this.field().nativeElement;
     const question = field.value.trim();
     if (question) {
-      field.value = '';
+      this.clear();
       void this.bot.ask(question);
     }
+  }
+
+  /** A suggestion takes the place of what was typed. */
+  protected complete(question: string): void {
+    this.clear();
+    this.choose(question);
+  }
+
+  private clear(): void {
+    this.field().nativeElement.value = '';
+    this.typed.set('');
   }
 
   protected choose(question: string): void {

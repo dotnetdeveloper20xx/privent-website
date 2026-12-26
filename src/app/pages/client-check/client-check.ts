@@ -9,21 +9,23 @@ import {
   VERSIONS,
 } from '../../content/client-check';
 import { ClientCheckFrame } from '../../ui/client-check-frame';
+import { MatButton } from '@angular/material/button';
+import { RouterLink } from '@angular/router';
 import { FindingList } from '../../ui/finding-list';
+import { Icon } from '../../ui/icon';
 import { MetricCard } from '../../ui/metric-card';
-import { PageIntro } from '../../ui/page-intro';
 import { PointCards } from '../../ui/point-cards';
-import { SectionHeading } from '../../ui/section-heading';
 
 @Component({
   selector: 'app-client-check',
   imports: [
     ClientCheckFrame,
     FindingList,
+    Icon,
+    MatButton,
     MetricCard,
-    PageIntro,
     PointCards,
-    SectionHeading,
+    RouterLink,
     Tab,
     TabContent,
     TabList,
@@ -34,10 +36,10 @@ import { SectionHeading } from '../../ui/section-heading';
 })
 export class ClientCheck {
   protected readonly tabs = [
-    { value: 'access', label: 'Accounts and Safes' },
-    { value: 'health', label: 'System health' },
-    { value: 'fix', label: 'Fix first' },
-    { value: 'reports', label: 'Reports' },
+    { value: 'access', label: 'Accounts and Safes', icon: 'lock' },
+    { value: 'health', label: 'System health', icon: 'dns' },
+    { value: 'fix', label: 'Fix first', icon: 'construction' },
+    { value: 'reports', label: 'Reports', icon: 'description' },
   ] as const;
   protected readonly selected = signal<string | undefined>('access');
 

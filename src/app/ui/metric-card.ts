@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { Metric } from '../content/client-check';
 
 /** A headline number with the figures behind it, as shown in the Client Check app. */
@@ -19,9 +19,17 @@ import { Metric } from '../content/client-check';
     }
     <dl>
       @for (row of metric().details; track row.label) {
-        <div class="flex justify-between gap-4 border-t border-line py-[11px] text-body">
-          <dt>{{ row.label }}</dt>
+        <div
+          class="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1.5 border-t border-line py-2.5 text-body"
+        >
+          <dt class="leading-snug">{{ row.label }}</dt>
           <dd class="font-bold text-navy">{{ row.value }}</dd>
+          <dd aria-hidden="true" class="col-span-2 h-1.5 overflow-hidden rounded-full bg-canvas">
+            <span
+              class="block h-full rounded-full bg-lilac"
+              [style.width.%]="(100 * +row.value) / most()"
+            ></span>
+          </dd>
         </div>
       }
     </dl>
@@ -30,4 +38,8 @@ import { Metric } from '../content/client-check';
 })
 export class MetricCard {
   readonly metric = input.required<Metric>();
+  /** The largest figure. Its bar takes the whole width. */
+  protected readonly most = computed(() =>
+    Math.max(...this.metric().details.map(({ value }) => Number(value))),
+  );
 }

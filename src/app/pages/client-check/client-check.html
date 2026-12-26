@@ -1,109 +1,134 @@
-<app-page-intro
-  title="We build our own tools for this work"
-  lead="We have put years of platform knowledge into software. Client Check gives our engineers a safe, read-only way to assess an Idira Privilege Cloud setup."
-  scene="screen"
-/>
-
-<section class="section">
-  <h2 class="sr-only">Why we built it</h2>
-  <div class="wrap"><app-point-cards [points]="reasons" /></div>
+<section class="navy-field overflow-hidden text-white">
+  <div
+    class="wrap grid items-end gap-x-14 gap-y-4 pt-[clamp(26px,3.4vw,48px)] pb-[clamp(96px,10vw,140px)] nav:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]"
+  >
+    <h1 class="max-w-[20ch] text-[clamp(29px,3.6vw,48px)]">We build our own tools for this work</h1>
+    <p class="max-w-[60ch] text-lead text-on-navy">
+      We have put years of platform knowledge into software. Client Check gives our engineers a
+      safe, read-only way to assess an Idira Privilege Cloud setup.
+    </p>
+  </div>
 </section>
 
-<section class="section">
-  <div class="wrap flex flex-col gap-7">
-    <app-section-heading
-      title="A glimpse of what our engineers see"
-      lead="Every finding is ranked, so the conversation starts with what matters most."
-    />
+<!-- The window lies over the edge of the opening. -->
+<section class="-mt-[clamp(72px,8vw,108px)]">
+  <div class="wrap">
+    <h2 class="sr-only">A glimpse of what our engineers see</h2>
     <app-client-check-frame>
-      <div ngTabs class="flex flex-col gap-4">
+      <div ngTabs class="grid items-start gap-5 nav:grid-cols-[210px_minmax(0,1fr)]">
         <ul
           ngTabList
           aria-label="Examples from the app"
+          orientation="vertical"
           selectionMode="follow"
-          class="flex flex-wrap gap-1.5"
+          class="grid grid-cols-2 gap-1.5 nav:grid-cols-1"
           [(selectedTab)]="selected"
         >
           @for (tab of tabs; track tab.value) {
             <li
               ngTab
-              class="pill min-h-12 px-[18px] text-white hover:bg-white/10 aria-selected:bg-white aria-selected:font-semibold aria-selected:text-navy"
+              class="pill min-h-12 gap-2.5 text-body hover:bg-white aria-selected:bg-brand aria-selected:font-semibold aria-selected:text-white max-sm:px-2.5 max-sm:text-[15px] max-sm:leading-tight"
               [value]="tab.value"
             >
-              {{ tab.label }}
+              <app-icon [name]="tab.icon" />{{ tab.label }}
             </li>
           }
         </ul>
 
-        <div ngTabPanel value="access" class="rounded-card inert:hidden md:min-h-[360px]">
-          <ng-template ngTabContent>
-            <div class="fit-grid gap-4 [--fit:270px]">
-              @for (metric of accessMetrics; track metric.title) {
-                <app-metric-card [metric]="metric" />
-              }
-            </div>
-          </ng-template>
-        </div>
+        <div class="min-w-0">
+          <div ngTabPanel value="access" class="rounded-card inert:hidden md:min-h-[380px]">
+            <ng-template ngTabContent>
+              <div class="fit-grid gap-4 [--fit:240px]">
+                @for (metric of accessMetrics; track metric.title) {
+                  <app-metric-card [metric]="metric" />
+                }
+              </div>
+            </ng-template>
+          </div>
 
-        <div ngTabPanel value="health" class="rounded-card inert:hidden md:min-h-[360px]">
-          <ng-template ngTabContent>
-            <div class="fit-grid gap-4 [--fit:270px]">
-              <app-metric-card [metric]="connectors" />
-              <div class="card flex flex-col gap-3.5 p-[22px]! text-navy">
-                <h3>Versions</h3>
-                <ul class="flex flex-col gap-3.5">
-                  @for (version of versions; track version.label) {
+          <div ngTabPanel value="health" class="rounded-card inert:hidden md:min-h-[380px]">
+            <ng-template ngTabContent>
+              <div class="fit-grid gap-4 [--fit:240px]">
+                <app-metric-card [metric]="connectors" />
+                <div class="card flex flex-col gap-3.5 p-[22px]! text-navy">
+                  <h3>Versions</h3>
+                  <ul class="flex flex-col gap-3.5">
+                    @for (version of versions; track version.label) {
+                      <li
+                        class="grid grid-cols-[116px_minmax(0,1fr)_28px] items-center gap-3 text-body"
+                      >
+                        <span>{{ version.label }}</span>
+                        <span
+                          aria-hidden="true"
+                          class="h-[18px] min-w-1 rounded"
+                          [class]="version.bad ? 'bg-critical' : 'bg-brand'"
+                          [style.width.%]="(100 * version.count) / mostVersions"
+                        ></span>
+                        <strong class="text-right text-navy">{{ version.count }}</strong>
+                      </li>
+                    }
+                  </ul>
+                </div>
+                <div class="card flex flex-col gap-3.5 p-[22px]! text-navy">
+                  <h3>Good to know</h3>
+                  <ul>
+                    @for (fact of goodToKnow; track fact) {
+                      <li class="border-t border-line py-3 leading-[1.45] text-body">{{ fact }}</li>
+                    }
+                  </ul>
+                </div>
+              </div>
+            </ng-template>
+          </div>
+
+          <div ngTabPanel value="fix" class="rounded-card inert:hidden md:min-h-[380px]">
+            <ng-template ngTabContent>
+              <app-finding-list />
+            </ng-template>
+          </div>
+
+          <div ngTabPanel value="reports" class="rounded-card inert:hidden md:min-h-[380px]">
+            <ng-template ngTabContent>
+              <div class="card flex flex-col gap-4 p-[22px]! text-navy">
+                <h3>Each report answers one question</h3>
+                <ul class="fit-grid gap-3.5">
+                  @for (report of reports; track report.title) {
                     <li
-                      class="grid grid-cols-[116px_minmax(0,1fr)_28px] items-center gap-3 text-body"
+                      class="flex flex-col gap-[3px] rounded-control border border-line px-[18px] py-4"
                     >
-                      <span>{{ version.label }}</span>
-                      <span
-                        aria-hidden="true"
-                        class="h-[18px] min-w-1 rounded"
-                        [class]="version.bad ? 'bg-critical' : 'bg-brand'"
-                        [style.width.%]="(100 * version.count) / mostVersions"
-                      ></span>
-                      <strong class="text-right text-navy">{{ version.count }}</strong>
+                      <strong class="text-[17px] text-body">{{ report.title }}</strong>
+                      <span class="text-muted">{{ report.text }}</span>
                     </li>
                   }
                 </ul>
               </div>
-              <div class="card flex flex-col gap-3.5 p-[22px]! text-navy">
-                <h3>Good to know</h3>
-                <ul>
-                  @for (fact of goodToKnow; track fact) {
-                    <li class="border-t border-line py-3 leading-[1.45] text-body">{{ fact }}</li>
-                  }
-                </ul>
-              </div>
-            </div>
-          </ng-template>
-        </div>
-
-        <div ngTabPanel value="fix" class="rounded-card inert:hidden md:min-h-[360px]">
-          <ng-template ngTabContent>
-            <app-finding-list />
-          </ng-template>
-        </div>
-
-        <div ngTabPanel value="reports" class="rounded-card inert:hidden md:min-h-[360px]">
-          <ng-template ngTabContent>
-            <div class="card flex flex-col gap-4 p-[22px]! text-navy">
-              <h3>Each report answers one question</h3>
-              <ul class="fit-grid gap-3.5">
-                @for (report of reports; track report.title) {
-                  <li
-                    class="flex flex-col gap-[3px] rounded-control border border-line px-[18px] py-4"
-                  >
-                    <strong class="text-[17px] text-body">{{ report.title }}</strong>
-                    <span class="text-muted">{{ report.text }}</span>
-                  </li>
-                }
-              </ul>
-            </div>
-          </ng-template>
+            </ng-template>
+          </div>
         </div>
       </div>
     </app-client-check-frame>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap flex flex-col gap-5">
+    <h2>Why we built it</h2>
+    <app-point-cards class="gap-5!" [points]="reasons" />
+  </div>
+</section>
+
+<section class="pb-[clamp(16px,2.6vw,34px)]">
+  <div class="wrap">
+    <div
+      class="light-field flex flex-wrap items-center justify-between gap-x-7 gap-y-4 rounded-panel p-[clamp(20px,2.6vw,34px)]"
+    >
+      <div class="flex min-w-0 flex-[1_1_440px] flex-col gap-3">
+        <h2>What would it find on your platform?</h2>
+        <p class="max-w-[58ch] text-lg text-body">
+          Our engineers use it as part of an assessment, and go through the results with you.
+        </p>
+      </div>
+      <a matButton="filled" routerLink="/assessment">Book an assessment</a>
+    </div>
   </div>
 </section>

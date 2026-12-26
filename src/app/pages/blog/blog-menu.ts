@@ -7,7 +7,7 @@ const ALL = {
   slug: undefined,
   name: 'All articles',
   icon: 'menu_book',
-  wash: 'wash-pink',
+  wash: 'tint',
 } as const;
 
 /** Search and topics, beside the list of articles and beside each article. */
