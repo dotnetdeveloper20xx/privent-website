@@ -1,26 +1,50 @@
 <article>
   <header class="navy-field text-white">
     <div class="wrap flex flex-col items-start gap-5 py-[clamp(28px,4vw,56px)]">
-      <a
-        class="font-semibold text-white underline underline-offset-4 hover:no-underline"
-        routerLink="/blog"
-        >All articles</a
-      >
-      <h1 class="max-w-[24ch] text-[clamp(31px,3.8vw,48px)] leading-[1.14]">
+      <nav aria-label="Breadcrumb">
+        <ol class="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-semibold">
+          <li>
+            <a class="underline underline-offset-4 hover:no-underline" routerLink="/blog">Blog</a>
+          </li>
+          <li>
+            <span aria-hidden="true" class="mr-2.5 text-on-navy">/</span>
+            <a
+              class="underline underline-offset-4 hover:no-underline"
+              routerLink="/blog"
+              [queryParams]="{ topic: topic().slug }"
+              >{{ topic().name }}</a
+            >
+          </li>
+        </ol>
+      </nav>
+      <h1 class="max-w-[32ch] text-[clamp(31px,3.8vw,48px)] leading-[1.14]">
         {{ article().title }}
       </h1>
       <p class="max-w-[62ch] text-lead text-on-navy">{{ article().summary }}</p>
-      <p class="text-on-navy">
-        {{ byline }}. {{ article().topic }}, {{ article().minutes }} min read.
-      </p>
+      <p class="text-on-navy">{{ byline }}. {{ article().minutes }} min read.</p>
     </div>
   </header>
 
   <div
-    class="wrap grid grid-cols-1 items-start gap-6 pt-[clamp(24px,3vw,40px)] pb-6 nav:grid-cols-[minmax(0,1fr)_350px]"
+    class="wrap grid grid-cols-1 items-start gap-5 pt-[clamp(24px,3vw,40px)] pb-6 md:grid-cols-[250px_minmax(0,1fr)] md:grid-rows-[auto_1fr] lg:grid-cols-[280px_minmax(0,1fr)] xl:grid-cols-[270px_minmax(0,1fr)_220px] xl:grid-rows-1"
   >
+    <app-blog-menu
+      class="max-h-[calc(100dvh-120px)] overflow-y-auto max-md:max-h-none md:sticky md:top-24 md:row-span-2 xl:row-span-1"
+      [topic]="topic().slug"
+      [article]="article()"
+    />
+
+    <div class="flex flex-col gap-6 xl:sticky xl:top-24 xl:order-last xl:pt-3 xl:pl-1">
+      <app-article-contents [parts]="parts()" />
+      <a
+        class="flex items-center gap-2 font-semibold text-brand hover:underline max-xl:hidden"
+        routerLink="/self-check"
+        >Check your own platform<app-icon name="arrow_forward"
+      /></a>
+    </div>
+
     <div
-      class="card flex flex-col gap-5 p-[clamp(22px,4vw,52px)]! text-lg leading-[1.7] [overflow-wrap:anywhere] text-body"
+      class="card flex flex-col gap-5 p-[clamp(22px,3vw,40px)]! text-lg leading-[1.7] [overflow-wrap:anywhere] text-body"
     >
       @for (block of article().blocks; track $index) {
         @switch (block.kind) {
@@ -92,25 +116,6 @@
         </footer>
       }
     </div>
-
-    <aside class="hidden flex-col gap-5 nav:sticky nav:top-24 nav:flex">
-      @if (parts().length) {
-        <nav aria-label="In this article" class="card flex flex-col gap-1">
-          <p class="pb-2 text-h3 font-bold">In this article</p>
-          @for (part of parts(); track part.id) {
-            <a
-              class="border-t border-line py-2.5 leading-snug font-medium text-body hover:text-brand"
-              [routerLink]="[]"
-              [fragment]="part.id"
-              >{{ part.text }}</a
-            >
-          }
-        </nav>
-      }
-      <a class="text-link self-start" routerLink="/self-check"
-        >Check your own platform<app-icon name="arrow_forward"
-      /></a>
-    </aside>
   </div>
 </article>
 

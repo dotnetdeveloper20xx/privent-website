@@ -1,3 +1,4 @@
+import { IconName } from '../../ui/icons';
 import { SceneName } from '../../ui/scene';
 
 /** What lists and search engines need to know about an article. */
@@ -8,7 +9,7 @@ export interface ArticleSummary {
   readonly summary: string;
   readonly topic: (typeof TOPICS)[number]['name'];
   readonly minutes: number;
-  /** Drawing beside the article when it is shown large. */
+  /** Drawing beside the article in the blog. */
   readonly scene: SceneName;
   /** Slugs of the services this article leads to. The first is offered at the end of the article. */
   readonly services: readonly string[];
@@ -35,31 +36,46 @@ export const BYLINE = 'By the PRiVENT team';
 
 export type Article = ArticleSummary & ArticleBody;
 
-/** Groups on the blog, in the order they are shown. */
+/** The menu of the blog, in the order it is shown. The slug is the topic in the address. */
 export const TOPICS = [
   {
+    slug: 'understanding-the-change',
     name: 'Understanding the change',
+    icon: 'autorenew',
     about: 'Why CyberArk is now Idira, who is behind it, and what else they make.',
   },
   {
+    slug: 'already-run-cyberark',
     name: 'If you already run CyberArk',
+    icon: 'dns',
     about: 'What you have, what you can do next, and where to find help.',
   },
   {
+    slug: 'going-deeper',
     name: 'Going deeper',
+    icon: 'school',
     about: 'Where privileged access is going, and what auditors ask about it.',
   },
   {
+    slug: 'upgrades-and-moves',
     name: 'Upgrades and moves',
+    icon: 'cloud_upload',
     about: 'Which version to aim for, what a move really asks of you, and how to get there calmly.',
   },
   {
+    slug: 'security-and-troubleshooting',
     name: 'Security and troubleshooting',
+    icon: 'troubleshoot',
     about: 'What to do after the patch, and what to try when something does not work.',
   },
-] as const;
+] as const satisfies readonly {
+  readonly slug: string;
+  readonly name: string;
+  readonly about: string;
+  readonly icon: IconName;
+}[];
 
-/** The most useful first. The first two are shown large at the top of the blog. */
+/** The most useful first. */
 export const ARTICLES: readonly ArticleSummary[] = [
   {
     slug: 'cyberark-is-now-idira',

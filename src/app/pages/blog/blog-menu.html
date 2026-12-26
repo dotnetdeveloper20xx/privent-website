@@ -1,0 +1,62 @@
+<form role="search" class="relative" (submit)="$event.preventDefault(); find(field.value)">
+  <label class="sr-only" for="article-search">Search the articles</label>
+  <app-icon class="pointer-events-none absolute top-3 left-3 text-muted" name="search" />
+  <input
+    #field
+    id="article-search"
+    type="search"
+    autocomplete="off"
+    placeholder="Search the articles"
+    class="min-h-12 w-full rounded-control border border-field bg-white pr-3 pl-11 text-copy text-navy placeholder:text-muted"
+    [value]="search()"
+    (input)="typed(field.value)"
+  />
+</form>
+
+<button
+  type="button"
+  class="pill justify-between gap-2 bg-tint font-semibold text-brand md:hidden"
+  aria-controls="blog-topics"
+  [attr.aria-expanded]="open()"
+  (click)="open.set(!open())"
+>
+  <span><span class="sr-only">Choose a topic. Now showing: </span>{{ chosen().name }}</span>
+  <app-icon [name]="open() ? 'close' : 'keyboard_arrow_down'" />
+</button>
+
+<nav id="blog-topics" aria-label="Blog topics" class="md:block" [class.hidden]="!open()">
+  <ul class="flex flex-col gap-1">
+    @for (topic of topics(); track topic.name) {
+      <li>
+        <a
+          class="flex min-h-12 items-center gap-3 rounded-control px-3 py-2 leading-snug font-medium text-body transition-colors hover:bg-canvas"
+          [class]="topic.current ? 'bg-tint! font-semibold! text-brand!' : ''"
+          routerLink="/blog"
+          [queryParams]="{ topic: topic.slug, find: search() || undefined }"
+          [scroll]="article() ? undefined : 'manual'"
+          [attr.aria-current]="topic.current ? (article() ? 'true' : 'page') : null"
+          (click)="open.set(false)"
+        >
+          <app-icon class="text-brand" [name]="topic.icon" />
+          <span class="flex-1">{{ topic.name }}</span>
+          <span class="text-muted">{{ topic.count }}<span class="sr-only"> articles</span></span>
+        </a>
+        @if (topic.articles.length) {
+          <ul class="mt-1 mb-2 ml-6 flex flex-col border-l border-line">
+            @for (item of topic.articles; track item.slug) {
+              <li>
+                <a
+                  class="-ml-px block border-l-2 border-transparent py-2 pr-2 pl-4 text-[15px] leading-snug text-muted hover:text-brand aria-[current=page]:border-brand aria-[current=page]:font-semibold aria-[current=page]:text-navy"
+                  [routerLink]="['/blog', item.slug]"
+                  [attr.aria-current]="item.slug === article()?.slug ? 'page' : null"
+                  (click)="open.set(false)"
+                  >{{ item.title }}</a
+                >
+              </li>
+            }
+          </ul>
+        }
+      </li>
+    }
+  </ul>
+</nav>

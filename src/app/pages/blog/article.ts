@@ -1,24 +1,29 @@
 import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Article, ARTICLES, BYLINE } from '../../content/articles';
+import { Article, ARTICLES, BYLINE, TOPICS } from '../../content/articles';
 import { servicePage } from '../../content/service-pages';
 import { ArticleCards } from '../../ui/article-cards';
 import { DataTable } from '../../ui/data-table';
 import { Icon } from '../../ui/icon';
 import { SectionHeading } from '../../ui/section-heading';
+import { ArticleContents } from './article-contents';
+import { BlogMenu } from './blog-menu';
 
 @Component({
   selector: 'app-article',
-  imports: [ArticleCards, DataTable, Icon, RouterLink, SectionHeading],
+  imports: [ArticleCards, ArticleContents, BlogMenu, DataTable, Icon, RouterLink, SectionHeading],
   templateUrl: './article.html',
 })
 export class ArticlePage {
   readonly article = input.required<Article>();
 
   protected readonly byline = BYLINE;
+  protected readonly topic = computed(
+    () => TOPICS.find(({ name }) => name === this.article().topic) ?? TOPICS[0],
+  );
   /** The service that helps with the subject of the article. */
   protected readonly service = computed(() => servicePage(this.article().services[0]));
-  /** Headings of the article, linked from the side of the page. */
+  /** Headings of the article, listed in its contents. */
   protected readonly parts = computed(() =>
     this.article().blocks.flatMap((block, index) =>
       block.kind === 'heading' ? [{ id: `part-${index}`, text: block.text }] : [],

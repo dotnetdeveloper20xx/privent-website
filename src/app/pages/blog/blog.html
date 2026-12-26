@@ -4,31 +4,53 @@
   scene="pages"
 />
 
-<section class="wrap flex flex-col gap-6 pb-[clamp(22px,3.4vw,44px)]">
-  <h2 class="sr-only">Articles</h2>
-  <div role="group" aria-label="Filter articles by topic" class="flex flex-wrap gap-1.5">
-    @for (name of topics; track name) {
-      <button
-        type="button"
-        class="pill min-h-12 px-[18px] text-muted hover:bg-white/60 aria-pressed:bg-white aria-pressed:font-semibold aria-pressed:text-brand"
-        [attr.aria-pressed]="topic() === name"
-        (click)="topic.set(name)"
-      >
-        {{ name }}
-      </button>
+<section
+  #library
+  aria-label="Articles"
+  class="wrap grid grid-cols-1 items-start gap-6 pt-3 pb-[clamp(22px,3.4vw,44px)] md:grid-cols-[250px_minmax(0,1fr)] lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-8"
+>
+  <app-blog-menu
+    class="md:sticky md:top-24"
+    [topic]="chosen()?.slug"
+    [search]="search()"
+    [found]="found()"
+  />
+
+  <div class="flex min-w-0 flex-col gap-10">
+    <p role="status" class="sr-only">{{ summary() }}</p>
+    @if (search().trim()) {
+      <div class="flex flex-col gap-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="[overflow-wrap:anywhere]">{{ summary() }}</h2>
+          <a class="text-link" routerLink="/blog" scroll="manual">Clear the search</a>
+        </div>
+        @if (results().length) {
+          <app-article-list [articles]="results()" topicShown />
+        } @else {
+          <p class="card text-lead text-muted">
+            Try one word, such as the name of a component or a version number.
+          </p>
+        }
+      </div>
+    } @else {
+      @for (group of groups(); track group.slug) {
+        <div class="flex flex-col gap-5">
+          <div class="flex items-start gap-4">
+            <span
+              class="grid size-12 shrink-0 place-items-center rounded-control bg-brand text-white"
+            >
+              <app-icon [name]="group.icon" />
+            </span>
+            <div class="flex flex-col gap-1">
+              <h2>{{ group.name }}</h2>
+              <p class="max-w-[62ch] text-lead text-muted">{{ group.about }}</p>
+            </div>
+          </div>
+          <app-article-list [articles]="group.articles" />
+        </div>
+      }
     }
   </div>
-
-  @for (article of featured(); track article.slug) {
-    <app-featured-article [article]="article" [flipped]="$odd" />
-  }
-  @for (group of groups(); track group.name) {
-    <div class="mt-6 flex flex-col gap-1.5">
-      <h2>{{ group.name }}</h2>
-      <p class="max-w-[62ch] text-lead text-muted">{{ group.about }}</p>
-    </div>
-    <app-article-cards [articles]="group.articles" />
-  }
 </section>
 
 <section class="section">

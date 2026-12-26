@@ -1,32 +1,66 @@
-import { Component, computed, signal } from '@angular/core';
-import { ARTICLES, TOPICS } from '../../content/articles';
-import { ArticleCards } from '../../ui/article-cards';
+import { Component, computed, effect, ElementRef, inject, input, viewChild } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { TOPICS } from '../../content/articles';
+import { ArticleSearch } from '../../core/article-search';
+import { Icon } from '../../ui/icon';
 import { PageIntro } from '../../ui/page-intro';
-import { FeaturedArticle } from './featured-article';
+import { ArticleList } from './article-list';
+import { BlogMenu } from './blog-menu';
 import { Newsletter } from './newsletter';
-
-const ALL = 'All articles';
-/** How many articles are shown large. */
-const LARGE = 2;
 
 @Component({
   selector: 'app-blog',
-  imports: [ArticleCards, FeaturedArticle, Newsletter, PageIntro],
+  imports: [ArticleList, BlogMenu, Icon, Newsletter, PageIntro, RouterLink],
   templateUrl: './blog.html',
 })
 export class Blog {
-  protected readonly topics = [ALL, ...TOPICS.map(({ name }) => name)];
-  protected readonly topic = signal(ALL);
-  private readonly chosen = computed(() =>
-    ARTICLES.filter(({ topic }) => this.topic() === ALL || topic === this.topic()),
+  /** Slug of the chosen topic, from the address. */
+  readonly topic = input<string>();
+  /** Words to look for, from the address. */
+  readonly find = input<string>();
+
+  private readonly articleSearch = inject(ArticleSearch);
+  private readonly library = viewChild.required<ElementRef<HTMLElement>>('library');
+
+  protected readonly chosen = computed(() => TOPICS.find(({ slug }) => slug === this.topic()));
+  protected readonly search = computed(() => this.find() ?? '');
+  protected readonly found = computed(() => this.articleSearch.find(this.search()));
+  /** What was found, in the chosen topic only. */
+  protected readonly results = computed(() =>
+    this.found().filter(({ topic }) => !this.chosen() || topic === this.chosen()?.name),
   );
-  protected readonly featured = computed(() => this.chosen().slice(0, LARGE));
-  /** The articles that are not shown large, under the name of their topic. */
-  protected readonly groups = computed(() => {
-    const rest = this.chosen().slice(LARGE);
-    return TOPICS.map((topic) => ({
+  protected readonly groups = computed(() =>
+    TOPICS.map((topic) => ({
       ...topic,
-      articles: rest.filter((article) => article.topic === topic.name),
-    })).filter(({ articles }) => articles.length);
+      articles: this.results().filter((article) => article.topic === topic.name),
+    })).filter(({ articles }) => articles.length),
+  );
+  protected readonly summary = computed(() => {
+    const count = this.results().length;
+    const articles = `${count || 'No'} ${count === 1 ? 'article' : 'articles'}`;
+    const place = this.chosen() ? ` in ${this.chosen()?.name}` : '';
+    return this.search().trim()
+      ? `${articles} for “${this.search().trim()}”${place}`
+      : articles + place;
   });
+
+  constructor() {
+    effect(() => {
+      if (this.search().trim()) {
+        void this.articleSearch.load();
+      }
+    });
+
+    // A new choice is read from its first article, also when it is made further down the page.
+    let first = true;
+    effect(() => {
+      this.chosen();
+      this.search();
+      const element = this.library().nativeElement;
+      if (!first && element.getBoundingClientRect().top < 0) {
+        element.scrollIntoView();
+      }
+      first = false;
+    });
+  }
 }

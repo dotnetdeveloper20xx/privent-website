@@ -3,10 +3,11 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter, TitleStrategy, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from './app.routes';
-import { ARTICLES, loadArticle } from './content/articles';
+import { ARTICLES, loadArticle, TOPICS } from './content/articles';
 import { SERVICE_DETAILS } from './content/service-details';
 import { BANKS_PAGE, SERVICE_PAGES } from './content/service-pages';
 import { TEAM } from './content/team';
+import { ArticleSearch } from './core/article-search';
 import { SeoTitleStrategy } from './core/seo-title-strategy';
 
 describe('Pages', () => {
@@ -85,6 +86,58 @@ describe('Pages', () => {
       ...TEAM.filter(({ sample }) => !sample).map(({ name }) => name),
       'BreadcrumbList',
     ]);
+  });
+
+  it('shows one topic, or the articles with the words of a search', async () => {
+    const titles = () =>
+      [...(harness.routeNativeElement?.querySelectorAll('app-article-list h3') ?? [])].map(
+        (title) => title.textContent?.trim(),
+      );
+    const current = () =>
+      harness.routeNativeElement?.querySelector('app-blog-menu [aria-current]')?.textContent;
+
+    await harness.navigateByUrl('/blog');
+    expect(titles().length).toBe(ARTICLES.length);
+    expect(current()).toContain('All articles');
+
+    for (const { slug, name } of TOPICS) {
+      await harness.navigateByUrl(`/blog?topic=${slug}`);
+      expect(titles().sort(), name).toEqual(
+        ARTICLES.filter(({ topic }) => topic === name)
+          .map(({ title }) => title)
+          .sort(),
+      );
+      expect(current()).toContain(name);
+    }
+
+    await harness.navigateByUrl('/blog?find=mainframe');
+    expect(titles()[0]).toBe('CyberArk 15.2 Drops Its AS400 and Mainframe Connectors. Now What?');
+    await harness.navigateByUrl('/blog?find=zzzz');
+    expect(harness.routeNativeElement?.querySelector('h2')?.textContent).toBe(
+      'No articles for “zzzz”',
+    );
+  });
+
+  it('searches the whole text of the articles, from the start of a word', async () => {
+    const search = TestBed.inject(ArticleSearch);
+    await search.load();
+    const slugs = (words: string) => search.find(words).map(({ slug }) => slug);
+
+    expect(search.find(' ')).toBe(ARTICLES);
+    expect(slugs('NEMESIIS pvwa')).toContain('pvwa-after-nemesiis');
+    expect(slugs('15.2')[0]).toContain('15-2');
+    expect(slugs('ainframe')).toEqual([]);
+  });
+
+  it('opens the topic of the article in the menu', async () => {
+    await harness.navigateByUrl('/blog/your-next-step-is-15-2');
+    const links = harness.routeNativeElement?.querySelectorAll('app-blog-menu li li a') ?? [];
+    expect(links.length).toBe(
+      ARTICLES.filter(({ topic }) => topic === 'Upgrades and moves').length,
+    );
+    expect([...links].filter((link) => link.getAttribute('aria-current') === 'page').length).toBe(
+      1,
+    );
   });
 
   it('has the text and a known service for every article', async () => {
