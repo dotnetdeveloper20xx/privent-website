@@ -7,8 +7,8 @@
 <section class="section">
   <app-section-tabs class="wrap" label="Our services">
     <ng-template appSection="compare" label="Compare our services">
-      <div ngTabs class="grid items-start gap-6 nav:grid-cols-[340px_minmax(0,1fr)]">
-        <div class="card flex flex-col gap-1.5 p-4! nav:sticky nav:top-24">
+      <div ngTabs class="grid gap-6 nav:grid-cols-[340px_minmax(0,1fr)]">
+        <div class="card flex flex-col gap-1.5 p-4!">
           <p id="services-label" class="px-3.5 py-2 text-h3 font-bold">Services</p>
           <ul
             ngTabList
@@ -68,10 +68,20 @@
       <app-service-links [services]="pages" />
     </ng-template>
     <ng-template appSection="coverage" label="What we cover">
-      <ul class="card fit-grid gap-x-8 [--fit:270px]">
-        @for (product of coverage; track product) {
-          <li class="flex items-center gap-3 py-3 text-[17px] leading-[1.4] font-medium text-body">
-            <app-icon class="text-brand" name="check_circle" />{{ product }}
+      <ul class="grid gap-4 sm:grid-cols-2 nav:grid-cols-3">
+        @for (product of coverage; track product.title) {
+          <li class="card flex items-start gap-4 p-5!">
+            <span
+              class="grid size-11 shrink-0 place-items-center rounded-control bg-tint text-brand"
+            >
+              @if (product.icon; as icon) {
+                <app-icon [name]="icon" />
+              }
+            </span>
+            <span class="flex flex-col gap-1">
+              <strong class="text-h3">{{ product.title }}</strong>
+              <span class="text-muted">{{ product.text }}</span>
+            </span>
           </li>
         }
       </ul>

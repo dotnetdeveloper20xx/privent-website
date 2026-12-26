@@ -45,42 +45,46 @@
     </ng-template>
 
     <ng-template appSection="problems" label="Which of these do you recognise?">
-      <dl class="fit-grid gap-4 [--fit:330px]">
+      <dl class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         @for (problem of problems; track problem.title) {
           <div class="card flex flex-col gap-2 border-l-4! border-l-brand! p-5!">
-            <dt class="text-h3 font-bold">“{{ problem.title }}”</dt>
-            <dd class="text-body">{{ problem.text }}</dd>
+            <dt class="text-[21px] leading-snug font-bold">“{{ problem.title }}”</dt>
+            <dd class="text-[17px] text-body">{{ problem.text }}</dd>
+            <dd class="mt-auto pt-2">
+              <a class="text-link" [routerLink]="problem.service.path"
+                >{{ problem.service.short }}<app-icon name="arrow_forward"
+              /></a>
+            </dd>
           </div>
         }
       </dl>
     </ng-template>
 
     <ng-template appSection="handover" label="What stays with you">
-      <div class="card fit-grid items-center gap-x-12 gap-y-6 [--fit:360px]">
-        <div class="flex flex-col items-start gap-4">
+      <div class="grid gap-4 nav:grid-cols-2">
+        <div
+          class="panel navy-field flex flex-col items-start justify-center gap-5 p-[clamp(22px,3vw,44px)]!"
+        >
           <h3 class="text-h2">Work that stands up to an audit</h3>
-          <p class="max-w-[62ch] text-lead text-muted">
+          <p class="max-w-[62ch] text-lead text-on-navy">
             Every engagement has a documented design, approval checkpoints, formal testing and a
             proper handover. You always know what changed, who approved it and how to run it
             afterwards.
           </p>
-          <a class="text-link" routerLink="/how-we-work"
+          <a class="text-link-dark" routerLink="/how-we-work"
             >See how we work<app-icon name="arrow_forward"
           /></a>
         </div>
-        <ul>
+        <ul class="grid gap-4 sm:grid-cols-2">
           @for (item of handover; track item.title) {
-            <li class="flex items-center gap-4 border-t border-line py-3 first:border-t-0">
-              <span class="grid size-11 place-items-center rounded-control bg-tint text-brand">
+            <li class="card flex flex-col justify-center gap-2">
+              <span class="mb-1 grid size-12 place-items-center rounded-control bg-tint text-brand">
                 @if (item.icon; as icon) {
                   <app-icon [name]="icon" />
                 }
               </span>
-              <span class="flex flex-1 flex-col">
-                <strong class="text-[17px]">{{ item.title }}</strong>
-                <span class="text-muted">{{ item.text }}</span>
-              </span>
-              <app-icon class="text-ok" name="check_circle" />
+              <strong class="text-[21px] leading-snug">{{ item.title }}</strong>
+              <span class="text-[17px] text-muted">{{ item.text }}</span>
             </li>
           }
         </ul>

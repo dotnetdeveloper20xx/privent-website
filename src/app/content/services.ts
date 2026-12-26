@@ -107,15 +107,51 @@ export const SERVICE_AREAS: readonly ServiceArea[] = [
   },
 ];
 
-/** Products the team works with. */
-export const COVERAGE: readonly string[] = [
-  'Self-hosted PAM',
-  'Privilege Cloud (now PAM SaaS)',
-  'Shared services platform (ISPSS)',
-  'Secure Cloud Access',
-  'Secure Infrastructure Access',
-  'Secure Web Sessions',
-  'Workforce Password Management',
-  'Endpoint Privilege Manager',
-  'Secrets Management',
+/** Products the team works with, and what each one is for. */
+export const COVERAGE: readonly Point[] = [
+  {
+    title: 'Self-hosted PAM',
+    text: 'The vault, password changes and recorded sessions on your own servers.',
+    icon: 'dns',
+  },
+  {
+    title: 'Privilege Cloud (now PAM SaaS)',
+    text: 'The vault as a service, with the connectors still on your side.',
+    icon: 'cloud',
+  },
+  {
+    title: 'Shared services platform (ISPSS)',
+    text: 'One place for sign-in, users and administration across the SaaS products.',
+    icon: 'router',
+  },
+  {
+    title: 'Secure Cloud Access',
+    text: 'Access to cloud consoles for the time it is needed, with no standing rights.',
+    icon: 'cloud_upload',
+  },
+  {
+    title: 'Secure Infrastructure Access',
+    text: 'Short-lived access to servers, databases and Kubernetes clusters.',
+    icon: 'database',
+  },
+  {
+    title: 'Secure Web Sessions',
+    text: 'Extra checks and a record of what happens in sensitive web applications.',
+    icon: 'desktop_windows',
+  },
+  {
+    title: 'Workforce Password Management',
+    text: 'A safe place for the business passwords that staff use every day.',
+    icon: 'person',
+  },
+  {
+    title: 'Endpoint Privilege Manager',
+    text: 'Removes local admin rights and controls which applications may run.',
+    icon: 'shield',
+  },
+  {
+    title: 'Secrets Management',
+    text: 'Keeps passwords and keys out of code, scripts and pipelines.',
+    icon: 'lock',
+  },
 ];

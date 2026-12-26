@@ -12,16 +12,16 @@ import { Scene } from './scene';
   selector: 'app-service-links',
   imports: [Icon, RouterLink, Scene],
   template: `
-    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <ul class="grid h-full gap-4 sm:grid-cols-2 lg:grid-cols-4">
       @for (service of services(); track service.slug) {
         <li>
           <a
             class="group flex h-full items-center overflow-hidden rounded-card border border-line bg-white transition-colors hover:border-brand sm:flex-col sm:items-stretch"
             [routerLink]="service.path"
           >
-            <span class="navy-field grid place-items-center px-6 py-5 max-sm:hidden">
+            <span class="navy-field grid sm:flex-1 place-items-center px-6 py-4 max-sm:hidden">
               <app-scene
-                class="w-full max-w-[190px] transition-transform duration-300 group-hover:scale-105 motion-reduce:transform-none"
+                class="w-full max-w-[150px] transition-transform duration-300 group-hover:scale-105 motion-reduce:transform-none"
                 [name]="service.scene"
               />
             </span>
@@ -31,7 +31,7 @@ import { Scene } from './scene';
               <app-icon [name]="service.icon" />
             </span>
             <span
-              class="flex flex-1 items-end justify-between gap-3 p-4 transition-colors group-hover:bg-tint sm:p-5"
+              class="flex flex-1 items-end justify-between gap-3 p-4 sm:flex-none transition-colors group-hover:bg-tint sm:p-5"
             >
               <span class="flex flex-col gap-1 self-start">
                 <strong class="text-h3">{{ service.short }}</strong>

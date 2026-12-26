@@ -26,6 +26,9 @@ export class Section {
 /**
  * The parts of a page behind tabs, so that the page stays short. Every part is in the HTML from the
  * start, for search engines, and all of them are printed.
+ *
+ * On a computer the parts share one grid cell and the last element of each part grows to fill it, so
+ * every tab takes the same space. Give the parts a similar amount to say, or the space looks empty.
  */
 @Component({
   selector: 'app-section-tabs',
@@ -49,12 +52,18 @@ export class Section {
           </li>
         }
       </ul>
-      @for (section of sections(); track section.name()) {
-        <div ngTabPanel class="rounded-card inert:hidden print:block!" [value]="section.name()">
-          <h2 class="sr-only print:hidden">{{ section.label() }}</h2>
-          <ng-container [ngTemplateOutlet]="section.template" />
-        </div>
-      }
+      <div class="nav:grid nav:grid-cols-[minmax(0,1fr)] print:block!">
+        @for (section of sections(); track section.name()) {
+          <div
+            ngTabPanel
+            class="rounded-card max-nav:inert:hidden nav:flex nav:flex-col nav:[grid-area:1/1] nav:inert:invisible nav:[&>:last-child]:grow print:visible! print:block!"
+            [value]="section.name()"
+          >
+            <h2 class="sr-only print:hidden">{{ section.label() }}</h2>
+            <ng-container [ngTemplateOutlet]="section.template" />
+          </div>
+        }
+      </div>
     </div>
   `,
   host: { class: 'block' },

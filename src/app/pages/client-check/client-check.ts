@@ -1,4 +1,4 @@
-import { Tab, TabContent, TabList, TabPanel, Tabs } from '@angular/aria/tabs';
+import { Tab, TabList, TabPanel, Tabs } from '@angular/aria/tabs';
 import { Component, signal } from '@angular/core';
 import {
   ACCESS_METRICS,
@@ -27,7 +27,6 @@ import { PointCards } from '../../ui/point-cards';
     PointCards,
     RouterLink,
     Tab,
-    TabContent,
     TabList,
     TabPanel,
     Tabs,

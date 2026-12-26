@@ -8,10 +8,10 @@ import { Severity } from './severity';
   imports: [Severity],
   template: `
     <h3>Fix first</h3>
-    <ul>
+    <ul class="flex grow flex-col">
       @for (finding of findings; track finding.title) {
         <li
-          class="flex flex-wrap items-baseline gap-x-5 gap-y-1.5 border-t border-line py-[15px] text-body first:border-t-0"
+          class="flex grow flex-wrap content-center items-baseline gap-x-5 gap-y-1.5 border-t border-line py-[15px] text-body first:border-t-0"
         >
           <app-severity class="w-24 font-semibold" [level]="finding.severity" />
           <span class="flex flex-[1_1_220px] flex-col gap-0.5">

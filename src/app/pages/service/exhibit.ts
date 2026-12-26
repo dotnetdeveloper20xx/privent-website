@@ -38,13 +38,13 @@ import { VersionCheck } from './version-check';
         /></a>
       }
       @case ('rows') {
-        <app-point-rows [points]="item.points" />
+        <app-point-rows class="grow" [points]="item.points" />
       }
       @case ('cards') {
-        <app-point-cards class="[--fit:250px]" [points]="item.points" />
+        <app-point-cards class="grow [--fit:250px]" [points]="item.points" />
       }
       @case ('lists') {
-        <div class="fit-grid gap-6 [--fit:300px]">
+        <div class="fit-grid grow gap-6 [--fit:300px]">
           @for (list of item.lists; track $index) {
             <div class="overflow-hidden rounded-card border border-line bg-white">
               @if (list.title) {
@@ -65,17 +65,19 @@ import { VersionCheck } from './version-check';
         </div>
       }
       @case ('ways') {
-        <app-ways-to-work [ways]="item.ways" />
+        <app-ways-to-work class="grow" [ways]="item.ways" />
       }
       @case ('versions') {
-        <app-version-check />
-        <app-data-table
-          class="text-[17px]"
-          [caption]="item.title"
-          [captionHidden]="true"
-          [head]="head"
-          [rows]="versions"
-        />
+        <div class="grid grow gap-5 nav:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
+          <app-version-check />
+          <app-data-table
+            class="text-[17px]"
+            [caption]="item.title"
+            [captionHidden]="true"
+            [head]="head"
+            [rows]="versions"
+          />
+        </div>
         <a class="text-link self-start" [href]="policy.url"
           >{{ policy.title }}<app-icon name="arrow_forward"
         /></a>

@@ -11,22 +11,22 @@
     <ng-template appSection="ways" label="How much of it we do">
       <div class="flex flex-col gap-5">
         <p class="text-lead text-muted">Pick the arrangement that fits your team today.</p>
-        <app-ways-to-work [ways]="ways" />
+        <app-ways-to-work class="grow" [ways]="ways" />
       </div>
     </ng-template>
 
     <ng-template appSection="promises" label="What you can hold us to">
       <div class="flex flex-col gap-6">
-        <div class="panel navy-field fit-grid gap-8 p-[clamp(22px,3vw,40px)]!">
+        <div class="panel navy-field fit-grid grow gap-8 p-[clamp(22px,3vw,40px)]!">
           @for (promise of promises; track promise.title) {
-            <div class="flex flex-col gap-2">
+            <div class="flex flex-col justify-center gap-2">
               <h3>{{ promise.title }}</h3>
               <p class="text-on-navy">{{ promise.text }}</p>
             </div>
           }
         </div>
         <h3 class="text-[24px]">Where PAM projects go wrong, and what we do about it</h3>
-        <app-point-rows [points]="risks" />
+        <app-point-rows class="grow" [points]="risks" />
       </div>
     </ng-template>
 
@@ -35,10 +35,10 @@
         <p class="text-lead text-muted">
           You always know how urgent we consider an issue, and what we do first.
         </p>
-        <ol class="card p-0!">
+        <ol class="card flex grow flex-col p-0!">
           @for (priority of priorities; track priority.severity) {
             <li
-              class="grid items-center gap-x-10 gap-y-2 border-t border-line px-[clamp(18px,2.3vw,30px)] py-4 first:border-t-0 nav:grid-cols-[220px_minmax(0,1fr)_minmax(0,1fr)]"
+              class="grid grow items-center gap-x-10 gap-y-2 border-t border-line px-[clamp(18px,2.3vw,30px)] py-4 first:border-t-0 nav:grid-cols-[220px_minmax(0,1fr)_minmax(0,1fr)]"
             >
               <div class="flex flex-col gap-2">
                 <h3 class="text-[21px]"><app-severity [level]="priority.severity" /></h3>

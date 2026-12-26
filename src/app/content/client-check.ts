@@ -105,6 +105,12 @@ export const FINDINGS: readonly Finding[] = [
   },
   {
     severity: 'high',
+    title: 'Leavers can still sign in',
+    text: 'Disable them, then link access to the leaver process.',
+    due: 'Within 30 days',
+  },
+  {
+    severity: 'high',
     title: 'Failed or stuck upgrade',
     text: 'Review the logs and repeat it in a change window.',
     due: 'Within 30 days',

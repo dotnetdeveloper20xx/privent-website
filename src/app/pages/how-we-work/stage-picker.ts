@@ -9,7 +9,10 @@ import { StageExample } from './stage-example';
   selector: 'app-stage-picker',
   imports: [Icon, StageExample, Tab, TabList, TabPanel, Tabs],
   template: `
-    <div ngTabs class="overflow-hidden rounded-panel border border-line bg-white">
+    <div
+      ngTabs
+      class="flex h-full flex-col overflow-hidden rounded-panel border border-line bg-white"
+    >
       <ul
         ngTabList
         aria-label="Stages"
@@ -41,7 +44,7 @@ import { StageExample } from './stage-example';
         }
       </ul>
       <!-- Every stage shares one grid cell, so the height stays the same on a computer. -->
-      <div class="grid">
+      <div class="grid grow">
         @for (stage of stages; track stage.title) {
           <div
             ngTabPanel

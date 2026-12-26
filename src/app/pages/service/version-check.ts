@@ -18,9 +18,9 @@ const LOOK: Readonly<Record<SupportState, { icon: IconName; colour: string; labe
   selector: 'app-version-check',
   imports: [Icon, MatButton, RouterLink],
   template: `
-    <div class="grid overflow-hidden rounded-panel nav:grid-cols-2">
-      <fieldset class="navy-field p-[clamp(20px,3vw,40px)] text-white">
-        <legend class="float-left mb-5 w-full text-[26px] leading-tight font-bold">
+    <div class="flex h-full flex-col overflow-hidden rounded-panel">
+      <fieldset class="navy-field p-[clamp(18px,2vw,26px)] text-white">
+        <legend class="float-left mb-4 w-full text-[24px] leading-tight font-bold">
           Which version are you on?
         </legend>
         <div class="clear-both grid grid-cols-2 gap-2.5 sm:grid-cols-3">
@@ -40,12 +40,12 @@ const LOOK: Readonly<Record<SupportState, { icon: IconName; colour: string; labe
             </label>
           }
         </div>
-        <p class="mt-5 text-on-navy">Several versions? Pick the oldest.</p>
+        <p class="mt-4 text-on-navy">Several versions? Pick the oldest.</p>
       </fieldset>
 
       <div
         aria-live="polite"
-        class="flex min-h-[400px] flex-col justify-center gap-4 border border-t-0 border-line bg-white p-[clamp(20px,3vw,40px)] nav:border-t nav:border-l-0"
+        class="flex min-h-[300px] flex-1 flex-col justify-center gap-3 rounded-b-panel border border-t-0 border-line bg-white p-[clamp(18px,2vw,26px)]"
       >
         @if (advice(); as result) {
           @let look = looks[result.state];

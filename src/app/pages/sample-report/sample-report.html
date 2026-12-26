@@ -69,10 +69,10 @@
           <ng-template appSection="standing" label="Where it stands">
             <section class="flex flex-col gap-4 print:gap-2">
               <h3 class="text-[26px] print:text-[18px]">Where the platform stands</h3>
-              <ul>
+              <ul class="flex grow flex-col">
                 @for (area of areas; track area.title) {
                   <li
-                    class="grid items-center gap-x-6 gap-y-1.5 border-t border-line py-3.5 sm:grid-cols-[110px_210px_minmax(0,1fr)] print:py-2"
+                    class="grid grow items-center gap-x-6 gap-y-1.5 border-t border-line py-3.5 sm:grid-cols-[110px_210px_minmax(0,1fr)] print:py-2"
                   >
                     <span
                       class="justify-self-start rounded-full border border-current px-3 py-0.5 font-semibold"
@@ -89,46 +89,68 @@
           <ng-template appSection="findings" label="What we found">
             <section class="flex flex-col gap-4 print:break-before-page print:gap-2">
               <h3 class="text-[26px] print:text-[18px]">What we found, most serious first</h3>
-              <ol class="flex flex-col gap-5 print:gap-2.5">
+              <p class="text-body print:hidden">
+                Open a finding to see why it matters and what to do.
+              </p>
+              <ol class="flex flex-col gap-2 print:gap-2.5">
                 @for (finding of findings; track finding.title) {
                   <li
-                    class="break-inside-avoid rounded-card border border-line p-[clamp(18px,2.4vw,28px)] print:p-3"
+                    class="break-inside-avoid rounded-card border border-line print:p-3"
+                    [class.border-brand]="open() === $index"
                   >
-                    <div class="flex flex-wrap items-baseline gap-x-5 gap-y-1">
-                      <app-severity class="font-semibold" [level]="finding.severity" />
-                      <h4
-                        class="flex-[1_1_300px] text-[20px] leading-snug font-bold print:text-[14px]"
+                    <h4 class="text-h3 leading-snug font-bold print:text-[14px]">
+                      <button
+                        type="button"
+                        class="flex w-full cursor-pointer items-center gap-x-5 gap-y-1 rounded-card px-5 py-3 text-left max-sm:flex-wrap print:p-0"
+                        [attr.aria-expanded]="open() === $index"
+                        [attr.aria-controls]="'finding-' + $index"
+                        (click)="toggle($index)"
                       >
-                        {{ $index + 1 }}. {{ finding.title }}
-                      </h4>
+                        <app-severity class="w-24 text-copy" [level]="finding.severity" />
+                        <span class="flex-1">{{ $index + 1 }}. {{ finding.title }}</span>
+                        <app-icon
+                          class="text-brand transition-transform print:hidden"
+                          name="keyboard_arrow_down"
+                          [class.rotate-180]="open() === $index"
+                        />
+                      </button>
+                    </h4>
+                    <!-- Every finding is printed, open or not. -->
+                    <div
+                      class="px-5 pb-5 print:block! print:p-0"
+                      [class.hidden]="open() !== $index"
+                      [id]="'finding-' + $index"
+                    >
+                      <dl
+                        class="grid gap-x-8 gap-y-3 pt-1 sm:grid-cols-3 print:mt-1.5 print:gap-x-5"
+                      >
+                        <div>
+                          <dt class="text-muted">What we found</dt>
+                          <dd class="text-body">{{ finding.found }}</dd>
+                        </div>
+                        <div>
+                          <dt class="text-muted">Why it matters</dt>
+                          <dd class="text-body">{{ finding.matters }}</dd>
+                        </div>
+                        <div>
+                          <dt class="text-muted">What to do</dt>
+                          <dd class="font-medium text-body">{{ finding.action }}</dd>
+                        </div>
+                      </dl>
+                      <p class="mt-3 text-body print:mt-1.5">
+                        <strong class="font-semibold">{{ finding.due }}.</strong> Effort:
+                        {{ finding.effort }}.
+                      </p>
                     </div>
-                    <dl class="mt-3 grid gap-x-8 gap-y-3 sm:grid-cols-3 print:mt-1.5 print:gap-x-5">
-                      <div>
-                        <dt class="text-muted">What we found</dt>
-                        <dd class="text-body">{{ finding.found }}</dd>
-                      </div>
-                      <div>
-                        <dt class="text-muted">Why it matters</dt>
-                        <dd class="text-body">{{ finding.matters }}</dd>
-                      </div>
-                      <div>
-                        <dt class="text-muted">What to do</dt>
-                        <dd class="font-medium text-body">{{ finding.action }}</dd>
-                      </div>
-                    </dl>
-                    <p class="mt-3 text-body print:mt-1.5">
-                      <strong class="font-semibold">{{ finding.due }}.</strong> Effort:
-                      {{ finding.effort }}.
-                    </p>
                   </li>
                 }
               </ol>
             </section>
           </ng-template>
-          <ng-template appSection="plan" label="90-day plan">
+          <ng-template appSection="plan" label="90-day plan and limits">
             <section class="flex flex-col gap-4 print:gap-2">
               <h3 class="text-[26px] print:text-[18px]">A plan for the next 90 days</h3>
-              <div class="grid gap-5 sm:grid-cols-3 print:gap-3">
+              <div class="grid grow gap-5 sm:grid-cols-3 print:gap-3">
                 @for (phase of plan; track phase.title) {
                   <div class="overflow-hidden rounded-card border border-line">
                     <h4
@@ -146,21 +168,19 @@
                   </div>
                 }
               </div>
-            </section>
-          </ng-template>
-          <ng-template appSection="limits" label="Read this first">
-            <section class="flex flex-col gap-4 print:gap-2">
-              <h3 class="text-[26px] print:text-[18px]">Read this before you rely on it</h3>
-              <dl>
-                @for (limit of limits; track limit.title) {
-                  <div
-                    class="grid gap-x-6 gap-y-1 border-t border-line py-3.5 sm:grid-cols-[250px_minmax(0,1fr)] print:py-2.5"
-                  >
-                    <dt class="font-bold">{{ limit.title }}</dt>
-                    <dd class="text-body">{{ limit.text }}</dd>
-                  </div>
-                }
-              </dl>
+              <div class="mt-3 flex flex-col gap-4 print:gap-2">
+                <h3 class="text-[26px] print:text-[18px]">Read this before you rely on it</h3>
+                <dl>
+                  @for (limit of limits; track limit.title) {
+                    <div
+                      class="grid gap-x-6 gap-y-1 border-t border-line py-3.5 sm:grid-cols-[250px_minmax(0,1fr)] print:py-2.5"
+                    >
+                      <dt class="font-bold">{{ limit.title }}</dt>
+                      <dd class="text-body">{{ limit.text }}</dd>
+                    </div>
+                  }
+                </dl>
+              </div>
             </section>
           </ng-template>
         </app-section-tabs>
