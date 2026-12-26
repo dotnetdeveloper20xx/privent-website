@@ -13,109 +13,70 @@
 <!-- The window lies over the edge of the opening. -->
 <section class="-mt-[clamp(72px,8vw,108px)]">
   <div class="wrap">
-    <h2 class="sr-only">A glimpse of what our engineers see</h2>
-    <app-client-check-frame>
-      <div ngTabs class="grid gap-5 nav:grid-cols-[210px_minmax(0,1fr)]">
-        <ul
-          ngTabList
-          aria-label="Examples from the app"
-          orientation="vertical"
-          selectionMode="follow"
-          class="grid grid-cols-2 content-start gap-1.5 nav:grid-cols-1"
-          [(selectedTab)]="selected"
-        >
-          @for (tab of tabs; track tab.value) {
-            <li
-              ngTab
-              class="pill min-h-12 gap-2.5 text-body hover:bg-white aria-selected:bg-brand aria-selected:font-semibold aria-selected:text-white max-sm:px-2.5 max-sm:text-[15px] max-sm:leading-tight"
-              [value]="tab.value"
+    <h2 class="sr-only">What our engineers see</h2>
+    <div
+      ngTabs
+      class="grid gap-4 rounded-panel border border-lilac bg-white p-[clamp(12px,1.4vw,18px)] shadow-[0_24px_60px_rgb(24_35_93/0.12)] nav:grid-cols-[290px_minmax(0,1fr)]"
+    >
+      <ul
+        ngTabList
+        aria-label="Screens of the app"
+        orientation="vertical"
+        selectionMode="follow"
+        class="grid grid-cols-2 gap-2 nav:auto-rows-fr nav:grid-cols-1"
+        [(selectedTab)]="selected"
+      >
+        @for (screen of screens; track screen.title) {
+          <li
+            ngTab
+            class="group flex cursor-pointer items-center gap-3 rounded-control border border-line px-3 py-2.5 transition-colors hover:border-brand aria-selected:border-brand aria-selected:bg-tint"
+            [value]="screen.title"
+          >
+            <span
+              class="grid size-10 shrink-0 place-items-center rounded-control bg-tint text-brand group-aria-selected:bg-brand group-aria-selected:text-white max-sm:hidden"
             >
-              <app-icon [name]="tab.icon" />{{ tab.label }}
-            </li>
-          }
-        </ul>
+              <app-icon [name]="screen.icon" />
+            </span>
+            <span class="flex flex-col gap-0.5">
+              <strong class="text-[17px] leading-tight">{{ screen.title }}</strong>
+              <span class="text-[15px] leading-snug text-body max-nav:hidden">{{
+                screen.text
+              }}</span>
+            </span>
+          </li>
+        }
+      </ul>
 
-        <!-- The tabs share one grid cell on a computer, so each takes the same space. -->
-        <div class="grid min-w-0 grid-cols-[minmax(0,1fr)]">
+      <!-- The pictures share one grid cell and have the same size, so nothing moves. -->
+      <div class="grid grid-cols-[minmax(0,1fr)] content-start gap-3">
+        @for (screen of screens; track screen.title) {
           <div
             ngTabPanel
-            value="access"
-            class="rounded-card max-nav:inert:hidden nav:flex nav:flex-col nav:[grid-area:1/1] nav:inert:invisible nav:[&>*]:grow"
+            class="flex flex-col gap-3 rounded-control [grid-area:1/1] inert:invisible"
+            [value]="screen.title"
           >
-            <div class="fit-grid gap-4 [--fit:240px]">
-              @for (metric of accessMetrics; track metric.title) {
-                <app-metric-card [metric]="metric" />
-              }
-            </div>
+            <p class="text-[17px] text-body nav:hidden">{{ screen.text }}</p>
+            <a target="_blank" class="block rounded-control" [href]="screen.image">
+              <img
+                class="h-auto w-full rounded-control border border-line"
+                width="1600"
+                height="1067"
+                [ngSrc]="screen.image"
+                [alt]="screen.alt"
+                [priority]="$first"
+              />
+              <span class="sr-only">Opens the picture in full size</span>
+            </a>
           </div>
-
-          <div
-            ngTabPanel
-            value="health"
-            class="rounded-card max-nav:inert:hidden nav:flex nav:flex-col nav:[grid-area:1/1] nav:inert:invisible nav:[&>*]:grow"
+        }
+        <p class="flex flex-wrap items-center gap-x-4 gap-y-1 text-muted">
+          <span class="rounded-full bg-ok-soft px-3.5 leading-8 font-semibold text-ok"
+            >Read only: it never changes your settings</span
           >
-            <div class="fit-grid gap-4 [--fit:240px]">
-              <app-metric-card [metric]="connectors" />
-              <div class="card flex flex-col gap-3.5 p-[22px]! text-navy">
-                <h3>Versions</h3>
-                <ul class="flex flex-col gap-3.5">
-                  @for (version of versions; track version.label) {
-                    <li
-                      class="grid grid-cols-[116px_minmax(0,1fr)_28px] items-center gap-3 text-body"
-                    >
-                      <span>{{ version.label }}</span>
-                      <span
-                        aria-hidden="true"
-                        class="h-[18px] min-w-1 rounded"
-                        [class]="version.bad ? 'bg-critical' : 'bg-brand'"
-                        [style.width.%]="(100 * version.count) / mostVersions"
-                      ></span>
-                      <strong class="text-right text-navy">{{ version.count }}</strong>
-                    </li>
-                  }
-                </ul>
-              </div>
-              <div class="card flex flex-col gap-3.5 p-[22px]! text-navy">
-                <h3>Good to know</h3>
-                <ul>
-                  @for (fact of goodToKnow; track fact) {
-                    <li class="border-t border-line py-3 leading-[1.45] text-body">{{ fact }}</li>
-                  }
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div
-            ngTabPanel
-            value="fix"
-            class="rounded-card max-nav:inert:hidden nav:flex nav:flex-col nav:[grid-area:1/1] nav:inert:invisible nav:[&>*]:grow"
-          >
-            <app-finding-list />
-          </div>
-
-          <div
-            ngTabPanel
-            value="reports"
-            class="rounded-card max-nav:inert:hidden nav:flex nav:flex-col nav:[grid-area:1/1] nav:inert:invisible nav:[&>*]:grow"
-          >
-            <div class="card flex flex-col gap-4 p-[22px]! text-navy">
-              <h3>Each report answers one question</h3>
-              <ul class="fit-grid grow gap-3.5">
-                @for (report of reports; track report.title) {
-                  <li
-                    class="flex flex-col justify-center gap-[3px] rounded-control border border-line px-[18px] py-4"
-                  >
-                    <strong class="text-[17px] text-body">{{ report.title }}</strong>
-                    <span class="text-muted">{{ report.text }}</span>
-                  </li>
-                }
-              </ul>
-            </div>
-          </div>
-        </div>
+          {{ note }}
+        </p>
       </div>
-    </app-client-check-frame>
+    </div>
   </div>
 </section>
 

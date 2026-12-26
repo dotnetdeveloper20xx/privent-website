@@ -1,89 +1,9 @@
-import { Point } from './point';
-
+import { IconName } from '../ui/icons';
 import { Severity } from './how-we-work';
+import { Point } from './point';
 
 /** The figures below are example data for a made-up client. Never replace it with real data. */
 export const EXAMPLE_NOTE = 'Example data. Northwind Finance is a made-up client.';
-
-export interface Stat {
-  readonly label: string;
-  readonly value: string;
-}
-
-export interface Metric {
-  readonly title: string;
-  readonly value: string;
-  readonly text: string;
-  readonly details: readonly Stat[];
-  /** Share of the whole, shown as a bar. */
-  readonly percent?: number;
-}
-
-export const ACCOUNTS: Metric = {
-  title: 'Accounts',
-  value: '75%',
-  text: 'of 1,956 accounts are under control. The client expects 90%.',
-  percent: 75,
-  details: [
-    { label: 'Password overdue', value: '359' },
-    { label: 'Last action failed', value: '247' },
-    { label: 'Discovered but not onboarded', value: '193' },
-    { label: 'Automatic management is off', value: '90' },
-  ],
-};
-
-export const ACCESS_METRICS: readonly Metric[] = [
-  ACCOUNTS,
-  {
-    title: 'Safes',
-    value: '27',
-    text: 'of 61 Safes are in good shape. 19 need work now.',
-    percent: 44,
-    details: [
-      { label: 'Too many people can retrieve passwords', value: '33' },
-      { label: 'No identifiable owner', value: '22' },
-      { label: 'No approval on a high-value Safe', value: '14' },
-    ],
-  },
-  {
-    title: 'Users',
-    value: '25',
-    text: 'people can still sign in but have not used the system for 90 days.',
-    details: [
-      { label: 'No multi-factor authentication', value: '60' },
-      { label: 'Past supplier still has access', value: '11' },
-      { label: 'Leaver still has access', value: '8' },
-    ],
-  },
-];
-
-export const CONNECTORS: Metric = {
-  title: 'Connector servers',
-  value: '11',
-  text: 'of 19 are healthy.',
-  details: [
-    { label: 'Problem', value: '5' },
-    { label: 'Offline', value: '3' },
-  ],
-  percent: 58,
-};
-
-export const VERSIONS: readonly {
-  readonly label: string;
-  readonly count: number;
-  readonly bad?: boolean;
-}[] = [
-  { label: 'Supported', count: 34 },
-  { label: 'Ends soon', count: 3 },
-  { label: 'Out of support', count: 4, bad: true },
-  { label: 'Not assessed', count: 12 },
-];
-
-export const GOOD_TO_KNOW: readonly string[] = [
-  'If one connector server fails, 1,090 accounts stop rotating.',
-  'One server runs Windows Server 2012.',
-  '8.2% of sessions in the last 30 days ended with a failure.',
-];
 
 export interface Finding extends Point {
   readonly severity: Severity;
@@ -117,13 +37,61 @@ export const FINDINGS: readonly Finding[] = [
   },
 ];
 
-export const REPORTS: readonly Point[] = [
-  { title: 'Summary', text: 'The rating, the headlines and all checks' },
-  { title: 'Action plan', text: 'What to do first, by date, with who and how much work' },
-  { title: 'Support countdown', text: 'What runs out of support, and when' },
-  { title: 'What breaks if this fails', text: 'What stops when one server is lost' },
-  { title: 'Environment map', text: 'Every place, server and component in one picture' },
-  { title: 'Coverage and limits', text: 'What could not be read, and what to say about it' },
+/** A picture of the app, from a recording with the made-up client. */
+export interface AppScreen {
+  readonly title: string;
+  /** What the visitor learns from the picture. */
+  readonly text: string;
+  readonly icon: IconName;
+  readonly image: string;
+  /** Says what the picture shows, for people who cannot see it. */
+  readonly alt: string;
+}
+
+/** All pictures are 1600 by 1067 pixels. */
+export const APP_SCREENS: readonly AppScreen[] = [
+  {
+    title: 'What to fix first',
+    text: 'Every finding, ranked by how serious it is, with a date to fix it by.',
+    icon: 'task_alt',
+    image: 'images/app-findings.webp',
+    alt: 'The Findings screen: 17 critical and 972 high findings, charts by severity and by area, and a list of what to fix first.',
+  },
+  {
+    title: 'Accounts under control',
+    text: 'How many accounts are really managed, and how old their passwords are.',
+    icon: 'lock',
+    image: 'images/app-accounts.webp',
+    alt: 'The Accounts screen: 75% of 1,956 accounts are under control, with charts of where the accounts stand and of password age.',
+  },
+  {
+    title: 'Who can still sign in',
+    text: 'Leavers, past suppliers and logins that nobody uses any more.',
+    icon: 'person',
+    image: 'images/app-users.webp',
+    alt: 'The Users screen: 25 people can still sign in after 90 days without use, with logins by group and the date of the last sign-in.',
+  },
+  {
+    title: 'Servers and versions',
+    text: 'Which connector servers are healthy, and what is out of support.',
+    icon: 'dns',
+    image: 'images/app-health.webp',
+    alt: 'The System health screen: 11 of 19 connector servers are healthy, 4 components are out of support, and 1,090 accounts depend on one server.',
+  },
+  {
+    title: 'Licences you could free',
+    text: 'What you pay for, what is in use and what nobody needs.',
+    icon: 'storefront',
+    image: 'images/app-licences.webp',
+    alt: 'The Licences screen: 348 of 450 licences are in use and about 40 could be freed, shown by type.',
+  },
+  {
+    title: 'Reports',
+    text: 'Each report answers one question, such as what breaks if a server fails.',
+    icon: 'description',
+    image: 'images/app-reports.webp',
+    alt: 'The list of reports for system health: summary, cloud services, support countdown, what breaks if this fails, environment map, action plan, and coverage and limits.',
+  },
 ];
 
 /** The site shows that we invest in our own tools. It does not sell them. */
