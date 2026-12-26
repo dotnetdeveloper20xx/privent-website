@@ -95,17 +95,25 @@
     class="wrap-wide strip flex flex-wrap items-center gap-x-[clamp(24px,4vw,64px)] gap-y-3 py-3"
   >
     <a class="group flex flex-wrap items-center gap-x-4 gap-y-2" routerLink="/team">
-      <span class="text-muted group-hover:text-brand">Certified by CyberArk</span>
+      <span class="text-muted group-hover:text-brand">Our certifications</span>
       <span class="flex gap-1.5">
         @for (item of certifications; track item.name) {
-          <img
-            class="size-10 object-contain"
-            width="40"
-            height="40"
-            [alt]="item.name"
-            [title]="item.name"
-            [ngSrc]="item.image"
-          />
+          @if (item.image; as image) {
+            <img
+              class="size-10 object-contain"
+              width="40"
+              height="40"
+              [alt]="item.name"
+              [title]="item.name"
+              [ngSrc]="image"
+            />
+          } @else {
+            <span
+              class="grid size-10 place-items-center rounded-full bg-tint text-brand"
+              [title]="item.name"
+              ><app-icon name="verified_user" /><span class="sr-only">{{ item.name }}</span></span
+            >
+          }
         }
       </span>
     </a>
