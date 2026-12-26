@@ -7,6 +7,9 @@ export const SITE = {
   email: 'info@privent.co.uk',
   phone: '+44 7889 476342',
   phoneHref: 'tel:+447889476342',
+  /** Opens a WhatsApp chat with the phone number above. */
+  whatsApp: 'https://wa.me/447889476342',
+  linkedIn: 'https://www.linkedin.com/company/priventid/',
   address: 'PRiVENT Ltd, Milton Keynes, MK14 6GP',
 } as const;
 

@@ -32,6 +32,12 @@ import { Icon } from '../ui/icon';
             <a class="text-link-dark" [href]="site.phoneHref"
               ><app-icon name="call" />{{ site.phone }}</a
             >
+            <a class="text-link-dark" [href]="site.whatsApp"
+              ><app-icon name="whatsapp" />Message us on WhatsApp</a
+            >
+            <a class="text-link-dark" [href]="site.linkedIn"
+              ><app-icon name="linkedin" />PRiVENT on LinkedIn</a
+            >
           </address>
         </div>
 

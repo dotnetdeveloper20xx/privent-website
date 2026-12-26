@@ -30,6 +30,7 @@ export function structuredData(page: PageDescription): object {
       logo: `${SITE.origin}/images/logo.png`,
       email: SITE.email,
       telephone: SITE.phone,
+      sameAs: [SITE.linkedIn],
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Milton Keynes',
