@@ -43,7 +43,7 @@ npm run share-images    # pictures shown when a page is shared, needs Google Chr
   that lead to it, the text, links and the questions to offer next. The chat box answers from this list,
   the version dates and the articles. It runs in the visitor's browser and sends nothing anywhere.
 - **Change the look.** Edit `src/styles/theme.css`. Angular Material reads the same values.
-  The blog has its own colours, under `.paper` in the same file.
+  The blog has its own light background, under `body:has(.blog)` in the same file.
 
 ## Search engines and sharing
 
