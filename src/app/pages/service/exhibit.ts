@@ -29,13 +29,20 @@ import { VersionCheck } from './version-check';
   ],
   template: `
     @let item = content();
-    <app-section-heading [title]="item.title" [lead]="item.lead" />
+    @if (item.kind !== 'findings') {
+      <app-section-heading [title]="item.title" [lead]="item.lead" />
+    }
     @switch (item.kind) {
       @case ('findings') {
-        <app-client-check-frame><app-finding-list /></app-client-check-frame>
-        <a class="text-link self-start" routerLink="/sample-report"
-          >Read a full sample report<app-icon name="arrow_forward"
-        /></a>
+        <div class="grid items-center gap-x-10 gap-y-5 nav:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+          <div class="flex flex-col items-start gap-5">
+            <app-section-heading [title]="item.title" [lead]="item.lead" />
+            <a class="text-link" routerLink="/sample-report"
+              >Read a full sample report<app-icon name="arrow_forward"
+            /></a>
+          </div>
+          <app-client-check-frame><app-finding-list /></app-client-check-frame>
+        </div>
       }
       @case ('rows') {
         <app-point-rows class="grow" [points]="item.points" />
@@ -48,7 +55,7 @@ import { VersionCheck } from './version-check';
           @for (list of item.lists; track $index) {
             <div class="overflow-hidden rounded-card border border-line bg-white">
               @if (list.title) {
-                <h3 class="navy-field px-6 py-5 text-[21px] text-white">{{ list.title }}</h3>
+                <h3 class="border-b border-line bg-tint px-6 py-5 text-[21px]">{{ list.title }}</h3>
               }
               <ul class="px-6 py-2" [class]="list.title ? '' : 'fit-grid gap-x-8 [--fit:240px]'">
                 @for (entry of list.items; track entry) {
@@ -68,19 +75,23 @@ import { VersionCheck } from './version-check';
         <app-ways-to-work class="grow" [ways]="item.ways" />
       }
       @case ('versions') {
-        <div class="grid grow gap-5 nav:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
+        <div
+          class="grid grow gap-5 nav:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] xl:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]"
+        >
           <app-version-check />
-          <app-data-table
-            class="text-[17px]"
-            [caption]="item.title"
-            [captionHidden]="true"
-            [head]="head"
-            [rows]="versions"
-          />
+          <div class="flex flex-col items-start gap-3.5">
+            <app-data-table
+              class="w-full text-[17px]"
+              [caption]="item.title"
+              [captionHidden]="true"
+              [head]="head"
+              [rows]="versions"
+            />
+            <a class="text-link" [href]="policy.url"
+              >{{ policy.title }}<app-icon name="arrow_forward"
+            /></a>
+          </div>
         </div>
-        <a class="text-link self-start" [href]="policy.url"
-          >{{ policy.title }}<app-icon name="arrow_forward"
-        /></a>
       }
     }
   `,

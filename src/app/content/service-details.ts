@@ -86,7 +86,7 @@ export const SERVICE_DETAILS: Readonly<Record<string, ServiceDetail>> = {
     questions: [
       {
         title: 'Do you change anything during the check?',
-        text: 'No. A health check looks and reports. For Privilege Cloud we use Client Check, our own read-only tool, which never changes a setting or retrieves a password.',
+        text: 'No. A health check looks and reports. For Privilege Cloud we use Client Check, our read-only tool, which never changes a setting or retrieves a password.',
       },
       {
         title: 'What happens afterwards?',

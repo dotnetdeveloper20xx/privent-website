@@ -39,8 +39,8 @@ export class SelfCheck {
 
   protected readonly why = WHY_THESE;
   protected readonly articles = [
-    'self-hosted-or-saas-what-really-changes',
-    'who-owns-your-machine-and-ai-identities',
+    'stay-upgrade-or-move-to-the-cloud',
+    'what-auditors-ask-about-privileged-access',
   ].flatMap((slug) => articleSummary(slug) ?? []);
 
   protected choose(answer: Answer): void {

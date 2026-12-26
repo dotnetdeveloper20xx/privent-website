@@ -68,21 +68,14 @@ export const TOPICS = [
     name: 'Design and audit',
     icon: 'fact_check',
     wash: 'wash-green',
-    about: 'Standing rights, machine identities and the evidence that auditors ask for.',
+    about: 'How to remove standing rights, and the evidence that auditors ask for.',
   },
   {
-    slug: 'licences-and-support',
-    name: 'Licences and support',
+    slug: 'names-licences-and-support',
+    name: 'Names, licences and support',
     icon: 'description',
     wash: 'wash-yellow',
-    about: 'What you already pay for, what to ask before you renew, and where to find help.',
-  },
-  {
-    slug: 'cyberark-is-now-idira',
-    name: 'CyberArk is now Idira',
-    icon: 'autorenew',
-    wash: 'tint',
-    about: 'The new names, the new owner and what it means for your platform.',
+    about: 'What each product is called now, what you already pay for, and where to find help.',
   },
 ] as const satisfies readonly {
   readonly slug: string;
@@ -97,35 +90,13 @@ export const TOPICS = [
 export const ARTICLES: readonly ArticleSummary[] = [
   {
     slug: 'cyberark-is-now-idira',
-    title: 'Why CyberArk Is Now Idira, and What It Really Changes',
+    title: 'CyberArk Is Now Idira: What Changes, the New Names and the New Owner',
     summary:
-      'The reasons behind the purchase and the new name, what stays the same, and what we would watch.',
-    topic: 'CyberArk is now Idira',
-    when: 'Somebody asks you why the name changed',
-    minutes: 4,
+      'Every product with its old and new name, what stays the same, and what to ask Palo Alto Networks.',
+    topic: 'Names, licences and support',
+    when: 'The name on your screen has changed, or a document uses one you do not know',
+    minutes: 8,
     doodle: 'rename',
-    services: ['cyberark-managed-service'],
-  },
-  {
-    slug: 'what-you-get-with-idira',
-    title: 'What You Get with Idira, and What Costs Extra',
-    summary:
-      'It depends on the CyberArk licence you already have. What each one includes, and what to ask before a sales meeting.',
-    topic: 'Licences and support',
-    when: 'You want to know what your licence already includes',
-    minutes: 4,
-    doodle: 'licence',
-    services: ['cyberark-health-check', 'cyberark-managed-service'],
-  },
-  {
-    slug: 'cyberark-old-names-and-new-names',
-    title: 'CyberArk Product Names and Their New Idira Names',
-    summary:
-      'Old name, new name and the names from before that. Every product in one place, and the parts with no new name.',
-    topic: 'CyberArk is now Idira',
-    when: 'A document uses a name you do not recognise',
-    minutes: 3,
-    doodle: 'names',
     services: ['cyberark-managed-service'],
   },
   {
@@ -133,55 +104,33 @@ export const ARTICLES: readonly ArticleSummary[] = [
     title: 'Where to Find Idira Support, Documents, Licences and Training',
     summary:
       'The old CyberArk community has closed. Where each thing went, and what stops people at the door.',
-    topic: 'Licences and support',
+    topic: 'Names, licences and support',
     when: 'You need a support case, a licence file or a manual',
     minutes: 4,
     doodle: 'signpost',
     services: ['cyberark-managed-service'],
   },
   {
-    slug: 'who-is-palo-alto-networks',
-    title: 'Who Is Palo Alto Networks, and Is It Good for Idira?',
-    summary:
-      'The company behind the platform you run. The real benefits, the open questions, and what to ask them.',
-    topic: 'CyberArk is now Idira',
-    when: 'You want to know who owns your platform now',
-    minutes: 4,
-    doodle: 'company',
-    services: ['cyberark-managed-service'],
-  },
-  {
-    slug: 'palo-alto-networks-products-for-cyberark-people',
-    title: 'Palo Alto Networks Products, Explained for Idira (CyberArk) People',
-    summary:
-      'Strata, Prisma, Cortex and the rest. What each one does, and where it meets privileged access.',
-    topic: 'CyberArk is now Idira',
-    when: 'Strata, Prisma or Cortex comes up in a meeting',
-    minutes: 4,
-    doodle: 'products',
-    services: ['cyberark-implementation'],
-  },
-  {
     slug: 'stay-upgrade-or-move-to-the-cloud',
     title: 'Idira (CyberArk) Self-Hosted: Stay, Upgrade or Move to the Cloud?',
     summary:
-      'Six questions that decide it, where the answers usually point, and how to defend your choice.',
-    topic: 'Upgrade self-hosted',
-    when: 'You have to defend staying, upgrading or moving',
-    minutes: 4,
+      'Six questions that decide it. Then what a move to Privilege Cloud involves, what does not come across, and the days when no password changes.',
+    topic: 'Move to the cloud',
+    when: 'You have to choose between staying, upgrading and moving',
+    minutes: 7,
     doodle: 'fork',
     services: ['privilege-cloud-migration', 'cyberark-upgrades', 'cyberark-for-banks'],
   },
   {
     slug: 'ten-questions-before-you-renew',
-    title: 'Ten Questions to Ask Before You Renew Idira (CyberArk)',
+    title: 'Renewing Idira (CyberArk): What You Already Own, and Ten Questions to Ask',
     summary:
-      'For the engineer who will live with the result. What to ask, what a good answer sounds like, and when to start.',
-    topic: 'Licences and support',
-    when: 'Your renewal is coming',
-    minutes: 4,
+      'What each licence includes, what costs extra, and what a good answer from the supplier sounds like.',
+    topic: 'Names, licences and support',
+    when: 'Your renewal is coming, or somebody offers you an add-on',
+    minutes: 6,
     doodle: 'questions',
-    services: ['cyberark-health-check', 'cyberark-for-banks'],
+    services: ['cyberark-health-check', 'cyberark-managed-service', 'cyberark-for-banks'],
   },
   {
     slug: 'zero-standing-privilege-in-a-cyberark-setup',
@@ -195,17 +144,6 @@ export const ARTICLES: readonly ArticleSummary[] = [
     services: ['cyberark-implementation'],
   },
   {
-    slug: 'who-owns-your-machine-and-ai-identities',
-    title: 'Securing AI Agents and Machine Accounts with Idira',
-    summary:
-      'An agent that can change things is a privileged user. NIST’s ten ideas in plain words, and which product does what.',
-    topic: 'Design and audit',
-    when: 'A team wants to give an AI agent access',
-    minutes: 4,
-    doodle: 'robot',
-    services: ['cyberark-implementation'],
-  },
-  {
     slug: 'what-auditors-ask-about-privileged-access',
     title: 'Privileged Access Rights: What ISO 27001 and DORA Auditors Ask',
     summary:
@@ -215,17 +153,6 @@ export const ARTICLES: readonly ArticleSummary[] = [
     minutes: 3,
     doodle: 'audit',
     services: ['cyberark-audit-remediation', 'cyberark-for-banks', 'cyberark-health-check'],
-  },
-  {
-    slug: 'self-hosted-or-saas-what-really-changes',
-    title: 'Idira (CyberArk) Self-Hosted vs Privilege Cloud: What Really Changes',
-    summary:
-      'What you stop doing, what stays with you, what does not come across, and the days when no password changes.',
-    topic: 'Move to the cloud',
-    when: 'You are planning a move to Privilege Cloud',
-    minutes: 4,
-    doodle: 'cloud',
-    services: ['privilege-cloud-migration'],
   },
   {
     slug: 'your-next-step-is-15-2',
@@ -342,23 +269,14 @@ export const ARTICLES: readonly ArticleSummary[] = [
 /** Article text is loaded only when somebody opens the article. */
 const BODIES: Readonly<Record<string, () => Promise<{ readonly BODY: ArticleBody }>>> = {
   'cyberark-is-now-idira': () => import('./cyberark-is-now-idira'),
-  'what-you-get-with-idira': () => import('./what-you-get-with-idira'),
-  'cyberark-old-names-and-new-names': () => import('./cyberark-old-names-and-new-names'),
   'idira-support-documents-training-community': () =>
     import('./idira-support-documents-training-community'),
-  'who-is-palo-alto-networks': () => import('./who-is-palo-alto-networks'),
-  'palo-alto-networks-products-for-cyberark-people': () =>
-    import('./palo-alto-networks-products-for-cyberark-people'),
   'stay-upgrade-or-move-to-the-cloud': () => import('./stay-upgrade-or-move-to-the-cloud'),
   'ten-questions-before-you-renew': () => import('./ten-questions-before-you-renew'),
   'zero-standing-privilege-in-a-cyberark-setup': () =>
     import('./zero-standing-privilege-in-a-cyberark-setup'),
-  'who-owns-your-machine-and-ai-identities': () =>
-    import('./who-owns-your-machine-and-ai-identities'),
   'what-auditors-ask-about-privileged-access': () =>
     import('./what-auditors-ask-about-privileged-access'),
-  'self-hosted-or-saas-what-really-changes': () =>
-    import('./self-hosted-or-saas-what-really-changes'),
   'your-next-step-is-15-2': () => import('./your-next-step-is-15-2'),
   'four-things-that-can-stop-a-15-2-upgrade': () =>
     import('./four-things-that-can-stop-a-15-2-upgrade'),

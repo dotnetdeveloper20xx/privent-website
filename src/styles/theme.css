@@ -51,7 +51,7 @@
   --radius-card: 18px;
   --radius-panel: 22px;
 
-  --breakpoint-nav: 961px;
+  --breakpoint-nav: 60.0625rem; /* 961px. In rem, like the others, so that they sort in the right order. */
 
   /* A quiet hexagon lattice behind navy areas and behind the page. */
   --lattice-on-navy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='166' viewBox='0 0 96 166'%3E%3Cpath d='M48 0v28L0 55v56l48 27v28M48 28l48 27v56l-48 27' fill='none' stroke='%23ffffff' stroke-opacity='.06' stroke-width='1.5'/%3E%3Ccircle cx='48' cy='28' r='2.5' fill='%23ffffff' fill-opacity='.14'/%3E%3Ccircle cx='48' cy='138' r='2.5' fill='%23ffffff' fill-opacity='.14'/%3E%3C/svg%3E");
@@ -147,7 +147,7 @@
 }
 
 @utility panel {
-  @apply rounded-panel p-[clamp(22px,3vw,40px)] text-white;
+  @apply rounded-panel p-[clamp(22px,3vw,40px)];
 }
 
 /* Equal columns that wrap by themselves. Set the smallest column with [--fit:250px]. */

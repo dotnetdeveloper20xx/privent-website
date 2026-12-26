@@ -10,7 +10,7 @@ import { Icon } from '../../ui/icon';
   template: `
     @for (topic of topics; track topic.slug) {
       <section
-        class="flex flex-col overflow-hidden rounded-card border border-line bg-white"
+        class="mb-4 break-inside-avoid overflow-hidden rounded-card border border-line bg-white"
         [attr.aria-labelledby]="'topic-' + topic.slug"
         [style.--wash]="'var(--color-' + topic.wash + ')'"
       >
@@ -37,7 +37,7 @@ import { Icon } from '../../ui/icon';
       </section>
     }
   `,
-  host: { class: 'grid gap-4 lg:grid-cols-2' },
+  host: { class: 'block gap-4 lg:columns-2' },
 })
 export class ArticleIndex {
   protected readonly topics = TOPICS.map((topic) => ({

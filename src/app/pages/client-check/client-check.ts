@@ -7,7 +7,7 @@ import { APP_SCREENS, EXAMPLE_NOTE, TOOL_REASONS } from '../../content/client-ch
 import { Icon } from '../../ui/icon';
 import { PointCards } from '../../ui/point-cards';
 
-/** Our own app, shown with pictures of its main screens. */
+/** Our app, shown with pictures of its main screens. */
 @Component({
   selector: 'app-client-check',
   imports: [

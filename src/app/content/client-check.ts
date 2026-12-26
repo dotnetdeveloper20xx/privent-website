@@ -94,7 +94,7 @@ export const APP_SCREENS: readonly AppScreen[] = [
   },
 ];
 
-/** The site shows that we invest in our own tools. It does not sell them. */
+/** Why we use it. Says nothing about who built it, until PRiVENT has confirmed the wording. */
 export const TOOL_REASONS: readonly Point[] = [
   {
     title: 'Safe to run',
@@ -102,8 +102,8 @@ export const TOOL_REASONS: readonly Point[] = [
     icon: 'verified_user',
   },
   {
-    title: 'Made by specialists',
-    text: 'We design and build it ourselves, around the questions we ask on every assessment.',
+    title: 'Asks the right questions',
+    text: 'It follows the questions we ask on every assessment, so nothing is left to memory.',
     icon: 'construction',
   },
   {

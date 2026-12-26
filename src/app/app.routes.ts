@@ -99,7 +99,7 @@ export const routes: Routes = [
     title: 'Client Check: Our Privilege Cloud Review Tool',
     data: {
       description:
-        'Client Check is our own read-only tool for reviewing a Privilege Cloud setup. It never changes a setting or retrieves a password.',
+        'Client Check is our read-only tool for reviewing a Privilege Cloud setup. It never changes a setting or retrieves a password.',
     },
   },
   {

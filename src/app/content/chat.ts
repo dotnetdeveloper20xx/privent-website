@@ -581,9 +581,8 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
       {
         question: 'Do you sell licences?',
         words: ['sell', 'licence', 'license', 'buy', 'purchase', 'subscription'],
-        text: 'What we offer is the expertise: we assess, build, fix and run the platform. Before you buy or renew, these two articles show what to ask.',
+        text: 'What we offer is the expertise: we assess, build, fix and run the platform. Before you buy or renew, this article shows what to ask.',
         links: [
-          { label: 'What you get with Idira', path: '/blog/what-you-get-with-idira' },
           { label: 'Ten questions before you renew', path: '/blog/ten-questions-before-you-renew' },
         ],
         next: ['What does an assessment cost?'],
@@ -591,7 +590,7 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
       {
         question: 'What is Client Check?',
         words: ['client check', 'your app', 'the app', 'tool', 'software', 'scan'],
-        text: 'It is our own app. It gives our engineers a safe, read-only way to assess an Idira Privilege Cloud setup, and ranks what it finds. It never changes a setting, and it never retrieves a password.',
+        text: 'It is our app for assessments. It gives our engineers a safe, read-only way to assess an Idira Privilege Cloud setup, and ranks what it finds. It never changes a setting, and it never retrieves a password.',
         links: [{ label: 'See our app', path: '/client-check' }],
         next: ['What happens in an assessment?'],
       },
@@ -793,8 +792,8 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
         text: 'Not from a file. The application asks the platform for the password when it needs it, and proves who it is first. Then the password can change without anybody editing a script. Start with the applications whose password has not changed for years, because somebody was afraid to.',
         links: [
           {
-            label: 'AI agents and machine accounts',
-            path: '/blog/who-owns-your-machine-and-ai-identities',
+            label: 'Implementation and design',
+            path: '/services/cyberark-implementation',
           },
         ],
         next: [
@@ -959,7 +958,7 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
         ],
         text: 'The vendor runs the vault and its upgrades. You keep the connector servers, your Safes, your accounts and your rules, and some things do not come across. The article lists what you stop doing and what stays with you.',
         links: [
-          { label: 'What really changes', path: '/blog/self-hosted-or-saas-what-really-changes' },
+          { label: 'What a move involves', path: '/blog/stay-upgrade-or-move-to-the-cloud' },
           { label: 'Privilege Cloud migration', path: '/services/privilege-cloud-migration' },
         ],
         next: [
@@ -1098,16 +1097,14 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
         question: 'What are the new product names?',
         words: ['product name', 'new names', 'old names', 'called now', 'venafi'],
         text: 'For most products, Idira takes the place of CyberArk and the rest of the name stays. A few are different, and those cause the confusion. The full list is in this article.',
-        links: [
-          { label: 'Old names and new names', path: '/blog/cyberark-old-names-and-new-names' },
-        ],
+        links: [{ label: 'The new names', path: '/blog/cyberark-is-now-idira' }],
         next: ['Where are the support pages and documents now?'],
       },
       {
         question: 'Who is Palo Alto Networks?',
         words: ['palo alto', 'paloalto', 'firewall', 'unit 42'],
         text: 'The security company that now owns Idira. It is known for firewalls, and also makes Cortex for security operations and Prisma for remote access. Our article covers the benefits and the open questions.',
-        links: [{ label: 'Who Palo Alto Networks is', path: '/blog/who-is-palo-alto-networks' }],
+        links: [{ label: 'The new owner of the platform', path: '/blog/cyberark-is-now-idira' }],
         next: ['Why is CyberArk now called Idira?'],
       },
       {
@@ -1154,9 +1151,8 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
       {
         question: 'What do we get with Idira, and what costs extra?',
         words: ['included', 'extra', 'package', 'bundle', 'renew', 'renewal'],
-        text: 'It depends on the licence you already have. The first article shows what each one includes. The second gives you ten questions to ask before you renew.',
+        text: 'It depends on the licence you already have. This article shows what each one includes, and gives you ten questions to ask before you renew.',
         links: [
-          { label: 'What you get with Idira', path: '/blog/what-you-get-with-idira' },
           { label: 'Ten questions before you renew', path: '/blog/ten-questions-before-you-renew' },
         ],
         next: ['Is my version still supported?'],
@@ -1205,11 +1201,11 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'nist',
           'artificial',
         ],
-        text: 'Treat an agent that can change things as a privileged user: give it an owner, its own identity and only the rights it needs for the task. This article explains where to start.',
+        text: 'Treat an agent that can change things as a privileged user: give it an owner, its own identity and only the rights it needs for the task. Then remove those rights when the task is done, which this article explains.',
         links: [
           {
-            label: 'AI agents and machine accounts',
-            path: '/blog/who-owns-your-machine-and-ai-identities',
+            label: 'Zero standing privilege',
+            path: '/blog/zero-standing-privilege-in-a-cyberark-setup',
           },
         ],
         next: ['What is zero standing privilege?'],
@@ -1289,11 +1285,11 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'globalprotect',
           'panorama',
         ],
-        text: 'Firewalls (the Strata family), remote access and a company browser (Prisma), and tools for security teams (Cortex). The article explains each one from where you stand, and shows where it meets privileged access.',
+        text: 'Firewalls (the Strata family), remote access and a company browser (Prisma), and tools for security teams (Cortex). You do not need any of them to run Idira. The article covers what the new owner can add, and the questions to ask.',
         links: [
           {
-            label: 'Their products, explained',
-            path: '/blog/palo-alto-networks-products-for-cyberark-people',
+            label: 'The new owner of the platform',
+            path: '/blog/cyberark-is-now-idira',
           },
         ],
         next: ['Who is Palo Alto Networks?'],

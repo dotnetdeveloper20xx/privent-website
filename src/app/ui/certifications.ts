@@ -8,10 +8,10 @@ import { Icon } from './icon';
   selector: 'app-certifications',
   imports: [Icon, NgOptimizedImage],
   template: `
-    <div class="panel navy-field flex flex-col gap-6 p-[clamp(20px,2.8vw,36px)]!">
+    <div class="panel light-field flex flex-col gap-6 p-[clamp(20px,2.8vw,36px)]!">
       <div class="flex flex-col gap-3">
         <h2>Certified across the whole platform</h2>
-        <p class="max-w-[62ch] text-lead text-on-navy">
+        <p class="max-w-[62ch] text-lead text-body">
           Seven credentials between us: CyberArk Guardian, five as Certified Delivery Engineer (CDE)
           and one from Palo Alto Networks. Delivery Engineers are tested on building it, not only on
           knowing it.
@@ -20,7 +20,7 @@ import { Icon } from './icon';
       <ul class="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7">
         @for (item of certifications; track item.name) {
           <li
-            class="flex flex-col items-center gap-2 rounded-card bg-white p-4 text-center text-navy"
+            class="flex flex-col items-center gap-2 rounded-card border border-line bg-white p-4 text-center"
           >
             @if (item.image; as image) {
               <img

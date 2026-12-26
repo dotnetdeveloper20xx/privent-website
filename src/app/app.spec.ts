@@ -35,9 +35,12 @@ describe('Pages', () => {
     ['/sample-report', 'Sample Idira (CyberArk) assessment report'],
     ['/how-we-work', 'A clear path from first look to daily running'],
     ['/team', 'Meet the people behind the work'],
-    ['/client-check', 'We build our own tools for this work'],
+    ['/client-check', 'Client Check, the app behind our assessments'],
     ['/blog', 'Idira (CyberArk), explained expert to expert'],
-    ['/blog/cyberark-is-now-idira', 'Why CyberArk Is Now Idira, and What It Really Changes'],
+    [
+      '/blog/cyberark-is-now-idira',
+      'CyberArk Is Now Idira: What Changes, the New Names and the New Owner',
+    ],
     ['/privacy', 'How we look after your information'],
     ['/self-check', 'How healthy is your platform?'],
     ['/assessment', 'Get an expert view of your platform'],
@@ -115,7 +118,9 @@ describe('Pages', () => {
     }
 
     await harness.navigateByUrl('/blog?find=renew');
-    expect(titles()[0]).toBe('Ten Questions to Ask Before You Renew Idira (CyberArk)');
+    expect(titles()[0]).toBe(
+      'Renewing Idira (CyberArk): What You Already Own, and Ten Questions to Ask',
+    );
     await harness.navigateByUrl('/blog?find=zzzz');
     expect(harness.routeNativeElement?.querySelector('h2')?.textContent).toBe(
       'No articles for “zzzz”',
@@ -128,7 +133,7 @@ describe('Pages', () => {
     const slugs = (words: string) => search.find(words).map(({ slug }) => slug);
 
     expect(search.find(' ')).toBe(ARTICLES);
-    expect(slugs('NIST token')).toContain('who-owns-your-machine-and-ai-identities');
+    expect(slugs('smart card')).toContain('stay-upgrade-or-move-to-the-cloud');
     expect(slugs('15.2')).toContain('your-next-step-is-15-2');
     expect(slugs('irewall')).toEqual([]);
   });

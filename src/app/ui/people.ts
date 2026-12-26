@@ -22,7 +22,7 @@ import { Icon } from './icon';
           >
             <div class="relative">
               <img
-                class="aspect-[5/4] w-full rounded-control bg-canvas object-cover object-top"
+                class="aspect-square w-full rounded-control bg-canvas object-cover"
                 width="504"
                 height="504"
                 [ngSrc]="person.photo"
