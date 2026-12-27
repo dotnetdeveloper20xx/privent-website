@@ -1,6 +1,11 @@
 # PRiVENT website
 
-The website of PRiVENT, a team of Idira (CyberArk) specialists.
+**PAM made easy. Abuse made hard.**
+
+The website of PRiVENT, a team of Idira (CyberArk) specialists. It shows senior security and IT people what
+the team does, how it works and who they would be working with.
+
+![The picture shown when the home page is shared](public/share/home.png)
 
 Built with Angular 22 (standalone components, signals, Signal Forms, zoneless), Angular Material and
 Angular Aria for accessible controls, and Tailwind CSS 4 for layout. Every page is rendered to HTML at
@@ -8,18 +13,39 @@ build time, so it loads quickly, search engines can read it, and any static web 
 
 ## Run it
 
-You need Node.js 22.22.3 or newer.
+You need Node.js 22.22.3 or a later 22 release, 24.15 or a later 24 release, or 26 and newer.
 
 ```bash
+git clone https://github.com/dotnetdeveloper20xx/privent-website.git
+cd privent-website
 npm install
 npm start               # http://localhost:4200, reloads as you edit
 npm test                # unit tests
 npm run lint
 npm run build           # finished site in dist/privent-website/browser
 npm run samples         # made-up profiles still to replace
-npm run downloads       # The blank health check as a PDF, needs Google Chrome
+npm run downloads       # the blank health check as a PDF, needs Google Chrome
 npm run share-images    # pictures shown when a page is shared, needs Google Chrome
 ```
+
+In VS Code, open the folder and run `npm install` once in the terminal, then `npm start`.
+
+## What is on the site
+
+| Page                               | What it does                                                         |
+| ---------------------------------- | -------------------------------------------------------------------- |
+| `/`                                | Certifications, services, common problems and what a client receives |
+| `/services`                        | All services, with a page for each of seven                          |
+| `/cyberark-for-banks`              | Idira (CyberArk) work in banking                                     |
+| `/work`, `/how-we-work`, `/team`   | Our work, how a project runs, and the people                         |
+| `/client-check`                    | A tour of our app in six screens, all with made-up data              |
+| `/blog`                            | Articles by topic with search, and "Ask our experts"                 |
+| `/cyberark-health-check-checklist` | A health check to fill in, then send, email or save as a PDF         |
+| `/self-check`                      | A short check of your own setup                                      |
+| `/assessment`                      | Book an assessment, one question at a time                           |
+| `/privacy`                         | The privacy notice                                                   |
+
+Every page also has a chat box that answers from the website's own content.
 
 ## Where things are
 
@@ -58,7 +84,7 @@ npm run share-images    # pictures shown when a page is shared, needs Google Chr
 
 ## Forms
 
-The assessment and newsletter forms POST JSON (`{ subject, fields }`) to `enquiryEndpoint` in
+The website's forms POST JSON (`{ subject, fields }`) to `enquiryEndpoint` in
 `src/environments/environment.ts`. While that is empty, or if sending fails, the visitor gets a
 ready-made email to send instead. The site never says a request was sent when it was not.
 
@@ -67,10 +93,20 @@ ready-made email to send instead. The site never says a request was sent when it
 1. `npm run samples` should list nobody, and the team should have approved their introductions.
 2. Set `enquiryEndpoint`, and have the draft privacy notice in `src/app/content/privacy.ts` checked.
 3. Upload `dist/privent-website/browser` to the web host, and use `/404/index.html` as its error page.
-
 4. Set permanent (301) redirects on the web host for the previous website's addresses, listed at the end of
    `src/app/app.routes.ts`. Until then the pages redirect by themselves. The old shop and class pages
    should return "not found".
 5. Serve `/work` and not `/work/`, and send `www.privent.co.uk` to `privent.co.uk`.
 6. Verify the site in Google Search Console and Bing Webmaster Tools, and submit `/sitemap.xml`.
-7. Have an engineer check `checklist.ts`, and read the new articles before they are published. The dates in `versions.ts` matched the vendor's end of life policy on 25 December 2026.
+7. Have an engineer check `checklist.ts`, and read the new articles before they are published. The dates in
+   `versions.ts` matched the vendor's end of life policy on 25 December 2026.
+
+## Working on it
+
+Start a branch from `main` and open a pull request. GitHub then runs lint, the unit tests and the build
+(`.github/workflows/ci.yml`). Merging does not publish the site: nothing in this repository uploads it to a
+web host. The coding rules are in `CLAUDE.md`.
+
+## Licence
+
+MIT, see `LICENSE`.
