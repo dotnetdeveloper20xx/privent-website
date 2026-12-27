@@ -17,7 +17,15 @@ export type DoodleName =
   | 'patch'
   | 'log'
   | 'disagree'
-  | 'plugin';
+  | 'plugin'
+  | 'cannotconnect'
+  | 'target'
+  | 'twodoors'
+  | 'keyanddoor'
+  | 'twogears'
+  | 'connector'
+  | 'tunnel'
+  | 'phone';
 
 /** What the expert has drawn on the board: 240 wide and 160 high. One for each article. */
 @Component({
@@ -190,6 +198,94 @@ export type DoodleName =
         <svg:path class="accent" d="M126 40V24M108 44l-9-12M144 44l9-12" />
         <svg:text x="62" y="130">CPM</svg:text>
         <svg:text x="188" y="130">odd one</svg:text>
+      }
+      @case ('cannotconnect') {
+        <svg:path class="wash" d="M24 34h84v58H24z" />
+        <svg:path d="M22 32h84v58H22zM50 90l-4 16h36l-4-16M38 106h52" />
+        <svg:path d="M34 46h22M34 56h34" />
+        <svg:path d="M168 34h52v82h-52zM178 48h32M178 60h32M178 72h32M194 98h1" />
+        <svg:path d="M112 62h14M150 62h12" />
+        <svg:path class="accent" d="M130 52l16 20M146 52l-16 20" />
+        <svg:text x="64" y="134">it worked</svg:text>
+        <svg:text x="64" y="150">yesterday</svg:text>
+        <svg:text x="194" y="138">server</svg:text>
+      }
+      @case ('target') {
+        <svg:circle class="wash" cx="172" cy="74" r="46" />
+        <svg:circle cx="170" cy="72" r="47" />
+        <svg:circle cx="170" cy="72" r="30" />
+        <svg:circle cx="170" cy="72" r="12" />
+        <svg:path class="accent" d="M170 72L120 44M134 44l-14 0 4 13" />
+        <svg:path d="M22 34h12v12H22zM22 60h12v12H22zM22 86h12v12H22zM22 112h12v12H22z" />
+        <svg:path d="M24 40l4 5 9-12M24 66l4 5 9-12M44 40h32M44 66h26M44 92h36M44 118h24" />
+        <svg:text x="170" y="142">look here first</svg:text>
+      }
+      @case ('twodoors') {
+        <svg:path class="wash" d="M44 34h50v88H44z" />
+        <svg:path class="wash" d="M148 34h50v88h-50z" />
+        <svg:path d="M42 32h50v90H42zM146 32h50v90h-50zM84 78h1M188 78h1M26 122h188" />
+        <svg:path d="M52 88h26v16H52zM60 104v5h10v-5" />
+        <svg:path d="M156 88h26M156 96h26M156 104h26M162 88h1M162 96h1" />
+        <svg:text class="mid" x="67" y="62">PSM</svg:text>
+        <svg:text class="mid" x="171" y="62">SIA</svg:text>
+        <svg:path class="accent" d="M119 146v-30M119 116l-14-12M119 116l14-12" />
+      }
+      @case ('keyanddoor') {
+        <svg:path class="wash" d="M42 26h56v96H42z" />
+        <svg:path d="M40 24h56v98H40zM86 74h1M24 122h90" />
+        <svg:circle cx="68" cy="56" r="9" />
+        <svg:path d="M54 88c1-15 6-21 14-21s13 6 14 21" />
+        <svg:circle cx="156" cy="64" r="15" />
+        <svg:path d="M171 64h46M204 64v12M215 64v10M152 64h1" />
+        <svg:path class="accent" d="M136 96c10 18 46 20 62 2M200 110l0-14-13 4" />
+        <svg:text x="68" y="146">who enters</svg:text>
+        <svg:text x="174" y="146">new key</svg:text>
+      }
+      @case ('twogears') {
+        <svg:circle class="wash" cx="66" cy="76" r="30" />
+        <svg:circle cx="64" cy="74" r="28" />
+        <svg:circle cx="64" cy="74" r="9" />
+        <svg:path
+          d="M64 46V36M64 112v-10M36 74H26M102 74H92M44 54l-7-7M91 101l-7-7M84 54l7-7M37 101l7-7"
+        />
+        <svg:path
+          d="M150 104c-22 0-26-28-6-32 2-26 40-30 48-8 24-4 32 38 4 40zM158 86c6 8 20 8 26-2M184 74v10h-10"
+        />
+        <svg:path class="accent" d="M108 74h22M122 66l9 8-9 8" />
+        <svg:text x="64" y="138">CPM</svg:text>
+        <svg:text x="172" y="138">SRS</svg:text>
+      }
+      @case ('connector') {
+        <svg:path class="wash" d="M90 40h60v80H90z" />
+        <svg:path
+          d="M88 38h60v24H88zM88 66h60v24H88zM88 94h60v24H88zM98 50h1M98 78h1M98 106h1M110 50h28M110 78h28M110 106h28"
+        />
+        <svg:path d="M22 72c-14 0-14-20 1-21 3-17 27-17 31-2 16-2 18 23 2 23z" />
+        <svg:path class="accent" d="M82 74H66M74 67l-9 7 9 7" />
+        <svg:path
+          d="M184 34h36v24h-36zM184 66h36v24h-36zM184 98h36v24h-36zM194 46h1M194 78h1M194 110h1"
+        />
+        <svg:path d="M154 70l22-20M154 78h22M154 86l22 20" />
+        <svg:text x="118" y="142">in the middle</svg:text>
+      }
+      @case ('tunnel') {
+        <svg:path class="wash" d="M44 112V76c0-52 92-52 92 0v36z" />
+        <svg:path d="M42 112V74c0-54 94-54 94 0v38M60 112V80c0-32 58-32 58 0v32M20 112h200" />
+        <svg:path class="accent" d="M34 40l110 82M144 40L34 122" />
+        <svg:path d="M158 62h58M206 54l11 8-11 8M158 82h58M206 74l11 8-11 8M158 102h58" />
+        <svg:text x="89" y="140">before</svg:text>
+        <svg:text x="188" y="140">now</svg:text>
+      }
+      @case ('phone') {
+        <svg:path class="wash" d="M20 40h62v68H20z" />
+        <svg:path d="M18 38h62v68H18zM30 52h1M42 52h26M30 66h38M30 78h38M40 106v10M58 106v10" />
+        <svg:path d="M176 96c-20 0-22-28-3-31 3-25 38-26 44-4 20-2 24 35 0 35z" />
+        <svg:path class="accent" d="M88 58h62M140 50l11 8-11 8" />
+        <svg:path stroke-dasharray="6 6" d="M152 86H92M102 78l-11 8 11 8" />
+        <svg:text x="120" y="42">hello?</svg:text>
+        <svg:text x="120" y="114">then both</svg:text>
+        <svg:text x="49" y="136">you call</svg:text>
+        <svg:text x="194" y="124">cloud</svg:text>
       }
     }
   `,

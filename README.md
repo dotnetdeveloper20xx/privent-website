@@ -17,7 +17,7 @@ npm test                # unit tests
 npm run lint
 npm run build           # finished site in dist/privent-website/browser
 npm run samples         # made-up profiles still to replace
-npm run downloads       # PDFs of the checklist and the sample report, needs Google Chrome
+npm run downloads       # The blank health check as a PDF, needs Google Chrome
 npm run share-images    # pictures shown when a page is shared, needs Google Chrome
 ```
 
@@ -52,8 +52,8 @@ npm run share-images    # pictures shown when a page is shared, needs Google Chr
 - An article names the services it leads to in `services`, which adds links in both directions.
 - `src/app/core/structured-data.ts` describes the company, services, articles and team to search engines.
   Sample profiles are left out.
-- The PDFs in `public/downloads` are printed from their own pages. After changing `checklist.ts` or
-  `sample-report.ts`, run `npm run build`, `npm run downloads` and build again.
+- The PDF in `public/downloads` is printed from the health check page. After changing `checklist.ts`,
+  run `npm run build`, `npm run downloads` and build again.
 - After adding a page or changing its heading, run `npm run build`, `npm run share-images` and build again.
 
 ## Forms
@@ -73,4 +73,4 @@ ready-made email to send instead. The site never says a request was sent when it
    should return "not found".
 5. Serve `/work` and not `/work/`, and send `www.privent.co.uk` to `privent.co.uk`.
 6. Verify the site in Google Search Console and Bing Webmaster Tools, and submit `/sitemap.xml`.
-7. Have an engineer check `checklist.ts` and `sample-report.ts`, and read the new articles before they are published. The dates in `versions.ts` matched the vendor's end of life policy on 25 December 2026.
+7. Have an engineer check `checklist.ts`, and read the new articles before they are published. The dates in `versions.ts` matched the vendor's end of life policy on 25 December 2026.

@@ -13,6 +13,7 @@ interface Contact {
   readonly label: string;
   /** Background of the icon. */
   readonly colour: string;
+  readonly newTab?: true;
 }
 
 @Component({
@@ -20,17 +21,17 @@ interface Contact {
   imports: [BotFace, Icon, Logo, RouterLink],
   template: `
     <footer
-      class="footer-field mt-[clamp(20px,3vw,40px)] rounded-t-[clamp(24px,3vw,40px)] text-on-navy"
+      class="footer-field mt-[clamp(1.25rem,3vw,2.5rem)] rounded-t-[clamp(24px,3vw,40px)] text-on-navy"
     >
       <div
-        class="wrap grid gap-x-12 gap-y-8 pt-[clamp(28px,3.4vw,44px)] pb-7 md:max-nav:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] nav:grid-cols-[minmax(0,1.1fr)_minmax(0,1.25fr)_300px]"
+        class="wrap grid gap-x-12 gap-y-8 pt-[clamp(1.75rem,3.4vw,2.75rem)] pb-7 md:max-nav:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] nav:grid-cols-[minmax(0,1.1fr)_minmax(0,1.25fr)_18.75rem]"
       >
         <div class="flex flex-col items-start gap-5">
           <app-logo onDark />
           <p
-            class="max-w-[34ch] text-[clamp(18px,1.6vw,21px)] leading-[1.45] font-medium text-white"
+            class="max-w-[34ch] text-[clamp(1.125rem,1.6vw,1.3125rem)] leading-[1.45] font-medium text-white"
           >
-            We design, upgrade and support privileged access for banks and other regulated
+            We design, upgrade and support privileged access for some of the UK’s most respected
             organisations.
           </p>
         </div>
@@ -67,8 +68,8 @@ interface Contact {
           >
             <app-bot-face class="size-10 shrink-0" />
             <span class="flex flex-col leading-snug">
-              <strong class="text-[17px]">Ask our bot</strong>
-              <span class="text-[15px]">Automatic answers, day or night</span>
+              <strong class="text-[1.0625rem]">Ask our bot</strong>
+              <span class="text-[0.9375rem]">Automatic answers, day or night</span>
             </span>
           </button>
           <h2 class="px-1.5 pb-1 text-h3 tracking-normal">Talk to a specialist</h2>
@@ -77,6 +78,7 @@ interface Contact {
               <a
                 class="flex min-h-13 items-center gap-3 rounded-control px-1.5 font-semibold transition-colors hover:bg-canvas"
                 [href]="contact.href"
+                [target]="contact.newTab ? '_blank' : '_self'"
               >
                 <span
                   class="grid size-10 shrink-0 place-items-center rounded-control text-navy"
@@ -85,6 +87,9 @@ interface Contact {
                   <app-icon [name]="contact.icon" />
                 </span>
                 {{ contact.label }}
+                @if (contact.newTab) {
+                  <span class="sr-only">(opens in a new tab)</span>
+                }
               </a>
             }
           </address>
@@ -94,7 +99,7 @@ interface Contact {
       <!-- The space below, or on the right, is for the chat button. -->
       <div class="wrap">
         <div
-          class="flex flex-wrap items-center gap-x-8 gap-y-1 border-t border-white/20 pt-3 pb-20 sm:pr-[170px] sm:pb-5"
+          class="flex flex-wrap items-center gap-x-8 gap-y-1 border-t border-white/20 pt-3 pb-20 sm:pr-[10.625rem] sm:pb-5"
         >
           <p>{{ site.address }}</p>
           <a
@@ -114,6 +119,12 @@ export class Footer {
   protected readonly contacts: readonly Contact[] = [
     { href: SITE.whatsApp, icon: 'whatsapp', label: 'WhatsApp', colour: 'bg-wash-green' },
     { href: `mailto:${SITE.email}`, icon: 'mail', label: SITE.email, colour: 'bg-wash-yellow' },
-    { href: SITE.linkedIn, icon: 'linkedin', label: 'LinkedIn', colour: 'bg-wash-blue' },
+    {
+      href: SITE.linkedIn,
+      icon: 'linkedin',
+      label: 'LinkedIn',
+      colour: 'bg-wash-blue',
+      newTab: true,
+    },
   ];
 }

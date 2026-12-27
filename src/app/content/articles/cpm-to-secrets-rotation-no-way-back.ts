@@ -35,7 +35,10 @@ export const BODY: ArticleBody = {
       caption: 'Limits of the Secrets Rotation Service',
       head: ['If you use this today', 'What the page says'],
       rows: [
-        ['Groups of accounts that rotate together', 'Not supported'],
+        [
+          'Rotational groups, where accounts take turns',
+          'Not supported. Ordinary account groups are',
+        ],
         ['Dual accounts for the Credential Providers', 'Not supported'],
         ['Passwords split between two people', 'Those accounts are not rotated'],
         ['Personal privileged accounts that administrators create for themselves', 'Not supported'],
@@ -60,7 +63,7 @@ export const BODY: ArticleBody = {
     {
       kind: 'list',
       items: [
-        'Do we have rotation groups or dual accounts? Which applications depend on them?',
+        'Do we have rotational groups or dual accounts? Which applications depend on them?',
         'Does any platform use split passwords?',
         'Is one-time password switched on wherever check-in and check-out is?',
         'Which of our plugins did we write or change ourselves, and has each been tested with the new service?',

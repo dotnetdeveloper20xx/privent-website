@@ -1,90 +1,135 @@
 <app-page-intro
-  title="A team of experts behind your platform"
-  lead="People with more than ten years in the industry, from the first look at an ageing vault to running it every day. Take one Idira (CyberArk) service or combine several."
+  title="Everything your platform needs"
+  lead="Idira (CyberArk) services from certified engineers. Take one, or combine several."
   scene="path"
 />
 
 <section class="section">
-  <app-section-tabs class="wrap" label="Our services">
-    <ng-template appSection="compare" label="Compare our services">
-      <div ngTabs class="grid gap-6 nav:grid-cols-[340px_minmax(0,1fr)]">
-        <div class="card flex flex-col gap-1.5 p-4!">
-          <p id="services-label" class="px-3.5 py-2 text-h3 font-bold">Services</p>
-          <ul
-            ngTabList
-            aria-labelledby="services-label"
-            orientation="vertical"
-            selectionMode="follow"
-            class="flex flex-col gap-1.5"
-            [(selectedTab)]="selected"
+  <div class="wrap flex flex-col gap-5">
+    <h2 class="sr-only">Our services, in six stages</h2>
+    <div ngTabs class="overflow-hidden rounded-panel border border-line bg-white">
+      <ul
+        ngTabList
+        aria-label="Our services"
+        selectionMode="follow"
+        class="grid grid-cols-3 lg:grid-cols-6"
+        [(selectedTab)]="selected"
+      >
+        @for (stage of stages; track stage.slug) {
+          <li
+            ngTab
+            class="group stage-field flex cursor-pointer flex-col items-center justify-center gap-2 border-b border-line px-2 py-4 text-center transition-colors outline-offset-[-4px]! hover:text-brand aria-selected:border-b-white aria-selected:bg-white! aria-selected:text-brand aria-selected:shadow-[inset_0_4px_0_var(--color-brand)]"
+            [style.--stage]="$index / (stages.length - 1)"
+            [value]="stage.slug"
           >
-            @for (area of areas; track area.slug) {
-              <li
-                ngTab
-                class="pill min-h-12 gap-3 text-body hover:bg-canvas aria-selected:bg-tint aria-selected:font-semibold aria-selected:text-brand"
-                [value]="area.slug"
-              >
-                <app-icon [name]="area.icon" />{{ area.title }}
-              </li>
-            }
-          </ul>
-        </div>
-
-        <!-- Every service shares one grid cell, so the page keeps its height when you switch. -->
-        <div class="card grid p-[clamp(22px,3vw,40px)]!">
-          @for (area of areas; track area.slug) {
-            <div
-              ngTabPanel
-              class="flex flex-col gap-6 rounded-control [grid-area:1/1] inert:invisible max-nav:inert:hidden"
-              [value]="area.slug"
-            >
-              <div class="flex flex-col gap-3.5">
-                <h3 class="text-h2 tracking-[-0.015em]">{{ area.title }}</h3>
-                <p class="max-w-[62ch] text-lead text-muted">{{ area.audience }}</p>
-              </div>
-              <div>
-                @for (service of area.services; track service.title) {
-                  <div class="fit-grid gap-x-8 gap-y-2 border-t border-line py-5 [--fit:240px]">
-                    <h4 class="text-h3 font-bold">{{ service.title }}</h4>
-                    <p class="text-muted">{{ service.text }}</p>
-                  </div>
-                }
-              </div>
-              <ul class="mt-auto flex flex-wrap gap-3">
-                @for (page of area.pages; track page.slug) {
-                  <li>
-                    <a class="text-link" [routerLink]="page.path"
-                      >{{ page.short }}<app-icon name="arrow_forward"
-                    /></a>
-                  </li>
-                }
-              </ul>
-            </div>
-          }
-        </div>
-      </div>
-    </ng-template>
-    <ng-template appSection="pages" label="Go straight to a service">
-      <app-service-links [services]="pages" />
-    </ng-template>
-    <ng-template appSection="coverage" label="What we cover">
-      <ul class="grid gap-4 sm:grid-cols-2 nav:grid-cols-3">
-        @for (product of coverage; track product.title) {
-          <li class="card flex items-start gap-4 p-5!">
             <span
-              class="grid size-11 shrink-0 place-items-center rounded-control bg-tint text-brand"
+              class="grid size-12 place-items-center rounded-full bg-white text-brand group-aria-selected:bg-brand group-aria-selected:text-white"
             >
-              @if (product.icon; as icon) {
-                <app-icon [name]="icon" />
-              }
+              <app-icon [name]="stage.icon" />
             </span>
-            <span class="flex flex-col gap-1">
-              <strong class="text-h3">{{ product.title }}</strong>
-              <span class="text-muted">{{ product.text }}</span>
-            </span>
+            <strong class="text-[clamp(1.0625rem,1.6vw,1.375rem)] leading-tight">{{
+              stage.title
+            }}</strong>
           </li>
         }
       </ul>
-    </ng-template>
-  </app-section-tabs>
+
+      <!-- Every tab shares one grid cell, so all of them have the same width and height. -->
+      <div class="grid grid-cols-[minmax(0,1fr)]">
+        @for (stage of stages; track stage.slug) {
+          <div
+            ngTabPanel
+            class="grid gap-[clamp(1.25rem,3vw,3.5rem)] p-[clamp(1.125rem,2.6vw,2.75rem)] outline-offset-[-4px]! [grid-area:1/1] inert:invisible max-nav:inert:hidden nav:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)]"
+            [value]="stage.slug"
+          >
+            <div class="flex flex-col gap-4">
+              <h3 class="text-[1.25rem] font-semibold text-muted">{{ stage.brief }}</h3>
+              <ul class="flex flex-col" [class.grow]="stage.slug !== 'run' && stage.slug !== 'fix'">
+                @for (item of stage.items; track item.name) {
+                  <li
+                    class="flex grow flex-wrap items-center gap-x-8 gap-y-1 border-t border-line py-3.5 first:border-t-0"
+                  >
+                    <strong
+                      class="text-[clamp(1.5rem,2.5vw,2.25rem)] leading-tight nav:w-[8.2em] nav:shrink-0"
+                    >
+                      @if (item.link; as link) {
+                        <a
+                          class="underline decoration-lilac decoration-2 underline-offset-[0.2em] transition-colors hover:text-brand"
+                          [routerLink]="link"
+                          >{{ item.name }}</a
+                        >
+                      } @else {
+                        {{ item.name }}
+                      }
+                    </strong>
+                    <span class="text-[1.1875rem] leading-snug text-body">{{ item.text }}</span>
+                  </li>
+                }
+              </ul>
+
+              @if (stage.slug === 'run') {
+                <dl class="grid grow gap-4 sm:grid-cols-3">
+                  @for (period of calendar; track period.when) {
+                    <div class="overflow-hidden rounded-card border border-line">
+                      <dt class="bg-tint px-5 py-3 text-[1.3125rem] font-bold">
+                        {{ period.when }}
+                      </dt>
+                      @for (task of period.tasks; track task) {
+                        <dd
+                          class="flex items-start gap-3 border-t border-line px-5 py-3 text-[1.1875rem] leading-snug font-medium text-body"
+                        >
+                          <app-icon class="text-ok" name="check_circle" />{{ task }}
+                        </dd>
+                      }
+                    </div>
+                  }
+                </dl>
+              } @else if (stage.slug === 'fix') {
+                <ol class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                  @for (priority of priorities; track priority.severity) {
+                    <li class="flex flex-col gap-1.5 rounded-control border border-line p-4">
+                      <app-severity
+                        class="text-[1.1875rem] font-bold"
+                        [level]="priority.severity"
+                      />
+                      <span class="leading-snug text-body">{{ priority.text }}</span>
+                      <strong class="leading-snug font-semibold">{{ priority.first }}</strong>
+                    </li>
+                  }
+                </ol>
+              }
+            </div>
+
+            <div class="flex flex-col gap-4 rounded-card bg-tint p-[clamp(1.25rem,2.2vw,2.25rem)]">
+              <h4 class="text-[1.5rem] font-bold">What you get</h4>
+              <ul class="flex flex-col gap-3.5">
+                @for (item of stage.get; track item) {
+                  <li class="flex gap-3 text-[1.25rem] leading-snug font-medium">
+                    <app-icon class="text-ok" name="check_circle" />{{ item }}
+                  </li>
+                }
+              </ul>
+              <a matButton="filled" class="mt-auto self-start" routerLink="/assessment"
+                >Book an assessment</a
+              >
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="card flex flex-wrap items-center gap-x-5 gap-y-3">
+      <h2 class="text-[1.3125rem]">Products we work with</h2>
+      <ul class="flex flex-1 flex-wrap gap-2.5">
+        @for (product of coverage; track product) {
+          <li class="rounded-full bg-tint px-4 py-1.5 text-[1.0625rem] font-medium">
+            {{ product }}
+          </li>
+        }
+      </ul>
+      <a class="text-link" routerLink="/cyberark-for-banks"
+        >For regulated organisations<app-icon name="arrow_forward"
+      /></a>
+    </div>
+  </div>
 </section>

@@ -15,11 +15,11 @@ import { Icon } from './icon';
       >
         <span
           aria-hidden="true"
-          class="grid min-h-[150px] flex-1 place-items-center rounded-control bg-(--wash)/55 p-3 max-sm:hidden"
+          class="grid min-h-[9.375rem] flex-1 place-items-center rounded-control bg-(--wash)/55 p-3 max-sm:hidden"
         >
           <svg
             viewBox="0 0 240 160"
-            class="sketch h-auto w-full max-w-[200px]"
+            class="sketch h-auto w-full max-w-[12.5rem]"
             fill="none"
             stroke="currentColor"
             stroke-width="3"
@@ -30,7 +30,7 @@ import { Icon } from './icon';
           </svg>
         </span>
         <p class="text-muted">{{ article.topic }}, {{ article.minutes }} min read</p>
-        <h3 class="text-[21px] leading-[1.3]">
+        <h3 class="text-[1.3125rem] leading-[1.3]">
           <a
             class="after:absolute after:inset-0 after:rounded-card"
             [routerLink]="['/blog', article.slug]"
@@ -48,7 +48,7 @@ import { Icon } from './icon';
       </article>
     }
   `,
-  host: { class: 'fit-grid gap-6 [--fit:300px]' },
+  host: { class: 'fit-grid gap-6 [--fit:18.75rem]' },
 })
 export class ArticleCards {
   readonly articles = input.required<readonly ArticleSummary[]>();

@@ -16,7 +16,7 @@ export const routes: Routes = [
     title: 'Idira (CyberArk) Consultants UK',
     data: {
       description:
-        'Certified Idira (CyberArk) consultants for banks and regulated firms. We assess, upgrade, fix and run privileged access. Book an assessment.',
+        'Certified Idira (CyberArk) consultants for some of the UK’s most respected organisations. We assess, upgrade, fix and run privileged access.',
     },
   },
   {
@@ -26,7 +26,7 @@ export const routes: Routes = [
     title: 'Idira (CyberArk) Consulting Services',
     data: {
       description:
-        'Health checks, upgrades, Privilege Cloud migration, custom plugins and managed support for Idira (CyberArk), from certified engineers.',
+        'Assess, design, build, onboard, run and fix: Idira (CyberArk) services from certified engineers, from a health check to a full managed service.',
     },
   },
   {
@@ -48,25 +48,16 @@ export const routes: Routes = [
   {
     path: 'cyberark-health-check-checklist',
     loadComponent: () => import('./pages/checklist/checklist').then((m) => m.Checklist),
-    title: 'Idira (CyberArk) Health Check Checklist (PDF)',
+    title: 'Idira (CyberArk) Health Check You Can Do Yourself',
     data: {
       description:
-        'What to check on an Idira (CyberArk) platform, and how to tell whether each part is right. A two-page checklist from certified engineers. No sign-up.',
-    },
-  },
-  {
-    path: 'sample-report',
-    loadComponent: () => import('./pages/sample-report/sample-report').then((m) => m.SampleReport),
-    title: 'Sample Idira (CyberArk) Assessment Report',
-    data: {
-      description:
-        'See what an Idira (CyberArk) assessment from PRiVENT looks like: findings, risks and a 90-day plan. An example report for a made-up company.',
+        'Check your Idira (CyberArk) platform area by area, self-hosted or cloud. See what to fix first and keep the result as a PDF. No sign-up.',
     },
   },
   {
     path: 'work',
     loadComponent: () => import('./pages/work/work').then((m) => m.Work),
-    title: 'Our Idira (CyberArk) Work: Banks and Global Brands',
+    title: 'Our Idira (CyberArk) Work and Clients',
     data: {
       description:
         'The banks, global brands and consultancies PRiVENT has worked with on Idira (CyberArk) and privileged access.',
@@ -96,7 +87,7 @@ export const routes: Routes = [
   {
     path: 'client-check',
     loadComponent: () => import('./pages/client-check/client-check').then((m) => m.ClientCheck),
-    title: 'Client Check: Our Privilege Cloud Review Tool',
+    title: 'Client Check: See Every Privilege Cloud Risk',
     data: {
       description:
         'Client Check is our read-only tool for reviewing a Privilege Cloud setup. It never changes a setting or retrieves a password.',
@@ -109,7 +100,7 @@ export const routes: Routes = [
     title: 'Idira (CyberArk) Blog: Expert Guides',
     data: {
       description:
-        'Why CyberArk is now Idira, what existing clients can do, and how to upgrade, move and fix the platform. From a team of certified engineers.',
+        'Engineer to engineer: SIA or PSM, CPM and SRS, connector servers, sessions that will not open, and how to upgrade, move and fix the platform.',
     },
   },
   {

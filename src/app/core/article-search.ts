@@ -52,6 +52,16 @@ function wording(block: ArticleBlock): readonly string[] {
       return block.items;
     case 'table':
       return [block.caption, ...block.head, ...block.rows.flat()];
+    case 'steps':
+      return block.items.flatMap(({ title, text }) => [title, text]);
+    case 'diagram':
+      return [
+        block.caption,
+        ...block.boxes.flatMap(({ name, text }) => [name, text]),
+        ...block.arrows.map(({ text }) => text),
+      ];
+    case 'article':
+      return [];
     default:
       return [block.text];
   }

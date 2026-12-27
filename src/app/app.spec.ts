@@ -28,14 +28,13 @@ describe('Pages', () => {
 
   it.each([
     ['/work', 'Trusted where access matters most'],
-    ['/services', 'A team of experts behind your platform'],
+    ['/services', 'Everything your platform needs'],
     ['/services/cyberark-health-check', 'Idira (CyberArk) health check'],
     ['/cyberark-for-banks', 'Idira (CyberArk) for banks and financial services'],
-    ['/cyberark-health-check-checklist', 'Idira (CyberArk) health check checklist'],
-    ['/sample-report', 'Sample Idira (CyberArk) assessment report'],
+    ['/cyberark-health-check-checklist', 'Idira (CyberArk) health check'],
     ['/how-we-work', 'A clear path from first look to daily running'],
     ['/team', 'Meet the people behind the work'],
-    ['/client-check', 'Client Check, the app behind our assessments'],
+    ['/client-check', 'Know your risks before your auditor does'],
     ['/blog', 'Idira (CyberArk), explained expert to expert'],
     [
       '/blog/cyberark-is-now-idira',
@@ -157,6 +156,12 @@ describe('Pages', () => {
       expect(sources.length, slug).toBeGreaterThan(0);
       expect(known, slug).toEqual(expect.arrayContaining([...services]));
       for (const block of blocks) {
+        if (block.kind === 'diagram') {
+          expect(block.arrows.length, slug).toBe(block.boxes.length - 1);
+        }
+        if (block.kind === 'article') {
+          expect(ARTICLES.map((article) => article.slug)).toContain(block.slug);
+        }
         if (block.kind === 'table') {
           expect(new Set([block.head, ...block.rows].map((row) => row.length)).size, slug).toBe(1);
         }

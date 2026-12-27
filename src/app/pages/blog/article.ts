@@ -1,17 +1,29 @@
 import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Article, ARTICLES, BYLINE, topicOf } from '../../content/articles';
+import { Article, ARTICLES, articleSummary, BYLINE, topicOf } from '../../content/articles';
 import { servicePage } from '../../content/service-pages';
+import { emailLink } from '../../core/enquiry';
+import { SITE } from '../../core/site';
 import { DataTable } from '../../ui/data-table';
 import { Icon } from '../../ui/icon';
 import { Sketch } from '../../ui/sketch';
 import { ArticleContents } from './article-contents';
+import { ArticleDiagram } from './article-diagram';
 import { ArticleList } from './article-list';
 import { BlogMenu } from './blog-menu';
 
 @Component({
   selector: 'app-article',
-  imports: [ArticleContents, ArticleList, BlogMenu, DataTable, Icon, RouterLink, Sketch],
+  imports: [
+    ArticleContents,
+    ArticleDiagram,
+    ArticleList,
+    BlogMenu,
+    DataTable,
+    Icon,
+    RouterLink,
+    Sketch,
+  ],
   templateUrl: './article.html',
   host: { class: 'blog block' },
 })
@@ -19,6 +31,9 @@ export class ArticlePage {
   readonly article = input.required<Article>();
 
   protected readonly byline = BYLINE;
+  protected readonly summaryOf = articleSummary;
+  /** An email about this article, for a reader who knows better. */
+  protected readonly reply = computed(() => emailLink(this.article().title, '', SITE.email));
   protected readonly topic = computed(() => topicOf(this.article()));
   /** The two drawn people take turns. */
   protected readonly person = computed(() =>

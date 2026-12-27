@@ -1,40 +1,76 @@
 import { IconName } from '../ui/icons';
 import { Point } from './point';
 
-/** Common reasons for calling in a specialist, put in the words of the person who has the problem. */
+/** Common reasons for calling in a specialist: the problem and our answer, each at one glance. */
 export const COMMON_PROBLEMS: readonly (Point & {
   /** Slug of the service that answers it. */
   readonly service: string;
 })[] = [
   {
-    title: 'The people who built it have left.',
-    text: 'We work out how it was put together, write it down and make safe what is not.',
+    title: 'The experts have left',
+    text: 'We learn it and write it down',
     service: 'cyberark-health-check',
   },
   {
-    title: 'Half our privileged accounts are still outside the vault.',
-    text: 'We find them, rank them by risk and bring them in, a manageable group at a time.',
+    title: 'Accounts outside the vault',
+    text: 'We find them and bring them in',
     service: 'cyberark-implementation',
   },
   {
-    title: 'Password changes keep failing, and nobody knows why.',
-    text: 'We trace each failure to its cause: a setting, a permission, or a system that needs its own plugin.',
+    title: 'Password changes failing',
+    text: 'We find the cause and fix it',
     service: 'cpm-plugins-psm-connectors',
   },
   {
-    title: 'Our admins have found ways around it.',
-    text: 'We make the secure route the quick one, so there is no reason to avoid it.',
+    title: 'Admins going around it',
+    text: 'We make the safe way the quick way',
     service: 'cyberark-managed-service',
   },
   {
-    title: 'We are several versions behind and afraid to touch it.',
-    text: 'We rehearse the upgrade first and keep a tested way back.',
+    title: 'Versions behind',
+    text: 'We upgrade, with a tested way back',
     service: 'cyberark-upgrades',
   },
   {
-    title: 'The auditors are coming.',
-    text: 'We close the findings with you and have the evidence ready before they ask.',
+    title: 'Auditors are coming',
+    text: 'We get your evidence ready',
     service: 'cyberark-audit-remediation',
+  },
+];
+
+/** Something that happens on many platforms: how it goes wrong, and what we would change. */
+export interface Situation {
+  readonly slug: 'leaver' | 'server' | 'shared' | 'emergency';
+  readonly title: string;
+  readonly wrong: string;
+  readonly fixed: string;
+}
+
+/** Everyday situations that a platform can hide. They are examples, not stories about a client. */
+export const SITUATIONS: readonly Situation[] = [
+  {
+    slug: 'leaver',
+    title: 'Someone left last month. Their login still works.',
+    wrong: 'Late at night it is used again. Nobody is watching.',
+    fixed: 'Access closes the day they leave, and nobody has to remember it.',
+  },
+  {
+    slug: 'server',
+    title: 'One server stopped. Nobody was told.',
+    wrong: 'Passwords quietly stop changing on everything behind it.',
+    fixed: 'A second server takes over, and your team gets an alert.',
+  },
+  {
+    slug: 'shared',
+    title: 'The whole team shares one admin login.',
+    wrong: 'Something was deleted. The log cannot say by whom.',
+    fixed: 'Everyone signs in as themselves, so every action has a name against it.',
+  },
+  {
+    slug: 'emergency',
+    title: 'The emergency login has never been tried.',
+    wrong: 'The platform is down, and the sealed password is an old one.',
+    fixed: 'It is tested on a fixed date, by two people, and it works.',
   },
 ];
 

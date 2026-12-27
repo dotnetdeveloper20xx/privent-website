@@ -16,7 +16,7 @@ import { Icon } from '../ui/icon';
     @if (visible()) {
       <section
         aria-labelledby="cookie-title"
-        class="fixed inset-x-3 bottom-3 z-30 mx-auto flex max-w-[620px] animate-[appear_400ms_ease-out] flex-col gap-4 rounded-panel border border-line bg-white p-[clamp(18px,2.4vw,28px)] shadow-[0_24px_70px_rgb(24_35_93/0.35)] sm:bottom-6"
+        class="fixed inset-x-3 bottom-3 z-30 mx-auto flex max-w-[38.75rem] animate-[appear_400ms_ease-out] flex-col gap-4 rounded-panel border border-line bg-white p-[clamp(1.125rem,2.4vw,1.75rem)] shadow-[0_24px_70px_rgb(24_35_93/0.35)] sm:bottom-6"
       >
         <div class="flex items-start gap-4">
           <span
@@ -25,8 +25,8 @@ import { Icon } from '../ui/icon';
             <app-icon name="verified_user" />
           </span>
           <div class="flex flex-col gap-1.5">
-            <h2 id="cookie-title" class="text-[23px] leading-tight">We do not use cookies</h2>
-            <p class="text-[17px] leading-normal text-body">
+            <h2 id="cookie-title" class="text-[1.4375rem] leading-tight">We do not use cookies</h2>
+            <p class="text-[1.0625rem] leading-normal text-body">
               Nothing here follows you, so there is nothing to accept or refuse. We only see what
               you choose to send us.
             </p>

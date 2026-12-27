@@ -51,14 +51,14 @@ export const STAGES: readonly Stage[] = [
   {
     title: 'Assess',
     icon: 'troubleshoot',
-    text: 'A platform can be green on every dashboard and still leave the door open. We look at how people really use it, not only at how it is configured.',
+    text: 'We look at how people really use it, not only at the settings.',
     attention: [
-      'Accounts that dropped out of password rotation, and nobody noticed',
-      'People who go round the PSM, and what makes them do it',
-      'What stops working if you lose one server tonight',
+      'Accounts that quietly stopped changing',
+      'People who go around it, and why',
+      'What stops if one server fails tonight',
     ],
-    need: 'Someone who runs the platform every day, and your last audit findings.',
-    done: 'You agree with the order of the list, not only with what is on it.',
+    need: 'Someone who runs it every day.',
+    done: 'You agree with the order of the list.',
     deliverable: 'A list of findings, worst first',
     example: {
       kind: 'findings',
@@ -84,14 +84,14 @@ export const STAGES: readonly Stage[] = [
   {
     title: 'Design',
     icon: 'description',
-    text: 'Most PAM designs describe servers. Ours also settles the questions that cause arguments a year later, while they are still cheap to answer.',
+    text: 'We settle the hard questions early, while they are cheap to answer.',
     attention: [
-      'A Safe model that still makes sense with ten times the accounts',
-      'Approvals that people will follow at three in the morning',
-      'How your SIEM, ITSM and IAM tools find out what happened',
+      'A model that still works when you grow',
+      'Approvals that work at three in the morning',
+      'How your other tools find out what happened',
     ],
-    need: 'The people who will live with the design, in the room before it is approved.',
-    done: 'Each decision has a reason and a name beside it.',
+    need: 'The people who will live with it.',
+    done: 'Every decision has a reason and a name.',
     deliverable: 'An approved design, with every decision explained',
     example: {
       kind: 'decisions',
@@ -114,14 +114,14 @@ export const STAGES: readonly Stage[] = [
   {
     title: 'Build and test',
     icon: 'construction',
-    text: 'Anybody can test that a password changes. We test what happens when it does not, because that is the day your users remember.',
+    text: 'We also test what happens when something fails.',
     attention: [
-      'Your own plugins and connectors, not only the standard ones',
-      'Accounts in waves, the quiet systems before the busy ones',
-      'The way back, tried for real before the change window',
+      'Your own plugins, not only the standard ones',
+      'Quiet systems before busy ones',
+      'The way back, tried for real',
     ],
-    need: 'Test systems that look like the real ones, and an approved change window.',
-    done: 'Every test has a result, also the ones that failed the first time.',
+    need: 'Test systems and a change window.',
+    done: 'Every test has a result.',
     deliverable: 'Test records you can show an auditor',
     example: {
       kind: 'tests',
@@ -144,14 +144,14 @@ export const STAGES: readonly Stage[] = [
   {
     title: 'Hand over',
     icon: 'menu_book',
-    text: 'A folder on the last day is not a handover. Your administrators do the work while we watch, until they no longer look round for us.',
+    text: 'Your team does the work while we watch.',
     attention: [
       'Your team fixes a real fault before we leave',
-      'Runbooks written for somebody who was woken up',
-      'Every open question answered, or given an owner',
+      'Runbooks for somebody who was just woken up',
+      'An owner for every open question',
     ],
-    need: 'Time for your administrators to work beside us, not after hours.',
-    done: 'Your team completes a runbook without asking us anything.',
+    need: 'Time for your team to work beside us.',
+    done: 'Your team manages without asking us.',
     deliverable: 'Runbooks your team can use',
     example: {
       kind: 'steps',
@@ -168,14 +168,14 @@ export const STAGES: readonly Stage[] = [
   {
     title: 'Operate',
     icon: 'support_agent',
-    text: 'If you want us to stay, we look for the small signs: the change that needed three attempts, the certificate that ends next month.',
+    text: 'If you want us to stay, we look for the small signs early.',
     attention: [
-      'Failed password changes followed up before they pile up',
-      'New systems onboarded as part of their project, not a year later',
-      'Restores tested, because a backup alone proves nothing',
+      'Failures followed up before they pile up',
+      'New systems brought in from the start',
+      'Backups that are really restored',
     ],
-    need: 'The rules we work within, and one person who decides priorities.',
-    done: 'It ends when you want it back, with the runbooks up to date.',
+    need: 'One person who decides priorities.',
+    done: 'You want it back, and get it in order.',
     deliverable: 'A monthly report that says what changed',
     example: {
       kind: 'figures',
@@ -237,27 +237,27 @@ export const WAYS_TO_WORK: readonly WayToWork[] = [
 export const PROMISES: readonly Point[] = [
   {
     title: 'You deal with the specialists',
-    text: 'The people who scope your work are the people who deliver it.',
+    text: 'The people you meet are the people who do the work.',
     icon: 'person',
   },
   {
     title: 'Your administrators have a say',
-    text: 'We involve them early and design around how they really work, so nobody looks for a way round it.',
+    text: 'We design around how they really work.',
     icon: 'task_alt',
   },
   {
     title: 'Nothing changes without approval',
-    text: 'Designs and changes pass agreed checkpoints before they reach production.',
+    text: 'You sign off before it reaches production.',
     icon: 'fact_check',
   },
   {
     title: 'Go-live does not stop the business',
-    text: 'We onboard in waves, test each one and agree the way back before we start.',
+    text: 'We move in small steps, each with a way back.',
     icon: 'autorenew',
   },
   {
     title: 'You can run it without us',
-    text: 'Your team works alongside ours and keeps the designs and runbooks. Staying with us is a choice.',
+    text: 'You keep the designs and runbooks.',
     icon: 'menu_book',
   },
 ];
@@ -277,48 +277,18 @@ export const CHANGE_EXAMPLE: StageExample = {
 
 export type Severity = 'critical' | 'high' | 'medium' | 'low';
 
-export interface SupportPriority extends Point {
+/** How urgent a problem is, and what we do before anything else. */
+export const SUPPORT_PRIORITIES: readonly {
   readonly severity: Severity;
-  /** What we do before anything else. */
+  readonly text: string;
   readonly first: string;
-}
-
-export const SUPPORT_PRIORITIES: readonly SupportPriority[] = [
-  {
-    severity: 'critical',
-    title: 'Critical',
-    text: 'The platform is down or people cannot reach essential systems.',
-    first: 'Get people working again. The full cause comes after.',
-  },
+}[] = [
+  { severity: 'critical', text: 'Nobody can work', first: 'People working again first' },
   {
     severity: 'high',
-    title: 'High',
-    text: 'An important function has failed, with no simple way around it.',
-    first: 'Find a safe way around it, then make the permanent fix.',
+    text: 'Something important fails',
+    first: 'A safe way around it, then the fix',
   },
-  {
-    severity: 'medium',
-    title: 'Medium',
-    text: 'Something is not working properly, but work can continue.',
-    first: 'Trace the cause and fix it in a planned change.',
-  },
-  {
-    severity: 'low',
-    title: 'Low',
-    text: 'A question, a small change or a request for advice.',
-    first: 'Answer it, and write it down for the next person who asks.',
-  },
+  { severity: 'medium', text: 'Annoying, but work goes on', first: 'Fixed in a planned change' },
+  { severity: 'low', text: 'A question or a small change', first: 'Answered and written down' },
 ];
-
-/** What we do when the platform is down, with a made-up problem. */
-export const INCIDENT_EXAMPLE: StageExample = {
-  kind: 'steps',
-  title: 'Nobody can start a session',
-  steps: [
-    'Find out who is stopped and what still works',
-    'Get people working again, by the safest route there is',
-    'Keep the logs before anything is restarted',
-    'Find the cause and fix it in a planned change',
-    'Write down what happened, and what stops it coming back',
-  ],
-};

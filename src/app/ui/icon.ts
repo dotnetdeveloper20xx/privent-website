@@ -5,7 +5,7 @@ import { IconName, ICONS } from './icons';
 @Component({
   selector: 'app-icon',
   template: `
-    <svg viewBox="0 -960 960 960" width="24" height="24" fill="currentColor" aria-hidden="true">
+    <svg viewBox="0 -960 960 960" class="size-6" fill="currentColor" aria-hidden="true">
       <path [attr.d]="path()" />
     </svg>
   `,

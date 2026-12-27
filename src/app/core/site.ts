@@ -35,11 +35,10 @@ export const FOOTER_NAV: readonly NavGroup[] = [
   {
     title: 'Free to use',
     items: [
-      { label: 'Self-check', path: '/self-check' },
-      { label: 'Health check checklist', path: '/cyberark-health-check-checklist' },
-      { label: 'Sample report', path: '/sample-report' },
+      { label: 'Health check tool', path: '/cyberark-health-check-checklist' },
+      { label: 'Six quick questions', path: '/self-check' },
       { label: 'Check your version', path: '/services/cyberark-upgrades', fragment: 'exhibit' },
-      { label: 'Idira (CyberArk) for banks', path: '/cyberark-for-banks' },
+      { label: 'For regulated organisations', path: '/cyberark-for-banks' },
     ],
   },
 ];

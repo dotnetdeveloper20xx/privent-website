@@ -94,7 +94,7 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
         words: ['bank', 'financial', 'finance', 'regulated', 'insurance'],
         text: 'Yes. Much of our work is for banks and other regulated organisations, so we plan around change windows, regulators and systems that cannot stop.',
         links: [
-          { label: 'Idira (CyberArk) for banks', path: '/cyberark-for-banks' },
+          { label: 'For regulated organisations', path: '/cyberark-for-banks' },
           { label: 'Our work', path: '/work' },
         ],
         next: ['We have an audit coming. What can you do?', 'How do you keep changes safe?'],
@@ -288,10 +288,10 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'new to this',
           'begin',
         ],
-        text: 'If you have two minutes, take the self-check: six questions, no email address. If you want to go through it with your team, use the checklist. If you already know that something is wrong, book an assessment.',
+        text: 'If you have two minutes, take the self-check: six questions, no email address. If you want to go deeper, use the health check tool with your team. It shows what to fix first. If you already know that something is wrong, book an assessment.',
         links: [
           { label: 'Take the self-check', path: '/self-check' },
-          { label: 'Health check checklist', path: '/cyberark-health-check-checklist' },
+          { label: 'Health check tool', path: '/cyberark-health-check-checklist' },
           { label: 'Book an assessment', path: '/assessment' },
         ],
         next: ['What happens in an assessment?', 'Which accounts should we protect first?'],
@@ -343,10 +343,7 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
         question: 'What happens in an assessment?',
         words: ['assessment', 'assess', 'what do you check', 'review our'],
         text: 'A specialist looks at platform health, which privileged accounts are covered, how people really use it, and whether you could show an auditor evidence today. Then we tell you plainly what is working, what is not and what to fix first.',
-        links: [
-          { label: 'Book an assessment', path: '/assessment' },
-          { label: 'See a sample report', path: '/sample-report' },
-        ],
+        links: [{ label: 'Book an assessment', path: '/assessment' }],
         next: [
           'Who should join the assessment?',
           'What does an assessment cost?',
@@ -363,8 +360,8 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
       {
         question: 'What will the report look like?',
         words: ['report', 'sample', 'example', 'deliverable', 'what do i get', 'what do we get'],
-        text: 'A clear written report: the findings, how serious each one is, what to do and by when. There is a full sample on this website, for a made-up company.',
-        links: [{ label: 'See a sample report', path: '/sample-report' }],
+        text: 'A clear written report: the findings, how serious each one is, what to do and by when.',
+        links: [{ label: 'What a health check covers', path: '/services/cyberark-health-check' }],
         next: ['What does an assessment cost?', 'Can I check our platform myself?'],
       },
       {
@@ -395,10 +392,10 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'questionnaire',
           'test our',
         ],
-        text: 'Yes. Answer six questions and see which areas deserve a closer look. No email address needed. There is also a checklist you can work through or print.',
+        text: 'Yes. Answer six questions and see which areas deserve a closer look. No email address needed. There is also a full health check you can fill in on the page, and keep as a PDF.',
         links: [
           { label: 'Take the self-check', path: '/self-check' },
-          { label: 'Health check checklist', path: '/cyberark-health-check-checklist' },
+          { label: 'Health check tool', path: '/cyberark-health-check-checklist' },
         ],
         next: ['Is my version still supported?'],
       },
@@ -524,9 +521,7 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
         question: 'What happens when something goes wrong?',
         words: ['goes wrong', 'incident', 'priority', 'severity', 'critical', 'down', 'emergency'],
         text: 'We sort each issue by how serious it is. If the platform is down, we get people working again first and look for the full cause afterwards. Smaller problems are fixed in a planned change.',
-        links: [
-          { label: 'When something goes wrong', path: '/how-we-work', fragment: 'priorities' },
-        ],
+        links: [{ label: 'When something goes wrong', path: '/services', fragment: 'fix' }],
         next: ['Something is not working. Can you look at it?'],
         person: true,
       },
@@ -635,7 +630,7 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'folder',
         ],
         text: 'Group accounts by who owns them and who may use them, not by server. If two accounts need different people or a different approval, they belong in different Safes. Give every Safe an owner by name, and a naming rule that still works with ten times the accounts.',
-        links: [{ label: 'Health check checklist', path: '/cyberark-health-check-checklist' }],
+        links: [{ label: 'Health check tool', path: '/cyberark-health-check-checklist' }],
         next: ['Which accounts should we protect first?', 'When should access need approval?'],
       },
       {
@@ -721,7 +716,7 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'sign in with',
         ],
         text: 'Yes, for everybody who signs in to the platform, because it holds the keys to all the rest. Look at the side doors as well: the API, the older clients, and local users that were made during the installation.',
-        links: [{ label: 'Health check checklist', path: '/cyberark-health-check-checklist' }],
+        links: [{ label: 'Health check tool', path: '/cyberark-health-check-checklist' }],
         next: ['How do suppliers get access?', 'What is a break-glass account?'],
       },
       {
@@ -888,7 +883,7 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'maintenance',
         ],
         text: 'Failed password changes, the state of each component, whether the copy of the vault is up to date, free space on the PSM servers, any use of an emergency account, and certificates that end soon. Ten minutes a day prevents most bad weeks.',
-        links: [{ label: 'Health check checklist', path: '/cyberark-health-check-checklist' }],
+        links: [{ label: 'Health check tool', path: '/cyberark-health-check-checklist' }],
         next: ['Why do password changes fail?', 'Can you run the platform for us?'],
       },
       {

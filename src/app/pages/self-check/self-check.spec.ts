@@ -28,6 +28,6 @@ describe('Self-check', () => {
       no?.click();
       await fixture.whenStable();
     }
-    expect(page.querySelector('h2')?.textContent).toBe('Six areas deserve a closer look');
+    expect(page.querySelector('h2')?.textContent?.trim()).toBe('Six areas deserve a closer look');
   });
 });

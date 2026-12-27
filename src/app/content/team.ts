@@ -69,43 +69,43 @@ export interface Certification {
   readonly name: string;
   /** The badge of the vendor. Without one, a plain mark is shown. */
   readonly image?: string;
-  /** What the holder knows, in words a client can use. */
-  readonly covers: string;
+  /** One line, for a badge or a list. */
+  readonly short: string;
 }
 
 export const CERTIFICATIONS: readonly Certification[] = [
   {
     name: 'CyberArk Guardian',
+    short: 'Guardian',
     image: 'images/badge-guardian.webp',
-    covers: 'Architecture and strategy for privileged access across a whole organisation.',
   },
   {
     name: 'CDE PAM',
+    short: 'CDE PAM',
     image: 'images/badge-pam.webp',
-    covers: 'Deploying and configuring self-hosted Privileged Access Manager.',
   },
   {
     name: 'CDE CPC',
+    short: 'CDE CPC',
     image: 'images/badge-cpc.webp',
-    covers: 'Deploying and configuring Privilege Cloud, the SaaS version.',
   },
   {
     name: 'CDE EPM',
+    short: 'CDE EPM',
     image: 'images/badge-epm.webp',
-    covers: 'Endpoint Privilege Manager: removing local administrator rights.',
   },
   {
     name: 'CDE Access',
+    short: 'CDE Access',
     image: 'images/badge-access.webp',
-    covers: 'Sign-on, multi-factor authentication and access for the workforce.',
   },
   {
     name: 'CDE Cert SaaS',
+    short: 'CDE Cert SaaS',
     image: 'images/badge-saas.webp',
-    covers: 'Security for certificates and the machines that rely on them.',
   },
   {
     name: 'Palo Alto Networks PAM SaaS Engineer',
-    covers: 'Privileged Access Manager SaaS, certified by the company that now owns CyberArk.',
+    short: 'PAM SaaS Engineer',
   },
 ];

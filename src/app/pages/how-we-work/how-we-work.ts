@@ -2,18 +2,10 @@ import { Tab, TabList, TabPanel, Tabs } from '@angular/aria/tabs';
 import { Component, inject, linkedSignal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
-import {
-  CHANGE_EXAMPLE,
-  INCIDENT_EXAMPLE,
-  PROMISES,
-  STAGES,
-  SUPPORT_PRIORITIES,
-  WAYS_TO_WORK,
-} from '../../content/how-we-work';
+import { CHANGE_EXAMPLE, PROMISES, STAGES, WAYS_TO_WORK } from '../../content/how-we-work';
 import { Icon } from '../../ui/icon';
 import { IconName } from '../../ui/icons';
 import { PageIntro } from '../../ui/page-intro';
-import { Severity, SeverityBar } from '../../ui/severity';
 import { WaysToWork } from '../../ui/ways-to-work';
 import { StageExample } from './stage-example';
 import { StagePanel } from './stage-panel';
@@ -34,19 +26,7 @@ const TOGETHER = 'Working with us';
 /** The five stages and the way we work together, in one row of tabs. */
 @Component({
   selector: 'app-how-we-work',
-  imports: [
-    Icon,
-    PageIntro,
-    Severity,
-    SeverityBar,
-    StageExample,
-    StagePanel,
-    Tab,
-    TabList,
-    TabPanel,
-    Tabs,
-    WaysToWork,
-  ],
+  imports: [Icon, PageIntro, StageExample, StagePanel, Tab, TabList, TabPanel, Tabs, WaysToWork],
   templateUrl: './how-we-work.html',
 })
 export class HowWeWork {
@@ -56,8 +36,6 @@ export class HowWeWork {
   protected readonly ways = WAYS_TO_WORK;
   protected readonly promises = PROMISES;
   protected readonly change = CHANGE_EXAMPLE;
-  protected readonly priorities = SUPPORT_PRIORITIES;
-  protected readonly incident = INCIDENT_EXAMPLE;
 
   protected readonly tabs: readonly WorkTab[] = [
     ...STAGES.map(({ title, icon }, index) => ({
@@ -69,7 +47,6 @@ export class HowWeWork {
     })),
     { value: 'ways', label: 'How much we do', group: TOGETHER, icon: 'person' },
     { value: 'promises', label: 'Our promises', group: TOGETHER, icon: 'verified_user' },
-    { value: 'priorities', label: 'Urgent problems', group: TOGETHER, icon: 'update' },
   ];
 
   /** The tab in the address, otherwise the first stage. */
@@ -78,5 +55,5 @@ export class HowWeWork {
   );
 
   protected readonly panel =
-    'flex flex-col gap-5 p-[clamp(18px,2.4vw,34px)] outline-offset-[-4px]! [grid-area:1/1] inert:invisible max-nav:inert:hidden [&>:last-child]:grow';
+    'flex flex-col gap-5 p-[clamp(1.125rem,2.4vw,2.125rem)] outline-offset-[-4px]! [grid-area:1/1] inert:invisible max-nav:inert:hidden [&>:last-child]:grow';
 }

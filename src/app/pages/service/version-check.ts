@@ -19,8 +19,8 @@ const LOOK: Readonly<Record<SupportState, { icon: IconName; colour: string; labe
   imports: [Icon, MatButton, RouterLink],
   template: `
     <div class="flex h-full flex-col overflow-hidden rounded-panel">
-      <fieldset class="light-field rounded-t-panel p-[clamp(18px,2vw,26px)]">
-        <legend class="float-left mb-4 w-full text-[24px] leading-tight font-bold text-navy">
+      <fieldset class="light-field rounded-t-panel p-[clamp(1.125rem,2vw,1.625rem)]">
+        <legend class="float-left mb-4 w-full text-[1.5rem] leading-tight font-bold text-navy">
           Which version are you on?
         </legend>
         <div class="clear-both grid grid-cols-3 gap-2.5 xl:grid-cols-4">
@@ -45,14 +45,14 @@ const LOOK: Readonly<Record<SupportState, { icon: IconName; colour: string; labe
 
       <div
         aria-live="polite"
-        class="flex flex-1 flex-col justify-center gap-3 rounded-b-panel border border-t-0 border-line bg-white p-[clamp(18px,2vw,26px)]"
+        class="flex flex-1 flex-col justify-center gap-3 rounded-b-panel border border-t-0 border-line bg-white p-[clamp(1.125rem,2vw,1.625rem)]"
       >
         @if (advice(); as result) {
           @let look = looks[result.state];
           <p class="flex items-center gap-2.5 font-semibold" [class]="look.colour">
             <app-icon [name]="look.icon" />{{ look.label }}
           </p>
-          <h3 class="text-[24px] leading-tight">{{ result.headline }}</h3>
+          <h3 class="text-[1.5rem] leading-tight">{{ result.headline }}</h3>
           <p class="text-body">{{ result.text }}</p>
           <div>
             <h4 class="font-bold">What to do next</h4>

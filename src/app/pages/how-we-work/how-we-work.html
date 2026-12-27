@@ -1,6 +1,6 @@
 <app-page-intro
   title="A clear path from first look to daily running"
-  lead="Join at any stage. Some clients need a full implementation, others only need one problem fixed."
+  lead="Join at any stage."
   scene="path"
 />
 
@@ -12,7 +12,7 @@
         ngTabList
         aria-label="How we work"
         selectionMode="follow"
-        class="grid grid-cols-4 lg:grid-cols-8"
+        class="grid grid-cols-4 sm:grid-cols-7"
         [(selectedTab)]="selected"
       >
         @for (tab of tabs; track tab.value) {
@@ -29,8 +29,10 @@
               <app-icon [name]="tab.icon" />
             </span>
             <span class="flex flex-col leading-tight">
-              <span class="hidden text-[14px] text-body sm:block">{{ tab.group }}</span>
-              <strong class="text-[13px] sm:text-[16px] xl:text-[17px]">{{ tab.label }}</strong>
+              <span class="hidden text-[0.875rem] text-body sm:block">{{ tab.group }}</span>
+              <strong class="text-[0.8125rem] sm:text-[1rem] xl:text-[1.0625rem]">{{
+                tab.label
+              }}</strong>
             </span>
           </li>
         }
@@ -45,7 +47,9 @@
         }
         <div ngTabPanel [class]="panel" value="ways">
           <div class="flex flex-col gap-1">
-            <h3 class="text-[26px]">Decide how much of it we do</h3>
+            <h3 class="text-[clamp(1.75rem,2.6vw,2.375rem)] leading-tight">
+              Decide how much of it we do
+            </h3>
             <p class="text-lead text-body">Blue is our work, yellow is yours.</p>
           </div>
           <app-ways-to-work [ways]="ways" />
@@ -54,7 +58,9 @@
         <div ngTabPanel [class]="panel" value="promises">
           <div class="grid gap-x-10 gap-y-6 nav:grid-cols-2">
             <div class="flex flex-col gap-4">
-              <h3 class="text-[26px]">What you can hold us to</h3>
+              <h3 class="text-[clamp(1.75rem,2.6vw,2.375rem)] leading-tight">
+                What you can hold us to
+              </h3>
               <ul class="flex grow flex-col justify-between gap-4">
                 @for (promise of promises; track promise.title) {
                   <li class="flex gap-4">
@@ -66,8 +72,10 @@
                       }
                     </span>
                     <span class="flex flex-col gap-0.5">
-                      <strong class="text-[19px] leading-snug">{{ promise.title }}</strong>
-                      <span class="text-[17px] leading-[1.5] text-body">{{ promise.text }}</span>
+                      <strong class="text-[1.1875rem] leading-snug">{{ promise.title }}</strong>
+                      <span class="text-[1.0625rem] leading-[1.5] text-body">{{
+                        promise.text
+                      }}</span>
                     </span>
                   </li>
                 }
@@ -77,36 +85,6 @@
               eyebrow="In practice"
               title="One change, from approval to handover"
               [example]="change"
-            />
-          </div>
-        </div>
-
-        <div ngTabPanel [class]="panel" value="priorities">
-          <div class="grid gap-x-10 gap-y-6 nav:grid-cols-2">
-            <div class="flex flex-col gap-4">
-              <h3 class="text-[26px]">When something goes wrong</h3>
-              <p class="text-lead text-body">
-                You always know how urgent we consider an issue, and what we do first.
-              </p>
-              <ol class="flex grow flex-col justify-between gap-4">
-                @for (priority of priorities; track priority.severity) {
-                  <li class="grid gap-x-5 gap-y-1 sm:grid-cols-[112px_minmax(0,1fr)]">
-                    <span class="flex flex-col gap-2 pt-0.5">
-                      <app-severity class="text-[18px] font-bold" [level]="priority.severity" />
-                      <app-severity-bar [level]="priority.severity" />
-                    </span>
-                    <span class="flex flex-col gap-0.5 text-[17px] leading-[1.5]">
-                      <span class="text-body">{{ priority.text }}</span>
-                      <strong class="font-semibold">{{ priority.first }}</strong>
-                    </span>
-                  </li>
-                }
-              </ol>
-            </div>
-            <app-stage-example
-              eyebrow="Step by step"
-              title="How we handle a critical problem"
-              [example]="incident"
             />
           </div>
         </div>

@@ -1,6 +1,6 @@
 import { IconName } from '../ui/icons';
-import { Point } from './point';
 
+/** One of the four numbered places on the platform map of the home page. */
 export interface ServiceArea {
   readonly slug: string;
   readonly title: string;
@@ -9,9 +9,6 @@ export interface ServiceArea {
   readonly ask: string;
   /** Slugs of the pages with the detail, most relevant first. */
   readonly pages: readonly string[];
-  /** Who this is for. */
-  readonly audience: string;
-  readonly services: readonly Point[];
 }
 
 export const SERVICE_AREAS: readonly ServiceArea[] = [
@@ -21,22 +18,6 @@ export const SERVICE_AREAS: readonly ServiceArea[] = [
     icon: 'troubleshoot',
     ask: '“Something is not right, and an audit is coming.”',
     pages: ['cyberark-health-check', 'cyberark-audit-remediation'],
-    audience:
-      'For teams who inherited a platform, have an audit coming, or suspect something is not right.',
-    services: [
-      {
-        title: 'Current state assessment',
-        text: 'We compare what you have with what you need: coverage, design, process and ownership. You get priorities, not a long list of everything.',
-      },
-      {
-        title: 'Health check',
-        text: 'A technical review of the platform itself, including configuration, versions, performance, backup and recovery.',
-      },
-      {
-        title: 'Audit remediation',
-        text: 'We turn audit findings into a plan, fix them with you and collect the evidence that shows they are closed.',
-      },
-    ],
   },
   {
     slug: 'build',
@@ -44,21 +25,6 @@ export const SERVICE_AREAS: readonly ServiceArea[] = [
     icon: 'construction',
     ask: '“We need this designed, built or upgraded properly.”',
     pages: ['cyberark-implementation', 'cyberark-upgrades', 'privilege-cloud-migration'],
-    audience: 'For new deployments, major changes and versions that have fallen behind.',
-    services: [
-      {
-        title: 'Solution design',
-        text: 'Documented designs for self-hosted, SaaS or a mix, with high availability and disaster recovery considered from the start.',
-      },
-      {
-        title: 'Installation and implementation',
-        text: 'We build from secure configuration baselines, connect your SIEM, SOAR, ITSM and IAM platforms, and test formally before go-live.',
-      },
-      {
-        title: 'Upgrades',
-        text: 'Planned, rehearsed and reversible, so you move forward without interrupting the people who depend on the platform.',
-      },
-    ],
   },
   {
     slug: 'connect',
@@ -66,22 +32,6 @@ export const SERVICE_AREAS: readonly ServiceArea[] = [
     icon: 'cable',
     ask: '“Nothing standard connects to this system.”',
     pages: ['cpm-plugins-psm-connectors'],
-    audience:
-      'For the applications and devices that are still managed by hand because nothing standard fits.',
-    services: [
-      {
-        title: 'CPM plugin development',
-        text: 'Custom plugins that rotate and verify credentials on systems the standard platforms do not support.',
-      },
-      {
-        title: 'PSM connection development',
-        text: 'Custom connections so sessions to specialist applications are isolated and recorded like any other.',
-      },
-      {
-        title: 'Secrets and certificates',
-        text: 'Secrets management for applications and pipelines, and security for the certificate lifecycle.',
-      },
-    ],
   },
   {
     slug: 'operate',
@@ -89,69 +39,142 @@ export const SERVICE_AREAS: readonly ServiceArea[] = [
     icon: 'support_agent',
     ask: '“We want experienced hands beside our team.”',
     pages: ['cyberark-managed-service'],
-    audience: 'For teams who want experienced hands, for a while or for good.',
-    services: [
-      {
-        title: 'Managed service',
-        text: 'Secure administration, account onboarding, lifecycle governance, proactive health checks and audit-ready reporting.',
-      },
-      {
-        title: 'Operational support',
-        text: 'Specialist help behind your own team when an issue needs deeper platform knowledge.',
-      },
-      {
-        title: 'Training',
-        text: 'Practical Idira (CyberArk) training for administrators and engineers, shaped around the way you use the platform.',
-      },
-    ],
   },
 ];
 
-/** Products the team works with, and what each one is for. */
-export const COVERAGE: readonly Point[] = [
+export interface ServiceItem {
+  readonly name: string;
+  readonly text: string;
+  /** Slug of the page with the detail. */
+  readonly page?: string;
+}
+
+export interface ServiceStage {
+  readonly slug: string;
+  readonly title: string;
+  readonly icon: IconName;
+  /** One short line, also shown on the home page. */
+  readonly brief: string;
+  readonly items: readonly ServiceItem[];
+  readonly get: readonly string[];
+}
+
+/** Everything a client can ask us for, in the order a platform needs it. */
+export const SERVICE_STAGES: readonly ServiceStage[] = [
   {
-    title: 'Self-hosted PAM',
-    text: 'The vault, password changes and recorded sessions on your own servers.',
-    icon: 'dns',
+    slug: 'assess',
+    title: 'Assess',
+    icon: 'troubleshoot',
+    brief: 'Know where you stand',
+    items: [
+      { name: 'Health check', text: 'What is weak, and why', page: 'cyberark-health-check' },
+      { name: 'Audit review', text: 'What an auditor would find today' },
+      { name: 'Roadmap', text: 'What to do first, next and later' },
+    ],
+    get: ['Findings, worst first', 'What to do about each one', 'A plan with dates'],
   },
   {
-    title: 'Privilege Cloud (now PAM SaaS)',
-    text: 'The vault as a service, with the connectors still on your side.',
-    icon: 'cloud',
+    slug: 'design',
+    title: 'Design',
+    icon: 'description',
+    brief: 'Decide it once, and decide it well',
+    items: [
+      {
+        name: 'Architecture',
+        text: 'Self-hosted, cloud or both',
+        page: 'cyberark-implementation',
+      },
+      { name: 'Governance', text: 'Who owns it, who approves, who checks' },
+      { name: 'Project planning', text: 'People, steps and change windows' },
+    ],
+    get: ['A design you approve', 'A reason for every decision', 'A project plan'],
   },
   {
-    title: 'Shared services platform (ISPSS)',
-    text: 'One place for sign-in, users and administration across the SaaS products.',
-    icon: 'router',
+    slug: 'build',
+    title: 'Build',
+    icon: 'construction',
+    brief: 'Installed, upgraded or moved',
+    items: [
+      {
+        name: 'Implementation',
+        text: 'Built, tested and handed over',
+        page: 'cyberark-implementation',
+      },
+      { name: 'Upgrades', text: 'Rehearsed, with a way back', page: 'cyberark-upgrades' },
+      {
+        name: 'Cloud migration',
+        text: 'In groups, never all at once',
+        page: 'privilege-cloud-migration',
+      },
+      {
+        name: 'Plugins',
+        text: 'For systems nothing standard supports',
+        page: 'cpm-plugins-psm-connectors',
+      },
+    ],
+    get: ['A tested platform', 'Test records', 'Runbooks for your team'],
   },
   {
-    title: 'Secure Cloud Access',
-    text: 'Access to cloud consoles for the time it is needed, with no standing rights.',
-    icon: 'cloud_upload',
+    slug: 'onboard',
+    title: 'Onboard',
+    icon: 'cable',
+    brief: 'Bring everything in, in the right order',
+    items: [
+      { name: 'Accounts', text: 'Found, ranked and brought in' },
+      { name: 'Applications', text: 'Passwords out of scripts and files' },
+      { name: 'Teams', text: 'Shown how, until it is a habit' },
+    ],
+    get: ['An owner for every account', 'A list of what is still outside', 'Trained users'],
   },
   {
-    title: 'Secure Infrastructure Access',
-    text: 'Short-lived access to servers, databases and Kubernetes clusters.',
-    icon: 'database',
+    slug: 'run',
+    title: 'Run',
+    icon: 'autorenew',
+    brief: 'Looked after every day, week and month',
+    items: [
+      {
+        name: 'Managed service',
+        text: 'We run it, or we back up your team',
+        page: 'cyberark-managed-service',
+      },
+    ],
+    get: ['A calm platform', 'A monthly report', 'People who know your setup'],
   },
   {
-    title: 'Secure Web Sessions',
-    text: 'Extra checks and a record of what happens in sensitive web applications.',
-    icon: 'desktop_windows',
+    slug: 'fix',
+    title: 'Fix',
+    icon: 'update',
+    brief: 'Something is wrong. Call us',
+    items: [
+      { name: 'Troubleshooting', text: 'We find the cause, not only a way around it' },
+      { name: 'Urgent support', text: 'People working again first' },
+      {
+        name: 'Audit findings',
+        text: 'Closed, with the evidence',
+        page: 'cyberark-audit-remediation',
+      },
+    ],
+    get: ['It works again', 'The cause, in writing', 'A step that stops it coming back'],
   },
-  {
-    title: 'Workforce Password Management',
-    text: 'A safe place for the business passwords that staff use every day.',
-    icon: 'person',
-  },
-  {
-    title: 'Endpoint Privilege Manager',
-    text: 'Removes local admin rights and controls which applications may run.',
-    icon: 'shield',
-  },
-  {
-    title: 'Secrets Management',
-    text: 'Keeps passwords and keys out of code, scripts and pipelines.',
-    icon: 'lock',
-  },
+];
+
+/** What running a platform means, for the calendar. An engineer should confirm the tasks. */
+export const RUN_CALENDAR: readonly { readonly when: string; readonly tasks: readonly string[] }[] =
+  [
+    { when: 'Every day', tasks: ['Health checks', 'Failed password changes', 'Access requests'] },
+    { when: 'Every week', tasks: ['Onboarding', 'Planned changes', 'Old accounts removed'] },
+    { when: 'Every month', tasks: ['Report', 'Access review', 'Plan for next month'] },
+  ];
+
+/** Products the team works with. */
+export const COVERAGE: readonly string[] = [
+  'Self-hosted PAM',
+  'Privilege Cloud',
+  'Shared services (ISPSS)',
+  'Secure Cloud Access',
+  'Secure Infrastructure Access',
+  'Secure Web Sessions',
+  'Workforce Password Management',
+  'Endpoint Privilege Manager',
+  'Secrets Management',
 ];

@@ -1,5 +1,5 @@
 // Makes the PDFs in public/downloads by printing their pages, so page and PDF always say the same.
-// Run it after a build when the checklist or the sample report changes. It needs Google Chrome.
+// Run it after a build when the health check changes. It needs Google Chrome.
 import { execFile } from 'node:child_process';
 import { mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
 import { createServer } from 'node:http';
@@ -9,7 +9,6 @@ import { promisify } from 'node:util';
 
 const DOWNLOADS = {
   'cyberark-health-check-checklist': 'privent-cyberark-health-check-checklist.pdf',
-  'sample-report': 'privent-sample-assessment-report.pdf',
 };
 const TYPES = {
   '.html': 'text/html',

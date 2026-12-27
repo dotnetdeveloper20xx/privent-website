@@ -1,17 +1,17 @@
 <section class="border-b border-line bg-linear-to-r from-white to-tint">
   <div
-    class="wrap fit-grid items-center gap-x-16 gap-y-7 py-[clamp(28px,3.6vw,52px)] [--fit:440px]"
+    class="wrap fit-grid items-start gap-x-16 gap-y-7 py-[clamp(1.75rem,3.6vw,3.25rem)] [--fit:27.5rem]"
   >
     <!-- In one column, the form comes straight after the heading. -->
     <div class="flex flex-col gap-7 max-lg:contents">
       <div class="flex flex-col gap-4 max-lg:order-1">
-        <h1 class="text-[clamp(30px,3.7vw,48px)]">Get an expert view of your platform</h1>
+        <h1 class="text-[clamp(1.875rem,3.7vw,3rem)]">Get an expert view of your platform</h1>
         <p class="max-w-[56ch] text-lead text-body">
           One of our specialists looks at your Idira (CyberArk) setup and tells you plainly what is
           working, what is not and what to fix first.
         </p>
       </div>
-      <ul class="fit-grid gap-3 [--fit:230px] max-lg:order-4">
+      <ul class="fit-grid gap-3 [--fit:max(14.375rem,40%)] max-lg:order-4">
         @for (item of scope; track item.title) {
           <li class="flex flex-col gap-2 rounded-card border border-line bg-white p-5">
             @if (item.icon; as icon) {
@@ -37,12 +37,30 @@
 </section>
 
 <section class="section">
-  <div class="wrap flex flex-col gap-7">
-    <app-section-heading
-      title="Questions people ask first"
-      link="/sample-report"
-      linkText="See a sample report"
-    />
-    <app-point-rows [points]="faq" />
+  <div class="wrap flex flex-col gap-5">
+    <h2>Questions people ask first</h2>
+    <div class="grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
+      @for (item of faq; track item.question) {
+        <details class="card group open:border-brand" [open]="$first">
+          <summary
+            class="flex cursor-pointer list-none flex-col gap-3 rounded-control [&::-webkit-details-marker]:hidden"
+          >
+            <span
+              class="flex items-start justify-between gap-3 text-[1.0625rem] font-semibold text-muted"
+            >
+              {{ item.question }}
+              <app-icon
+                class="text-brand transition-transform group-open:rotate-180"
+                name="keyboard_arrow_down"
+              />
+            </span>
+            <strong class="text-[1.5rem] leading-[1.2] nav:min-h-[2.4em]">{{ item.answer }}</strong>
+          </summary>
+          <p class="mt-3 border-t border-line pt-3 text-[1.125rem] leading-[1.5] text-body">
+            {{ item.more }}
+          </p>
+        </details>
+      }
+    </div>
   </div>
 </section>

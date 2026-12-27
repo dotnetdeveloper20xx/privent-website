@@ -24,11 +24,11 @@ import { Icon } from '../../ui/icon';
       [class.hidden]="!open()"
     >
       <p class="pb-2 font-bold max-xl:hidden">In this article</p>
-      <ul class="border-l border-line">
+      <ul class="flex flex-col">
         @for (part of parts(); track part.id) {
           <li>
             <a
-              class="-ml-px block border-l-2 border-transparent py-2 pl-4 text-[15px] leading-snug text-muted hover:text-brand aria-[current=true]:border-brand aria-[current=true]:font-semibold aria-[current=true]:text-navy"
+              class="block rounded-control px-3 py-2 text-[0.9375rem] leading-snug text-muted hover:text-brand aria-[current=true]:bg-tint aria-[current=true]:font-semibold aria-[current=true]:text-navy"
               [routerLink]="[]"
               [fragment]="part.id"
               [attr.aria-current]="part.id === reading() ? 'true' : null"

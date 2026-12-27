@@ -25,7 +25,7 @@ export function structuredData(page: PageDescription): object {
       ...ORGANISATION,
       name: SITE.name,
       legalName: 'PRiVENT Ltd',
-      description: 'Certified Idira (CyberArk) consultants for banks and regulated organisations.',
+      description: 'Certified Idira (CyberArk) consultants for regulated organisations.',
       url: `${SITE.origin}/`,
       logo: `${SITE.origin}/images/logo.png`,
       email: SITE.email,

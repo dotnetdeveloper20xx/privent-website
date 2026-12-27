@@ -37,8 +37,8 @@ import { VersionCheck } from './version-check';
         <div class="grid items-center gap-x-10 gap-y-5 nav:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
           <div class="flex flex-col items-start gap-5">
             <app-section-heading [title]="item.title" [lead]="item.lead" />
-            <a class="text-link" routerLink="/sample-report"
-              >Read a full sample report<app-icon name="arrow_forward"
+            <a class="text-link" routerLink="/client-check"
+              >See the app behind it<app-icon name="arrow_forward"
             /></a>
           </div>
           <app-client-check-frame><app-finding-list /></app-client-check-frame>
@@ -48,19 +48,21 @@ import { VersionCheck } from './version-check';
         <app-point-rows class="grow" [points]="item.points" />
       }
       @case ('cards') {
-        <app-point-cards class="grow [--fit:250px]" [points]="item.points" />
+        <app-point-cards class="grow [--fit:15.625rem]" [points]="item.points" />
       }
       @case ('lists') {
-        <div class="fit-grid grow gap-6 [--fit:300px]">
+        <div class="fit-grid grow gap-6 [--fit:18.75rem]">
           @for (list of item.lists; track $index) {
             <div class="overflow-hidden rounded-card border border-line bg-white">
               @if (list.title) {
-                <h3 class="border-b border-line bg-tint px-6 py-5 text-[21px]">{{ list.title }}</h3>
+                <h3 class="border-b border-line bg-tint px-6 py-5 text-[1.3125rem]">
+                  {{ list.title }}
+                </h3>
               }
-              <ul class="px-6 py-2" [class]="list.title ? '' : 'fit-grid gap-x-8 [--fit:240px]'">
+              <ul class="px-6 py-2" [class]="list.title ? '' : 'fit-grid gap-x-8 [--fit:15rem]'">
                 @for (entry of list.items; track entry) {
                   <li
-                    class="border-t border-line py-3.5 text-[17px] leading-[1.45] font-medium text-body"
+                    class="border-t border-line py-3.5 text-[1.0625rem] leading-[1.45] font-medium text-body"
                     [class.first:border-t-0]="list.title"
                   >
                     {{ entry }}
@@ -81,7 +83,7 @@ import { VersionCheck } from './version-check';
           <app-version-check />
           <div class="flex flex-col items-start gap-3.5">
             <app-data-table
-              class="w-full text-[17px]"
+              class="w-full text-[1.0625rem]"
               [caption]="item.title"
               [captionHidden]="true"
               [head]="head"

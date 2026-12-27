@@ -15,9 +15,10 @@ import { SITE } from '../core/site';
         One last step: please send us this by email. Nothing has reached us yet.
       }
     </p>
-    <pre class="rounded-control bg-canvas p-4 font-sans whitespace-pre-wrap text-body">{{
-      outcome().text
-    }}</pre>
+    <pre
+      tabindex="0"
+      class="max-h-72 overflow-auto rounded-control bg-canvas p-4 font-sans whitespace-pre-wrap text-body"
+      >{{ outcome().text }}</pre>
     <div class="flex flex-wrap items-center gap-3">
       <a matButton="filled" [href]="outcome().mailto">Open the email</a>
       <button matButton type="button" (click)="copy()">Copy the text</button>

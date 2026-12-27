@@ -101,7 +101,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     brief: 'Fixed, with the evidence to close them',
     pageTitle: 'Fix Idira (CyberArk) Audit Findings',
     description:
-      'Audit finding on privileged access? We turn it into a plan, fix it with you and collect the evidence that closes it. Experienced with banks.',
+      'Audit finding on privileged access? We turn it into a plan, fix it with you and collect the evidence that closes it.',
   },
 ];
 
@@ -109,7 +109,7 @@ export const BANKS_PAGE: ServicePage = {
   slug: 'cyberark-for-banks',
   path: '/cyberark-for-banks',
   name: 'Idira (CyberArk) for banks and financial services',
-  short: 'For banks',
+  short: 'For regulated organisations',
   icon: 'account_balance',
   scene: 'bank',
   brief: 'Change windows, regulators and systems that cannot stop',

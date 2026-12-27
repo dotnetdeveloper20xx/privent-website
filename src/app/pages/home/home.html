@@ -1,10 +1,10 @@
 <section class="navy-field overflow-hidden text-white">
   <div
-    class="wrap grid items-end gap-x-14 gap-y-5 py-[clamp(28px,3.8vw,54px)] nav:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]"
+    class="wrap grid items-end gap-x-14 gap-y-5 py-[clamp(1.75rem,3.8vw,3.375rem)] nav:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]"
   >
-    <h1 class="text-[clamp(33px,4.1vw,56px)] leading-[1.1]">
+    <h1 class="text-[clamp(2.0625rem,4.1vw,3.5rem)] leading-[1.1]">
       <span
-        class="mb-3 block text-[clamp(16px,1.4vw,19px)] leading-snug font-semibold tracking-normal text-on-navy"
+        class="mb-3 block text-[clamp(1rem,1.4vw,1.1875rem)] leading-snug font-semibold tracking-normal text-on-navy"
         >Idira (CyberArk) consultants in the UK</span
       >
       <span class="block">You know Idira.</span>
@@ -12,8 +12,8 @@
     </h1>
     <div class="flex flex-col items-start gap-5">
       <p class="max-w-[52ch] text-lead text-on-navy">
-        PRiVENT is a team of certified Idira (CyberArk) specialists. We design, repair, upgrade and
-        operate privileged access for banks and other regulated organisations.
+        We make PAM easy to use and hard to abuse. Every session is monitored, and every action has
+        a name against it.
       </p>
       <div class="flex flex-wrap items-center gap-3.5">
         <a matButton="filled" class="on-dark" routerLink="/assessment">Book an assessment</a>
@@ -27,43 +27,80 @@
       <h2 class="text-copy tracking-normal text-lilac">Our certifications</h2>
       <ul class="flex flex-wrap items-center gap-x-8 gap-y-2 font-semibold">
         @for (item of certifications; track item.name) {
-          <li>{{ item.name }}</li>
+          <li>{{ item.short }}</li>
         }
       </ul>
     </div>
   </div>
 </section>
 
-<section class="section pt-[clamp(28px,3.6vw,48px)]!">
+<section class="section pt-[clamp(1.75rem,3.6vw,3rem)]!">
   <app-section-tabs class="wrap" label="What we do">
-    <ng-template appSection="where" label="Where clients bring us in">
+    <ng-template appSection="where" label="How we help">
       <app-platform-map />
     </ng-template>
 
-    <ng-template appSection="services" label="Our Idira (CyberArk) services">
-      <app-service-links [services]="services" />
+    <ng-template appSection="services" label="Our services">
+      <div class="flex flex-col gap-4">
+        <h3 class="text-h2">Idira (CyberArk) services, from first look to daily running</h3>
+        <ul class="grid grow gap-4 sm:grid-cols-2 nav:grid-cols-3">
+          @for (stage of stages; track stage.slug) {
+            <li>
+              <a
+                class="card group flex h-full flex-col justify-center gap-2 transition-colors hover:border-brand hover:bg-tint"
+                routerLink="/services"
+                [fragment]="stage.slug"
+              >
+                <span class="flex items-center justify-between gap-4">
+                  <strong class="text-[clamp(1.75rem,2.6vw,2.375rem)] leading-tight">{{
+                    stage.title
+                  }}</strong>
+                  <app-icon
+                    class="text-brand transition-transform group-hover:translate-x-1"
+                    name="arrow_forward"
+                  />
+                </span>
+                <span class="text-[1.1875rem] leading-snug text-body">{{ stage.brief }}</span>
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
     </ng-template>
 
-    <ng-template appSection="problems" label="Which of these do you recognise?">
-      <dl class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        @for (problem of problems; track problem.title) {
-          <div class="card flex flex-col gap-2 border-l-4! border-l-brand! p-5!">
-            <dt class="text-[21px] leading-snug font-bold">“{{ problem.title }}”</dt>
-            <dd class="text-[17px] text-body">{{ problem.text }}</dd>
-            <dd class="mt-auto pt-2">
-              <a class="text-link" [routerLink]="problem.service.path"
-                >{{ problem.service.short }}<app-icon name="arrow_forward"
-              /></a>
-            </dd>
-          </div>
-        }
-      </dl>
+    <ng-template appSection="problems" label="Common problems">
+      <div class="flex flex-col gap-4">
+        <h3 class="text-h2">Which of these do you recognise?</h3>
+        <ul class="grid grow gap-4 sm:grid-cols-2 nav:grid-cols-3">
+          @for (problem of problems; track problem.title) {
+            <li>
+              <a
+                class="card group flex h-full flex-col justify-center gap-3 transition-colors hover:border-brand hover:bg-tint"
+                [routerLink]="problem.service.path"
+              >
+                <strong class="text-[clamp(1.5rem,2.1vw,2rem)] leading-[1.15]">{{
+                  problem.title
+                }}</strong>
+                <span
+                  class="flex items-end justify-between gap-4 text-[1.1875rem] leading-snug text-body"
+                >
+                  {{ problem.text }}
+                  <app-icon
+                    class="text-brand transition-transform group-hover:translate-x-1"
+                    name="arrow_forward"
+                  />
+                </span>
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
     </ng-template>
 
-    <ng-template appSection="handover" label="What stays with you">
+    <ng-template appSection="handover" label="What you get">
       <div class="grid gap-4 nav:grid-cols-2">
         <div
-          class="light-field flex flex-col items-start justify-center gap-5 rounded-panel p-[clamp(22px,3vw,44px)]"
+          class="light-field flex flex-col items-start justify-center gap-5 rounded-panel p-[clamp(1.375rem,3vw,2.75rem)]"
         >
           <h3 class="text-h2">Work that stands up to an audit</h3>
           <p class="max-w-[62ch] text-lead text-body">
@@ -83,8 +120,8 @@
                   <app-icon [name]="icon" />
                 }
               </span>
-              <strong class="text-[21px] leading-snug">{{ item.title }}</strong>
-              <span class="text-[17px] text-muted">{{ item.text }}</span>
+              <strong class="text-[1.3125rem] leading-snug">{{ item.title }}</strong>
+              <span class="text-[1.0625rem] text-muted">{{ item.text }}</span>
             </li>
           }
         </ul>
@@ -93,4 +130,4 @@
   </app-section-tabs>
 </section>
 
-<app-hidden-problems />
+<app-situations />

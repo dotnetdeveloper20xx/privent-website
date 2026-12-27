@@ -18,6 +18,19 @@ export type EnquiryResult =
   | { readonly status: 'sent' }
   | { readonly status: 'failed' | 'email'; readonly mailto: string; readonly text: string };
 
+/** Some mail apps cut off or refuse longer links. */
+const LONGEST_EMAIL = 1500;
+
+/** A link that opens a ready-made email. Leaves out whole lines at the end when it is too long. */
+export function emailLink(subject: string, text: string, to = ''): string {
+  let body = text;
+  if (text.length > LONGEST_EMAIL) {
+    const end = text.lastIndexOf('\n', LONGEST_EMAIL);
+    body = `${text.slice(0, end > 0 ? end : LONGEST_EMAIL)}\n[Shortened. Please attach or paste the rest.]`;
+  }
+  return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 /**
  * Sends enquiries to the configured endpoint. If there is no endpoint, or it fails, the caller
  * gets a ready-made email, so a request is never lost or reported as sent when it was not.
@@ -44,7 +57,6 @@ export class EnquiryService {
     const text = Object.entries(fields)
       .map(([label, value]) => `${label}: ${value}`)
       .join('\n');
-    const query = `subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
-    return { mailto: `mailto:${SITE.email}?${query}`, text };
+    return { mailto: emailLink(subject, text, SITE.email), text };
   }
 }

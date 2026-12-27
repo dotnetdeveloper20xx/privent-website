@@ -6,7 +6,7 @@ import { Icon } from './icon';
   selector: 'app-section-heading',
   imports: [RouterLink, Icon],
   template: `
-    <div class="flex flex-wrap items-center justify-between gap-x-[18px] gap-y-1.5">
+    <div class="flex flex-wrap items-center justify-between gap-x-[1.125rem] gap-y-1.5">
       <h2>{{ title() }}</h2>
       @if (link(); as path) {
         <a class="text-link" [routerLink]="path"

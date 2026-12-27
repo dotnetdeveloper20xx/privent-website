@@ -10,7 +10,7 @@ import { Icon } from './icon';
   template: `
     @for (person of people; track person.name) {
       @let turned = person.name === open();
-      <div class="group relative perspective-[1400px]">
+      <div class="group relative perspective-[87.5rem]">
         <!-- Both sides share one grid cell, so the card keeps its size when it turns. -->
         <div
           class="grid h-full transition-transform duration-500 transform-3d"
@@ -20,9 +20,10 @@ import { Icon } from './icon';
             class="card flex flex-col gap-3.5 p-3.5! backface-hidden [grid-area:1/1] group-hover:border-brand"
             [attr.aria-hidden]="turned || null"
           >
-            <div class="relative">
+            <div class="relative flex grow">
+              <!-- The photo fills what the longer side of the card leaves free. -->
               <img
-                class="aspect-square w-full rounded-control bg-canvas object-cover"
+                class="aspect-square h-full w-full rounded-control bg-canvas object-cover"
                 width="504"
                 height="504"
                 [ngSrc]="person.photo"
@@ -36,24 +37,24 @@ import { Icon } from './icon';
               </span>
               @if (person.sample) {
                 <span
-                  class="absolute top-3 left-3 rounded-full bg-white px-3 py-1 text-[14px] font-semibold text-brand"
+                  class="absolute top-3 left-3 rounded-full bg-white px-3 py-1 text-[0.875rem] font-semibold text-brand"
                   >Sample profile</span
                 >
               }
             </div>
             <div class="flex flex-col gap-0.5 px-1.5 pb-1.5">
-              <h3 class="text-[21px]">{{ person.name }}</h3>
+              <h3 class="text-[1.3125rem]">{{ person.name }}</h3>
               <p class="leading-snug font-medium text-brand">{{ person.role }}</p>
             </div>
           </div>
 
           <div
-            class="light-field flex rotate-y-180 flex-col gap-2 rounded-card p-[clamp(20px,2vw,28px)] backface-hidden [grid-area:1/1]"
+            class="light-field flex rotate-y-180 flex-col gap-2 rounded-card p-[clamp(1.25rem,2vw,1.75rem)] backface-hidden [grid-area:1/1]"
             [attr.aria-hidden]="!turned || null"
           >
-            <p class="text-[21px] leading-[1.35] font-bold">{{ person.name }}</p>
+            <p class="text-[1.3125rem] leading-[1.35] font-bold">{{ person.name }}</p>
             <p class="leading-snug font-medium text-brand">{{ person.role }}</p>
-            <p class="mt-2 text-[17px] leading-[1.6] text-body">{{ person.intro }}</p>
+            <p class="mt-2 text-[1.0625rem] leading-[1.6] text-body">{{ person.intro }}</p>
             @if (person.qualifications; as qualifications) {
               <ul class="flex flex-col gap-1.5 pb-2">
                 @for (item of qualifications; track item) {
@@ -78,7 +79,7 @@ import { Icon } from './icon';
       </div>
     }
   `,
-  host: { class: 'fit-grid gap-5 [--fit:300px]' },
+  host: { class: 'grid gap-5 sm:grid-cols-2 nav:grid-cols-3 min-[125rem]:grid-cols-6' },
 })
 export class People {
   protected readonly people = TEAM;

@@ -1,6 +1,6 @@
 <article>
   <header
-    class="wrap grid items-center gap-x-10 gap-y-4 pt-[clamp(18px,2.6vw,34px)] md:grid-cols-[1.35fr_1fr]"
+    class="wrap grid items-center gap-x-10 gap-y-4 pt-[clamp(1.125rem,2.6vw,2.125rem)] md:grid-cols-[1.35fr_1fr]"
     [style.--wash]="'var(--color-' + topic().wash + ')'"
   >
     <div class="flex flex-col items-start gap-4">
@@ -20,24 +20,24 @@
           </li>
         </ol>
       </nav>
-      <h1 class="max-w-[32ch] text-[clamp(30px,3.5vw,44px)] leading-[1.18]">
+      <h1 class="max-w-[32ch] text-[clamp(1.875rem,3.5vw,2.75rem)] leading-[1.18]">
         {{ article().title }}
       </h1>
       <p class="max-w-[62ch] text-lead text-body">{{ article().summary }}</p>
       <p class="text-muted">{{ byline }}. {{ article().minutes }} min read.</p>
     </div>
     <app-sketch
-      class="mx-auto w-full max-w-[360px]"
+      class="mx-auto w-full max-w-[22.5rem]"
       [name]="article().doodle"
       [person]="person()"
     />
   </header>
 
   <div
-    class="wrap grid grid-cols-1 items-start gap-5 pt-5 pb-6 md:grid-cols-[250px_minmax(0,1fr)] md:grid-rows-[auto_1fr] lg:grid-cols-[280px_minmax(0,1fr)] xl:grid-cols-[270px_minmax(0,1fr)_220px] xl:grid-rows-1"
+    class="wrap grid grid-cols-1 items-start gap-5 pt-5 pb-6 md:grid-cols-[15.625rem_minmax(0,1fr)] md:grid-rows-[auto_1fr] lg:grid-cols-[17.5rem_minmax(0,1fr)] xl:grid-cols-[16.875rem_minmax(0,1fr)_13.75rem] xl:grid-rows-1"
   >
     <app-blog-menu
-      class="max-h-[calc(100dvh-120px)] overflow-y-auto max-md:max-h-none md:sticky md:top-24 md:row-span-2 xl:row-span-1"
+      class="max-h-[calc(100dvh-7.5rem)] overflow-y-auto max-md:max-h-none md:sticky md:top-24 md:row-span-2 xl:row-span-1"
       [topic]="topic().slug"
       [article]="article()"
     />
@@ -52,14 +52,51 @@
     </div>
 
     <div
-      class="card flex flex-col gap-5 p-[clamp(22px,3vw,40px)]! text-lg leading-[1.7] [overflow-wrap:anywhere] text-body"
+      class="card flex flex-col gap-5 p-[clamp(1.375rem,3vw,2.5rem)]! text-lg leading-[1.7] [overflow-wrap:anywhere] text-body"
     >
       @for (block of article().blocks; track $index) {
         @switch (block.kind) {
           @case ('heading') {
-            <h2 class="mt-5 text-[28px] leading-[1.2] text-navy" [id]="'part-' + $index">
+            <h2 class="mt-5 text-[1.75rem] leading-[1.2] text-navy" [id]="'part-' + $index">
               {{ block.text }}
             </h2>
+          }
+          @case ('answer') {
+            <div class="rounded-card bg-wash-yellow p-[clamp(1.125rem,2.4vw,1.75rem)]">
+              <h2 class="text-copy leading-snug font-semibold tracking-normal text-body">
+                The short answer
+              </h2>
+              <p class="mt-1.5 text-[1.375rem] leading-[1.5] font-medium text-navy">
+                {{ block.text }}
+              </p>
+            </div>
+          }
+          @case ('steps') {
+            <ol class="flex flex-col">
+              @for (item of block.items; track item.title) {
+                <li class="flex gap-4 border-t border-line py-3.5 first:border-t-0">
+                  <span
+                    aria-hidden="true"
+                    class="flex size-9 shrink-0 items-center justify-center rounded-full bg-tint font-bold text-brand"
+                    >{{ $index + 1 }}</span
+                  >
+                  <p class="max-w-[66ch] leading-[1.55]">
+                    <strong class="block font-semibold text-navy">{{ item.title }}</strong>
+                    {{ item.text }}
+                  </p>
+                </li>
+              }
+            </ol>
+          }
+          @case ('diagram') {
+            <app-article-diagram [diagram]="block" />
+          }
+          @case ('article') {
+            @if (summaryOf(block.slug); as other) {
+              <a class="text-link self-start" [routerLink]="'/blog/' + other.slug"
+                >{{ other.title }}<app-icon name="arrow_forward"
+              /></a>
+            }
           }
           @case ('paragraph') {
             <p class="max-w-[68ch]">{{ block.text }}</p>
@@ -81,12 +118,16 @@
           }
         }
       }
+      <p class="mt-4 text-[1.25rem] font-semibold text-navy">
+        Seen this differently?
+        <a class="text-brand underline underline-offset-4" [href]="reply()">Tell us</a>
+      </p>
       @if (service(); as item) {
         <aside
           aria-labelledby="service-help"
-          class="mt-6 flex flex-col items-start gap-3 rounded-card bg-wash-blue p-[clamp(20px,2.6vw,30px)]"
+          class="mt-2 flex flex-col items-start gap-3 rounded-card bg-wash-blue p-[clamp(1.25rem,2.6vw,1.875rem)]"
         >
-          <h2 id="service-help" class="text-[24px] leading-[1.25] text-navy">
+          <h2 id="service-help" class="text-[1.5rem] leading-[1.25] text-navy">
             Would you like help with this?
           </h2>
           <p>{{ item.description }}</p>
@@ -105,7 +146,7 @@
             @for (source of sources(); track source.url) {
               <li>
                 <a
-                  class="group flex items-center gap-4 rounded-control border border-line px-[18px] py-3.5 text-copy [overflow-wrap:anywhere] transition-colors hover:border-brand hover:bg-tint"
+                  class="group flex items-center gap-4 rounded-control border border-line px-[1.125rem] py-3.5 text-copy [overflow-wrap:anywhere] transition-colors hover:border-brand hover:bg-tint"
                   [href]="source.url"
                 >
                   <app-icon class="text-brand" name="description" />

@@ -21,11 +21,11 @@ const PAUSE = 4000;
   template: `
     @if (hello() && !chat.open()) {
       <div
-        class="fixed right-4 bottom-[84px] z-10 flex max-w-[270px] animate-[appear_400ms_ease-out] items-start rounded-card rounded-br-[4px] border border-line bg-white shadow-[0_10px_30px_rgb(24_35_93/0.25)]"
+        class="fixed right-4 bottom-[5.25rem] z-10 flex max-w-[16.875rem] animate-[appear_400ms_ease-out] items-start rounded-card rounded-br-[4px] border border-line bg-white shadow-[0_10px_30px_rgb(24_35_93/0.25)]"
       >
         <button
           type="button"
-          class="cursor-pointer py-3 pl-4 text-left text-[17px] leading-snug font-medium"
+          class="cursor-pointer py-3 pl-4 text-left text-[1.0625rem] leading-snug font-medium"
           (click)="chat.show(opener)"
         >
           Hello, I am the PRiVENT bot. Can I help you find something?
@@ -43,7 +43,7 @@ const PAUSE = 4000;
     <button
       #opener
       type="button"
-      class="fixed right-4 bottom-4 z-10 inline-flex min-h-14 cursor-pointer items-center gap-2.5 rounded-button border border-white/30 bg-brand px-2.5 text-[17px] font-semibold text-white shadow-[0_10px_30px_rgb(24_35_93/0.35)] transition-colors hover:bg-navy sm:pr-6 sm:pl-4"
+      class="fixed right-4 bottom-4 z-10 inline-flex min-h-14 cursor-pointer items-center gap-2.5 rounded-button border border-white/30 bg-brand px-2.5 text-[1.0625rem] font-semibold text-white shadow-[0_10px_30px_rgb(24_35_93/0.35)] transition-colors hover:bg-navy sm:pr-6 sm:pl-4"
       [class.invisible]="chat.open()"
       [attr.aria-expanded]="chat.open()"
       (click)="chat.show(opener)"

@@ -19,7 +19,7 @@
   <app-section-tabs class="wrap" [label]="service().name">
     <ng-template appSection="what" [label]="forBanks() ? 'What we plan around' : 'What we do'">
       <div class="flex flex-col gap-5">
-        <p class="border-l-4 border-brand pl-5 text-[20px] leading-[1.45] font-semibold text-body">
+        <p class="max-w-[62ch] text-[1.25rem] leading-[1.45] font-semibold text-body">
           “{{ detail().problem }}”
         </p>
         <ol class="card grid grow gap-x-10 py-1.5! nav:grid-cols-2">
@@ -48,29 +48,29 @@
     </ng-template>
     <ng-template appSection="receive" label="What you receive, and questions">
       <div class="flex flex-col gap-6">
-        <div class="fit-grid grow gap-6 [--fit:340px]">
+        <div class="fit-grid grow gap-6 [--fit:21.25rem]">
           <div class="card flex flex-col gap-4">
-            <h3 class="text-[24px]">What you receive</h3>
+            <h3 class="text-[1.5rem]">What you receive</h3>
             <ul class="flex flex-col gap-3">
               @for (item of detail().receive; track item) {
-                <li class="flex gap-3 text-[17px] leading-[1.5] text-body">
+                <li class="flex gap-3 text-[1.0625rem] leading-[1.5] text-body">
                   <app-icon class="text-ok" name="check_circle" />{{ item }}
                 </li>
               }
             </ul>
           </div>
           <div class="card flex flex-col gap-4">
-            <h3 class="text-[24px]">What we need from you</h3>
+            <h3 class="text-[1.5rem]">What we need from you</h3>
             <ul class="flex flex-col gap-3">
               @for (item of detail().need; track item) {
-                <li class="flex gap-3 text-[17px] leading-[1.5] text-body">
+                <li class="flex gap-3 text-[1.0625rem] leading-[1.5] text-body">
                   <app-icon class="text-brand" name="person" />{{ item }}
                 </li>
               }
             </ul>
           </div>
         </div>
-        <h3 class="text-[24px]">Questions people ask</h3>
+        <h3 class="text-[1.5rem]">Questions people ask</h3>
         <app-point-rows class="grow" [points]="detail().questions" />
       </div>
     </ng-template>

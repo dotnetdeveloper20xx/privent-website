@@ -6,7 +6,7 @@ import { EXAMPLE_NOTE } from '../content/client-check';
   selector: 'app-client-check-frame',
   template: `
     <div
-      class="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line bg-white px-[clamp(14px,2vw,24px)] py-3"
+      class="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line bg-white px-[clamp(0.875rem,2vw,1.5rem)] py-3"
     >
       <span aria-hidden="true" class="flex gap-1.5">
         <span class="size-3 rounded-full bg-lilac"></span>
@@ -19,7 +19,7 @@ import { EXAMPLE_NOTE } from '../content/client-check';
         >Read only</span
       >
     </div>
-    <div class="flex flex-col gap-4 p-[clamp(14px,2vw,24px)]">
+    <div class="flex flex-col gap-4 p-[clamp(0.875rem,2vw,1.5rem)]">
       <ng-content />
       <p class="text-muted">{{ note }}</p>
     </div>

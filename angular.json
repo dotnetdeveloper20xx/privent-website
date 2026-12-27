@@ -37,7 +37,8 @@
               "src/styles/material.scss"
             ],
             "server": "src/main.server.ts",
-            "outputMode": "static"
+            "outputMode": "static",
+            "externalDependencies": ["html2canvas", "canvg", "dompurify"]
           },
           "configurations": {
             "production": {

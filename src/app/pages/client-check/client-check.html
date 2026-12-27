@@ -1,24 +1,21 @@
 <section class="border-b border-line bg-linear-to-r from-white to-tint">
   <div
-    class="wrap grid items-end gap-x-14 gap-y-4 pt-[clamp(20px,2.4vw,34px)] pb-[clamp(96px,10.5vw,142px)] nav:grid-cols-2"
+    class="wrap flex flex-col gap-3 pt-[clamp(1.25rem,2.4vw,2.125rem)] pb-[clamp(5.75rem,9vw,8.5rem)]"
   >
-    <h1 class="max-w-[22ch] text-[clamp(28px,2.9vw,40px)]">
-      Client Check, the app behind our assessments
-    </h1>
-    <p class="max-w-[60ch] text-lead text-body">
-      It gives our engineers a safe, read-only way to assess an Idira Privilege Cloud setup, and
-      ranks what it finds.
+    <h1 class="text-[clamp(1.875rem,3.6vw,3.25rem)]">Know your risks before your auditor does</h1>
+    <p class="text-[clamp(1.1875rem,1.7vw,1.5rem)] leading-snug text-body">
+      Client Check is our app for Idira Privilege Cloud. See every risk. Touch nothing.
     </p>
   </div>
 </section>
 
 <!-- The window lies over the edge of the opening. -->
-<section class="-mt-[clamp(72px,8vw,108px)]">
+<section class="-mt-[clamp(4.5rem,8vw,6.75rem)]">
   <div class="wrap">
     <h2 class="sr-only">What our engineers see</h2>
     <div
       ngTabs
-      class="grid gap-4 rounded-panel border border-lilac bg-white p-[clamp(12px,1.4vw,18px)] shadow-[0_24px_60px_rgb(24_35_93/0.12)] nav:grid-cols-[290px_minmax(0,1fr)]"
+      class="grid gap-4 rounded-panel border border-lilac bg-white p-[clamp(0.75rem,1.4vw,1.125rem)] shadow-[0_24px_60px_rgb(24_35_93/0.12)] nav:grid-cols-[18.125rem_minmax(0,1fr)]"
     >
       <ul
         ngTabList
@@ -39,12 +36,9 @@
             >
               <app-icon [name]="screen.icon" />
             </span>
-            <span class="flex flex-col gap-0.5">
-              <strong class="text-[17px] leading-tight">{{ screen.title }}</strong>
-              <span class="text-[15px] leading-snug text-body max-nav:hidden">{{
-                screen.text
-              }}</span>
-            </span>
+            <strong class="text-[clamp(1.125rem,1.5vw,1.375rem)] leading-tight">{{
+              screen.title
+            }}</strong>
           </li>
         }
       </ul>
@@ -57,7 +51,6 @@
             class="flex flex-col gap-3 rounded-control [grid-area:1/1] inert:invisible"
             [value]="screen.title"
           >
-            <p class="text-[17px] text-body nav:hidden">{{ screen.text }}</p>
             <a target="_blank" class="block rounded-control" [href]="screen.image">
               <img
                 class="h-auto w-full rounded-control border border-line"
@@ -71,33 +64,38 @@
             </a>
           </div>
         }
-        <p class="flex flex-wrap items-center gap-x-4 gap-y-1 text-muted">
-          <span class="rounded-full bg-ok-soft px-3.5 leading-8 font-semibold text-ok"
-            >Read only: it never changes your settings</span
-          >
-          {{ note }}
-        </p>
+        <p class="text-muted">{{ note }}</p>
       </div>
     </div>
   </div>
 </section>
 
 <section class="section">
-  <div class="wrap flex flex-col gap-5">
-    <h2>Why we use it</h2>
-    <app-point-cards class="gap-5!" [points]="reasons" />
-  </div>
+  <h2 class="sr-only">Safe, secure and compliant</h2>
+  <ul class="wrap grid gap-5 md:grid-cols-3">
+    @for (promise of promises; track promise.title) {
+      <li class="card flex flex-col gap-3">
+        @if (promise.icon; as icon) {
+          <span class="grid size-14 place-items-center rounded-control bg-ok-soft text-ok">
+            <app-icon class="scale-125" [name]="icon" />
+          </span>
+        }
+        <h3 class="text-[clamp(1.75rem,2.6vw,2.375rem)] leading-tight">{{ promise.title }}</h3>
+        <p class="text-[1.25rem] leading-snug text-body">{{ promise.text }}</p>
+      </li>
+    }
+  </ul>
 </section>
 
-<section class="pb-[clamp(16px,2.6vw,34px)]">
+<section class="pb-[clamp(1rem,2.6vw,2.125rem)]">
   <div class="wrap">
     <div
-      class="light-field flex flex-wrap items-center justify-between gap-x-7 gap-y-4 rounded-panel p-[clamp(20px,2.6vw,34px)]"
+      class="light-field flex flex-wrap items-center justify-between gap-x-7 gap-y-4 rounded-panel p-[clamp(1.25rem,2.6vw,2.125rem)]"
     >
-      <div class="flex min-w-0 flex-[1_1_440px] flex-col gap-3">
-        <h2>What would it find on your platform?</h2>
+      <div class="flex min-w-0 flex-[1_1_27.5rem] flex-col gap-3">
+        <h2>What would it find on yours?</h2>
         <p class="max-w-[58ch] text-lg text-body">
-          Our engineers use it as part of an assessment, and go through the results with you.
+          Our engineers run it and go through the results with you.
         </p>
       </div>
       <a matButton="filled" routerLink="/assessment">Book an assessment</a>

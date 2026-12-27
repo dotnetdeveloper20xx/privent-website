@@ -26,15 +26,15 @@ html {
 
   @include mat.button-overrides(
     (
-      filled-container-height: 52px,
+      filled-container-height: 3.25rem,
       filled-container-shape: var(--radius-button),
-      filled-horizontal-padding: 26px,
-      filled-label-text-size: 17px,
+      filled-horizontal-padding: 1.625rem,
+      filled-label-text-size: 1.0625rem,
       filled-label-text-weight: 600,
       filled-label-text-tracking: 0,
-      text-container-height: 52px,
+      text-container-height: 3.25rem,
       text-container-shape: var(--radius-button),
-      text-label-text-size: 17px,
+      text-label-text-size: 1.0625rem,
       text-label-text-weight: 600,
       text-label-text-tracking: 0,
     )
@@ -43,7 +43,7 @@ html {
   @include mat.form-field-overrides(
     (
       outlined-container-shape: var(--radius-control),
-      container-text-size: 17px,
+      container-text-size: 1.0625rem,
     )
   );
 }
@@ -62,9 +62,9 @@ html {
 .compact {
   @include mat.button-overrides(
     (
-      filled-container-height: 44px,
-      filled-horizontal-padding: 18px,
-      filled-label-text-size: 16px,
+      filled-container-height: 2.75rem,
+      filled-horizontal-padding: 1.125rem,
+      filled-label-text-size: 1rem,
     )
   );
 }

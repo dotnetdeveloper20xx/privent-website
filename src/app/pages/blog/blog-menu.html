@@ -43,11 +43,11 @@
           <span class="text-muted">{{ topic.count }}<span class="sr-only"> articles</span></span>
         </a>
         @if (topic.articles.length) {
-          <ul class="mt-1 mb-2 ml-6 flex flex-col border-l border-line">
+          <ul class="mt-1 mb-2 ml-6 flex flex-col">
             @for (item of topic.articles; track item.slug) {
               <li>
                 <a
-                  class="-ml-px block border-l-2 border-transparent py-2 pr-2 pl-4 text-[15px] leading-snug text-muted hover:text-brand aria-[current=page]:border-brand aria-[current=page]:font-semibold aria-[current=page]:text-navy"
+                  class="block rounded-control px-3 py-2 text-[0.9375rem] leading-snug text-muted hover:text-brand aria-[current=page]:bg-tint aria-[current=page]:font-semibold aria-[current=page]:text-navy"
                   [routerLink]="['/blog', item.slug]"
                   [attr.aria-current]="item.slug === article()?.slug ? 'page' : null"
                   (click)="open.set(false)"

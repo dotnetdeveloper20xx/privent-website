@@ -13,16 +13,16 @@ import { RouterLink } from '@angular/router';
     >
       <span
         aria-hidden="true"
-        class="grid size-11 max-[379px]:size-10 shrink-0 place-items-center rounded-control text-[23px] leading-none font-bold text-brand"
+        class="grid size-11 max-[379px]:size-10 shrink-0 place-items-center rounded-control text-[1.4375rem] leading-none font-bold text-brand"
         [class]="onDark() ? 'bg-white' : 'bg-tint'"
         >P</span
       >
       <span class="flex flex-col">
-        <span class="text-[23px] leading-[1.1] font-bold tracking-[0.01em]"
+        <span class="text-[1.4375rem] leading-[1.1] font-bold tracking-[0.01em]"
           >PR<span [class]="onDark() ? 'text-lilac' : 'text-brand'">i</span>VENT</span
         >
         <span
-          class="text-[12.5px] leading-[1.3] font-medium whitespace-nowrap"
+          class="text-[0.7812rem] max-[379px]:text-[0.7188rem] leading-[1.3] font-medium whitespace-nowrap"
           [class]="onDark() ? 'text-on-navy' : 'text-muted'"
           >{{ motto }}</span
         >
@@ -32,5 +32,5 @@ import { RouterLink } from '@angular/router';
 })
 export class Logo {
   readonly onDark = input(false, { transform: booleanAttribute });
-  protected readonly motto = 'Privileged access, done right';
+  protected readonly motto = 'PAM made easy. Abuse made hard.';
 }

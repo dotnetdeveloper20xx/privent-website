@@ -2,11 +2,11 @@
   <app-bot-face class="size-12" />
   <div class="flex-1 leading-snug">
     <h2 class="text-h3 tracking-normal">Ask PRiVENT</h2>
-    <p class="text-[15px] text-on-navy">Automatic answers</p>
+    <p class="text-[0.9375rem] text-on-navy">Automatic answers</p>
   </div>
   <button
     type="button"
-    class="min-h-11 cursor-pointer rounded-button px-3 text-[15px] font-semibold hover:bg-white/15"
+    class="min-h-11 cursor-pointer rounded-button px-3 text-[0.9375rem] font-semibold hover:bg-white/15"
     (click)="choose(browse)"
   >
     All questions
@@ -60,7 +60,7 @@
             <li>
               <button
                 type="button"
-                class="min-h-10 cursor-pointer rounded-button border border-brand bg-white px-4 py-1.5 text-left text-[15px] leading-snug font-semibold text-brand hover:bg-tint"
+                class="min-h-10 cursor-pointer rounded-button border border-brand bg-white px-4 py-1.5 text-left text-[0.9375rem] leading-snug font-semibold text-brand hover:bg-tint"
                 (click)="choose(question)"
               >
                 {{ question }}
@@ -93,7 +93,7 @@
         <li class="border-b border-line">
           <button
             type="button"
-            class="flex min-h-10 w-full cursor-pointer items-center justify-between gap-2 py-1.5 text-left text-[15px] leading-snug font-medium text-body hover:text-brand"
+            class="flex min-h-10 w-full cursor-pointer items-center justify-between gap-2 py-1.5 text-left text-[0.9375rem] leading-snug font-medium text-body hover:text-brand"
             (click)="complete(question)"
           >
             {{ question }}<app-icon class="text-brand" name="arrow_forward" />

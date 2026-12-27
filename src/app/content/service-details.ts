@@ -43,7 +43,7 @@ export const SERVICE_DETAILS: Readonly<Record<string, ServiceDetail>> = {
   'cyberark-health-check': {
     opening:
       'We review your vault, password changes, sessions, permissions and recovery, then give you a ranked list of what to fix.',
-    takeaway: { label: 'Get the checklist', path: '/cyberark-health-check-checklist' },
+    takeaway: { label: 'Check it yourself', path: '/cyberark-health-check-checklist' },
     problem: 'It is running, but nobody could tell you how well.',
     steps: [
       {

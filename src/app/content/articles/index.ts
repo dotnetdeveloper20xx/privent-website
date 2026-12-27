@@ -18,7 +18,8 @@ export interface ArticleSummary {
 }
 
 export type ArticleBlock =
-  | { readonly kind: 'heading' | 'paragraph'; readonly text: string }
+  /** An answer is the short version, at the top of the article. */
+  | { readonly kind: 'heading' | 'paragraph' | 'answer'; readonly text: string }
   | { readonly kind: 'list'; readonly items: readonly string[] }
   | {
       readonly kind: 'table';
@@ -26,7 +27,21 @@ export type ArticleBlock =
       readonly head: readonly string[];
       /** The first cell of each row is its heading. */
       readonly rows: readonly (readonly string[])[];
-    };
+    }
+  /** Things to do or check, in this order. */
+  | {
+      readonly kind: 'steps';
+      readonly items: readonly { readonly title: string; readonly text: string }[];
+    }
+  /** Boxes in a row, with an arrow between each two. */
+  | {
+      readonly kind: 'diagram';
+      readonly caption: string;
+      readonly boxes: readonly { readonly name: string; readonly text: string }[];
+      readonly arrows: readonly { readonly text: string; readonly both?: true }[];
+    }
+  /** A link to another article. */
+  | { readonly kind: 'article'; readonly slug: string };
 
 export interface ArticleBody {
   readonly blocks: readonly ArticleBlock[];
@@ -40,6 +55,13 @@ export type Article = ArticleSummary & ArticleBody;
 
 /** The menu of the blog, by the job the reader has to do. The slug is the topic in the address. */
 export const TOPICS = [
+  {
+    slug: 'engineer-to-engineer',
+    name: 'Engineer to engineer',
+    icon: 'cable',
+    wash: 'wash-sky',
+    about: 'How the parts work together, why it was built that way, and what to check first.',
+  },
   {
     slug: 'upgrade-self-hosted',
     name: 'Upgrade self-hosted',
@@ -88,6 +110,94 @@ export const TOPICS = [
 
 /** The most useful first. */
 export const ARTICLES: readonly ArticleSummary[] = [
+  {
+    slug: 'i-cannot-connect-what-to-check',
+    title: '“I Can’t Connect”: What to Check, in Order',
+    summary:
+      'From the Safe to the server: who is affected, which permission is missing, and which message points where.',
+    topic: 'Engineer to engineer',
+    when: 'Somebody is waiting and the session will not open',
+    minutes: 5,
+    doodle: 'cannotconnect',
+    services: ['cyberark-managed-service'],
+  },
+  {
+    slug: 'check-the-target-system-first',
+    title: 'The Password Will Not Change: What to Check on the Target System',
+    summary:
+      'The port, the sign-in, the rights and the password rules. Then which one to run: change, verify or reconcile.',
+    topic: 'Engineer to engineer',
+    when: 'A password change fails and the platform looks healthy',
+    minutes: 5,
+    doodle: 'target',
+    services: ['cyberark-managed-service', 'cpm-plugins-psm-connectors'],
+  },
+  {
+    slug: 'sia-or-psm',
+    title: 'SIA or PSM: Which One for Which System?',
+    summary:
+      'Both record a privileged session. One is made for servers and databases, the other can open almost anything.',
+    topic: 'Engineer to engineer',
+    when: 'You are choosing how people will connect',
+    minutes: 5,
+    doodle: 'twodoors',
+    services: ['cyberark-implementation', 'privilege-cloud-migration'],
+  },
+  {
+    slug: 'why-sia-does-not-replace-the-cpm',
+    title: 'Why SIA Does Not Replace the CPM',
+    summary:
+      'One controls who gets in, the other changes the passwords. What still needs a change plan, even with zero standing privilege.',
+    topic: 'Engineer to engineer',
+    when: 'Somebody asks why you still change passwords',
+    minutes: 4,
+    doodle: 'keyanddoor',
+    services: ['cyberark-implementation'],
+  },
+  {
+    slug: 'cpm-and-srs-explained',
+    title: 'CPM and SRS: Who Changes the Password Now?',
+    summary:
+      'The same job, done from your server or from the cloud. What is the same, what is different, and what surprises people.',
+    topic: 'Engineer to engineer',
+    when: 'You hear “SRS” and want to know what it means for you',
+    minutes: 4,
+    doodle: 'twogears',
+    services: ['privilege-cloud-migration', 'cyberark-health-check'],
+  },
+  {
+    slug: 'what-a-connector-server-does',
+    title: 'What Does a Connector Server Actually Do?',
+    summary:
+      'One word for six programs. What each one does, what stops without it, and why two is the smallest number.',
+    topic: 'Engineer to engineer',
+    when: 'You look after connector servers, or are about to build one',
+    minutes: 4,
+    doodle: 'connector',
+    services: ['privilege-cloud-migration', 'cyberark-managed-service'],
+  },
+  {
+    slug: 'tunnel-less-connector-architecture',
+    title: '“Tunnel-less”: The New Connector Architecture Explained',
+    summary:
+      'What Secure Tunnel was really for, what replaces it, and what to check before you remove it.',
+    topic: 'Engineer to engineer',
+    when: 'Your diagram still shows a Secure Tunnel',
+    minutes: 4,
+    doodle: 'tunnel',
+    services: ['privilege-cloud-migration'],
+  },
+  {
+    slug: 'why-the-connector-only-calls-out',
+    title: 'Why the Connector Only Calls Out, Yet Traffic Goes Both Ways',
+    summary:
+      'No inbound port from the internet, and still a secure conversation in both directions. How to explain it to the firewall team.',
+    topic: 'Engineer to engineer',
+    when: 'The security team asks which ports you need',
+    minutes: 4,
+    doodle: 'phone',
+    services: ['privilege-cloud-migration', 'cyberark-implementation'],
+  },
   {
     slug: 'cyberark-is-now-idira',
     title: 'CyberArk Is Now Idira: What Changes, the New Names and the New Owner',
@@ -268,6 +378,14 @@ export const ARTICLES: readonly ArticleSummary[] = [
 
 /** Article text is loaded only when somebody opens the article. */
 const BODIES: Readonly<Record<string, () => Promise<{ readonly BODY: ArticleBody }>>> = {
+  'i-cannot-connect-what-to-check': () => import('./i-cannot-connect-what-to-check'),
+  'check-the-target-system-first': () => import('./check-the-target-system-first'),
+  'sia-or-psm': () => import('./sia-or-psm'),
+  'why-sia-does-not-replace-the-cpm': () => import('./why-sia-does-not-replace-the-cpm'),
+  'cpm-and-srs-explained': () => import('./cpm-and-srs-explained'),
+  'what-a-connector-server-does': () => import('./what-a-connector-server-does'),
+  'tunnel-less-connector-architecture': () => import('./tunnel-less-connector-architecture'),
+  'why-the-connector-only-calls-out': () => import('./why-the-connector-only-calls-out'),
   'cyberark-is-now-idira': () => import('./cyberark-is-now-idira'),
   'idira-support-documents-training-community': () =>
     import('./idira-support-documents-training-community'),

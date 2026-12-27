@@ -28,7 +28,7 @@ interface AssessmentRequest extends Record<ListName, string> {
   selector: 'app-assessment-form',
   imports: [EmailFallback, FormField, MatButton, MatFormFieldModule, MatInput, RouterLink],
   templateUrl: './assessment-form.html',
-  host: { class: 'card flex min-h-[500px] flex-col gap-5 p-[clamp(20px,2.6vw,32px)]!' },
+  host: { class: 'card flex flex-col gap-5 p-[clamp(1.25rem,2.6vw,2rem)]!' },
 })
 export class AssessmentForm {
   private readonly enquiries = inject(EnquiryService);

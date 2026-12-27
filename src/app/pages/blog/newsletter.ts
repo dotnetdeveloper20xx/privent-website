@@ -24,7 +24,7 @@ import { EmailFallback } from '../../ui/email-fallback';
       </div>
     } @else {
       <form class="flex flex-wrap items-start gap-3.5" [formRoot]="signUp">
-        <mat-form-field appearance="outline" class="flex-[1_1_240px]">
+        <mat-form-field appearance="outline" class="flex-[1_1_15rem]">
           <mat-label>Work email</mat-label>
           <input matInput type="email" autocomplete="email" [formField]="signUp.email" />
           <mat-error>{{ signUp.email().errors()[0]?.message }}</mat-error>
@@ -35,7 +35,7 @@ import { EmailFallback } from '../../ui/email-fallback';
       </form>
     }
   `,
-  host: { class: 'card fit-grid items-center gap-x-12 gap-y-5 [--fit:360px]' },
+  host: { class: 'card fit-grid items-center gap-x-12 gap-y-5 [--fit:22.5rem]' },
 })
 export class Newsletter {
   private readonly enquiries = inject(EnquiryService);

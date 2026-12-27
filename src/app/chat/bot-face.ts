@@ -15,7 +15,7 @@ import { Component } from '@angular/core';
       <circle class="fill-lilac" cx="24" cy="5" r="3" />
       <rect class="fill-white" x="9" y="12" width="30" height="28" rx="10" />
       <rect class="fill-navy" x="13" y="17" width="22" height="13" rx="6.5" />
-      <g class="fill-lilac origin-[24px_23.5px] animate-[blink_5s_infinite]">
+      <g class="fill-lilac origin-[1.5rem_1.4688rem] animate-[blink_5s_infinite]">
         <circle cx="19" cy="23.5" r="2.6" />
         <circle cx="29" cy="23.5" r="2.6" />
       </g>

@@ -35,7 +35,7 @@ const LEVELS: readonly Level[] = ['low', 'medium', 'high', 'critical'];
       ></span>
     }
   `,
-  host: { 'aria-hidden': 'true', class: 'flex max-w-[180px] gap-1.5', '[class]': 'colour()' },
+  host: { 'aria-hidden': 'true', class: 'flex max-w-[11.25rem] gap-1.5', '[class]': 'colour()' },
 })
 export class SeverityBar {
   readonly level = input.required<Level>();

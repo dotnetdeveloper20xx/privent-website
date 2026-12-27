@@ -9,7 +9,7 @@ import { Icon } from '../../ui/icon';
   selector: 'app-platform-map',
   imports: [Icon, RouterLink],
   templateUrl: './platform-map.html',
-  host: { class: 'grid gap-6 nav:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] nav:gap-10' },
+  host: { class: 'grid gap-6 nav:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] nav:gap-8' },
 })
 export class PlatformMap {
   protected readonly areas = SERVICE_AREAS;

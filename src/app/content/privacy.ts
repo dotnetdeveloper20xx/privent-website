@@ -8,7 +8,7 @@ export const PRIVACY: readonly Point[] = [
   },
   {
     title: 'What we collect',
-    text: 'Only what you type into a form: your name, company and work email, the answers you choose about your platform, such as products, version, size and timing, and any message you add. Or just your email if you ask for new articles. The self-check answers stay in your browser. So do the questions you type into the chat box, unless you choose to continue on WhatsApp.',
+    text: 'Only what you type into a form: your name, company and work email, the answers you choose about your platform, such as products, version, size and timing, and any message you add. Or just your email if you ask for new articles. The answers to the six quick questions and the health check stay in your browser, unless you choose to send your health check to us. So do the questions you type into the chat box, unless you choose to continue on WhatsApp.',
   },
   {
     title: 'Why we collect it',

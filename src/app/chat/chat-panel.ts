@@ -26,7 +26,7 @@ import { ChatWindow } from './chat-window';
     role: 'dialog',
     'aria-label': 'Chat with PRiVENT',
     class:
-      'fixed inset-x-2 bottom-2 z-20 flex h-[min(640px,calc(100dvh-16px))] flex-col overflow-hidden rounded-panel border border-line bg-white shadow-[0_18px_60px_rgb(24_35_93/0.4)] sm:left-auto sm:right-4 sm:bottom-4 sm:w-[400px] sm:max-h-[calc(100dvh-100px)]',
+      'fixed inset-x-2 bottom-2 z-20 flex h-[min(40rem,calc(100dvh-1rem))] flex-col overflow-hidden rounded-panel border border-line bg-white shadow-[0_18px_60px_rgb(24_35_93/0.4)] sm:left-auto sm:right-4 sm:bottom-4 sm:w-[25rem] sm:max-h-[calc(100dvh-6.25rem)]',
   },
 })
 export class ChatPanel {

@@ -9,13 +9,13 @@ import { StageExample } from './stage-example';
   imports: [Icon, StageExample],
   template: `
     <div class="flex flex-col gap-4">
-      <h3 class="text-[26px]">{{ stage().title }}</h3>
-      <p class="max-w-[62ch] text-lead text-body">{{ stage().text }}</p>
+      <h3 class="text-[clamp(1.75rem,2.6vw,2.375rem)] leading-tight">{{ stage().title }}</h3>
+      <p class="max-w-[62ch] text-[1.25rem] leading-snug text-body">{{ stage().text }}</p>
       <div class="flex flex-col gap-2">
         <h4 class="font-bold">What we pay attention to</h4>
         <ul class="flex flex-col gap-2">
           @for (item of stage().attention; track item) {
-            <li class="flex gap-2.5 text-[18px] leading-[1.5] text-body">
+            <li class="flex gap-2.5 text-[1.25rem] leading-[1.4] text-body">
               <app-icon class="text-brand" name="check_circle" />{{ item }}
             </li>
           }
@@ -24,11 +24,11 @@ import { StageExample } from './stage-example';
       <dl class="mt-auto grid gap-x-6 gap-y-3 border-t border-line pt-4 sm:grid-cols-2">
         <div>
           <dt class="font-bold">What we need from you</dt>
-          <dd class="text-body">{{ stage().need }}</dd>
+          <dd class="text-[1.125rem] text-body">{{ stage().need }}</dd>
         </div>
         <div>
           <dt class="font-bold">It is finished when</dt>
-          <dd class="text-body">{{ stage().done }}</dd>
+          <dd class="text-[1.125rem] text-body">{{ stage().done }}</dd>
         </div>
       </dl>
     </div>

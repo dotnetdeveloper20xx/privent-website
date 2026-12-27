@@ -16,7 +16,7 @@ import { Doodle } from '../../ui/doodle';
         >
           <span
             aria-hidden="true"
-            class="grid w-[104px] shrink-0 place-items-center self-stretch rounded-control bg-(--wash)/55 p-2 sm:w-[148px]"
+            class="grid w-[6.5rem] shrink-0 place-items-center self-stretch rounded-control bg-(--wash)/55 p-2 sm:w-[9.25rem]"
           >
             <svg
               viewBox="0 0 240 160"
@@ -31,8 +31,8 @@ import { Doodle } from '../../ui/doodle';
             </svg>
           </span>
           <div class="flex min-w-0 flex-1 flex-col gap-1 py-1.5">
-            <p class="text-[15px] leading-snug font-semibold text-brand">{{ article.when }}</p>
-            <h3 class="text-[19px] leading-[1.3]">
+            <p class="text-[0.9375rem] leading-snug font-semibold text-brand">{{ article.when }}</p>
+            <h3 class="text-[1.1875rem] leading-[1.3]">
               <a
                 class="underline-offset-4 group-hover:text-brand after:absolute after:inset-0"
                 [routerLink]="['/blog', article.slug]"
@@ -42,7 +42,7 @@ import { Doodle } from '../../ui/doodle';
             <p class="text-copy leading-normal text-body max-sm:sr-only">
               {{ article.summary }}
             </p>
-            <p class="mt-auto pt-1 text-[15px] text-muted">
+            <p class="mt-auto pt-1 text-[0.9375rem] text-muted">
               @if (topicShown()) {
                 {{ article.topic }},
               }
