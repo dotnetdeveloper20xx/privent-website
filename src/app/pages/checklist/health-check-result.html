@@ -1,0 +1,154 @@
+<div class="flex flex-col gap-5">
+  <section class="card" aria-labelledby="first">
+    <h2 id="first">{{ result().groups.length ? 'What to do first' : 'Nothing to fix so far' }}</h2>
+    @if (!result().groups.length) {
+      <p class="mt-3 text-lg text-muted">
+        @if (result().answered === result().total) {
+          Every check is right. Do it again after your next upgrade.
+        } @else {
+          Go back and answer the checks that are still open.
+        }
+      </p>
+    }
+    <ol>
+      @for (group of result().groups; track group.title) {
+        <li class="flex gap-4 border-t border-line pt-5 pb-3 first:border-t-0">
+          <span
+            aria-hidden="true"
+            class="flex size-9 shrink-0 items-center justify-center rounded-full bg-tint font-bold text-brand"
+            >{{ $index + 1 }}</span
+          >
+          <div class="min-w-0 flex-1">
+            <h3 class="text-[1.375rem]">{{ group.title }}</h3>
+            <ul class="mt-2 flex flex-col gap-2 text-[1.0625rem]">
+              @for (check of group.fix; track check.title) {
+                <li class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <span class="w-20 font-semibold text-critical">Not yet</span>
+                  <span class="min-w-0 flex-[1_1_14rem]">{{ check.title }}</span>
+                </li>
+              }
+              @for (check of group.findOut; track check.title) {
+                <li class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <span class="w-20 font-semibold text-high">Not sure</span>
+                  <span class="min-w-0 flex-[1_1_14rem]">{{ check.title }}</span>
+                </li>
+              }
+            </ul>
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+
+  <section class="card" aria-labelledby="areas">
+    <h2 id="areas" class="text-[1.625rem]">Every area</h2>
+    <ul class="mt-4 grid gap-x-10 gap-y-3 sm:grid-cols-2">
+      @for (area of result().areas; track area.title) {
+        <li>
+          <p class="flex justify-between gap-3 text-[1.0625rem]">
+            <span class="font-semibold">{{ area.title }}</span>
+            <span class="shrink-0 text-muted">{{
+              area.unused ? 'Not used' : area.yes + ' of ' + area.total + ' right'
+            }}</span>
+          </p>
+          <span
+            aria-hidden="true"
+            class="mt-1.5 flex h-2.5 overflow-hidden rounded-full bg-line"
+            [class.invisible]="area.unused"
+          >
+            <span class="bg-ok" [style.flex-basis.%]="(100 * area.yes) / area.total"></span>
+            <span class="bg-critical" [style.flex-basis.%]="(100 * area.no) / area.total"></span>
+            <span class="bg-high" [style.flex-basis.%]="(100 * area.unsure) / area.total"></span>
+          </span>
+        </li>
+      }
+    </ul>
+    <p class="mt-5 flex flex-wrap gap-x-5 gap-y-1 text-muted">
+      <span class="flex items-center gap-2"
+        ><span aria-hidden="true" class="size-3 rounded-full bg-ok"></span>Right</span
+      >
+      <span class="flex items-center gap-2"
+        ><span aria-hidden="true" class="size-3 rounded-full bg-critical"></span>Not yet</span
+      >
+      <span class="flex items-center gap-2"
+        ><span aria-hidden="true" class="size-3 rounded-full bg-high"></span>Not sure</span
+      >
+      <span class="flex items-center gap-2"
+        ><span aria-hidden="true" class="size-3 rounded-full bg-line"></span>Not answered</span
+      >
+    </p>
+  </section>
+</div>
+
+<section
+  class="light-field flex flex-col gap-4 rounded-card p-[clamp(1.125rem,2.3vw,1.875rem)] nav:sticky nav:top-24"
+  aria-labelledby="keep"
+>
+  <h2 #actions id="keep" tabindex="-1" class="scroll-mt-24 text-[1.625rem] outline-none!">
+    Keep it or send it
+  </h2>
+
+  @if (outcome(); as sent) {
+    <div role="status" class="flex flex-col gap-4">
+      @if (sent.status === 'sent') {
+        <p class="text-lg font-semibold">Thank you. We have your health check.</p>
+        <p class="text-body">An engineer will read it and get back to you.</p>
+      } @else {
+        <app-email-fallback [outcome]="sent" />
+      }
+    </div>
+  } @else if (sending()) {
+    <form class="flex flex-col gap-2.5" novalidate (submit)="send($event)">
+      <mat-form-field appearance="outline">
+        <mat-label>Your name</mat-label>
+        <input matInput autocomplete="name" [formField]="fields.name" />
+        <mat-error>{{ fields.name().errors()[0]?.message }}</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Company</mat-label>
+        <input matInput autocomplete="organization" [formField]="fields.company" />
+        <mat-error>{{ fields.company().errors()[0]?.message }}</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Work email</mat-label>
+        <input matInput type="email" autocomplete="email" [formField]="fields.email" />
+        <mat-error>{{ fields.email().errors()[0]?.message }}</mat-error>
+      </mat-form-field>
+      <p class="text-muted">
+        We use this only to reply to you. Read our
+        <a class="font-semibold text-brand underline" routerLink="/privacy">privacy notice</a>.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <button matButton="filled" type="submit" [disabled]="fields().submitting()">
+          Send to PRiVENT
+        </button>
+        <button matButton type="button" (click)="sending.set(false)">Back</button>
+      </div>
+    </form>
+  } @else {
+    <button type="button" [class]="choice" (click)="sending.set(true)">
+      <app-icon name="support_agent" class="text-brand" />
+      <span
+        ><strong class="block text-lg">Send it to our engineers</strong>
+        <span class="text-muted">We read it and call you</span></span
+      >
+    </button>
+    <button type="button" [class]="choice" (click)="download()">
+      <app-icon name="description" class="text-brand" />
+      <span
+        ><strong class="block text-lg">Download the PDF</strong>
+        <span class="text-muted">Every answer, for your records</span></span
+      >
+    </button>
+    <a [class]="choice" [href]="mailto()">
+      <app-icon name="mail" class="text-brand" />
+      <span
+        ><strong class="block text-lg">Email it to a colleague</strong>
+        <span class="text-muted">Opens in your own email</span></span
+      >
+    </a>
+    <p class="text-body">
+      Nothing has been sent. Your answers are only on this page, and they go when you close it.
+    </p>
+  }
+</section>

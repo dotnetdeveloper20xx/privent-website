@@ -1,0 +1,98 @@
+<div class="wrap" ngTabs>
+  <h2 class="text-[clamp(1.375rem,2vw,1.75rem)]">Pick a screen to look inside</h2>
+  <ul
+    ngTabList
+    aria-label="Screens of the app"
+    selectionMode="follow"
+    class="mt-4 grid auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-3 nav:grid-cols-6"
+    [selectedTab]="selected()"
+    (selectedTabChange)="choose($event)"
+  >
+    @for (screen of screens; track screen.title) {
+      <li
+        ngTab
+        class="group flex cursor-pointer flex-col items-center justify-center gap-2.5 rounded-card border-2 border-lilac bg-white px-3 py-4 text-center shadow-[0_8px_20px_rgb(24_35_93/0.1)] transition-[translate,background-color,border-color] hover:-translate-y-0.5 hover:border-brand hover:bg-tint aria-selected:border-brand aria-selected:bg-brand aria-selected:text-white"
+        [value]="screen.title"
+      >
+        <app-icon
+          class="scale-125 text-brand group-aria-selected:text-white"
+          [name]="screen.icon"
+        />
+        <strong class="text-[clamp(1.0625rem,1.35vw,1.25rem)] leading-tight">{{
+          screen.title
+        }}</strong>
+      </li>
+    }
+  </ul>
+
+  <div
+    class="mt-5 grid grid-cols-2 items-center gap-x-[clamp(0.75rem,1.6vw,1.75rem)] gap-y-3 nav:grid-cols-[auto_minmax(0,1fr)_auto]"
+  >
+    <button type="button" aria-label="Previous screen" [class]="arrow" (click)="move(-1)">
+      <app-icon class="rotate-180" name="arrow_forward" />
+    </button>
+
+    <div
+      class="mx-auto w-full max-w-[86rem] overflow-hidden rounded-panel border border-lilac bg-white shadow-[0_24px_60px_rgb(24_35_93/0.14)] max-nav:order-first max-nav:col-span-full"
+      (touchstart)="touch($event)"
+      (touchend)="release($event)"
+    >
+      <div class="flex items-center gap-4 border-b border-line bg-tint px-4 py-2.5">
+        <span aria-hidden="true" class="flex gap-1.5">
+          <span class="size-3 rounded-full bg-lilac"></span>
+          <span class="size-3 rounded-full bg-lilac"></span>
+          <span class="size-3 rounded-full bg-lilac"></span>
+        </span>
+        <p class="min-w-0 flex-1 truncate rounded-full bg-white px-4 py-1 font-medium">
+          Client Check: {{ selected() }}
+        </p>
+      </div>
+      <!-- The pictures share one grid cell and have the same size, so nothing moves. -->
+      <div class="grid grid-cols-[minmax(0,1fr)]">
+        @for (screen of screens; track screen.title) {
+          <div ngTabPanel class="[grid-area:1/1] inert:invisible" [value]="screen.title">
+            <a target="_blank" class="block" [href]="screen.image">
+              <img
+                class="h-auto w-full"
+                width="1600"
+                height="1067"
+                [ngSrc]="screen.image"
+                [alt]="screen.alt"
+                [priority]="$first"
+              />
+              <span class="sr-only">Opens the picture in full size</span>
+            </a>
+          </div>
+        }
+      </div>
+    </div>
+
+    <button
+      type="button"
+      aria-label="Next screen"
+      class="max-nav:col-start-2"
+      [class]="arrow"
+      (click)="move(1)"
+    >
+      <app-icon name="arrow_forward" />
+    </button>
+
+    <div
+      class="col-span-full flex flex-wrap items-center justify-center gap-x-6 gap-y-1 text-muted"
+    >
+      <p class="text-[1.125rem] font-semibold text-navy">
+        {{ position() + 1 }} of {{ screens.length }}
+      </p>
+      <p>{{ note }}</p>
+      @if (canPlay()) {
+        <button
+          type="button"
+          class="min-h-11 cursor-pointer font-semibold text-brand underline underline-offset-4"
+          (click)="playing.set(!playing())"
+        >
+          {{ playing() ? 'Stop changing' : 'Change by itself' }}
+        </button>
+      }
+    </div>
+  </div>
+</div>

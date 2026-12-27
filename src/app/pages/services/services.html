@@ -1,0 +1,135 @@
+<app-page-intro
+  title="Everything your platform needs"
+  lead="Idira (CyberArk) services from certified engineers. Take one, or combine several."
+  scene="path"
+/>
+
+<section class="section">
+  <div class="wrap flex flex-col gap-5">
+    <h2 class="sr-only">Our services, in six stages</h2>
+    <div ngTabs class="overflow-hidden rounded-panel border border-line bg-white">
+      <ul
+        ngTabList
+        aria-label="Our services"
+        selectionMode="follow"
+        class="grid grid-cols-3 lg:grid-cols-6"
+        [(selectedTab)]="selected"
+      >
+        @for (stage of stages; track stage.slug) {
+          <li
+            ngTab
+            class="group stage-field flex cursor-pointer flex-col items-center justify-center gap-2 border-b border-line px-2 py-4 text-center transition-colors outline-offset-[-4px]! hover:text-brand aria-selected:border-b-white aria-selected:bg-white! aria-selected:text-brand aria-selected:shadow-[inset_0_4px_0_var(--color-brand)]"
+            [style.--stage]="$index / (stages.length - 1)"
+            [value]="stage.slug"
+          >
+            <span
+              class="grid size-12 place-items-center rounded-full bg-white text-brand group-aria-selected:bg-brand group-aria-selected:text-white"
+            >
+              <app-icon [name]="stage.icon" />
+            </span>
+            <strong class="text-[clamp(1.0625rem,1.6vw,1.375rem)] leading-tight">{{
+              stage.title
+            }}</strong>
+          </li>
+        }
+      </ul>
+
+      <!-- Every tab shares one grid cell, so all of them have the same width and height. -->
+      <div class="grid grid-cols-[minmax(0,1fr)]">
+        @for (stage of stages; track stage.slug) {
+          <div
+            ngTabPanel
+            class="grid gap-[clamp(1.25rem,3vw,3.5rem)] p-[clamp(1.125rem,2.6vw,2.75rem)] outline-offset-[-4px]! [grid-area:1/1] inert:invisible max-nav:inert:hidden nav:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)]"
+            [value]="stage.slug"
+          >
+            <div class="flex flex-col gap-4">
+              <h3 class="text-[1.25rem] font-semibold text-muted">{{ stage.brief }}</h3>
+              <ul class="flex flex-col" [class.grow]="stage.slug !== 'run' && stage.slug !== 'fix'">
+                @for (item of stage.items; track item.name) {
+                  <li
+                    class="flex grow flex-wrap items-center gap-x-8 gap-y-1 border-t border-line py-3.5 first:border-t-0"
+                  >
+                    <strong
+                      class="text-[clamp(1.5rem,2.5vw,2.25rem)] leading-tight nav:w-[8.2em] nav:shrink-0"
+                    >
+                      @if (item.link; as link) {
+                        <a
+                          class="underline decoration-lilac decoration-2 underline-offset-[0.2em] transition-colors hover:text-brand"
+                          [routerLink]="link"
+                          >{{ item.name }}</a
+                        >
+                      } @else {
+                        {{ item.name }}
+                      }
+                    </strong>
+                    <span class="text-[1.1875rem] leading-snug text-body">{{ item.text }}</span>
+                  </li>
+                }
+              </ul>
+
+              @if (stage.slug === 'run') {
+                <dl class="grid grow gap-4 sm:grid-cols-3">
+                  @for (period of calendar; track period.when) {
+                    <div class="overflow-hidden rounded-card border border-line">
+                      <dt class="bg-tint px-5 py-3 text-[1.3125rem] font-bold">
+                        {{ period.when }}
+                      </dt>
+                      @for (task of period.tasks; track task) {
+                        <dd
+                          class="flex items-start gap-3 border-t border-line px-5 py-3 text-[1.1875rem] leading-snug font-medium text-body"
+                        >
+                          <app-icon class="text-ok" name="check_circle" />{{ task }}
+                        </dd>
+                      }
+                    </div>
+                  }
+                </dl>
+              } @else if (stage.slug === 'fix') {
+                <ol class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                  @for (priority of priorities; track priority.severity) {
+                    <li class="flex flex-col gap-1.5 rounded-control border border-line p-4">
+                      <app-severity
+                        class="text-[1.1875rem] font-bold"
+                        [level]="priority.severity"
+                      />
+                      <span class="leading-snug text-body">{{ priority.text }}</span>
+                      <strong class="leading-snug font-semibold">{{ priority.first }}</strong>
+                    </li>
+                  }
+                </ol>
+              }
+            </div>
+
+            <div class="flex flex-col gap-4 rounded-card bg-tint p-[clamp(1.25rem,2.2vw,2.25rem)]">
+              <h4 class="text-[1.5rem] font-bold">What you get</h4>
+              <ul class="flex flex-col gap-3.5">
+                @for (item of stage.get; track item) {
+                  <li class="flex gap-3 text-[1.25rem] leading-snug font-medium">
+                    <app-icon class="text-ok" name="check_circle" />{{ item }}
+                  </li>
+                }
+              </ul>
+              <a matButton="filled" class="mt-auto self-start" routerLink="/assessment"
+                >Book an assessment</a
+              >
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="card flex flex-wrap items-center gap-x-5 gap-y-3">
+      <h2 class="text-[1.3125rem]">Products we work with</h2>
+      <ul class="flex flex-1 flex-wrap gap-2.5">
+        @for (product of coverage; track product) {
+          <li class="rounded-full bg-tint px-4 py-1.5 text-[1.0625rem] font-medium">
+            {{ product }}
+          </li>
+        }
+      </ul>
+      <a class="text-link" routerLink="/cyberark-for-banks"
+        >For regulated organisations<app-icon name="arrow_forward"
+      /></a>
+    </div>
+  </div>
+</section>

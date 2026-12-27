@@ -1,0 +1,88 @@
+<app-page-intro [title]="service().name" [lead]="detail().opening" [scene]="service().scene">
+  <div class="flex flex-wrap items-center gap-3.5 pt-2">
+    <a matButton="filled" routerLink="/assessment">Book an assessment</a>
+    @if (detail().takeaway; as item) {
+      <a class="text-link" [routerLink]="item.path" [fragment]="item.fragment">{{ item.label }}</a>
+    }
+    @if (forBanks()) {
+      <a class="text-link" routerLink="/work">See our work</a>
+    } @else {
+      <a class="text-link" routerLink="/services">All services</a>
+    }
+  </div>
+  @if (!forBanks()) {
+    <p class="text-muted">We have worked with LSEG, Nationwide, MUFG, Mizuho, GSK and others.</p>
+  }
+</app-page-intro>
+
+<section class="section">
+  <app-section-tabs class="wrap" [label]="service().name">
+    <ng-template appSection="what" [label]="forBanks() ? 'What we plan around' : 'What we do'">
+      <div class="flex flex-col gap-5">
+        <p class="max-w-[62ch] text-[1.25rem] leading-[1.45] font-semibold text-body">
+          “{{ detail().problem }}”
+        </p>
+        <ol class="card grid grow gap-x-10 py-1.5! nav:grid-cols-2">
+          @for (step of detail().steps; track step.title) {
+            <li class="flex gap-5 border-t border-line py-4 first:border-t-0 nav:nth-2:border-t-0">
+              @if (forBanks()) {
+                <app-icon class="mt-2 text-brand" name="check_circle" />
+              } @else {
+                <span
+                  aria-hidden="true"
+                  class="grid size-10 shrink-0 place-items-center rounded-full bg-navy text-lg font-bold text-white"
+                  >{{ $index + 1 }}</span
+                >
+              }
+              <div class="flex flex-col gap-1.5 pt-1.5">
+                <h3>{{ step.title }}</h3>
+                <p class="text-body">{{ step.text }}</p>
+              </div>
+            </li>
+          }
+        </ol>
+      </div>
+    </ng-template>
+    <ng-template appSection="exhibit" [label]="detail().exhibit.label">
+      <app-exhibit [content]="detail().exhibit" />
+    </ng-template>
+    <ng-template appSection="receive" label="What you receive, and questions">
+      <div class="flex flex-col gap-6">
+        <div class="fit-grid grow gap-6 [--fit:21.25rem]">
+          <div class="card flex flex-col gap-4">
+            <h3 class="text-[1.5rem]">What you receive</h3>
+            <ul class="flex flex-col gap-3">
+              @for (item of detail().receive; track item) {
+                <li class="flex gap-3 text-[1.0625rem] leading-[1.5] text-body">
+                  <app-icon class="text-ok" name="check_circle" />{{ item }}
+                </li>
+              }
+            </ul>
+          </div>
+          <div class="card flex flex-col gap-4">
+            <h3 class="text-[1.5rem]">What we need from you</h3>
+            <ul class="flex flex-col gap-3">
+              @for (item of detail().need; track item) {
+                <li class="flex gap-3 text-[1.0625rem] leading-[1.5] text-body">
+                  <app-icon class="text-brand" name="person" />{{ item }}
+                </li>
+              }
+            </ul>
+          </div>
+        </div>
+        <h3 class="text-[1.5rem]">Questions people ask</h3>
+        <app-point-rows class="grow" [points]="detail().questions" />
+      </div>
+    </ng-template>
+    @if (articles().length) {
+      <ng-template appSection="read" label="Read more">
+        <app-article-cards [articles]="articles()" />
+      </ng-template>
+    }
+  </app-section-tabs>
+</section>
+
+<app-closing-panel
+  title="Careful work, from the first look."
+  text="The first assessment carries no charge. If you need more, we agree the scope and the price with you before any work starts."
+/>
