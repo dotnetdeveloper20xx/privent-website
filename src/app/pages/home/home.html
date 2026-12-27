@@ -21,25 +21,12 @@
       </div>
     </div>
   </div>
-
-  <div class="border-t border-white/15 bg-white/8">
-    <div class="wrap flex flex-wrap items-center gap-x-8 gap-y-2 py-3.5">
-      <h2 class="text-copy tracking-normal text-lilac">Our certifications</h2>
-      <ul class="flex flex-wrap items-center gap-x-8 gap-y-2 font-semibold">
-        @for (item of certifications; track item.name) {
-          <li>{{ item.short }}</li>
-        }
-      </ul>
-    </div>
-  </div>
 </section>
+
+<app-badge-row />
 
 <section class="section pt-[clamp(1.75rem,3.6vw,3rem)]!">
   <app-section-tabs class="wrap" label="What we do">
-    <ng-template appSection="where" label="How we help">
-      <app-platform-map />
-    </ng-template>
-
     <ng-template appSection="services" label="Our services">
       <div class="flex flex-col gap-4">
         <h3 class="text-h2">Idira (CyberArk) services, from first look to daily running</h3>
@@ -66,6 +53,10 @@
           }
         </ul>
       </div>
+    </ng-template>
+
+    <ng-template appSection="where" label="How we help">
+      <app-platform-map />
     </ng-template>
 
     <ng-template appSection="problems" label="Common problems">

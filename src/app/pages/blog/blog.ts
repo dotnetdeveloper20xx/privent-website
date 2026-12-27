@@ -5,12 +5,13 @@ import { ArticleSearch } from '../../core/article-search';
 import { Sketch } from '../../ui/sketch';
 import { ArticleIndex } from './article-index';
 import { ArticleList } from './article-list';
+import { AskExperts } from './ask-experts';
 import { BlogMenu } from './blog-menu';
 import { Newsletter } from './newsletter';
 
 @Component({
   selector: 'app-blog',
-  imports: [ArticleIndex, ArticleList, BlogMenu, Newsletter, RouterLink, Sketch],
+  imports: [AskExperts, ArticleIndex, ArticleList, BlogMenu, Newsletter, RouterLink, Sketch],
   templateUrl: './blog.html',
   host: { class: 'blog block' },
 })

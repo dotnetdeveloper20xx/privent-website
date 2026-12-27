@@ -56,8 +56,8 @@ export type Article = ArticleSummary & ArticleBody;
 /** The menu of the blog, by the job the reader has to do. The slug is the topic in the address. */
 export const TOPICS = [
   {
-    slug: 'engineer-to-engineer',
-    name: 'Engineer to engineer',
+    slug: 'how-it-really-works',
+    name: 'How it really works',
     icon: 'cable',
     wash: 'wash-sky',
     about: 'How the parts work together, why it was built that way, and what to check first.',
@@ -115,7 +115,7 @@ export const ARTICLES: readonly ArticleSummary[] = [
     title: '“I Can’t Connect”: What to Check, in Order',
     summary:
       'From the Safe to the server: who is affected, which permission is missing, and which message points where.',
-    topic: 'Engineer to engineer',
+    topic: 'How it really works',
     when: 'Somebody is waiting and the session will not open',
     minutes: 5,
     doodle: 'cannotconnect',
@@ -126,7 +126,7 @@ export const ARTICLES: readonly ArticleSummary[] = [
     title: 'The Password Will Not Change: What to Check on the Target System',
     summary:
       'The port, the sign-in, the rights and the password rules. Then which one to run: change, verify or reconcile.',
-    topic: 'Engineer to engineer',
+    topic: 'How it really works',
     when: 'A password change fails and the platform looks healthy',
     minutes: 5,
     doodle: 'target',
@@ -137,7 +137,7 @@ export const ARTICLES: readonly ArticleSummary[] = [
     title: 'SIA or PSM: Which One for Which System?',
     summary:
       'Both record a privileged session. One is made for servers and databases, the other can open almost anything.',
-    topic: 'Engineer to engineer',
+    topic: 'How it really works',
     when: 'You are choosing how people will connect',
     minutes: 5,
     doodle: 'twodoors',
@@ -148,7 +148,7 @@ export const ARTICLES: readonly ArticleSummary[] = [
     title: 'Why SIA Does Not Replace the CPM',
     summary:
       'One controls who gets in, the other changes the passwords. What still needs a change plan, even with zero standing privilege.',
-    topic: 'Engineer to engineer',
+    topic: 'How it really works',
     when: 'Somebody asks why you still change passwords',
     minutes: 4,
     doodle: 'keyanddoor',
@@ -159,7 +159,7 @@ export const ARTICLES: readonly ArticleSummary[] = [
     title: 'CPM and SRS: Who Changes the Password Now?',
     summary:
       'The same job, done from your server or from the cloud. What is the same, what is different, and what surprises people.',
-    topic: 'Engineer to engineer',
+    topic: 'How it really works',
     when: 'You hear “SRS” and want to know what it means for you',
     minutes: 4,
     doodle: 'twogears',
@@ -170,7 +170,7 @@ export const ARTICLES: readonly ArticleSummary[] = [
     title: 'What Does a Connector Server Actually Do?',
     summary:
       'One word for six programs. What each one does, what stops without it, and why two is the smallest number.',
-    topic: 'Engineer to engineer',
+    topic: 'How it really works',
     when: 'You look after connector servers, or are about to build one',
     minutes: 4,
     doodle: 'connector',
@@ -181,7 +181,7 @@ export const ARTICLES: readonly ArticleSummary[] = [
     title: '“Tunnel-less”: The New Connector Architecture Explained',
     summary:
       'What Secure Tunnel was really for, what replaces it, and what to check before you remove it.',
-    topic: 'Engineer to engineer',
+    topic: 'How it really works',
     when: 'Your diagram still shows a Secure Tunnel',
     minutes: 4,
     doodle: 'tunnel',
@@ -192,7 +192,7 @@ export const ARTICLES: readonly ArticleSummary[] = [
     title: 'Why the Connector Only Calls Out, Yet Traffic Goes Both Ways',
     summary:
       'No inbound port from the internet, and still a secure conversation in both directions. How to explain it to the firewall team.',
-    topic: 'Engineer to engineer',
+    topic: 'How it really works',
     when: 'The security team asks which ports you need',
     minutes: 4,
     doodle: 'phone',

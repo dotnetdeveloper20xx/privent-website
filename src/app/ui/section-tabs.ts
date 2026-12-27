@@ -24,7 +24,7 @@ export class Section {
 }
 
 /**
- * The parts of a page behind tabs, so that the page stays short. Every part is in the HTML from the
+ * The parts of a page behind tabs of one size, so that the page stays short. Every part is in the HTML from the
  * start, for search engines, and all of them are printed.
  *
  * On a computer the parts share one grid cell and the last element of each part grows to fill it, so
@@ -38,14 +38,14 @@ export class Section {
       <ul
         ngTabList
         selectionMode="follow"
-        class="flex flex-wrap gap-1.5 self-start rounded-card border border-line bg-white p-1.5 print:hidden"
+        class="grid auto-rows-fr grid-cols-2 gap-1.5 self-start max-sm:self-stretch nav:auto-cols-fr nav:grid-flow-col nav:grid-cols-none rounded-card border border-line bg-white p-1.5 print:hidden"
         [attr.aria-label]="label()"
         [(selectedTab)]="selected"
       >
         @for (section of sections(); track section.name()) {
           <li
             ngTab
-            class="pill px-5 font-semibold text-body hover:bg-tint aria-selected:bg-brand aria-selected:text-white"
+            class="pill justify-center px-5 py-1.5 text-center leading-tight font-semibold text-body hover:bg-tint aria-selected:bg-brand aria-selected:text-white"
             [value]="section.name()"
           >
             {{ section.label() }}

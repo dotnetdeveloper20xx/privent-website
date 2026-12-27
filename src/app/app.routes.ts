@@ -97,10 +97,10 @@ export const routes: Routes = [
     path: 'blog',
     pathMatch: 'full',
     loadComponent: () => import('./pages/blog/blog').then((m) => m.Blog),
-    title: 'Idira (CyberArk) Blog: Expert Guides',
+    title: 'Idira (CyberArk) Blog: The Engineers’ Hangout',
     data: {
       description:
-        'Engineer to engineer: SIA or PSM, CPM and SRS, connector servers, sessions that will not open, and how to upgrade, move and fix the platform.',
+        'How Idira (CyberArk) really works: SIA or PSM, CPM and SRS, connector servers, sessions that will not open, and how to upgrade, move and fix the platform.',
     },
   },
   {

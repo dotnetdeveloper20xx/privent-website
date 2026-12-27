@@ -118,10 +118,7 @@
           }
         }
       }
-      <p class="mt-4 text-[1.25rem] font-semibold text-navy">
-        Seen this differently?
-        <a class="text-brand underline underline-offset-4" [href]="reply()">Tell us</a>
-      </p>
+      <app-ask-experts class="mt-4" [about]="article().title" />
       @if (service(); as item) {
         <aside
           aria-labelledby="service-help"

@@ -50,7 +50,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     slug: 'specialists',
-    client: 'Consultancies and technology firms',
+    client: 'Consultancies and tech firms',
     title: 'The specialists inside your delivery team',
     scene: 'partners',
     problem: 'The project is yours. The Idira (CyberArk) part needs an expert.',
@@ -102,7 +102,7 @@ export const CLIENT_GROUPS: readonly ClientGroup[] = [
     clients: [{ name: 'GSK' }, { name: 'Reckitt' }, { name: 'Sky' }],
   },
   {
-    title: 'Consultancies and technology firms',
+    title: 'Consultancies and tech firms',
     clients: [
       { name: 'IC-Consult', detail: 'UK and Germany' },
       { name: 'ProofID' },

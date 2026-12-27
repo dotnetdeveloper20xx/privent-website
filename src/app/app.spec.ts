@@ -35,7 +35,7 @@ describe('Pages', () => {
     ['/how-we-work', 'A clear path from first look to daily running'],
     ['/team', 'Meet the people behind the work'],
     ['/client-check', 'Know your risks before your auditor does'],
-    ['/blog', 'Idira (CyberArk), explained expert to expert'],
+    ['/blog', 'The hangout for Idira (CyberArk) engineers'],
     [
       '/blog/cyberark-is-now-idira',
       'CyberArk Is Now Idira: What Changes, the New Names and the New Owner',

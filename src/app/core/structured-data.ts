@@ -30,12 +30,11 @@ export function structuredData(page: PageDescription): object {
       logo: `${SITE.origin}/images/logo.png`,
       email: SITE.email,
       sameAs: [SITE.linkedIn],
-      address: {
+      address: ['Milton Keynes', 'London'].map((addressLocality) => ({
         '@type': 'PostalAddress',
-        addressLocality: 'Milton Keynes',
-        postalCode: 'MK14 6GP',
+        addressLocality,
         addressCountry: 'GB',
-      },
+      })),
       knowsAbout: ['CyberArk', 'Idira', 'Privileged access management', 'Privilege Cloud'],
     },
   ];

@@ -5,6 +5,7 @@ import { ARTICLES } from '../../content/articles';
 import { SERVICE_DETAILS } from '../../content/service-details';
 import { BANKS_PAGE, ServicePage } from '../../content/service-pages';
 import { ArticleCards } from '../../ui/article-cards';
+import { ClosingPanel } from '../../ui/closing-panel';
 import { Icon } from '../../ui/icon';
 import { PageIntro } from '../../ui/page-intro';
 import { PointRows } from '../../ui/point-rows';
@@ -15,6 +16,7 @@ import { Exhibit } from './exhibit';
 @Component({
   selector: 'app-service',
   imports: [
+    ClosingPanel,
     ArticleCards,
     Exhibit,
     Icon,

@@ -153,7 +153,7 @@ export interface Question {
 export const ASSESSMENT_FAQ: readonly Question[] = [
   {
     question: 'What does it cost?',
-    answer: 'The first assessment is free.',
+    answer: 'The first one is free.',
     more: 'If you need a deeper review, we agree the scope and the price with you before any work starts.',
   },
   {
@@ -167,12 +167,12 @@ export const ASSESSMENT_FAQ: readonly Question[] = [
     more: 'Someone who runs the platform day to day, and someone responsible for security or audit.',
   },
   {
-    question: 'We run it ourselves. Can you help?',
-    answer: 'Yes. Self-hosted, cloud or both.',
+    question: 'Is self-hosted OK?',
+    answer: 'Yes, and cloud too.',
     more: 'We also work with organisations that are moving from one to the other.',
   },
   {
-    question: 'What if we do not use it properly?',
+    question: 'Not using it well?',
     answer: 'Good. That is why you ask.',
     more: 'You are not marked. We look at what gets in the way, and make the safe way easier.',
   },

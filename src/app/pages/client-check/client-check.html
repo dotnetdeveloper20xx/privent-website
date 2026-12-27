@@ -1,6 +1,6 @@
 <section class="border-b border-line bg-linear-to-r from-white to-tint">
   <div
-    class="wrap flex flex-col gap-3 pt-[clamp(1.25rem,2.4vw,2.125rem)] pb-[clamp(5.75rem,9vw,8.5rem)]"
+    class="wrap flex flex-col gap-3 pt-[clamp(1.25rem,2.4vw,2.125rem)] pb-[clamp(1.25rem,2.4vw,2.125rem)]"
   >
     <h1 class="text-[clamp(1.875rem,3.6vw,3.25rem)]">Know your risks before your auditor does</h1>
     <p class="text-[clamp(1.1875rem,1.7vw,1.5rem)] leading-snug text-body">
@@ -9,66 +9,7 @@
   </div>
 </section>
 
-<!-- The window lies over the edge of the opening. -->
-<section class="-mt-[clamp(4.5rem,8vw,6.75rem)]">
-  <div class="wrap">
-    <h2 class="sr-only">What our engineers see</h2>
-    <div
-      ngTabs
-      class="grid gap-4 rounded-panel border border-lilac bg-white p-[clamp(0.75rem,1.4vw,1.125rem)] shadow-[0_24px_60px_rgb(24_35_93/0.12)] nav:grid-cols-[18.125rem_minmax(0,1fr)]"
-    >
-      <ul
-        ngTabList
-        aria-label="Screens of the app"
-        orientation="vertical"
-        selectionMode="follow"
-        class="grid grid-cols-2 gap-2 nav:auto-rows-fr nav:grid-cols-1"
-        [(selectedTab)]="selected"
-      >
-        @for (screen of screens; track screen.title) {
-          <li
-            ngTab
-            class="group flex cursor-pointer items-center gap-3 rounded-control border border-line px-3 py-2.5 transition-colors hover:border-brand aria-selected:border-brand aria-selected:bg-tint"
-            [value]="screen.title"
-          >
-            <span
-              class="grid size-10 shrink-0 place-items-center rounded-control bg-tint text-brand group-aria-selected:bg-brand group-aria-selected:text-white max-sm:hidden"
-            >
-              <app-icon [name]="screen.icon" />
-            </span>
-            <strong class="text-[clamp(1.125rem,1.5vw,1.375rem)] leading-tight">{{
-              screen.title
-            }}</strong>
-          </li>
-        }
-      </ul>
-
-      <!-- The pictures share one grid cell and have the same size, so nothing moves. -->
-      <div class="grid grid-cols-[minmax(0,1fr)] content-start gap-3">
-        @for (screen of screens; track screen.title) {
-          <div
-            ngTabPanel
-            class="flex flex-col gap-3 rounded-control [grid-area:1/1] inert:invisible"
-            [value]="screen.title"
-          >
-            <a target="_blank" class="block rounded-control" [href]="screen.image">
-              <img
-                class="h-auto w-full rounded-control border border-line"
-                width="1600"
-                height="1067"
-                [ngSrc]="screen.image"
-                [alt]="screen.alt"
-                [priority]="$first"
-              />
-              <span class="sr-only">Opens the picture in full size</span>
-            </a>
-          </div>
-        }
-        <p class="text-muted">{{ note }}</p>
-      </div>
-    </div>
-  </div>
-</section>
+<app-screen-tour />
 
 <section class="section">
   <h2 class="sr-only">Safe, secure and compliant</h2>
@@ -87,18 +28,7 @@
   </ul>
 </section>
 
-<section class="pb-[clamp(1rem,2.6vw,2.125rem)]">
-  <div class="wrap">
-    <div
-      class="light-field flex flex-wrap items-center justify-between gap-x-7 gap-y-4 rounded-panel p-[clamp(1.25rem,2.6vw,2.125rem)]"
-    >
-      <div class="flex min-w-0 flex-[1_1_27.5rem] flex-col gap-3">
-        <h2>What would it find on yours?</h2>
-        <p class="max-w-[58ch] text-lg text-body">
-          Our engineers run it and go through the results with you.
-        </p>
-      </div>
-      <a matButton="filled" routerLink="/assessment">Book an assessment</a>
-    </div>
-  </div>
-</section>
+<app-closing-panel
+  title="Security first. In everything we do."
+  text="Certified engineers, careful work and evidence your auditors can follow."
+/>

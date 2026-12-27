@@ -6,7 +6,7 @@ export const SITE = {
   /** Opens a WhatsApp chat. The number itself is not shown on the website. */
   whatsApp: 'https://wa.me/447889476342',
   linkedIn: 'https://www.linkedin.com/company/priventid/',
-  address: 'PRiVENT Ltd, Milton Keynes, MK14 6GP',
+  address: 'PRiVENT Ltd, Milton Keynes and London',
 } as const;
 
 export interface NavItem {
