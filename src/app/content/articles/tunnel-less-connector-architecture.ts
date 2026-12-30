@@ -27,7 +27,7 @@ export const BODY: ArticleBody = {
       kind: 'diagram',
       caption: 'Before: one client carried those jobs',
       boxes: [
-        { name: 'Idira cloud', text: 'Audit events' },
+        { name: 'IDIRA cloud', text: 'Audit events' },
         { name: 'Secure Tunnel client', text: 'On a connector server' },
         { name: 'Your SIEM', text: 'In your network' },
       ],

@@ -53,7 +53,7 @@ export type DoodleName =
         <svg:path d="M28 48h76v40H28L12 68zM26 68h1M133 56h84v44h-84l-16-22z" />
         <svg:circle cx="131" cy="78" r="3" />
         <svg:text class="mid" x="66" y="74">CyberArk</svg:text>
-        <svg:text class="big" x="177" y="87">Idira</svg:text>
+        <svg:text class="big" x="177" y="87">IDIRA</svg:text>
         <svg:path class="accent" d="M32 62l68 13M33 74l66-11" />
         <svg:path d="M66 40c14-24 72-28 100-1M157 38l10 3 3-11M62 116h112M78 128h80" />
       }

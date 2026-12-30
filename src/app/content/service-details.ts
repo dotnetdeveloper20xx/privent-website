@@ -237,7 +237,7 @@ export const SERVICE_DETAILS: Readonly<Record<string, ServiceDetail>> = {
 
   'cyberark-implementation': {
     opening:
-      'We design, build and test Idira (CyberArk) with your team, then hand over the design, test records and runbooks.',
+      'We design, build and test IDIRA (CyberArk) with your team, then hand over the design, test records and runbooks.',
     problem: 'We need this designed and built properly, the first time.',
     steps: [
       {
@@ -363,7 +363,7 @@ export const SERVICE_DETAILS: Readonly<Record<string, ServiceDetail>> = {
 
   'cyberark-managed-service': {
     opening:
-      'We run Idira (CyberArk) for you day to day, or take on the hard problems your own team passes to us.',
+      'We run IDIRA (CyberArk) for you day to day, or take on the hard problems your own team passes to us.',
     problem: 'We want experienced hands beside our team.',
     steps: [
       {

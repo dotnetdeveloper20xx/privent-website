@@ -7,7 +7,7 @@
       <div class="flex flex-col gap-4 max-lg:order-1">
         <h1 class="text-[clamp(1.875rem,3.7vw,3rem)]">Get an expert view of your platform</h1>
         <p class="max-w-[56ch] text-lead text-body">
-          One of our specialists looks at your Idira (CyberArk) setup and tells you plainly what is
+          One of our specialists looks at your IDIRA (CyberArk) setup and tells you plainly what is
           working, what is not and what to fix first.
         </p>
       </div>
@@ -24,9 +24,7 @@
       </ul>
       <div class="flex flex-wrap items-center gap-3 max-lg:order-3">
         <p class="w-full text-body">Prefer to speak to someone first?</p>
-        <a class="text-link" [href]="site.whatsApp"
-          ><app-icon name="whatsapp" />Message us on WhatsApp</a
-        >
+        <a class="text-link" appWhatsApp><app-icon name="whatsapp" />Message us on WhatsApp</a>
         <a class="text-link" [href]="'mailto:' + site.email"
           ><app-icon name="mail" />{{ site.email }}</a
         >

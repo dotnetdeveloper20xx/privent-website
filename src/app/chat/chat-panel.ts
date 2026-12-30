@@ -11,8 +11,8 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CHAT_BROWSE } from '../content/chat';
-import { SITE } from '../core/site';
 import { Icon } from '../ui/icon';
+import { WhatsAppLink } from '../ui/whats-app-link';
 import { BotFace } from './bot-face';
 import { ChatBot } from './chat-bot';
 import { ChatWindow } from './chat-window';
@@ -20,7 +20,7 @@ import { ChatWindow } from './chat-window';
 /** The chat box: the conversation, a field for the next question and the way to a person. */
 @Component({
   selector: 'app-chat-panel',
-  imports: [BotFace, Icon, RouterLink],
+  imports: [BotFace, Icon, RouterLink, WhatsAppLink],
   templateUrl: './chat-panel.html',
   host: {
     role: 'dialog',
@@ -42,15 +42,14 @@ export class ChatPanel {
   protected readonly typed = signal('');
   protected readonly suggestions = computed(() => this.bot.suggest(this.typed()));
   protected readonly browse = CHAT_BROWSE;
-  /** WhatsApp, with the last question already typed. The visitor still has to send it. */
-  protected readonly whatsApp = computed(() => {
+  /** The last question, for WhatsApp. The visitor still has to send it. */
+  protected readonly toPerson = computed(() => {
     const question = this.messages()
       .filter(({ from }) => from === 'visitor')
       .at(-1)?.text;
-    const text = question
+    return question
       ? `Hello PRiVENT, I have a question from your website: ${question}`
       : 'Hello PRiVENT, I have a question.';
-    return `${SITE.whatsApp}?text=${encodeURIComponent(text)}`;
   });
 
   constructor() {

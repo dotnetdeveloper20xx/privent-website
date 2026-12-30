@@ -135,6 +135,6 @@ export const BODY: ArticleBody = {
       title: 'PSM for SSH migration: checklist for administrators',
       url: 'https://live.paloaltonetworks.com/t5/pam-saas-articles/psmp-sia-ssh-migration-admin-checklist/ta-p/1432252',
     },
-    { title: 'What’s new in Idira', url: 'https://docs.cyberark.com/whats-new/latest/en/' },
+    { title: 'What’s new in IDIRA', url: 'https://docs.cyberark.com/whats-new/latest/en/' },
   ],
 };

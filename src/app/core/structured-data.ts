@@ -25,17 +25,13 @@ export function structuredData(page: PageDescription): object {
       ...ORGANISATION,
       name: SITE.name,
       legalName: 'PRiVENT Ltd',
-      description: 'Certified Idira (CyberArk) consultants for regulated organisations.',
+      description: 'Certified IDIRA (CyberArk) consultants for regulated organisations.',
       url: `${SITE.origin}/`,
       logo: `${SITE.origin}/images/logo.png`,
       email: SITE.email,
       sameAs: [SITE.linkedIn],
-      address: ['Milton Keynes', 'London'].map((addressLocality) => ({
-        '@type': 'PostalAddress',
-        addressLocality,
-        addressCountry: 'GB',
-      })),
-      knowsAbout: ['CyberArk', 'Idira', 'Privileged access management', 'Privilege Cloud'],
+      address: { '@type': 'PostalAddress', addressCountry: 'GB' },
+      knowsAbout: ['CyberArk', 'IDIRA', 'Privileged access management', 'Privilege Cloud'],
     },
   ];
 

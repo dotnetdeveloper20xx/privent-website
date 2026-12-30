@@ -4,7 +4,7 @@ export const BODY: ArticleBody = {
   blocks: [
     {
       kind: 'paragraph',
-      text: 'CyberArk spent more than twenty years making its name mean one thing: control over the most powerful accounts in a company. Now the name is going. The products carry a new one, Idira, and they belong to Palo Alto Networks.',
+      text: 'CyberArk spent more than twenty years making its name mean one thing: control over the most powerful accounts in a company. Now the name is going. The products carry a new one, IDIRA, and they belong to Palo Alto Networks.',
     },
     {
       kind: 'paragraph',
@@ -13,7 +13,7 @@ export const BODY: ArticleBody = {
     { kind: 'heading', text: 'What happened, in order' },
     {
       kind: 'table',
-      caption: 'From CyberArk to Idira',
+      caption: 'From CyberArk to IDIRA',
       head: ['When', 'What happened'],
       rows: [
         [
@@ -21,7 +21,7 @@ export const BODY: ArticleBody = {
           'Palo Alto Networks announced that it would buy CyberArk, for about 25 billion dollars',
         ],
         ['February 2026', 'The purchase was completed'],
-        ['May 2026', 'Idira was launched, and the new name began to appear in the products'],
+        ['May 2026', 'IDIRA was launched, and the new name began to appear in the products'],
         ['August 2026', 'The CyberArk website moved into the Palo Alto Networks website'],
         ['November 2026', 'Support, the community, training and exams moved too'],
       ],
@@ -47,9 +47,9 @@ export const BODY: ArticleBody = {
       items: [
         'Support cases go through a different portal, with new sign-ins.',
         'Security notices come out on the Palo Alto Networks page, and you have to subscribe to get them by email.',
-        'Licence files and software sit inside the Idira platform, even for self-hosted customers.',
+        'Licence files and software sit inside the IDIRA platform, even for self-hosted customers.',
         'New features arrive in the cloud service first. That was already true, and it is now much easier to see.',
-        'The certificate and PKI products that came from Venafi went elsewhere. They are part of network security now, and not part of Idira.',
+        'The certificate and PKI products that came from Venafi went elsewhere. They are part of network security now, and not part of IDIRA.',
       ],
     },
     { kind: 'heading', text: 'The names that really changed' },
@@ -60,22 +60,22 @@ export const BODY: ArticleBody = {
       rows: [
         [
           'CyberArk Privilege Cloud',
-          'Idira PAM SaaS',
+          'IDIRA PAM SaaS',
           'Many documentation pages still say Privilege Cloud',
         ],
         [
           'CyberArk Certificate Manager and PKI (once Venafi)',
           'Next-Generation Trust Security',
-          'Not part of Idira. It belongs to network security',
+          'Not part of IDIRA. It belongs to network security',
         ],
         [
           'CyberArk Blueprint',
-          'Idira Identity Security Blueprint',
-          'The vendor also writes Idira Blueprint',
+          'IDIRA Identity Security Blueprint',
+          'The vendor also writes IDIRA Blueprint',
         ],
         [
           'CyberArk Support',
-          'Idira Technical Support',
+          'IDIRA Technical Support',
           'Reached through the Palo Alto Networks portal',
         ],
         ['CyberArk Community', 'LIVEcommunity', 'Shared with other Palo Alto Networks products'],
@@ -90,38 +90,38 @@ export const BODY: ArticleBody = {
     { kind: 'heading', text: 'The names that only changed their first word' },
     {
       kind: 'paragraph',
-      text: 'For these the rule is simple: the product keeps its name, and Idira takes the place of CyberArk.',
+      text: 'For these the rule is simple: the product keeps its name, and IDIRA takes the place of CyberArk.',
     },
     {
       kind: 'table',
       caption: 'Same product, new brand',
       head: ['Old name', 'New name'],
       rows: [
-        ['CyberArk Identity Security Platform', 'Idira Identity Security Platform'],
+        ['CyberArk Identity Security Platform', 'IDIRA Identity Security Platform'],
         [
           'CyberArk Privileged Access Manager Self-Hosted',
-          'Idira Privileged Access Manager Self-Hosted',
+          'IDIRA Privileged Access Manager Self-Hosted',
         ],
-        ['CyberArk Endpoint Privilege Manager', 'Idira Endpoint Privilege Manager'],
-        ['CyberArk Secure Infrastructure Access', 'Idira Secure Infrastructure Access'],
-        ['CyberArk Secure Cloud Access', 'Idira Secure Cloud Access'],
-        ['CyberArk Secure Web Sessions', 'Idira Secure Web Sessions'],
-        ['CyberArk Secrets Manager', 'Idira Secrets Manager'],
-        ['CyberArk Secrets Hub', 'Idira Secrets Hub'],
-        ['CyberArk Credential Providers', 'Idira Credential Providers'],
+        ['CyberArk Endpoint Privilege Manager', 'IDIRA Endpoint Privilege Manager'],
+        ['CyberArk Secure Infrastructure Access', 'IDIRA Secure Infrastructure Access'],
+        ['CyberArk Secure Cloud Access', 'IDIRA Secure Cloud Access'],
+        ['CyberArk Secure Web Sessions', 'IDIRA Secure Web Sessions'],
+        ['CyberArk Secrets Manager', 'IDIRA Secrets Manager'],
+        ['CyberArk Secrets Hub', 'IDIRA Secrets Hub'],
+        ['CyberArk Credential Providers', 'IDIRA Credential Providers'],
         [
           'CyberArk Identity Governance and Administration',
-          'Idira Identity Governance and Administration',
+          'IDIRA Identity Governance and Administration',
         ],
-        ['CyberArk Threat Detection and Response', 'Idira Threat Detection and Response'],
-        ['CyberArk Marketplace', 'Idira Marketplace, inside the platform'],
-        ['CyberArk Docs', 'Idira Docs, still at docs.cyberark.com'],
+        ['CyberArk Threat Detection and Response', 'IDIRA Threat Detection and Response'],
+        ['CyberArk Marketplace', 'IDIRA Marketplace, inside the platform'],
+        ['CyberArk Docs', 'IDIRA Docs, still at docs.cyberark.com'],
       ],
     },
     { kind: 'heading', text: 'The older names people still use' },
     {
       kind: 'paragraph',
-      text: 'CyberArk had renamed several products before Idira arrived. If your documents are a few years old, you may be two names behind.',
+      text: 'CyberArk had renamed several products before IDIRA arrived. If your documents are a few years old, you may be two names behind.',
     },
     {
       kind: 'table',
@@ -195,13 +195,13 @@ export const BODY: ArticleBody = {
     { kind: 'paragraph', text: 'This part is our reading, not a quotation.' },
     {
       kind: 'paragraph',
-      text: 'The word CyberArk says privileged access. That was its strength, and for the new owner it is also a limit. Idira is meant to cover everybody: employees, developers, machines and AI agents. A buyer who hears CyberArk thinks of a vault for administrators. A new name lets the company start a wider conversation.',
+      text: 'The word CyberArk says privileged access. That was its strength, and for the new owner it is also a limit. IDIRA is meant to cover everybody: employees, developers, machines and AI agents. A buyer who hears CyberArk thinks of a vault for administrators. A new name lets the company start a wider conversation.',
     },
     {
       kind: 'paragraph',
       text: 'It also ends a practical problem. Two brands need two websites, two support desks and two exam programmes. One brand under one roof needs one of each.',
     },
-    { kind: 'heading', text: 'What the new owner can do for Idira' },
+    { kind: 'heading', text: 'What the new owner can do for IDIRA' },
     {
       kind: 'paragraph',
       text: 'Privileged access has always had a blind side. The vault knows that somebody used an administrator account at two in the morning. It does not know that the laptop behind it was showing signs of an attack an hour before. The new owner sees that laptop, and the network, and the cloud.',
@@ -231,7 +231,7 @@ export const BODY: ArticleBody = {
     },
     {
       kind: 'paragraph',
-      text: 'The first is the strongest argument. The company has published one example: its Cortex tools and the endpoint product from Idira can take rights away from an account under suspicion, and leave the computer running. For an incident team, that is a better choice than cutting off a whole machine in the middle of the day.',
+      text: 'The first is the strongest argument. The company has published one example: its Cortex tools and the endpoint product from IDIRA can take rights away from an account under suspicion, and leave the computer running. For an incident team, that is a better choice than cutting off a whole machine in the middle of the day.',
     },
     { kind: 'heading', text: 'The open questions' },
     {
@@ -292,15 +292,15 @@ export const BODY: ArticleBody = {
       url: 'https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-completes-acquisition-of-cyberark-to-secure-the-ai-era',
     },
     {
-      title: 'Idira launch announcement, Palo Alto Networks',
+      title: 'IDIRA launch announcement, Palo Alto Networks',
       url: 'https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-introduces-idira--the-next-generation-identity-security-platform-built-for-the-ai-enterprise',
     },
     {
-      title: 'CyberArk-to-Idira transition: brand and product experience',
+      title: 'CyberArk-to-IDIRA transition: brand and product experience',
       url: 'https://live.paloaltonetworks.com/t5/idira-success-blogs/cyberark-to-idira-transition-brand-product-experience/ba-p/1430444',
     },
     {
-      title: 'CyberArk is now Idira: frequently asked questions',
+      title: 'CyberArk is now IDIRA: frequently asked questions',
       url: 'https://live.paloaltonetworks.com/t5/idira-success-blogs/cyberark-is-now-idira-frequently-asked-questions/ba-p/1430244',
     },
     {
@@ -320,7 +320,7 @@ export const BODY: ArticleBody = {
       url: 'https://investors.paloaltonetworks.com/static-files/f2f15200-725b-44cc-9988-4fdacf624c98',
     },
     {
-      title: 'Cortex and Idira Endpoint Privilege Manager',
+      title: 'Cortex and IDIRA Endpoint Privilege Manager',
       url: 'https://www.paloaltonetworks.com/resources/techbriefs/cortex-and-idira-endpoint-privilege-manager',
     },
     {

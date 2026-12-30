@@ -3,10 +3,10 @@ export const SITE = {
   name: 'PRiVENT',
   origin: 'https://privent.co.uk',
   email: 'info@privent.co.uk',
-  /** Opens a WhatsApp chat. The number itself is not shown on the website. */
-  whatsApp: 'https://wa.me/447889476342',
+  /** For WhatsApp and calls. Shown when a visitor chooses WhatsApp. */
+  phone: '+44 7889 476342',
   linkedIn: 'https://www.linkedin.com/company/priventid/',
-  address: 'PRiVENT Ltd, Milton Keynes and London',
+  address: 'PRiVENT Ltd, UK',
 } as const;
 
 export interface NavItem {

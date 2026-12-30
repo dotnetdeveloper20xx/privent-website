@@ -104,7 +104,7 @@ export const BODY: ArticleBody = {
       title: 'End of life policy for self-hosted products',
       url: 'https://docs.cyberark.com/end-of-life-policy/latest/en/content/eol-self-hosted-products.htm',
     },
-    { title: 'What’s new in Idira', url: 'https://docs.cyberark.com/whats-new/latest/en/' },
+    { title: 'What’s new in IDIRA', url: 'https://docs.cyberark.com/whats-new/latest/en/' },
     {
       title: 'Configure a custom universal connector',
       url: 'https://docs.cyberark.com/plugins-pam-sh/latest/en/pam-sh/pasimp/psm_configure_universal_connector/',

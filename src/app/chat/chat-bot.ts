@@ -12,6 +12,8 @@ import { ArticleSearch } from '../core/article-search';
 
 export interface ChatReply {
   readonly text: string;
+  /** The detail under the text, one point each. */
+  readonly more?: readonly string[];
   readonly links?: readonly ChatLink[];
   /** Questions to ask next. */
   readonly next?: readonly string[];
@@ -104,8 +106,8 @@ export class ChatBot {
 
     const answer = bestAnswer(withoutTypingErrors(text));
     if (answer) {
-      const { links, next, person } = answer;
-      return { text: answer.text, links, next, person };
+      const { more, links, next, person } = answer;
+      return { text: answer.text, more, links, next, person };
     }
 
     const subject = text

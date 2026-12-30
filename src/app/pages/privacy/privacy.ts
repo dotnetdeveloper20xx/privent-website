@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { PRIVACY } from '../../content/privacy';
+import { PRIVACY, PRIVACY_UPDATED } from '../../content/privacy';
 import { PageIntro } from '../../ui/page-intro';
 import { PointRows } from '../../ui/point-rows';
 
@@ -13,10 +13,14 @@ import { PointRows } from '../../ui/point-rows';
     />
     <section class="section">
       <h2 class="sr-only">Privacy notice</h2>
-      <div class="wrap"><app-point-rows [points]="privacy" /></div>
+      <div class="wrap flex flex-col gap-4">
+        <app-point-rows [points]="privacy" />
+        <p class="text-muted">Last changed on {{ updated }}.</p>
+      </div>
     </section>
   `,
 })
 export class Privacy {
   protected readonly privacy = PRIVACY;
+  protected readonly updated = PRIVACY_UPDATED;
 }

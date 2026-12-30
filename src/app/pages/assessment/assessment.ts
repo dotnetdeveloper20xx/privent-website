@@ -2,11 +2,12 @@ import { Component, signal } from '@angular/core';
 import { ASSESSMENT_FAQ, ASSESSMENT_SCOPE } from '../../content/assessment';
 import { SITE } from '../../core/site';
 import { Icon } from '../../ui/icon';
+import { WhatsAppLink } from '../../ui/whats-app-link';
 import { AssessmentForm } from './assessment-form';
 
 @Component({
   selector: 'app-assessment',
-  imports: [AssessmentForm, Icon],
+  imports: [AssessmentForm, Icon, WhatsAppLink],
   templateUrl: './assessment.html',
 })
 export class Assessment {

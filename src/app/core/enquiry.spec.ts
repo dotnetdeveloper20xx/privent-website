@@ -1,23 +1,27 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { ENQUIRY_ENDPOINT, EnquiryService } from './enquiry';
+import { EnquiryService, FORM_KEY, FORM_SERVICE } from './enquiry';
 
-const ENQUIRY = { subject: 'Assessment request', fields: { Name: 'Sam & Co' } };
+const ENQUIRY = {
+  subject: 'Assessment request',
+  replyTo: 'sam@example.com',
+  fields: { Name: 'Sam & Co' },
+};
 
-function setUp(endpoint: string) {
+function setUp(key: string) {
   TestBed.configureTestingModule({
     providers: [
       provideHttpClient(),
       provideHttpClientTesting(),
-      { provide: ENQUIRY_ENDPOINT, useValue: endpoint },
+      { provide: FORM_KEY, useValue: key },
     ],
   });
   return { service: TestBed.inject(EnquiryService), http: TestBed.inject(HttpTestingController) };
 }
 
 describe('EnquiryService', () => {
-  it('prepares an email when no endpoint is configured', async () => {
+  it('prepares an email when there is no key for the form service', async () => {
     const { service, http } = setUp('');
     const result = await service.send(ENQUIRY);
     http.verify();
@@ -29,19 +33,29 @@ describe('EnquiryService', () => {
     });
   });
 
-  it('posts to the endpoint', async () => {
-    const { service, http } = setUp('/enquiries');
+  it('sends every answer, and an address to reply to', async () => {
+    const { service, http } = setUp('a-key');
     const result = service.send(ENQUIRY);
-    const request = http.expectOne({ method: 'POST', url: '/enquiries' });
-    expect(request.request.body).toEqual(ENQUIRY);
-    request.flush('');
+    const request = http.expectOne({ method: 'POST', url: FORM_SERVICE });
+    expect(request.request.body).toEqual({
+      access_key: 'a-key',
+      subject: 'Assessment request',
+      from_name: 'PRiVENT website',
+      replyto: 'sam@example.com',
+      Name: 'Sam & Co',
+    });
+    request.flush({ success: true });
     expect(await result).toEqual({ status: 'sent' });
   });
 
   it('never reports a failed request as sent', async () => {
-    const { service, http } = setUp('/enquiries');
-    const result = service.send(ENQUIRY);
-    http.expectOne('/enquiries').flush('', { status: 500, statusText: 'Server Error' });
-    expect((await result).status).toBe('failed');
+    const { service, http } = setUp('a-key');
+    const failed = service.send(ENQUIRY);
+    http.expectOne(FORM_SERVICE).flush('', { status: 500, statusText: 'Server Error' });
+    expect((await failed).status).toBe('failed');
+
+    const refused = service.send(ENQUIRY);
+    http.expectOne(FORM_SERVICE).flush({ success: false, message: 'Invalid key' });
+    expect((await refused).status).toBe('failed');
   });
 });

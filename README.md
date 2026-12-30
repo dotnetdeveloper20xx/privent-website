@@ -2,7 +2,7 @@
 
 **PAM made easy. Abuse made hard.**
 
-The website of PRiVENT, a team of Idira (CyberArk) specialists. It shows senior security and IT people what
+The website of PRiVENT, a team of IDIRA (CyberArk) specialists. It shows senior security and IT people what
 the team does, how it works and who they would be working with.
 
 ![The picture shown when the home page is shared](public/share/home.png)
@@ -36,12 +36,13 @@ In VS Code, open the folder and run `npm install` once in the terminal, then `np
 | ---------------------------------- | -------------------------------------------------------------------- |
 | `/`                                | Certifications, services, common problems and what a client receives |
 | `/services`                        | All services, with a page for each of seven                          |
-| `/cyberark-for-banks`              | Idira (CyberArk) work in banking                                     |
+| `/cyberark-for-banks`              | IDIRA (CyberArk) work in banking                                     |
 | `/work`, `/how-we-work`, `/team`   | Our work, how a project runs, and the people                         |
 | `/blog`                            | Articles by topic with search, and "Ask our experts"                 |
 | `/cyberark-health-check-checklist` | A health check to fill in, then send, email or save as a PDF         |
 | `/self-check`                      | A short check of your own setup                                      |
 | `/assessment`                      | Book an assessment, one question at a time                           |
+| `/about`                           | Who we are on one page, linked in the footer                         |
 | `/privacy`                         | The privacy notice                                                   |
 
 Every page also has a chat box that answers from the website's own content.
@@ -65,7 +66,7 @@ Every page also has a chat box that answers from the website's own content.
   its import to `BODIES` in `index.ts` in the same folder. Its page and sitemap entry follow from that.
   Choose its drawing from `src/app/ui/doodle.ts`, or add a new one there.
 - **Change what the chat box says.** Edit `src/app/content/chat.ts`. Each answer has a question, the words
-  that lead to it, the text, links and the questions to offer next. The chat box answers from this list,
+  that lead to it, a short answer, the detail under it, links and the questions to offer next. The chat box answers from this list,
   the version dates and the articles. It runs in the visitor's browser and sends nothing anywhere.
 - **Bring back the page about our app.** It is off the website for now. Undo the commit "Take the page
   about our app off the website". The page is still in `src/app/pages/client-check`.
@@ -85,14 +86,20 @@ Every page also has a chat box that answers from the website's own content.
 
 ## Forms
 
-The website's forms POST JSON (`{ subject, fields }`) to `enquiryEndpoint` in
-`src/environments/environment.ts`. While that is empty, or if sending fails, the visitor gets a
-ready-made email to send instead. The site never says a request was sent when it was not.
+All forms and Subscribe go through `src/app/core/enquiry.ts` to [Web3Forms](https://web3forms.com), which
+sends each one to our mailbox as an email. To switch it on:
+
+1. Enter info@privent.co.uk on web3forms.com. The access key arrives in that mailbox. It may be public.
+2. Put the key in `formKey` in `src/environments/environment.ts`, build, and send one test from each form.
+
+While the key is empty, or if sending fails, the visitor gets a ready-made email to send instead. The site
+never says a request was sent when it was not. New subscribers arrive as emails too: add them to your list
+yourself, and end every mailing with a line that says how to stop.
 
 ## Before going live
 
 1. `npm run samples` should list nobody, and the team should have approved their introductions.
-2. Set `enquiryEndpoint`, and have the draft privacy notice in `src/app/content/privacy.ts` checked.
+2. Set `formKey` (see Forms), and have the draft privacy notice in `src/app/content/privacy.ts` checked.
 3. Upload `dist/privent-website/browser` to the web host, and use `/404/index.html` as its error page.
 4. Set permanent (301) redirects on the web host for the previous website's addresses, listed at the end of
    `src/app/app.routes.ts`. Until then the pages redirect by themselves. The old shop and class pages

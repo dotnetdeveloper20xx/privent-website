@@ -18,13 +18,13 @@ export const BODY: ArticleBody = {
       rows: [
         [
           'Open or follow a support case',
-          'Customer Support Portal, then Create a Case, then Idira',
+          'Customer Support Portal, then Create a Case, then IDIRA',
           'Your old sign-in does not work',
         ],
         [
           'Search known problems and answers',
           'The same portal, under Resources, Knowledge Base',
-          'Filter by the Idira product',
+          'Filter by the IDIRA product',
         ],
         ['Read the product documentation', 'docs.cyberark.com', 'The address has not changed'],
         [
@@ -39,7 +39,7 @@ export const BODY: ArticleBody = {
         ],
         [
           'Download software or a licence file',
-          'Your Idira tenant: Setup space, Ecosystem Hub',
+          'Your IDIRA tenant: Setup space, Ecosystem Hub',
           'Self-hosted customers have a small tenant for this',
         ],
         [
@@ -59,7 +59,7 @@ export const BODY: ArticleBody = {
         ],
         [
           'Ask other users',
-          'LIVEcommunity: Products, Idira',
+          'LIVEcommunity: Products, IDIRA',
           'Technical support does not answer here',
         ],
         ['Take a course', 'The Learning Center', 'Paid self-paced courses need a subscription'],
@@ -84,7 +84,7 @@ export const BODY: ArticleBody = {
       kind: 'list',
       items: [
         'Look for the activation email, from noreply@paloaltonetworks.com. Your user name is the email address you used before.',
-        'If your company already buys from Palo Alto Networks, Idira may sit under a separate account. Use the account selector at the top.',
+        'If your company already buys from Palo Alto Networks, IDIRA may sit under a separate account. Use the account selector at the top.',
         'Find your Super User. That person decides who else can open cases. The role with limited rights cannot open one.',
         'If a partner opens cases for you, give that partner permission in the portal. Without it, they cannot help you there.',
         'Open a small case as a test. New access can take a day or two to work.',
@@ -101,7 +101,7 @@ export const BODY: ArticleBody = {
     },
     {
       kind: 'paragraph',
-      text: 'They come out on the second Wednesday of each month, with no regular issue in December. Urgent ones can appear on any day. So use a shared mailbox, and have one person look at the page as well. The email covers every Palo Alto Networks product, so look for the section on Idira.',
+      text: 'They come out on the second Wednesday of each month, with no regular issue in December. Urgent ones can appear on any day. So use a shared mailbox, and have one person look at the page as well. The email covers every Palo Alto Networks product, so look for the section on IDIRA.',
     },
     {
       kind: 'paragraph',
@@ -171,7 +171,7 @@ export const BODY: ArticleBody = {
   ],
   sources: [
     {
-      title: 'CyberArk is now Idira: frequently asked questions',
+      title: 'CyberArk is now IDIRA: frequently asked questions',
       url: 'https://live.paloaltonetworks.com/t5/idira-success-blogs/cyberark-is-now-idira-frequently-asked-questions/ba-p/1430244',
     },
     {
@@ -179,7 +179,7 @@ export const BODY: ArticleBody = {
       url: 'https://www.paloaltonetworks.com/content/dam/pan/en_US/assets/pdf/guides/idira/idira-training-certification-transition-guide.pdf',
     },
     {
-      title: 'Using the Customer Support Portal for Idira',
+      title: 'Using the Customer Support Portal for IDIRA',
       url: 'https://knowledgebase.paloaltonetworks.com/KCSArticleDetail?id=kA1hj0000001nBZCAY',
     },
     {

@@ -3,12 +3,21 @@ import { email, form, FormField, FormRoot, required } from '@angular/forms/signa
 import { MatButton } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
+import { RouterLink } from '@angular/router';
 import { EnquiryResult, EnquiryService } from '../../core/enquiry';
 import { EmailFallback } from '../../ui/email-fallback';
 
 @Component({
   selector: 'app-newsletter',
-  imports: [EmailFallback, FormField, FormRoot, MatButton, MatFormFieldModule, MatInput],
+  imports: [
+    EmailFallback,
+    FormField,
+    FormRoot,
+    MatButton,
+    MatFormFieldModule,
+    MatInput,
+    RouterLink,
+  ],
   template: `
     <div class="flex flex-col gap-2">
       <h2>Get new articles by email</h2>
@@ -32,6 +41,10 @@ import { EmailFallback } from '../../ui/email-fallback';
         <button matButton="filled" type="submit" [disabled]="signUp().submitting()">
           Subscribe
         </button>
+        <p class="w-full text-muted">
+          You can stop at any time: reply “stop” to any of our emails. Read our
+          <a class="font-semibold text-brand underline" routerLink="/privacy">privacy notice</a>.
+        </p>
       </form>
     }
   `,
@@ -53,6 +66,7 @@ export class Newsletter {
           this.result.set(
             await this.enquiries.send({
               subject: 'New articles by email',
+              replyTo: field.email().value(),
               fields: { 'Please send new articles to': field.email().value() },
             }),
           );

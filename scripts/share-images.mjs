@@ -26,7 +26,7 @@ async function draw(path) {
     .replace(/<span[^>]*>/g, ' ')
     .replace(/<[^>]+>/g, '')
     .trim();
-  const text = path === '/' ? 'You know Idira.<br>We know how to run it.' : heading;
+  const text = path === '/' ? 'You know IDIRA.<br>We know how to run it.' : heading;
   const part = (name) => page.match(new RegExp(`<${name}[ >][\\s\\S]*?</${name}>`))?.[0] ?? '';
   const scene = part('app-sketch') || part('app-scene');
   // The blog is light.
@@ -56,7 +56,7 @@ async function draw(path) {
     <body class="${blog ? '' : 'navy-field'}">
       <div${blog ? ' class="blog"' : ''}>${logo}</div>
       <main><h1>${text}</h1>${scene}</main>
-      <footer><span>Idira (CyberArk) specialists</span><span>privent.co.uk</span></footer>`,
+      <footer><span>IDIRA (CyberArk) specialists</span><span>privent.co.uk</span></footer>`,
   );
   await run(chrome, [
     '--headless',

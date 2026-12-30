@@ -6,7 +6,7 @@ export interface TeamMember {
   readonly photo: string;
   /** A short introduction, on the back of the photo. */
   readonly intro: string;
-  /** Certificates and degrees that PRiVENT has confirmed, under the introduction. */
+  /** Certificates that PRiVENT has confirmed, under the introduction. */
   readonly qualifications?: readonly string[];
   /** A made-up person that holds a place until the real details arrive. Shown with a label. */
   readonly sample?: true;
@@ -30,7 +30,7 @@ export const TEAM: readonly TeamMember[] = [
     photo: 'images/team-afzal-ahmed.webp',
     intro:
       'Afzal builds what the standard platform does not cover: custom PSM connectors and CPM plugins, including for a large European bank. With more than 15 years of software development, Afzal also connects applications and pipelines to Secrets Manager, so that passwords stay out of the code.',
-    qualifications: [PAM_SAAS_ENGINEER, 'Bachelor’s degree in Computer Science'],
+    qualifications: [PAM_SAAS_ENGINEER],
   },
   {
     name: 'Mustajab Nasir',
@@ -107,5 +107,6 @@ export const CERTIFICATIONS: readonly Certification[] = [
   {
     name: 'Palo Alto Networks PAM SaaS Engineer',
     short: 'PAM SaaS Engineer',
+    image: 'images/badge-pam-saas-engineer.webp',
   },
 ];

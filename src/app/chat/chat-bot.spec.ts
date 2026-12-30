@@ -14,8 +14,9 @@ describe('ChatBot', () => {
 
   it('answers each of its own questions, and offers only questions it can answer', async () => {
     expect(new Set(QUESTIONS).size).toBe(QUESTIONS.length);
-    for (const { question, text, next = [] } of ANSWERS) {
-      expect((await reply(question)).text, question).toBe(text);
+    for (const { question, text, more = [], next = [] } of ANSWERS) {
+      expect(await reply(question), question).toMatchObject({ text, more });
+      expect(more.length, question).toBeGreaterThan(1);
       for (const offered of next.filter((label) => !/^\d/.test(label))) {
         expect(QUESTIONS, question).toContain(offered);
       }
@@ -53,7 +54,7 @@ describe('ChatBot', () => {
     ['we are a bank', 'Do you work with banks?'],
     ['what does the assesment cost', 'What does an assessment cost?'],
     ['what is a PVWA', 'What do Vault, CPM, PVWA and PSM mean?'],
-    ['why did cyberark change its name to idira', 'Why is CyberArk now called Idira?'],
+    ['why did cyberark change its name to idira', 'Why is CyberArk now called IDIRA?'],
     ['who is palo alto', 'Who is Palo Alto Networks?'],
     ['how long does an upgrade take', 'How long does it take?'],
     ['do you have 24/7 support', 'What are your support hours?'],
@@ -87,9 +88,16 @@ describe('ChatBot', () => {
     ['we were hacked', 'We patched a security flaw. Are we safe now?'],
     ['what do auditors ask', 'What do auditors ask about privileged access?'],
     ['what is EPM', 'What is the difference between EPM and PAM?'],
-    ['is BeyondTrust better', 'How does Idira compare with other products?'],
+    ['is BeyondTrust better', 'How does IDIRA compare with other products?'],
     ['what is Cortex', 'What else does Palo Alto Networks make?'],
     ['where do we start', 'Where should we start?'],
+    ['should we use SIA', 'Should we use SIA or PSM?'],
+    ['I cannot connect to a server', 'Somebody cannot connect. What should we check?'],
+    ['which ports do we open', 'Which firewall ports does the cloud version need?'],
+    ['our project has stalled', 'Can you rescue a stalled project?'],
+    ['what is SRS', 'What is the difference between the CPM and the Secrets Rotation Service?'],
+    ['what does DORA require', 'What does DORA ask about privileged access?'],
+    ['how do I unsubscribe', 'How do I subscribe to new articles, or stop?'],
     ['contractors need access', 'How do suppliers get access?'],
     [
       'our connector servers run an old windows',

@@ -4,7 +4,7 @@ export const BODY: ArticleBody = {
   blocks: [
     {
       kind: 'paragraph',
-      text: 'Most security updates are finished when the new version is running. Three of the advisories for Idira (CyberArk) self-hosted are not. If you installed your platform with the vendor’s deployment automation, a secret may be sitting in a log file, and the upgrade leaves it there.',
+      text: 'Most security updates are finished when the new version is running. Three of the advisories for IDIRA (CyberArk) self-hosted are not. If you installed your platform with the vendor’s deployment automation, a secret may be sitting in a log file, and the upgrade leaves it there.',
     },
     { kind: 'heading', text: 'What the advisories say' },
     {

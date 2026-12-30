@@ -200,7 +200,7 @@ export const ARTICLES: readonly ArticleSummary[] = [
   },
   {
     slug: 'cyberark-is-now-idira',
-    title: 'CyberArk Is Now Idira: What Changes, the New Names and the New Owner',
+    title: 'CyberArk Is Now IDIRA: What Changes, the New Names and the New Owner',
     summary:
       'Every product with its old and new name, what stays the same, and what to ask Palo Alto Networks.',
     topic: 'Names, licences and support',
@@ -211,7 +211,7 @@ export const ARTICLES: readonly ArticleSummary[] = [
   },
   {
     slug: 'idira-support-documents-training-community',
-    title: 'Where to Find Idira Support, Documents, Licences and Training',
+    title: 'Where to Find IDIRA Support, Documents, Licences and Training',
     summary:
       'The old CyberArk community has closed. Where each thing went, and what stops people at the door.',
     topic: 'Names, licences and support',
@@ -222,7 +222,7 @@ export const ARTICLES: readonly ArticleSummary[] = [
   },
   {
     slug: 'stay-upgrade-or-move-to-the-cloud',
-    title: 'Idira (CyberArk) Self-Hosted: Stay, Upgrade or Move to the Cloud?',
+    title: 'IDIRA (CyberArk) Self-Hosted: Stay, Upgrade or Move to the Cloud?',
     summary:
       'Six questions that decide it. Then what a move to Privilege Cloud involves, what does not come across, and the days when no password changes.',
     topic: 'Move to the cloud',
@@ -233,7 +233,7 @@ export const ARTICLES: readonly ArticleSummary[] = [
   },
   {
     slug: 'ten-questions-before-you-renew',
-    title: 'Renewing Idira (CyberArk): What You Already Own, and Ten Questions to Ask',
+    title: 'Renewing IDIRA (CyberArk): What You Already Own, and Ten Questions to Ask',
     summary:
       'What each licence includes, what costs extra, and what a good answer from the supplier sounds like.',
     topic: 'Names, licences and support',
@@ -244,7 +244,7 @@ export const ARTICLES: readonly ArticleSummary[] = [
   },
   {
     slug: 'zero-standing-privilege-in-a-cyberark-setup',
-    title: 'Zero Standing Privilege: What It Changes in an Idira (CyberArk) Setup',
+    title: 'Zero Standing Privilege: What It Changes in an IDIRA (CyberArk) Setup',
     summary:
       'A vaulted password is not the same thing. What happens in a session, what changes for you, and where to start.',
     topic: 'Design and audit',
@@ -257,7 +257,7 @@ export const ARTICLES: readonly ArticleSummary[] = [
     slug: 'what-auditors-ask-about-privileged-access',
     title: 'Privileged Access Rights: What ISO 27001 and DORA Auditors Ask',
     summary:
-      'Five questions, the evidence behind each one, and where to find it in an Idira (CyberArk) platform.',
+      'Five questions, the evidence behind each one, and where to find it in an IDIRA (CyberArk) platform.',
     topic: 'Design and audit',
     when: 'An ISO 27001 or DORA audit is on the calendar',
     minutes: 3,
@@ -266,7 +266,7 @@ export const ARTICLES: readonly ArticleSummary[] = [
   },
   {
     slug: 'your-next-step-is-15-2',
-    title: 'Idira (CyberArk) Support Dates: How to Choose Your Next Version',
+    title: 'IDIRA (CyberArk) Support Dates: How to Choose Your Next Version',
     summary:
       'A version can be supported for a year and never get another security fix. How to read the policy, and why 15.0 and 14.4 lead to 15.2.',
     topic: 'Upgrade self-hosted',
@@ -277,7 +277,7 @@ export const ARTICLES: readonly ArticleSummary[] = [
   },
   {
     slug: 'four-things-that-can-stop-a-15-2-upgrade',
-    title: 'Idira (CyberArk) 15.2 Upgrade: Four Things That Can Stop It',
+    title: 'IDIRA (CyberArk) 15.2 Upgrade: Four Things That Can Stop It',
     summary:
       'Old keys, a DNS name, the wrong order and an old Threat Analytics server. Then the preparation that makes any upgrade dull.',
     topic: 'Upgrade self-hosted',
@@ -299,7 +299,7 @@ export const ARTICLES: readonly ArticleSummary[] = [
   },
   {
     slug: 'windows-server-2016-connectors',
-    title: 'Replacing Idira (CyberArk) Connector Servers When Windows Runs Out of Support',
+    title: 'Replacing IDIRA (CyberArk) Connector Servers When Windows Runs Out of Support',
     summary:
       'Windows Server 2016 is the current case. A safe order of work, and the list of things teams forget.',
     topic: 'Move to the cloud',
@@ -310,7 +310,7 @@ export const ARTICLES: readonly ArticleSummary[] = [
   },
   {
     slug: 'epm-is-moving-the-final-dates',
-    title: 'Endpoint Privilege Manager Moves to Idira: The Dates and What Breaks',
+    title: 'Endpoint Privilege Manager Moves to IDIRA: The Dates and What Breaks',
     summary:
       'Find the date for your region, and start with the agents. They take the longest, and activation cannot be undone.',
     topic: 'Move to the cloud',
@@ -321,7 +321,7 @@ export const ARTICLES: readonly ArticleSummary[] = [
   },
   {
     slug: 'as400-and-mainframe-connectors-in-15-2',
-    title: 'Idira (CyberArk) 15.2 Drops Its AS400 and Mainframe Connectors. Now What?',
+    title: 'IDIRA (CyberArk) 15.2 Drops Its AS400 and Mainframe Connectors. Now What?',
     summary:
       'The vendor’s advice is not to upgrade PSM if you need them. Here are three choices, and how to pick one.',
     topic: 'Upgrade self-hosted',
@@ -354,7 +354,7 @@ export const ARTICLES: readonly ArticleSummary[] = [
   },
   {
     slug: 'where-the-idira-documents-disagree',
-    title: 'Four Places the Idira Documents Disagree',
+    title: 'Four Places the IDIRA Documents Disagree',
     summary:
       'Two official pages, two different answers. What each one says, and how to stay safe either way.',
     topic: 'Fix and secure',
@@ -365,7 +365,7 @@ export const ARTICLES: readonly ArticleSummary[] = [
   },
   {
     slug: 'when-a-system-needs-its-own-cpm-plugin',
-    title: 'Idira (CyberArk) CPM Plugins: When You Need a Custom One',
+    title: 'IDIRA (CyberArk) CPM Plugins: When You Need a Custom One',
     summary:
       'The password that nobody rotates is usually on the system with no standard connector. How to decide, and how to build one that lasts.',
     topic: 'Fix and secure',

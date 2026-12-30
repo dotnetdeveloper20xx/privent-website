@@ -4,7 +4,10 @@ export interface ChatAnswer {
   readonly question: string;
   /** Words and phrases that point to this answer. A word also finds longer forms of itself. */
   readonly words: readonly string[];
+  /** The short answer, enough by itself. */
   readonly text: string;
+  /** The detail under it, one point each. */
+  readonly more?: readonly string[];
   readonly links?: readonly ChatLink[];
   /** Questions to offer next. Each is the question of another answer. */
   readonly next?: readonly string[];
@@ -44,7 +47,13 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
       {
         question: 'How can you help me?',
         words: ['help', 'services', 'what do you do', 'what you do', 'offer', 'can you do'],
-        text: 'We work on Idira (CyberArk) platforms: health checks, upgrades, moves to Privilege Cloud, design and implementation, custom plugins and connectors, audit findings, and running the platform day to day. Which of these is closest to what you need?',
+        text: 'We work on IDIRA (CyberArk) platforms: health checks, upgrades, moves to Privilege Cloud, design and implementation, custom plugins and connectors, audit findings, and running the platform day to day. Which of these is closest to what you need?',
+        more: [
+          'Assess: a health check or an audit review that tells you where you stand, with findings listed worst first.',
+          'Design and build: a new platform, an upgrade, a move to Privilege Cloud, or a plugin for a system nothing standard supports.',
+          'Onboard: accounts found, ranked and brought in, and passwords taken out of scripts and files.',
+          'Run and fix: we look after the platform with you, or your own team calls us for the hard problems.',
+        ],
         links: [{ label: 'Compare all services', path: '/services' }],
         next: [
           'Something is not working. Can you look at it?',
@@ -65,6 +74,12 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'good at',
         ],
         text: 'Good moments to talk to us are when an audit is close, an upgrade feels risky, password changes keep failing, or the person who built the platform has left. You deal with the certified specialists who do the work, nothing changes without your approval, and we leave you able to run it without us.',
+        more: [
+          'The people you meet are the people who do the work.',
+          'We design around how your administrators really work, because a platform that people avoid protects nothing.',
+          'We move in small steps, each with a way back, so go-live does not stop the business.',
+          'You keep the designs, the test records and the runbooks.',
+        ],
         links: [{ label: 'How we work', path: '/how-we-work' }],
         next: [
           'Who have you worked with?',
@@ -85,7 +100,13 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'portfolio',
           'projects',
         ],
-        text: 'Banks and financial services, global brands, and other security firms who bring us in as their Idira (CyberArk) specialists. The names are on our work page.',
+        text: 'Banks and financial services, global brands, and other security firms who bring us in as their IDIRA (CyberArk) specialists. The names are on our work page.',
+        more: [
+          'Banks and financial services: LSEG, Nationwide, MUFG, Mizuho, SMBC Nikko, Belfius Bank, Deutsche Kreditbank and Qatar National Bank.',
+          'Global brands: GSK, Reckitt and Sky.',
+          'Consultancies and tech firms, including IC-Consult, ProofID, IBM Security in Luxembourg and MTI Technology.',
+          'We describe the kind of work we do, and keep the details of each client private.',
+        ],
         links: [{ label: 'Our work', path: '/work' }],
         next: ['Do you work with banks?', 'Do you work with other consultancies?'],
       },
@@ -93,6 +114,12 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
         question: 'Do you work with banks?',
         words: ['bank', 'financial', 'finance', 'regulated', 'insurance'],
         text: 'Yes. Much of our work is for banks and other regulated organisations, so we plan around change windows, regulators and systems that cannot stop.',
+        more: [
+          'We have worked on privileged access for eight banks and market operators, including LSEG, Nationwide, MUFG and Mizuho.',
+          'Work is rehearsed and timed first, so that it fits your change window. The point of no return is agreed before we start.',
+          'Designs, approvals and test results are kept as we go, so the evidence exists when a regulator or auditor asks.',
+          'Old trading applications and appliances with no standard connector can get a plugin of their own.',
+        ],
         links: [
           { label: 'For regulated organisations', path: '/cyberark-for-banks' },
           { label: 'Our work', path: '/work' },
@@ -111,6 +138,11 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'other firms',
         ],
         text: 'Yes. Other security firms bring us in as their specialists. We join the delivery team and work to its methods, under its lead.',
+        more: [
+          'The client relationship stays yours. We take the IDIRA (CyberArk) part that needs an expert.',
+          'You keep the design with its reasons, and everything we built.',
+          'Firms we have worked with include IC-Consult, ProofID, FSP, Savanti, IBM Security, MTI Technology and InfoSec K2K.',
+        ],
         links: [{ label: 'Our work', path: '/work' }],
         next: ['Which certifications do you hold?', 'How do I talk to a person?'],
       },
@@ -126,7 +158,13 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'aamir',
           'who will i',
         ],
-        text: 'PRiVENT was established by Aamir Khan, and is a team of certified Idira (CyberArk) specialists. The people who scope your work are the people who deliver it.',
+        text: 'PRiVENT was established by Aamir Khan, and is a team of certified IDIRA (CyberArk) specialists. The people who scope your work are the people who deliver it.',
+        more: [
+          'Aamir Khan founded PRiVENT, leads its technical direction and is a CyberArk Guardian.',
+          'Afzal Ahmed builds custom PSM connectors and CPM plugins, and connects applications to Secrets Manager.',
+          'Mustajab Nasir and Abdur Rehman are PAM engineers. Aamir Shahzad is a PAM consultant.',
+          'Sudipta Chakraborty manages security projects: scope, approvals, change windows and reporting.',
+        ],
         links: [{ label: 'Meet the team', path: '/team' }],
         next: ['Which certifications do you hold?', 'How do you work?'],
       },
@@ -142,6 +180,11 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'cde',
         ],
         text: 'Seven credentials between us: CyberArk Guardian, Certified Delivery Engineer (CDE) for PAM, CPC, EPM, Access and Cert SaaS, and Palo Alto Networks Certified Privileged Access Manager SaaS Engineer.',
+        more: [
+          'The CDE certificates cover five areas: PAM, Privilege Cloud (CPC), Endpoint Privilege Manager (EPM), Access, and Cert SaaS.',
+          'The Palo Alto Networks certificate is about the cloud version, now called IDIRA PAM SaaS.',
+          'The programmes moved to Palo Alto Networks in November 2026, so ask any supplier, us included, for the current status and not only a logo.',
+        ],
         links: [{ label: 'Meet the team', path: '/team' }],
         next: ['Who have you worked with?'],
       },
@@ -158,6 +201,13 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'methodology',
         ],
         text: 'In five stages: assess, design, build and test, hand over, and operate if you want us to stay. You can join at any stage. Some clients need a full implementation, others only need one problem fixed.',
+        more: [
+          'Assess: we look at how people really use the platform. You receive a list of findings, worst first.',
+          'Design: the hard questions are settled early. You receive an approved design with a reason for every decision.',
+          'Build and test: we also test what happens when something fails. You receive test records you can show an auditor.',
+          'Hand over: your team does the work while we watch. You receive runbooks your team can use.',
+          'Operate, if you want it: we look for the small signs early and send a monthly report that says what changed.',
+        ],
         links: [{ label: 'See the five stages', path: '/how-we-work' }],
         next: [
           'How do you keep changes safe?',
@@ -177,6 +227,12 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'scope of work',
         ],
         text: 'There are three. We deliver a project with a clear scope. We run the platform with you, within rules you set. Or we back up your own team when a problem needs an expert.',
+        more: [
+          'A project: we lead, to a scope you have agreed. You keep approvals and change windows. It ends when your team can run it without us.',
+          'We run it with you: administration, onboarding, health checks and reports. You keep policy, priorities and approvals.',
+          'We back up your team: hard problems, custom connectors and training. Your team leads and makes every decision.',
+          'You can start with one and change to another when your team changes.',
+        ],
         links: [{ label: 'How much of it we do', path: '/how-we-work', fragment: 'ways' }],
         next: ['Can you run the platform for us?', 'What does an assessment cost?'],
       },
@@ -195,6 +251,13 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'production',
         ],
         text: 'Designs and changes pass agreed checkpoints before they reach production. We test formally, onboard in waves and agree the way back before we start.',
+        more: [
+          'You sign off before anything reaches production.',
+          'We try the change, and the way back, on a test system first.',
+          'You choose the change window, and one named person can call it off.',
+          'The first accounts move, then we stop and check before the rest follow.',
+          'Afterwards you have a record of what changed, who approved it and what was tested.',
+        ],
         links: [{ label: 'What you can hold us to', path: '/how-we-work', fragment: 'promises' }],
         next: ['Can you upgrade our platform?', 'What happens when something goes wrong?'],
       },
@@ -211,6 +274,12 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'documentation',
         ],
         text: 'No. Your team works beside ours and keeps the designs and runbooks. Knowledge transfer is part of the job, so staying with us is a choice.',
+        more: [
+          'You keep four things: the approved design, the test records, the runbooks and the audit evidence.',
+          'Your team fixes a real fault with us beside them before we leave.',
+          'Runbooks are written for somebody who was just woken up, not for the person who built it.',
+          'If we run the platform for you, you can take it back whenever you choose, runbooks included.',
+        ],
         links: [{ label: 'What you can hold us to', path: '/how-we-work', fragment: 'promises' }],
         next: ['Do you offer training?', 'Can you run the platform for us?'],
       },
@@ -227,13 +296,15 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'europe',
           'milton keynes',
           'london',
-          'milton keynes',
-          'london',
           'remote',
           'on site',
           'travel',
         ],
-        text: 'PRiVENT Ltd is in Milton Keynes and London, and we work across the UK and Europe. Whether the work is done on site or remotely is something to agree with the team.',
+        text: 'PRiVENT Ltd is in the UK, and we work across the UK and Europe. Whether the work is done on site or remotely is something to agree with the team.',
+        more: [
+          'Our clients are in the UK and abroad, for example in Belgium, Germany, Luxembourg and Qatar.',
+          'If your rules say that work must be done from a certain place, tell us at the start, so that it is part of the plan.',
+        ],
         next: ['How do I talk to a person?'],
       },
       {
@@ -253,6 +324,11 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'insured',
         ],
         text: 'I have no information about company certificates, so I will not guess. Our people hold seven personal credentials from CyberArk and Palo Alto Networks. For supplier checks, please ask the team what you need to see.',
+        more: [
+          'The personal credentials are CyberArk Guardian, CDE for PAM, CPC, EPM, Access and Cert SaaS, and Palo Alto Networks PAM SaaS Engineer.',
+          'If you have a supplier questionnaire, send it to info@privent.co.uk and the team can answer it for you.',
+          'If your question is about your own ISO 27001 audit, we can help with the part about privileged access.',
+        ],
         links: [{ label: 'Meet the team', path: '/team' }],
         next: ['Which certifications do you hold?'],
         person: true,
@@ -261,6 +337,10 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
         question: 'Will you sign a confidentiality agreement?',
         words: ['nda', 'non-disclosure', 'confidential', 'confidentiality', 'sign an'],
         text: 'I do not know which terms apply, so please ask the team. Terms are agreed before any work starts.',
+        more: [
+          'If your company has its own agreement, send it with your first message so that it can be read early.',
+          'Until something is signed, leave out server names, passwords and anything you would not put in an email.',
+        ],
         next: ['How do you keep changes safe?'],
         person: true,
       },
@@ -275,6 +355,11 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'access to our',
         ],
         text: 'Our app, Client Check, only reads and never retrieves a password. For work on your platform, you decide which access we get and for how long, and you can take it away. Please never type a password here or put one in an email.',
+        more: [
+          'Our engineers can work through your own controls: named accounts, recorded sessions and access that ends on a date.',
+          'Most work needs the right to use an account, not to see its password. In the platform those are two separate permissions.',
+          'At the end, take our access away and change any password that was shown during the work. That is good practice with every supplier.',
+        ],
         next: ['What is Client Check?', 'How do you keep changes safe?'],
       },
       {
@@ -290,6 +375,12 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'begin',
         ],
         text: 'If you have two minutes, take the self-check: six questions, no email address. If you want to go deeper, use the health check tool with your team. It shows what to fix first. If you already know that something is wrong, book an assessment.',
+        more: [
+          'The self-check asks about coverage, password changes, recovery, daily use, version and evidence.',
+          'The health check tool goes area by area, self-hosted or cloud. Your answers stay on the page unless you send them.',
+          'For an assessment, bring somebody who runs the platform and somebody responsible for security or audit. The first one carries no charge.',
+          'If you are about to renew or upgrade, start with your version, because its support dates set your timetable.',
+        ],
         links: [
           { label: 'Take the self-check', path: '/self-check' },
           { label: 'Health check tool', path: '/cyberark-health-check-checklist' },
@@ -300,13 +391,60 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
       {
         question: 'What can I read on your blog?',
         words: ['blog', 'article', 'articles', 'read about', 'guides', 'news'],
-        text: 'The articles are sorted by the job in front of you: upgrade self-hosted, move to the cloud, fix and secure, design and audit, licences and support, and the change from CyberArk to Idira. Ask me about one, or search the blog.',
+        text: 'The articles are sorted by the job in front of you: upgrade self-hosted, move to the cloud, fix and secure, design and audit, licences and support, and the change from CyberArk to IDIRA. Ask me about one, or search the blog.',
+        more: [
+          'Upgrades: what can stop a move to 15.2, and why your next step is probably 15.2.',
+          'Cloud: what really changes, SIA or PSM, the CPM and the Secrets Rotation Service.',
+          'Daily work: what to check when somebody cannot connect, and why to look at the target system first.',
+          'You can also use “Ask our experts” on the blog to send in a question for the team to explain.',
+        ],
         links: [{ label: 'Open the blog', path: '/blog' }],
         next: [
-          'Why is CyberArk now called Idira?',
+          'Why is CyberArk now called IDIRA?',
           'What can stop an upgrade?',
           'What is zero standing privilege?',
         ],
+      },
+      {
+        question: 'What do we keep at the end?',
+        words: [
+          'what do we keep',
+          'at the end',
+          'handover pack',
+          'left with',
+          'runbook',
+          'runbooks',
+          'what remains',
+        ],
+        text: 'Four things stay with you: the approved design, the test records, the runbooks and the audit evidence.',
+        more: [
+          'The design says what was built, and why it was built that way.',
+          'The test records say what was checked before go-live, with the result.',
+          'The runbooks say how your team runs it from here, step by step.',
+          'The evidence says who approved each change, and when.',
+        ],
+        links: [{ label: 'See the five stages', path: '/how-we-work' }],
+        next: ['Will we depend on you afterwards?', 'How do you work?'],
+      },
+      {
+        question: 'What do you need from us?',
+        words: [
+          'need from us',
+          'need from me',
+          'our part',
+          'what must we',
+          'requirements from',
+          'do we need to provide',
+        ],
+        text: 'One person who knows the platform, one who can approve changes, and access for our engineers through your own controls.',
+        more: [
+          'For a health check: somebody who runs it every day, somebody responsible for security or audit, and your last audit findings if you have them.',
+          'For an upgrade: a test environment, a change window, and the person who can call it off.',
+          'For a cloud move: the owners of your scripts and integrations, and your network and directory teams.',
+          'For a plugin: a test copy of the target system, with an account on it.',
+        ],
+        links: [{ label: 'Our services', path: '/services' }],
+        next: ['Who should join the assessment?', 'How do you keep changes safe?'],
       },
     ],
   },
@@ -329,6 +467,11 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'expensive',
         ],
         text: 'An initial assessment carries no charge. If you need a deeper review, we agree the scope and the price with you before any work starts.',
+        more: [
+          'In the first assessment a specialist looks at platform health, coverage, everyday use and audit readiness.',
+          'There is no list of prices on this website, and I will not guess one. The size and state of your platform decide it.',
+          'To get a useful answer quickly, tell us your version, about how many privileged accounts you have, and what is prompting this.',
+        ],
         links: [{ label: 'Book an assessment', path: '/assessment' }],
         next: ['What happens in an assessment?', 'What do your services cost?'],
       },
@@ -336,6 +479,11 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
         question: 'What do your services cost?',
         words: ['services cost', 'project cost', 'upgrade cost', 'cost of', 'cost to', 'rates'],
         text: 'There is no price list on this website, because the work depends on your platform. We agree the scope and the price with you before any work starts, and the first assessment carries no charge.',
+        more: [
+          'What usually moves the price: how many components and sites you have, how many custom plugins, how old the version is, and whether a test environment exists.',
+          'You can choose a project with a clear scope, a service that runs the platform with you, or expert help for your own team.',
+          'A health check first often saves money, because you only pay to fix what matters.',
+        ],
         links: [{ label: 'Book an assessment', path: '/assessment' }],
         next: ['What happens in an assessment?'],
         person: true,
@@ -344,6 +492,13 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
         question: 'What happens in an assessment?',
         words: ['assessment', 'assess', 'what do you check', 'review our'],
         text: 'A specialist looks at platform health, which privileged accounts are covered, how people really use it, and whether you could show an auditor evidence today. Then we tell you plainly what is working, what is not and what to fix first.',
+        more: [
+          'Platform health: version, configuration, performance and resilience.',
+          'Coverage: which privileged accounts are protected, and which are not.',
+          'Everyday use: onboarding, password changes, sessions, and how teams work around them.',
+          'Audit readiness: whether you could show evidence today.',
+          'You book it with a few questions, one at a time. All of them can be left open, except how to reach you.',
+        ],
         links: [{ label: 'Book an assessment', path: '/assessment' }],
         next: [
           'Who should join the assessment?',
@@ -355,6 +510,11 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
         question: 'Who should join the assessment?',
         words: ['who should join', 'who should attend', 'who needs to', 'from our side', 'prepare'],
         text: 'Someone who runs the platform day to day, and someone responsible for security or audit. If you are not sure you use the platform properly, that is one of the best reasons to ask.',
+        more: [
+          'Two people are enough to start.',
+          'If you have them, bring your last audit findings and a list of your components with their versions.',
+          'You are not marked. We look at what gets in the way, and at how to make the safe way easier.',
+        ],
         links: [{ label: 'Book an assessment', path: '/assessment' }],
         next: ['What will the report look like?'],
       },
@@ -362,6 +522,12 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
         question: 'What will the report look like?',
         words: ['report', 'sample', 'example', 'deliverable', 'what do i get', 'what do we get'],
         text: 'A clear written report: the findings, how serious each one is, what to do and by when.',
+        more: [
+          'Findings are ranked by risk, not by component, so the first page is the one that matters.',
+          'An example of a finding: “Single point of failure. Add a second connector on a different server. High, within 30 days.”',
+          'It also says what can wait, which helps when time and money are short.',
+          'Afterwards you decide: your team works through the list alone, or we fix the findings with you.',
+        ],
         links: [{ label: 'What a health check covers', path: '/services/cyberark-health-check' }],
         next: ['What does an assessment cost?', 'Can I check our platform myself?'],
       },
@@ -378,6 +544,12 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'weeks',
         ],
         text: 'I do not have a figure for that, and I would rather not guess. It depends on the size and state of your platform. The team can tell you once they know a little about it.',
+        more: [
+          'For an upgrade, what decides it is the number of components, the custom plugins, and whether the route needs a step in between.',
+          'For a cloud move, it is the number of scripts and integrations, and how fast their owners answer.',
+          'For a health check, it is how quickly we get access and the right people.',
+          'We rehearse and time the work first, so that your change window is based on a real run and not on hope.',
+        ],
         links: [{ label: 'Book an assessment', path: '/assessment' }],
         next: ['What happens in an assessment?'],
         person: true,
@@ -394,6 +566,11 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'test our',
         ],
         text: 'Yes. Answer six questions and see which areas deserve a closer look. No email address needed. There is also a full health check you can fill in on the page, and keep as a PDF.',
+        more: [
+          'The self-check takes about two minutes and shows a tip for every answer that is not “Yes”.',
+          'The health check goes through each area and shows what to do first. You can download it, email it to a colleague or send it to our engineers.',
+          'Do it with the people who run the platform every day. They know which answers are really “Not sure”.',
+        ],
         links: [
           { label: 'Take the self-check', path: '/self-check' },
           { label: 'Health check tool', path: '/cyberark-health-check-checklist' },
@@ -423,8 +600,14 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'stuck',
         ],
         text: 'Yes. A health check finds what is wrong, what matters most and how to fix it, in a clear written report. If it is stopping people now, message us on WhatsApp and say what you see. Please leave out passwords and other secrets.',
+        more: [
+          'Tell us who is affected: one person, one account, one group of servers or everybody. That answer removes half the causes.',
+          'Write down the exact message and the time, with the time zone.',
+          'Say what changed that day, on the platform, the network or the target system.',
+          'Do not restart everything first. The cause disappears from the logs and comes back next week.',
+        ],
         links: [
-          { label: 'Idira (CyberArk) health check', path: '/services/cyberark-health-check' },
+          { label: 'IDIRA (CyberArk) health check', path: '/services/cyberark-health-check' },
         ],
         next: ['What happens when something goes wrong?', 'Can I check our platform myself?'],
         person: true,
@@ -433,13 +616,25 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
         question: 'Can you upgrade our platform?',
         words: ['upgrade', 'behind', 'patch', 'update'],
         text: 'Yes. We plan the upgrade, rehearse it first with your own plugins, and keep a tested way back.',
-        links: [{ label: 'Idira (CyberArk) upgrades', path: '/services/cyberark-upgrades' }],
+        more: [
+          'We list every component, including the recovery vault, the second connector server and your own plugins.',
+          'We confirm the supported route. Some upgrades need a step in between.',
+          'We restore the backup somewhere safe, and check that more than one person can find the recovery keys.',
+          'After the upgrade we test like a user: sign-in, sessions, password changes, SIEM events and failover.',
+        ],
+        links: [{ label: 'IDIRA (CyberArk) upgrades', path: '/services/cyberark-upgrades' }],
         next: ['Is my version still supported?', 'Should we stay, upgrade or move to the cloud?'],
       },
       {
         question: 'Can you move us to Privilege Cloud?',
         words: ['cloud', 'saas', 'migrate', 'migration', 'move us', 'privilege cloud', 'ispss'],
-        text: 'Yes. We move self-hosted platforms to Privilege Cloud (now Idira PAM SaaS) in planned groups, with a way back for each. We also work with organisations that stay self-hosted.',
+        text: 'Yes. We move self-hosted platforms to Privilege Cloud (now IDIRA PAM SaaS) in planned groups, with a way back for each. We also work with organisations that stay self-hosted.',
+        more: [
+          'First we find everything that touches the vault: scripts, reports, integrations and plugins, with an owner for each.',
+          'Then we decide what to leave behind. Old Safes and unused accounts are cheaper to retire than to move.',
+          'The vendor takes over the vault and the web portal. Connector servers, onboarding and reconcile accounts stay with you.',
+          'The old platform is switched off only when the evidence says that nothing depends on it.',
+        ],
         links: [
           { label: 'Privilege Cloud migration', path: '/services/privilege-cloud-migration' },
         ],
@@ -462,9 +657,15 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'regulator',
         ],
         text: 'We turn each finding into a plan, fix it with you and collect the evidence that closes it.',
+        more: [
+          'We read the finding with you: what the auditor asked for, what they saw and what would satisfy them.',
+          'We separate the quick from the slow. A leaver who still has access can be fixed today. A redesign of permissions needs a plan.',
+          'Every fix goes through your own change process, and gets an owner and a review date so that it does not come back.',
+          'If you only have an audit date and no finding yet, that is the best time to start.',
+        ],
         links: [
           {
-            label: 'Idira (CyberArk) audit findings',
+            label: 'IDIRA (CyberArk) audit findings',
             path: '/services/cyberark-audit-remediation',
           },
           { label: 'What auditors ask', path: '/blog/what-auditors-ask-about-privileged-access' },
@@ -475,6 +676,12 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
         question: 'Do you build custom plugins and connectors?',
         words: ['plugin', 'connector', 'custom', 'integration', 'integrate', 'legacy', 'appliance'],
         text: 'Yes. We build CPM plugins and PSM connectors for systems that the standard ones do not cover, then test and document them so your team can own them.',
+        more: [
+          'First we check that you need one. The vendor’s marketplace may have it already, or the system could use a directory account.',
+          'A CPM plugin must do three things: verify a password, change it, and repair it when the two no longer match. We test all three.',
+          'A PSM connector lets people open a web or specialist application in a session that is isolated and recorded.',
+          'We also take over plugins that somebody else wrote, and move old PMTerminal plugins to TPC.',
+        ],
         links: [{ label: 'Plugins and connectors', path: '/services/cpm-plugins-psm-connectors' }],
         next: ['What do Vault, CPM, PVWA and PSM mean?'],
       },
@@ -492,6 +699,12 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'administration',
         ],
         text: 'Yes. We can run it within rules you set, or stand behind your own team for the hard problems. That covers administration, onboarding, health checks and audit-ready reports.',
+        more: [
+          'We start by learning how your platform was built, how people use it and what is already failing.',
+          'Every day: health checks, failed password changes and access requests. Every week: onboarding, planned changes and old accounts removed.',
+          'Every month: a report, an access review and a plan for the next month.',
+          'You keep policy, priorities and approvals, and you can take it back whenever you choose.',
+        ],
         links: [
           { label: 'Managed service and support', path: '/services/cyberark-managed-service' },
         ],
@@ -512,6 +725,11 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'reply time',
         ],
         text: 'Support hours and response times are not published here, so I will not guess. They are agreed with you as part of the service. Ask the team what would fit.',
+        more: [
+          'It helps to say what you need covered: office hours only, evenings, or the hours of your change windows.',
+          'Say as well which systems cannot wait, and who on your side makes decisions at night.',
+          'Every issue gets one of four levels, from critical to low, and each has a first action.',
+        ],
         links: [
           { label: 'Managed service and support', path: '/services/cyberark-managed-service' },
         ],
@@ -522,6 +740,13 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
         question: 'What happens when something goes wrong?',
         words: ['goes wrong', 'incident', 'priority', 'severity', 'critical', 'down', 'emergency'],
         text: 'We sort each issue by how serious it is. If the platform is down, we get people working again first and look for the full cause afterwards. Smaller problems are fixed in a planned change.',
+        more: [
+          'Critical, when nobody can work: people working again first.',
+          'High, when something important fails: a safe way around it, then the fix.',
+          'Medium, when it is annoying but work goes on: fixed in a planned change.',
+          'Low, for a question or a small change: answered and written down.',
+          'You also get the cause in writing, and a step that stops it from coming back.',
+        ],
         links: [{ label: 'When something goes wrong', path: '/services', fragment: 'fix' }],
         next: ['Something is not working. Can you look at it?'],
         person: true,
@@ -540,6 +765,12 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'greenfield',
         ],
         text: 'Yes. We agree the design with you first, then build, connect, onboard accounts, test and hand over with runbooks.',
+        more: [
+          'It can be self-hosted, cloud or a mix, with recovery, Safes, roles and approvals agreed before anything is built.',
+          'It is built from secure baselines, not from default settings, and connected to your SIEM and service desk.',
+          'Accounts come in waves: domain and cloud administrators first, then shared accounts, then service accounts.',
+          'We also rescue stalled projects. We write down what exists and agree with you what to keep.',
+        ],
         links: [{ label: 'Implementation and design', path: '/services/cyberark-implementation' }],
         next: ['How do you work?', 'Which products do you work with?'],
       },
@@ -547,10 +778,15 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
         question: 'Do you offer training?',
         words: ['training', 'train', 'course', 'teach', 'learn', 'workshop', 'exam'],
         text: 'Yes. We give practical training for administrators and engineers, shaped around the way you use the platform. For the vendor’s own courses and exams, our article shows where to find them now.',
+        more: [
+          'Your administrators learn on their own platform, with their own accounts and problems.',
+          'In a project it is part of the handover: your team runs the platform with us before it runs it alone.',
+          'The vendor’s courses are now in the Learning Center of Palo Alto Networks, and exams are booked through Pearson.',
+        ],
         links: [
           { label: 'Managed service and support', path: '/services/cyberark-managed-service' },
           {
-            label: 'Where to find Idira training',
+            label: 'Where to find IDIRA training',
             path: '/blog/idira-support-documents-training-community',
           },
         ],
@@ -571,6 +807,12 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'workforce password',
         ],
         text: 'Self-hosted PAM and Privilege Cloud, Endpoint Privilege Manager, Secrets Management, Secure Infrastructure Access, Secure Cloud Access, Secure Web Sessions and Workforce Password Management.',
+        more: [
+          'PAM, self-hosted or cloud, protects administrator accounts. Endpoint Privilege Manager controls rights on laptops and servers.',
+          'Secrets Management gives applications their passwords. Secure Infrastructure Access opens sessions without a VPN.',
+          'Secure Cloud Access gives short access to cloud consoles, and Secure Web Sessions watches work in web applications.',
+          'Workforce Password Management looks after the passwords of ordinary users.',
+        ],
         links: [{ label: 'Our services', path: '/services' }],
         next: ['Do you build custom plugins and connectors?', 'What are the new product names?'],
       },
@@ -578,6 +820,11 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
         question: 'Do you sell licences?',
         words: ['sell', 'licence', 'license', 'buy', 'purchase', 'subscription'],
         text: 'What we offer is the expertise: we assess, build, fix and run the platform. Before you buy or renew, this article shows what to ask.',
+        more: [
+          'Before a renewal, count what you use: people, accounts and agents. Many teams pay for more than they need.',
+          'Read what your present licence already includes. Teams often own features they never switched on.',
+          'Ask for answers in writing, and do not let the date of a quote choose your design for you.',
+        ],
         links: [
           { label: 'Ten questions before you renew', path: '/blog/ten-questions-before-you-renew' },
         ],
@@ -586,9 +833,54 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
       {
         question: 'What is Client Check?',
         words: ['client check', 'your app', 'the app', 'tool', 'software', 'scan'],
-        text: 'It is our app for assessments. It gives our engineers a safe, read-only way to assess an Idira Privilege Cloud setup, and ranks what it finds. It never changes a setting, and it never retrieves a password.',
+        text: 'It is our app for assessments. It gives our engineers a safe, read-only way to assess an IDIRA Privilege Cloud setup, and ranks what it finds. It never changes a setting, and it never retrieves a password.',
+        more: [
+          'It looks at accounts, users, servers and versions, and licences in one place.',
+          'Each finding says how serious it is, what to do and by when.',
+          'Its reports are written to support your next audit.',
+        ],
         links: [{ label: 'What a health check covers', path: '/services/cyberark-health-check' }],
         next: ['What happens in an assessment?'],
+      },
+      {
+        question: 'Can you rescue a stalled project?',
+        words: [
+          'stalled',
+          'rescue',
+          'stuck project',
+          'half finished',
+          'project failed',
+          'failed project',
+          'take over a project',
+        ],
+        text: 'Yes. We start with what has already been built, write down how it was put together, and agree with you what to keep.',
+        more: [
+          'Usual reasons for a stall: nobody owns the decisions, accounts were brought in without their owners, or administrators were never asked.',
+          'Every open question gets an owner and a date.',
+        ],
+        links: [{ label: 'Implementation and design', path: '/services/cyberark-implementation' }],
+        next: ['How do you work?', 'What do you need from us?'],
+        person: true,
+      },
+      {
+        question: 'Can you take over plugins somebody else wrote?',
+        words: [
+          'somebody else wrote',
+          'old plugin',
+          'old plugins',
+          'existing plugins',
+          'pmterminal',
+          'tpc',
+          'inherit plugin',
+        ],
+        text: 'Yes. We work out what each one does, write it down and tell you which are worth keeping.',
+        more: [
+          'Old PMTerminal plugins should move to TPC, because support for PMTerminal ended in December 2021. We back up, test and move them in batches.',
+          'Each plugin gets one page: what it does, what it expects to see and what to check when it fails.',
+          'Tell us before a target system is upgraded. That is when plugins usually fail.',
+        ],
+        links: [{ label: 'Plugins and connectors', path: '/services/cpm-plugins-psm-connectors' }],
+        next: ['Do you build custom plugins and connectors?', 'Why do password changes fail?'],
       },
     ],
   },
@@ -608,6 +900,13 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'overall design',
         ],
         text: 'We start with the decisions that are hard to change later: who owns a Safe, how people get in when everything is down, where sessions run, and what happens if you lose a site. Each decision is written down with its reason, and you approve it before we build.',
+        more: [
+          'Safes: the team that owns the system owns the Safe, not the PAM team.',
+          'Emergencies: decide how you get in when everything is down, and who tests it.',
+          'Approvals: they must also work at three in the morning.',
+          'Growth: the model must still make sense with ten times the accounts.',
+          'Other tools: decide how your SIEM and service desk learn what happened.',
+        ],
         links: [
           { label: 'See the five stages', path: '/how-we-work' },
           { label: 'Implementation and design', path: '/services/cyberark-implementation' },
@@ -631,6 +930,13 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'folder',
         ],
         text: 'Group accounts by who owns them and who may use them, not by server. If two accounts need different people or a different approval, they belong in different Safes. Give every Safe an owner by name, and a naming rule that still works with ten times the accounts.',
+        more: [
+          'Put the owner, the system type and the environment in the name, for example a team, then Windows, then production.',
+          'Give access to directory groups, not to single people. Then joiners and leavers take care of themselves.',
+          'Keep “use” and “retrieve” apart. Most people need to connect, and never need to see the password.',
+          'Avoid permissions on single accounts inside a Safe. The cloud version does not support them.',
+          'Review every Safe with its owner on a fixed date, and close those that nobody opens.',
+        ],
         links: [{ label: 'Health check tool', path: '/cyberark-health-check-checklist' }],
         next: ['Which accounts should we protect first?', 'When should access need approval?'],
       },
@@ -647,6 +953,12 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'protect first',
         ],
         text: 'Start with the accounts that could stop the whole company: domain administrators, the accounts behind your virtual servers and your backups, the owner accounts in the cloud, and the accounts of the platform itself. Then work in waves, quiet systems before busy ones, and deal with what fails before the next wave.',
+        more: [
+          'Do not forget built-in accounts: the local administrator on Windows and root on Linux.',
+          'Shared accounts come next, because nobody can say who used them.',
+          'Leave service accounts for later. Changing their password can stop an application, so each needs a conversation with its owner.',
+          'Keep a list of what is still outside. It is the first thing a good auditor asks for.',
+        ],
         links: [{ label: 'Implementation and design', path: '/services/cyberark-implementation' }],
         next: ['How should we organise our Safes?', 'How do applications get a password?'],
       },
@@ -665,6 +977,12 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'redundan',
         ],
         text: 'Decide first how long you can be without passwords and sessions, then design for that. You need a second vault that is tested, sessions and password changes that do not depend on one server, and a backup that somebody has restored. Then make sure that you can get in when all of it is down.',
+        more: [
+          'Have at least two connector servers that can do the same job. With one, every patch is an outage.',
+          'Check that both can reach the same targets. One missing firewall rule makes faults that come and go.',
+          'Test the failover, and the way back. The way back is the part that people skip.',
+          'Know where the recovery keys are, and make sure that more than one person can find them.',
+        ],
         links: [{ label: 'Implementation and design', path: '/services/cyberark-implementation' }],
         next: ['What is a break-glass account?', 'What should we look at every day?'],
       },
@@ -679,6 +997,12 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'cannot get in',
         ],
         text: 'An account for the day when nothing else works. Keep it outside the platform, sealed, for two people together, and set an alarm that goes off when it is used. Test it on a fixed date. An emergency account that was never tested is only a hope.',
+        more: [
+          'Choose very few: usually one for the directory, one for the cloud and one for the platform itself.',
+          'It must not depend on what may be broken. If sign-in with a second factor goes through the same service, it will not help you.',
+          'Change the password after every use and every test.',
+          'In Privilege Cloud there is no Master user, so plan the emergency route before you move.',
+        ],
         next: ['How do we plan for the loss of a site?', 'What should we look at every day?'],
       },
       {
@@ -699,6 +1023,12 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'connect it to',
         ],
         text: 'The platform can take users and groups from your directory, ask for a ticket number before it gives access, and send its audit events to your SIEM. A good first alarm for the SIEM: tell somebody when an emergency account is used.',
+        more: [
+          'Directory: use groups for access, so that a leaver loses access everywhere at once.',
+          'SIEM: send sign-ins, password retrievals, failed changes and changes to Safes. Check that events still arrive after each upgrade.',
+          'Service desk: a ticket number links each session to a reason, and auditors like that.',
+          'In the cloud version, your SIEM now fetches events from the Audit service. The older Secure Tunnel is no longer offered for new deployments.',
+        ],
         links: [{ label: 'How we design', path: '/how-we-work' }],
         next: [
           'Do you build custom plugins and connectors?',
@@ -717,6 +1047,11 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'sign in with',
         ],
         text: 'Yes, for everybody who signs in to the platform, because it holds the keys to all the rest. Look at the side doors as well: the API, the older clients, and local users that were made during the installation.',
+        more: [
+          'Prefer methods that cannot be phished, such as security keys, for administrators.',
+          'If you plan a move to the cloud, check your method early. Smart cards, DUO and FIDO2 are not supported when connecting through PSM there.',
+          'Keep one tested way in for the day when the second factor itself is down.',
+        ],
         links: [{ label: 'Health check tool', path: '/cyberark-health-check-checklist' }],
         next: ['How do suppliers get access?', 'What is a break-glass account?'],
       },
@@ -734,6 +1069,12 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'remote access',
         ],
         text: 'Each person gets a name of their own, only the systems they need, and an end date. The session goes through the platform, so it is isolated and recorded, and they never see the password. The part that is often forgotten: somebody must take the access away when the contract ends.',
+        more: [
+          'Never one shared account for the whole supplier. When something is deleted, you want a name.',
+          'Open access only when there is a ticket or an agreed time, and close it when the work is done.',
+          'Name one person on your side who owns each supplier, and who confirms the list of people every few months.',
+          'A VPN gives them your network. A session through the platform gives them one system.',
+        ],
         next: ['When should access need approval?', 'Should we record every session?'],
       },
       {
@@ -748,6 +1089,12 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'approval workflow',
         ],
         text: 'When a mistake would be hard to undo, or an auditor will ask. If everything needs approval, people approve without looking. Choose the few accounts that matter, name two approvers for each, and decide in advance what happens at night.',
+        more: [
+          'Good candidates: domain administrators, payment systems, backups and the platform itself.',
+          'Let approval cover a time window, so that people do not ask again every hour.',
+          'During an open incident, let people in and review it the next day.',
+          'Look at how long approvals take. If it is slow, people will find another way.',
+        ],
         next: [
           'How should we organise our Safes?',
           'What do auditors ask about privileged access?',
@@ -764,6 +1111,12 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'watch sessions',
         ],
         text: 'Record what you would want to see after an incident. Recordings need storage and can show personal data, so decide how long you keep them, who may watch them, and write that down before somebody asks.',
+        more: [
+          'Record at least administrators, suppliers and everything your auditor has named.',
+          'Tell people that they are recorded. In the UK and Europe this is personal data, so ask your privacy team.',
+          'Watch a few recordings each month. A recording that nobody ever looks at does not stop anybody.',
+          'Check the disk on the PSM servers. Recordings wait there before they are uploaded, and a full disk stops sessions.',
+        ],
         next: [
           'What do auditors ask about privileged access?',
           'Why are sessions slow or dropping?',
@@ -786,6 +1139,12 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'config file',
         ],
         text: 'Not from a file. The application asks the platform for the password when it needs it, and proves who it is first. Then the password can change without anybody editing a script. Start with the applications whose password has not changed for years, because somebody was afraid to.',
+        more: [
+          'Credential Provider: an agent on the server hands the password to the application.',
+          'Central Credential Provider: the application asks over the web, with nothing installed beside it.',
+          'Secrets Manager, once called Conjur: made for containers, pipelines and cloud applications.',
+          'If an application cannot stop for a password change, two accounts can take turns. Check this before a cloud move, because the new rotation service does not support it.',
+        ],
         links: [
           {
             label: 'Implementation and design',
@@ -795,6 +1154,111 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
         next: [
           'How do we secure AI agents and machine accounts?',
           'Which accounts should we protect first?',
+        ],
+      },
+      {
+        question: 'Should we use SIA or PSM?',
+        words: [
+          'sia',
+          'use sia',
+          'sia or psm',
+          'psm or sia',
+          'secure infrastructure access or',
+          'without a vpn',
+          'vpn',
+        ],
+        text: 'Use SIA for servers, databases and Kubernetes. Use PSM for websites, consoles and desktop applications. Most platforms need both.',
+        more: [
+          'With PSM, the program runs on a Windows server that you look after, so it can reach almost anything.',
+          'With SIA, engineers keep their own terminal, RDP client or database tool, and nothing in your network listens to the internet.',
+          'SIA needs no Remote Desktop licences, but its list of targets is shorter.',
+          'PSM for SSH ends in Privilege Cloud on 31 August 2027, so plan Linux sessions with SIA there. Self-hosted is not affected.',
+          'Run at least two SIA connectors in a pool, on machines of their own.',
+        ],
+        links: [{ label: 'SIA or PSM?', path: '/blog/sia-or-psm' }],
+        next: ['Does SIA replace password changes?', 'What does a connector server do?'],
+      },
+      {
+        question: 'Does SIA replace password changes?',
+        words: [
+          'sia replace',
+          'sia replaces',
+          'replace password changes',
+          'still need the cpm',
+          'need the cpm',
+          'sia change passwords',
+        ],
+        text: 'No. SIA controls who gets in. The CPM, or the Secrets Rotation Service in the cloud, changes the passwords. You need both jobs done.',
+        more: [
+          'If the password in the vault no longer matches the target, SIA reports a sign-in problem. The cause is a rotation problem.',
+          'Even with zero standing privilege, built-in accounts such as root and the local administrator are still there.',
+          'Service accounts, network devices and emergency accounts still need a plan for their passwords.',
+          'Close the direct routes for RDP and SSH. If people can go around SIA, they will.',
+        ],
+        links: [
+          {
+            label: 'Why SIA does not replace the CPM',
+            path: '/blog/why-sia-does-not-replace-the-cpm',
+          },
+        ],
+        next: [
+          'Should we use SIA or PSM?',
+          'What is the difference between the CPM and the Secrets Rotation Service?',
+        ],
+      },
+      {
+        question: 'What does a connector server do?',
+        words: [
+          'connector server do',
+          'what is a connector',
+          'connector pool',
+          'connector pools',
+          'what runs on a connector',
+        ],
+        text: 'It is a machine in your network that does what the cloud cannot do from outside: open sessions, change passwords and read your directory.',
+        more: [
+          'Several programs can run on it: PSM, CPM, the Identity Connector, the SIA connector and the management agent. When a connector is “down”, first ask which one.',
+          'Have at least two in each pool, with exactly the same network access.',
+          'Protect it like a domain controller: few people, their own accounts, and no daily work on it.',
+          'Watch its disk. Recordings wait there before they are uploaded.',
+        ],
+        links: [
+          { label: 'What a connector server does', path: '/blog/what-a-connector-server-does' },
+        ],
+        next: [
+          'Which firewall ports does the cloud version need?',
+          'Our connector servers run an old Windows. What should we do?',
+        ],
+      },
+      {
+        question: 'Which firewall ports does the cloud version need?',
+        words: [
+          'ports',
+          'port',
+          'firewall rule',
+          'firewall rules',
+          'inbound',
+          'outbound',
+          '443',
+          '1858',
+          'proxy',
+        ],
+        text: 'None from the internet to you. Your connector servers call out: on 443 to the platform, and on 1858 from PSM and CPM to the vault in the cloud.',
+        more: [
+          'Inside your network the connector must also reach each target, for example 3389 for Windows and 22 for Linux.',
+          'Allow the vendor’s names, not fixed addresses, because addresses change. Take the list for your region from the vendor’s page.',
+          'Leave these connections out of any proxy that opens the encryption. The connector does not trust it and hangs up.',
+          'Test from the connector server itself, and check its clock first.',
+        ],
+        links: [
+          {
+            label: 'Why the connector only calls out',
+            path: '/blog/why-the-connector-only-calls-out',
+          },
+        ],
+        next: [
+          'What does a connector server do?',
+          'Somebody cannot connect. What should we check?',
         ],
       },
     ],
@@ -820,8 +1284,15 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'cpm error',
         ],
         text: 'The usual causes: the stored password no longer matches the real one, the account is locked, a firewall closed the way to the target, the target refuses the new password, or the reconcile account has lost its rights. Read the log for that one account before you try again, because each attempt can lock it for longer.',
+        more: [
+          'Run a verify first. It changes nothing. If it passes, the password is right, and the problem is the rules or the rights on the target.',
+          'Test the port from the CPM or connector server, not from your laptop: 445 for Windows, 22 for Linux, 1521 for Oracle, 1433 for SQL Server.',
+          'Check that the account may sign in that way. Many systems block root over SSH, and need a logon account.',
+          'Compare the rules. Length, characters, history and minimum age must fit inside the rules of the target.',
+          'Group the failures by cause. A few causes often explain most of them.',
+        ],
         links: [
-          { label: 'Idira (CyberArk) health check', path: '/services/cyberark-health-check' },
+          { label: 'IDIRA (CyberArk) health check', path: '/services/cyberark-health-check' },
         ],
         next: [
           'How often should passwords change?',
@@ -847,8 +1318,15 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'rdp',
         ],
         text: 'Look at the PSM server first: how many sessions it carries, free disk space, and what a Windows or antivirus update changed there. Then look at the way in: the time limit on the load balancer, DNS and remote desktop licences. A good test is to compare one PSM server with another. If only one is slow, it is not the network.',
+        more: [
+          'Ask who is affected. One person points to their connection. Everybody at certain times points to load.',
+          'Sign in to the PSM server and open the same connection by hand. This shows which side the problem is on.',
+          'Check that antivirus leaves the PSM folders alone, using the vendor’s list of exceptions.',
+          'A code such as PSMRD001E comes with a number from Microsoft after it. Search for that number.',
+          'If it works for administrators only, look at AppLocker and the hardening on the PSM server.',
+        ],
         links: [
-          { label: 'Idira (CyberArk) health check', path: '/services/cyberark-health-check' },
+          { label: 'IDIRA (CyberArk) health check', path: '/services/cyberark-health-check' },
         ],
         next: ['Something is not working. Can you look at it?', 'Should we record every session?'],
         person: true,
@@ -868,6 +1346,12 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'nobody uses',
         ],
         text: 'Ask them why before you close the other doors. It is usually too slow, too many clicks, or the tool they need is missing. Fix that first, then close the direct routes on the network, one system at a time, starting with the most important.',
+        more: [
+          'Give people their own tools where you can. SIA lets engineers keep their own terminal or database tool.',
+          'Count the direct sign-ins on your most important servers. It shows how big the problem is, and later whether it is getting better.',
+          'Change the passwords that people know by heart. Then the old way stops working by itself.',
+          'Find one respected engineer who likes the new way. That helps more than a policy.',
+        ],
         links: [{ label: 'How we work', path: '/how-we-work' }],
         next: ['Why are sessions slow or dropping?', 'Do you offer training?'],
       },
@@ -884,6 +1368,12 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'maintenance',
         ],
         text: 'Failed password changes, the state of each component, whether the copy of the vault is up to date, free space on the PSM servers, any use of an emergency account, and certificates that end soon. Ten minutes a day prevents most bad weeks.',
+        more: [
+          'Every week: accounts that are not onboarded, leavers who still have access, and planned changes.',
+          'Every month: an access review, the versions of your components and the free space.',
+          'At least once a year: restore a backup and test the emergency accounts.',
+          'Give the daily check to a named person, with a second name for holidays.',
+        ],
         links: [{ label: 'Health check tool', path: '/cyberark-health-check-checklist' }],
         next: ['Why do password changes fail?', 'Can you run the platform for us?'],
       },
@@ -898,6 +1388,12 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'every 30 days',
         ],
         text: 'Your own policy or your regulator comes first. After that: shared and powerful accounts after each use, the rest on a schedule. Do not forget the more important number, which is how many changes failed and were never followed up.',
+        more: [
+          'With one-time passwords the password changes after each use, so nobody can keep it.',
+          'Service accounts need a slower rhythm, agreed with the owner of the application.',
+          'If you use the new cloud rotation service, check your settings. A password does not change at check-in unless one-time passwords are also on.',
+          'Choose a rule that you can keep. A promise of every day with many failures looks worse to an auditor than an honest 30 days.',
+        ],
         next: ['Why do password changes fail?', 'What do auditors ask about privileged access?'],
       },
       {
@@ -913,6 +1409,12 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'who built',
         ],
         text: 'It happens a lot. First find what you cannot replace: who holds the master password and the recovery key of the vault, where the backups are, and which emergency accounts exist. Then draw what runs where. An assessment gives you that picture in writing.',
+        more: [
+          'Change the passwords and keys that this person knew, starting with the platform’s own administrators.',
+          'Check where the licence and support emails go. If they went to the person who left, you may miss a security notice.',
+          'Make sure that two people can open a support case with the vendor.',
+          'Ask which plugins and connectors were home-made, and find their files before a server is replaced.',
+        ],
         links: [{ label: 'Book an assessment', path: '/assessment' }],
         next: ['What happens in an assessment?', 'Can you run the platform for us?'],
         person: true,
@@ -932,12 +1434,19 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'upgrade plan',
         ],
         text: 'Four things stop upgrades to the current version: old keys, a DNS name, the wrong order of components, and an old Threat Analytics server. The article explains each one, and how to prepare so that the day itself is dull.',
+        more: [
+          'Old keys: 15.2 no longer accepts RSA keys of 1,024 bits. Check the recovery key and the vault certificate first.',
+          'A DNS name: if components find the vault through an SRV record, its name must follow the standard.',
+          'The order: Vault first, then PVWA, and the CPM only when both are finished.',
+          'Threat Analytics: it must be on 14.2 or later before it can go to 15.2.',
+          'Also check whether you use the AS400 or mainframe connectors. They are gone from PSM in 15.2.',
+        ],
         links: [
           {
             label: 'Four things that can stop it',
             path: '/blog/four-things-that-can-stop-a-15-2-upgrade',
           },
-          { label: 'Idira (CyberArk) upgrades', path: '/services/cyberark-upgrades' },
+          { label: 'IDIRA (CyberArk) upgrades', path: '/services/cyberark-upgrades' },
         ],
         next: ['Is my version still supported?', 'Can you upgrade our platform?'],
       },
@@ -953,6 +1462,13 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'stop doing',
         ],
         text: 'The vendor runs the vault and its upgrades. You keep the connector servers, your Safes, your accounts and your rules, and some things do not come across. The article lists what you stop doing and what stays with you.',
+        more: [
+          'PACLI and Export Vault Data are not available, so scripts and reports need a new home.',
+          'Permissions on single accounts are not supported, and there is no Master user.',
+          'Smart cards, DUO and FIDO2 do not work when connecting through PSM after the move.',
+          'During the move, password changes stop. The vendor says that the upload and import can take one to three days.',
+          'Session recordings are optional and limited, so decide early how you will keep old evidence.',
+        ],
         links: [
           { label: 'What a move involves', path: '/blog/stay-upgrade-or-move-to-the-cloud' },
           { label: 'Privilege Cloud migration', path: '/services/privilege-cloud-migration' },
@@ -973,6 +1489,13 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'instead of cpm',
         ],
         text: 'No, and that is why it needs a plan. You can run the move from the CPM yourself, but you cannot undo it. The article has the limits, one quiet change, and ten questions to ask first.',
+        more: [
+          'Not supported: rotational groups, dual accounts for applications, and personal accounts that administrators create themselves.',
+          'Accounts with a password split between two people are not rotated.',
+          'The quiet change: after check-in the password stays the same, unless one-time passwords are also on.',
+          'Before you start, test each plugin you changed yourself, and export a list of accounts to compare afterwards.',
+          'Afterwards, rotate one test account of each type.',
+        ],
         links: [
           { label: 'There is no way back', path: '/blog/cpm-to-secrets-rotation-no-way-back' },
         ],
@@ -990,6 +1513,13 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'operating system',
         ],
         text: 'Build new servers beside the old ones and move the work over, rather than upgrading Windows in place. The article has a safe order of work, and the things that teams forget.',
+        more: [
+          'Windows Server 2016 is not supported for PSM and CPM in Privilege Cloud from 12 January 2027. The vendor recommends 2019 at least.',
+          'Decide about Remote Desktop licences first. From 2019, licences per user no longer work for local users.',
+          'Take over the AppLocker rules, the client programs, your own plugins and the firewall rules.',
+          'Test with your most awkward application, move a small group, and watch it for a week.',
+          'Switch the old servers off for a week before you delete them.',
+        ],
         links: [
           { label: 'Replacing connector servers', path: '/blog/windows-server-2016-connectors' },
         ],
@@ -1006,7 +1536,14 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'endpoint privilege manager moving',
           'happening to endpoint',
         ],
-        text: 'It is moving to the Idira platform, region by region. Start with the agents, because they take the longest, and remember that activation cannot be undone. The article has the dates.',
+        text: 'It is moving to the IDIRA platform, region by region. Start with the agents, because they take the longest, and remember that activation cannot be undone. The article has the dates.',
+        more: [
+          'UK tenants: the old pages go on 15 February 2027. The old console closes everywhere on 1 May 2027.',
+          'Agents older than version 25.12 lose contact, and then must be uninstalled and installed again.',
+          'So update the agents first, then activate, beginning with a test set.',
+          'Look for scripts and dashboards that read from the old interfaces. They stop on the same date.',
+          'The date depends on where your tenant is hosted, not on where your office is.',
+        ],
         links: [
           { label: 'The dates and what breaks', path: '/blog/epm-is-moving-the-final-dates' },
         ],
@@ -1016,6 +1553,13 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
         question: 'What happened to the AS400 and mainframe connectors?',
         words: ['as400', 'iseries', 'mainframe connector', 'mainframe connectors', '3270', '5250'],
         text: 'The current self-hosted version no longer has them. There are three choices, and the article helps you to pick one. We also build connectors for systems like these.',
+        more: [
+          'First find out whether anybody used them in the last year. If not, remove them and upgrade.',
+          'Choice 1: wait on version 14.6, which gets fixes until June 2028.',
+          'Choice 2: build a connector of your own around the terminal program that your team already uses.',
+          'Choice 3: record a session to a Windows server from which the mainframe is managed.',
+          'Password changes are a separate matter. The notice is about sessions through PSM.',
+        ],
         links: [
           { label: 'Now what?', path: '/blog/as400-and-mainframe-connectors-in-15-2' },
           { label: 'Plugins and connectors', path: '/services/cpm-plugins-psm-connectors' },
@@ -1038,6 +1582,13 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'patched',
         ],
         text: 'A patch closes the door, but it does not tell you who came in before. Look for signs of use, then change the passwords that matter most. The article shows the order. If you think that somebody is in your systems now, call your own security or incident team first.',
+        more: [
+          'Restart the server. An update can appear as installed while the old file is still in use.',
+          'Work out how long you were open: from the first known attacks to your restart.',
+          'Look for programs, scheduled tasks and files on the server that no release explains.',
+          'If you find something, keep a copy of the server before you rebuild it. It is evidence.',
+          'Then change the platform’s own accounts first, and after that every password shown through that server.',
+        ],
         links: [
           { label: 'After a web server flaw', path: '/blog/pvwa-after-nemesiis' },
           {
@@ -1048,10 +1599,108 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
         next: ['What is a break-glass account?'],
         person: true,
       },
+      {
+        question: 'Somebody cannot connect. What should we check?',
+        words: [
+          'cannot connect',
+          'can t connect',
+          'cant connect',
+          'not connect',
+          'unable to connect',
+          'connection failed',
+          'connection fails',
+          'access denied',
+          'psmrd',
+        ],
+        text: 'Work from the person to the server: Safe, permissions, approval, cloud service, connector, target. Ask first whether it fails for one person, one account or everybody.',
+        more: [
+          'One person on every account: look at their sign-in, their groups and their Safe membership.',
+          'Everybody on one account: look at the account, its password and the target.',
+          'Everybody on one group of servers: look at the connector or the firewall for that network.',
+          'Only some of the time: look for one bad server in a pool.',
+          'They can see the account but not use it? They need “Use accounts”. “Retrieve accounts” is a different right.',
+          'Do not give more rights to see if it helps. Nobody takes them back.',
+        ],
+        links: [{ label: 'What to check, in order', path: '/blog/i-cannot-connect-what-to-check' }],
+        next: ['Why do password changes fail?', 'Why are sessions slow or dropping?'],
+        person: true,
+      },
+      {
+        question: 'What do verify, change and reconcile mean?',
+        words: [
+          'verify',
+          'verify change',
+          'reconcile mean',
+          'what is reconcile',
+          'reconcile account',
+          'logon account',
+        ],
+        text: 'Verify checks that the stored password still works. Change sets a new one. Reconcile repairs the account when the two no longer match.',
+        more: [
+          'Verify changes nothing, so it is the safest first test.',
+          'Change signs in with the old password, so the old one has to be right.',
+          'Reconcile uses a second, stronger account. Protect that account well, and check that it still has its rights.',
+          'A logon account is something else: it signs in first when the real account may not, for example when root is blocked over SSH.',
+        ],
+        links: [{ label: 'CPM and SRS explained', path: '/blog/cpm-and-srs-explained' }],
+        next: ['Why do password changes fail?', 'How often should passwords change?'],
+      },
+      {
+        question: 'What is the difference between the CPM and the Secrets Rotation Service?',
+        words: [
+          'srs',
+          'cpm or srs',
+          'cpm and srs',
+          'cpm and the secrets',
+          'difference between the cpm',
+        ],
+        text: 'Both change passwords. The CPM runs on your own server. The Secrets Rotation Service, SRS, decides in the cloud and works through an agent on your connector servers.',
+        more: [
+          'If one server stops, the CPM needs a standby. With SRS, the other connectors in the pool carry on.',
+          'SRS shows the status as it happens, and sends plugins to the connector when they are first needed.',
+          'SRS does not support dual accounts, rotational groups or split passwords.',
+          'In Privilege Cloud, SRS is the direction. Self-hosted keeps the CPM.',
+          'The move from one to the other cannot be undone.',
+        ],
+        links: [{ label: 'CPM and SRS explained', path: '/blog/cpm-and-srs-explained' }],
+        next: [
+          'Can we go back after moving to Secrets Rotation?',
+          'Does SIA replace password changes?',
+        ],
+      },
+      {
+        question: 'How do we subscribe to security notices?',
+        words: [
+          'security notice',
+          'security notices',
+          'security advisory',
+          'security bulletin',
+          'bulletins',
+          'notified',
+          'subscribe to security',
+        ],
+        text: 'Sign in to the Customer Support Portal of Palo Alto Networks, open your preferences and switch on security advisories. The old CyberArk emails have stopped.',
+        more: [
+          'They come out on the second Wednesday of the month, with no regular issue in December. Urgent ones can appear on any day.',
+          'Use a shared mailbox, so that a holiday does not hide one.',
+          'The email covers every Palo Alto Networks product, so look for the part about IDIRA.',
+          'Let your mail filter accept messages from paloaltonetworks.com.',
+        ],
+        links: [
+          {
+            label: 'Support, documents and training',
+            path: '/blog/idira-support-documents-training-community',
+          },
+        ],
+        next: [
+          'Where are the support pages and documents now?',
+          'We patched a security flaw. Are we safe now?',
+        ],
+      },
     ],
   },
   {
-    name: 'Idira (CyberArk) explained',
+    name: 'IDIRA (CyberArk) explained',
     answers: [
       {
         question: 'Is my version still supported?',
@@ -1065,13 +1714,19 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'support date',
         ],
         text: 'Tell me your version, or pick one here, and I will say how long it gets support and security fixes.',
+        more: [
+          'Look at two dates. After the first, the vendor writes no more security fixes. After the second, support ends.',
+          'Paid extended support helps with questions, but it brings no new fixes.',
+          'Not sure which version you run? Ask for a list of every component. The oldest one sets your timetable.',
+          'In Privilege Cloud the vendor upgrades the vault, and you keep the connector servers up to date.',
+        ],
         links: [
           { label: 'Check your version', path: '/services/cyberark-upgrades', fragment: 'exhibit' },
         ],
         next: ['14.0', '14.2', '14.4', '14.6', '15.0', '15.2'],
       },
       {
-        question: 'Why is CyberArk now called Idira?',
+        question: 'Why is CyberArk now called IDIRA?',
         words: [
           'idira',
           'renamed',
@@ -1085,23 +1740,42 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'acquisition',
           'bought',
         ],
-        text: 'Palo Alto Networks bought CyberArk and gave the products the name Idira. For most teams the platform they run is the same one. This article explains why it happened, and what really changes for you.',
-        links: [{ label: 'Why CyberArk is now Idira', path: '/blog/cyberark-is-now-idira' }],
+        text: 'Palo Alto Networks bought CyberArk and gave the products the name IDIRA. For most teams the platform they run is the same one. This article explains why it happened, and what really changes for you.',
+        more: [
+          'The purchase was announced in July 2025 and completed in February 2026. The name IDIRA appeared in May 2026.',
+          'The Vault, PVWA, CPM and PSM do the same jobs as before, and self-hosted is still supported.',
+          'Support cases, security notices and training moved to Palo Alto Networks, with new sign-ins.',
+          'Addresses with the CyberArk name still work. Do not rename things on your own servers.',
+        ],
+        links: [{ label: 'Why CyberArk is now IDIRA', path: '/blog/cyberark-is-now-idira' }],
         next: ['What are the new product names?', 'Who is Palo Alto Networks?'],
       },
       {
         question: 'What are the new product names?',
         words: ['product name', 'new names', 'old names', 'called now', 'venafi'],
-        text: 'For most products, Idira takes the place of CyberArk and the rest of the name stays. A few are different, and those cause the confusion. The full list is in this article.',
+        text: 'For most products, IDIRA takes the place of CyberArk and the rest of the name stays. A few are different, and those cause the confusion. The full list is in this article.',
+        more: [
+          'CyberArk Privilege Cloud is now IDIRA PAM SaaS, though many pages still say Privilege Cloud.',
+          'The certificate products that were once Venafi are now called Next-Generation Trust Security. They are not part of IDIRA.',
+          'CyberArk Community is now LIVEcommunity, and CyberArk University is now the Learning Center.',
+          'Older names: DPA is now Secure Infrastructure Access, Conjur is Secrets Manager, and AIM is Credential Provider.',
+          'We found no new names for PVWA, CPM and PSM.',
+        ],
         links: [{ label: 'The new names', path: '/blog/cyberark-is-now-idira' }],
         next: ['Where are the support pages and documents now?'],
       },
       {
         question: 'Who is Palo Alto Networks?',
         words: ['palo alto', 'paloalto', 'firewall', 'unit 42'],
-        text: 'The security company that now owns Idira. It is known for firewalls, and also makes Cortex for security operations and Prisma for remote access. Our article covers the benefits and the open questions.',
+        text: 'The security company that now owns IDIRA. It is known for firewalls, and also makes Cortex for security operations and Prisma for remote access. Our article covers the benefits and the open questions.',
+        more: [
+          'It bought CyberArk because attackers today often sign in with a real account and do not break in.',
+          'What it can add: signals from laptops and networks, research on real attacks, and one public process for security flaws.',
+          'What to ask: will prices change, will it still work with products of other companies, and what is the plan for self-hosted?',
+          'You do not need its other products to run IDIRA.',
+        ],
         links: [{ label: 'The new owner of the platform', path: '/blog/cyberark-is-now-idira' }],
-        next: ['Why is CyberArk now called Idira?'],
+        next: ['Why is CyberArk now called IDIRA?'],
       },
       {
         question: 'Where are the support pages and documents now?',
@@ -1117,6 +1791,13 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'advisories',
         ],
         text: 'The old CyberArk community closed in November 2026 and its jobs went to several places. This article lists where each thing is, and what you need to sign in.',
+        more: [
+          'Support cases: the Customer Support Portal of Palo Alto Networks. Your old sign-in does not work.',
+          'Documents: still at docs.cyberark.com. Service status: still at status.cyberark.com.',
+          'Security notices: security.paloaltonetworks.com. Emails go only to those who subscribe.',
+          'Licences and downloads: inside your IDIRA tenant, also for self-hosted customers.',
+          'Open a small test case now. The first person to find a missing sign-in should not be the one on call.',
+        ],
         links: [
           {
             label: 'Support, documents and training',
@@ -1138,6 +1819,13 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'should we',
         ],
         text: 'There is no single right answer. Six questions usually settle it, and this article goes through them. An assessment gives you an answer for your own platform.',
+        more: [
+          'Does your version still get security fixes? If not, staying is only a delay.',
+          'What takes your time? The cloud removes vault upgrades and backups. It does not remove onboarding, plugins or access requests.',
+          'How many scripts talk to the vault, and who owns them?',
+          'How do administrators sign in? Smart cards can settle the question by themselves.',
+          'Where may your secrets be kept, and who will run the platform in three years?',
+        ],
         links: [
           { label: 'Stay, upgrade or move?', path: '/blog/stay-upgrade-or-move-to-the-cloud' },
           { label: 'Book an assessment', path: '/assessment' },
@@ -1145,9 +1833,15 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
         next: ['Is my version still supported?', 'Can you move us to Privilege Cloud?'],
       },
       {
-        question: 'What do we get with Idira, and what costs extra?',
+        question: 'What do we get with IDIRA, and what costs extra?',
         words: ['included', 'extra', 'package', 'bundle', 'renew', 'renewal'],
         text: 'It depends on the licence you already have. This article shows what each one includes, and gives you ten questions to ask before you renew.',
+        more: [
+          'Start with the contract you have, and list what you own beside what you use.',
+          'For each new feature, ask whether it is included, whether it needs another product, and how it is counted.',
+          'Ask what happens to the price at the next renewal, not only at this one.',
+          'Get the answers in writing. We are engineers and not lawyers, so have somebody read the contract itself.',
+        ],
         links: [
           { label: 'Ten questions before you renew', path: '/blog/ten-questions-before-you-renew' },
         ],
@@ -1164,12 +1858,24 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'beginner',
         ],
         text: 'It is the control of the most powerful accounts in a company, the ones that can change or stop everything. The platform keeps their passwords in a vault, changes them, and isolates and records the sessions that use them.',
+        more: [
+          'Who has such accounts: administrators, suppliers, applications, scripts, and now AI agents.',
+          'Why it matters: with one of these accounts an attacker does not need to break in. They sign in.',
+          'What it gives you: nobody has to know the password, every session has a name against it, and access can end on a date.',
+          'PAM is not only a product. Owners, approvals and reviews do half of the work.',
+        ],
         next: ['What do Vault, CPM, PVWA and PSM mean?', 'What is zero standing privilege?'],
       },
       {
         question: 'What do Vault, CPM, PVWA and PSM mean?',
         words: ['vault', 'cpm', 'pvwa', 'psm', 'psmp', 'pta', 'components', 'abbreviation'],
         text: 'They are the main parts of a self-hosted platform. The Vault stores the passwords. The CPM changes them. The PVWA is the web page people use. The PSM opens the session to the target, keeps it isolated and records it.',
+        more: [
+          'PSM for SSH, also called PSMP, does the same as the PSM for Linux sessions from a terminal.',
+          'PTA, Privileged Threat Analytics, looks for unusual behaviour and raises an alarm.',
+          'In the cloud version the vendor runs the vault and the web page. The other parts stay on connector servers in your network.',
+          'If the PSM stops, sessions stop. If the CPM stops, passwords quietly stop changing, and that is easier to miss.',
+        ],
         links: [{ label: 'What a health check covers', path: '/services/cyberark-health-check' }],
         next: ['Do you build custom plugins and connectors?', 'Is my version still supported?'],
       },
@@ -1177,6 +1883,12 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
         question: 'What is zero standing privilege?',
         words: ['zero standing', 'zsp', 'just in time', 'jit', 'standing privilege', 'ephemeral'],
         text: 'It means that nobody holds powerful rights all day. Access is created for a task and removed afterwards. A password in a vault is not the same thing, because the account behind it still has its rights.',
+        more: [
+          'For Windows, SIA can create a temporary user for the session. For Linux it can use a short-lived certificate.',
+          'Three things remain: the strong account that creates those users, the built-in accounts, and your emergency route.',
+          'Start with access through the vault, then move one group of systems at a time.',
+          'Then remove the personal administrator accounts that no longer have a purpose. That is the real gain.',
+        ],
         links: [
           {
             label: 'What it changes in your setup',
@@ -1198,6 +1910,13 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'artificial',
         ],
         text: 'Treat an agent that can change things as a privileged user: give it an owner, its own identity and only the rights it needs for the task. Then remove those rights when the task is done, which this article explains.',
+        more: [
+          'Make a list first. Most companies have far more machine accounts than people, and many have no owner.',
+          'Never let an agent use a person’s account. You could not tell afterwards which of the two did it.',
+          'Keep its keys out of code and prompts, and let it fetch them when it needs them.',
+          'Ask for a person’s approval for actions that are hard to undo.',
+          'Record what it does, and know how to stop it quickly.',
+        ],
         links: [
           {
             label: 'Zero standing privilege',
@@ -1219,6 +1938,13 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'show an auditor',
         ],
         text: 'Nearly always the same five things: who has privileged access and why, when you last reviewed it, whether it is given only when it is needed, how administrators prove who they are, and whether you can show all of that. The article has the evidence behind each question.',
+        more: [
+          'For who and why: a current list of accounts, with an owner and a reason for each right.',
+          'For the review: its date and result. DORA asks for one every year, and every six months for critical systems.',
+          'For access only when needed: records of who approved it, and when it ended.',
+          'For proof of identity: strong authentication, and separate accounts for administrative work.',
+          'Some also ask for the result of your last recovery test. Try to collect all of it for one system in an hour.',
+        ],
         links: [
           { label: 'What auditors ask', path: '/blog/what-auditors-ask-about-privileged-access' },
         ],
@@ -1237,16 +1963,27 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'laptops',
         ],
         text: 'PAM looks after powerful accounts and the sessions that use them. Endpoint Privilege Manager works on the laptops and servers themselves: it takes away local administrator rights, and gives a program more rights only when your rules allow it. Most companies need both.',
+        more: [
+          'An example for PAM: an engineer opens a recorded session to a database server and never sees the password.',
+          'An example for EPM: a member of staff installs an approved program without being an administrator of the laptop.',
+          'EPM also makes life harder for malware, because it finds no administrator rights to use.',
+          'If you have neither, begin with the accounts that could stop the whole company. That is PAM.',
+        ],
         next: ['Which products do you work with?', 'What is least privilege?'],
       },
       {
         question: 'What is least privilege?',
         words: ['least privilege', 'minimum rights', 'too many rights', 'over privileged'],
         text: 'Everybody, and every program, has only the rights that the work needs, and no longer than it needs them. It sounds simple. The hard part is finding out what people really need, which is why session records and access reviews are so useful.',
+        more: [
+          'Begin with people who have two jobs in one account, such as email and server administration. Separate the two.',
+          'Take rights away in small groups, and have a quick way to give one back when something breaks.',
+          'Put an end date on every exception. Rights that were given “for now” are the ones that stay.',
+        ],
         next: ['What is zero standing privilege?', 'What is the difference between EPM and PAM?'],
       },
       {
-        question: 'How does Idira compare with other products?',
+        question: 'How does IDIRA compare with other products?',
         words: [
           'beyondtrust',
           'delinea',
@@ -1259,12 +1996,17 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'compare with',
           'other products',
         ],
-        text: 'We are Idira (CyberArk) specialists, so we would not be a neutral judge. What we can tell you is whether the platform you already have is used well, before you pay for another one.',
+        text: 'We are IDIRA (CyberArk) specialists, so we would not be a neutral judge. What we can tell you is whether the platform you already have is used well, before you pay for another one.',
+        more: [
+          'Compare with your own list: which systems it must reach, how people sign in, and what your auditor needs.',
+          'Count the cost of moving as well: plugins, scripts, training and the months when both run side by side.',
+          'Many complaints about a product turn out to be about how it was set up. A health check shows which it is.',
+        ],
         links: [
           { label: 'Ten questions before you renew', path: '/blog/ten-questions-before-you-renew' },
         ],
         next: [
-          'What do we get with Idira, and what costs extra?',
+          'What do we get with IDIRA, and what costs extra?',
           'What happens in an assessment?',
         ],
       },
@@ -1281,7 +2023,12 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'globalprotect',
           'panorama',
         ],
-        text: 'Firewalls (the Strata family), remote access and a company browser (Prisma), and tools for security teams (Cortex). You do not need any of them to run Idira. The article covers what the new owner can add, and the questions to ask.',
+        text: 'Firewalls (the Strata family), remote access and a company browser (Prisma), and tools for security teams (Cortex). You do not need any of them to run IDIRA. The article covers what the new owner can add, and the questions to ask.',
+        more: [
+          'One example of what they can do together: Cortex and the IDIRA endpoint product can take rights away from a suspicious account, and leave the computer running.',
+          'Bundles are good value if you need the parts. They are expensive if you need only one.',
+          'Test the integrations with products of other companies after each upgrade, and ask about them at each renewal.',
+        ],
         links: [
           {
             label: 'The new owner of the platform',
@@ -1289,6 +2036,30 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           },
         ],
         next: ['Who is Palo Alto Networks?'],
+      },
+      {
+        question: 'What does DORA ask about privileged access?',
+        words: [
+          'what does dora',
+          'dora ask',
+          'dora require',
+          'dora rules',
+          'digital operational resilience',
+        ],
+        text: 'Among other things: access only when it is needed, strong authentication, and a review at least once a year, or every six months for systems that support critical functions.',
+        more: [
+          'It applies to banks and other financial firms in the European Union, and reaches the companies that supply their technology.',
+          'Useful evidence: the list of accounts with owners, the date of the last review, and records of who approved access and when it ended.',
+          'This is not legal advice. Your compliance team decides which rules apply to you. We fix the platform and prepare the evidence.',
+        ],
+        links: [
+          { label: 'For regulated organisations', path: '/cyberark-for-banks' },
+          { label: 'What auditors ask', path: '/blog/what-auditors-ask-about-privileged-access' },
+        ],
+        next: [
+          'What do auditors ask about privileged access?',
+          'We have an audit coming. What can you do?',
+        ],
       },
     ],
   },
@@ -1315,6 +2086,12 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'book',
         ],
         text: 'Message us on WhatsApp, or write to info@privent.co.uk. You can also book an assessment, and a specialist will contact you.',
+        more: [
+          'WhatsApp or phone: +44 7889 476342. If you do not have WhatsApp, the same number shows when you click the link.',
+          'Email: info@privent.co.uk.',
+          'It helps to say your version, whether you are self-hosted or in the cloud, and what is happening.',
+          'Please leave out passwords, server names and other secrets.',
+        ],
         links: [{ label: 'Book an assessment', path: '/assessment' }],
         next: ['How quickly will you reply?'],
         person: true,
@@ -1323,6 +2100,10 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
         question: 'How quickly will you reply?',
         words: ['will you reply', 'when will you', 'hear back', 'respond'],
         text: 'There is no promised reply time on this website, so I will not make one up. WhatsApp is the most direct way to reach the team.',
+        more: [
+          'If something is down now, say so in the first line, with a number where we can reach you.',
+          'For a planned project, write what you need and by when. That saves a round of questions.',
+        ],
         next: ['What does an assessment cost?'],
         person: true,
       },
@@ -1330,6 +2111,10 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
         question: 'Do you have any jobs?',
         words: ['job', 'career', 'vacancy', 'vacancies', 'hiring', 'recruit', 'cv', 'work for you'],
         text: 'Jobs are not listed on this website. You can follow PRiVENT on LinkedIn, or write to info@privent.co.uk.',
+        more: [
+          'If you write, say what you have done with IDIRA (CyberArk) and which certificates you hold.',
+          'Please do not send your CV through the assessment form. Use the email address.',
+        ],
         links: [{ label: 'Meet the team', path: '/team' }],
       },
       {
@@ -1348,8 +2133,35 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'chatgpt',
         ],
         text: 'I am an automatic assistant, not a person. What you type here stays in your browser and is not sent to us, unless you choose to continue on WhatsApp.',
+        more: [
+          'I choose my answers from the texts and articles on this website. I do not make anything up.',
+          'The conversation is gone when you close or reload the page.',
+          'If you go on to WhatsApp, your last question is typed for you. Nothing is sent until you press send.',
+          'This website uses no cookies.',
+        ],
         links: [{ label: 'Privacy', path: '/privacy' }],
         next: ['How do I talk to a person?'],
+      },
+      {
+        question: 'How do I subscribe to new articles, or stop?',
+        words: [
+          'subscribe',
+          'unsubscribe',
+          'newsletter',
+          'mailing list',
+          'stop emails',
+          'new articles',
+        ],
+        text: 'Leave your email address on the blog, and we write when there is something new. To stop, reply “stop” to any of our emails or write to info@privent.co.uk.',
+        more: [
+          'We use the address only for new articles, and delete it when you stop.',
+          'Our privacy page says what we collect, why, and how long we keep it.',
+        ],
+        links: [
+          { label: 'Open the blog', path: '/blog' },
+          { label: 'Privacy', path: '/privacy' },
+        ],
+        next: ['What can I read on your blog?'],
       },
     ],
   },

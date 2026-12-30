@@ -5,6 +5,7 @@ import { ChatWindow } from '../chat/chat-window';
 import { FOOTER_NAV, SITE } from '../core/site';
 import { Icon } from '../ui/icon';
 import { IconName } from '../ui/icons';
+import { WhatsAppLink } from '../ui/whats-app-link';
 import { Logo } from './logo';
 
 interface Contact {
@@ -18,7 +19,7 @@ interface Contact {
 
 @Component({
   selector: 'app-footer',
-  imports: [BotFace, Icon, Logo, RouterLink],
+  imports: [BotFace, Icon, Logo, RouterLink, WhatsAppLink],
   template: `
     <footer
       class="footer-field mt-[clamp(1.25rem,3vw,2.5rem)] rounded-t-[clamp(24px,3vw,40px)] text-on-navy"
@@ -74,6 +75,17 @@ interface Contact {
           </button>
           <h2 class="px-1.5 pb-1 text-h3 tracking-normal">Talk to a specialist</h2>
           <address class="grid gap-x-4 not-italic md:max-nav:grid-cols-3">
+            <a
+              class="flex min-h-13 items-center gap-3 rounded-control px-1.5 font-semibold transition-colors hover:bg-canvas"
+              appWhatsApp
+            >
+              <span
+                class="grid size-10 shrink-0 place-items-center rounded-control bg-wash-green text-navy"
+              >
+                <app-icon name="whatsapp" />
+              </span>
+              WhatsApp
+            </a>
             @for (contact of contacts; track contact.href) {
               <a
                 class="flex min-h-13 items-center gap-3 rounded-control px-1.5 font-semibold transition-colors hover:bg-canvas"
@@ -107,6 +119,11 @@ interface Contact {
             routerLink="/privacy"
             >Privacy</a
           >
+          <a
+            class="inline-flex min-h-8 items-center text-white underline-offset-4 hover:underline"
+            routerLink="/about"
+            >About us</a
+          >
         </div>
       </div>
     </footer>
@@ -117,7 +134,6 @@ export class Footer {
   protected readonly site = SITE;
   protected readonly nav = FOOTER_NAV;
   protected readonly contacts: readonly Contact[] = [
-    { href: SITE.whatsApp, icon: 'whatsapp', label: 'WhatsApp', colour: 'bg-wash-green' },
     { href: `mailto:${SITE.email}`, icon: 'mail', label: SITE.email, colour: 'bg-wash-yellow' },
     {
       href: SITE.linkedIn,

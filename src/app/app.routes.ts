@@ -13,20 +13,20 @@ export const routes: Routes = [
     path: '',
     pathMatch: 'full',
     loadComponent: () => import('./pages/home/home').then((m) => m.Home),
-    title: 'Idira (CyberArk) Consultants UK',
+    title: 'IDIRA (CyberArk) Consultants UK',
     data: {
       description:
-        'Certified Idira (CyberArk) consultants for some of the UK’s most respected organisations. We assess, upgrade, fix and run privileged access.',
+        'Certified IDIRA (CyberArk) consultants for some of the UK’s most respected organisations. We assess, upgrade, fix and run privileged access.',
     },
   },
   {
     path: 'services',
     pathMatch: 'full',
     loadComponent: () => import('./pages/services/services').then((m) => m.Services),
-    title: 'Idira (CyberArk) Consulting Services',
+    title: 'IDIRA (CyberArk) Consulting Services',
     data: {
       description:
-        'Assess, design, build, onboard, run and fix: Idira (CyberArk) services from certified engineers, from a health check to a full managed service.',
+        'Assess, design, build, onboard, run and fix: IDIRA (CyberArk) services from certified engineers, from a health check to a full managed service.',
     },
   },
   {
@@ -48,37 +48,37 @@ export const routes: Routes = [
   {
     path: 'cyberark-health-check-checklist',
     loadComponent: () => import('./pages/checklist/checklist').then((m) => m.Checklist),
-    title: 'Idira (CyberArk) Health Check You Can Do Yourself',
+    title: 'IDIRA (CyberArk) Health Check You Can Do Yourself',
     data: {
       description:
-        'Check your Idira (CyberArk) platform area by area, self-hosted or cloud. See what to fix first and keep the result as a PDF. No sign-up.',
+        'Check your IDIRA (CyberArk) platform area by area, self-hosted or cloud. See what to fix first and keep the result as a PDF. No sign-up.',
     },
   },
   {
     path: 'work',
     loadComponent: () => import('./pages/work/work').then((m) => m.Work),
-    title: 'Our Idira (CyberArk) Work and Clients',
+    title: 'Our IDIRA (CyberArk) Work and Clients',
     data: {
       description:
-        'The banks, global brands and consultancies PRiVENT has worked with on Idira (CyberArk) and privileged access.',
+        'The banks, global brands and consultancies PRiVENT has worked with on IDIRA (CyberArk) and privileged access.',
     },
   },
   {
     path: 'how-we-work',
     loadComponent: () => import('./pages/how-we-work/how-we-work').then((m) => m.HowWeWork),
-    title: 'How We Run an Idira (CyberArk) Project, Step by Step',
+    title: 'How We Run an IDIRA (CyberArk) Project, Step by Step',
     data: {
       description:
-        'Assess, design, build, hand over, operate. See what happens at each stage of an Idira (CyberArk) project with PRiVENT and what you keep at the end.',
+        'Assess, design, build, hand over, operate. See what happens at each stage of an IDIRA (CyberArk) project with PRiVENT and what you keep at the end.',
     },
   },
   {
     path: 'team',
     loadComponent: () => import('./pages/team/team').then((m) => m.Team),
-    title: 'Certified Idira (CyberArk) Engineers: Meet the Team',
+    title: 'Certified IDIRA (CyberArk) Engineers: Meet the Team',
     data: {
       description:
-        'Meet the certified Idira (CyberArk) engineers who scope and deliver your work, led by founder Aamir Khan.',
+        'Meet the certified IDIRA (CyberArk) engineers who scope and deliver your work, led by founder Aamir Khan.',
     },
     resolve: {
       people: () => import('./content/team').then((m) => m.TEAM.filter(({ sample }) => !sample)),
@@ -88,10 +88,10 @@ export const routes: Routes = [
     path: 'blog',
     pathMatch: 'full',
     loadComponent: () => import('./pages/blog/blog').then((m) => m.Blog),
-    title: 'Idira (CyberArk) Blog: The Engineers’ Hangout',
+    title: 'IDIRA (CyberArk) Blog: The Engineers’ Hangout',
     data: {
       description:
-        'How Idira (CyberArk) really works: SIA or PSM, CPM and SRS, connector servers, sessions that will not open, and how to upgrade, move and fix the platform.',
+        'How IDIRA (CyberArk) really works: SIA or PSM, CPM and SRS, connector servers, sessions that will not open, and how to upgrade, move and fix the platform.',
     },
   },
   {
@@ -107,22 +107,31 @@ export const routes: Routes = [
   {
     path: 'self-check',
     loadComponent: () => import('./pages/self-check/self-check').then((m) => m.SelfCheck),
-    title: 'Idira (CyberArk) Self-Check: Six Quick Questions',
+    title: 'IDIRA (CyberArk) Self-Check: Six Quick Questions',
     data: {
       description:
-        'Six quick questions show which parts of your Idira (CyberArk) platform need a closer look. No sign-up, and your answers stay on the page.',
+        'Six quick questions show which parts of your IDIRA (CyberArk) platform need a closer look. No sign-up, and your answers stay on the page.',
     },
   },
   {
     path: 'assessment',
     loadComponent: () => import('./pages/assessment/assessment').then((m) => m.Assessment),
-    title: 'Book an Idira (CyberArk) Assessment',
+    title: 'Book an IDIRA (CyberArk) Assessment',
     data: {
       description:
-        'Ask a certified specialist to review your Idira (CyberArk) setup and tell you what is working, what is not and what to fix first.',
+        'Ask a certified specialist to review your IDIRA (CyberArk) setup and tell you what is working, what is not and what to fix first.',
     },
   },
 
+  {
+    path: 'about',
+    loadComponent: () => import('./pages/about/about').then((m) => m.About),
+    title: 'About Us',
+    data: {
+      description:
+        'PRiVENT is a UK team of certified IDIRA (CyberArk) specialists. Who we are, what we do, who we work with and how to reach us.',
+    },
+  },
   {
     path: 'privacy',
     loadComponent: () => import('./pages/privacy/privacy').then((m) => m.Privacy),
@@ -134,7 +143,6 @@ export const routes: Routes = [
   { path: 'client-check', redirectTo: 'services/cyberark-health-check' },
 
   // Addresses used by the previous website.
-  { path: 'about', redirectTo: 'team' },
   { path: 'contact-us', redirectTo: 'assessment' },
   { path: 'customers', redirectTo: 'work' },
   { path: 'projects', redirectTo: 'work' },

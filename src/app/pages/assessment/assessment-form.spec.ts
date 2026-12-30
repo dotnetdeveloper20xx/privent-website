@@ -62,6 +62,7 @@ describe('Assessment form', () => {
     await next();
     expect(send).toHaveBeenCalledExactlyOnceWith({
       subject: 'Assessment request',
+      replyTo: 'sam@example.com',
       fields: {
         Name: 'Sam Lee',
         Company: 'Example Bank',

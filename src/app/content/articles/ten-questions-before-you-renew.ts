@@ -93,7 +93,7 @@ export const BODY: ArticleBody = {
       kind: 'list',
       items: [
         'Endpoint Privilege Manager counts licences by the agents active in the last seven days once you have moved it to the shared platform. Compare that figure with what you pay for.',
-        'The certificate products that came from Venafi are not part of Idira any more. Their renewal is a separate conversation.',
+        'The certificate products that came from Venafi are not part of IDIRA any more. Their renewal is a separate conversation.',
       ],
     },
     { kind: 'heading', text: 'Included is not the same as in use' },
@@ -125,7 +125,7 @@ export const BODY: ArticleBody = {
     { kind: 'heading', text: 'About what you are buying' },
     {
       kind: 'paragraph',
-      text: '1. What exactly is on the order? Product names changed with Idira, and so did some packages. Ask for a table with the old name, the new name and the quantity. A line that nobody can explain should not be renewed.',
+      text: '1. What exactly is on the order? Product names changed with IDIRA, and so did some packages. Ask for a table with the old name, the new name and the quantity. A line that nobody can explain should not be renewed.',
     },
     {
       kind: 'paragraph',
@@ -220,7 +220,7 @@ export const BODY: ArticleBody = {
       url: 'https://docs.cyberark.com/end-of-life-policy/latest/en/content/eol-self-hosted-products.htm',
     },
     {
-      title: 'Idira launch announcement: what existing customers receive',
+      title: 'IDIRA launch announcement: what existing customers receive',
       url: 'https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-introduces-idira--the-next-generation-identity-security-platform-built-for-the-ai-enterprise',
     },
     {
@@ -232,7 +232,7 @@ export const BODY: ArticleBody = {
       url: 'https://docs.cyberark.com/setup/latest/en/content/privileged-access/getstarted/learn-about-sia.htm',
     },
     {
-      title: 'CyberArk is now Idira: frequently asked questions',
+      title: 'CyberArk is now IDIRA: frequently asked questions',
       url: 'https://live.paloaltonetworks.com/t5/idira-success-blogs/cyberark-is-now-idira-frequently-asked-questions/ba-p/1430244',
     },
     {
