@@ -21,7 +21,6 @@ export const MAIN_NAV: readonly NavItem[] = [
   { label: 'Our work', path: '/work' },
   { label: 'How we work', path: '/how-we-work' },
   { label: 'Team', path: '/team' },
-  { label: 'Our app', path: '/client-check' },
   { label: 'Blog', path: '/blog' },
 ];
 

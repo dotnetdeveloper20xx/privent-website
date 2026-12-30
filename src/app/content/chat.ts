@@ -275,7 +275,6 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'access to our',
         ],
         text: 'Our app, Client Check, only reads and never retrieves a password. For work on your platform, you decide which access we get and for how long, and you can take it away. Please never type a password here or put one in an email.',
-        links: [{ label: 'See our app', path: '/client-check' }],
         next: ['What is Client Check?', 'How do you keep changes safe?'],
       },
       {
@@ -588,7 +587,7 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
         question: 'What is Client Check?',
         words: ['client check', 'your app', 'the app', 'tool', 'software', 'scan'],
         text: 'It is our app for assessments. It gives our engineers a safe, read-only way to assess an Idira Privilege Cloud setup, and ranks what it finds. It never changes a setting, and it never retrieves a password.',
-        links: [{ label: 'See our app', path: '/client-check' }],
+        links: [{ label: 'What a health check covers', path: '/services/cyberark-health-check' }],
         next: ['What happens in an assessment?'],
       },
     ],

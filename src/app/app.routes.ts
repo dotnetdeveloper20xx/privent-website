@@ -85,15 +85,6 @@ export const routes: Routes = [
     },
   },
   {
-    path: 'client-check',
-    loadComponent: () => import('./pages/client-check/client-check').then((m) => m.ClientCheck),
-    title: 'Client Check: See Every Privilege Cloud Risk',
-    data: {
-      description:
-        'Client Check is our read-only tool for reviewing a Privilege Cloud setup. It never changes a setting or retrieves a password.',
-    },
-  },
-  {
     path: 'blog',
     pathMatch: 'full',
     loadComponent: () => import('./pages/blog/blog').then((m) => m.Blog),
@@ -138,6 +129,9 @@ export const routes: Routes = [
     title: 'Privacy',
     data: { description: 'What PRiVENT collects through this website, why, and your rights.' },
   },
+
+  // Our app is off the website for now. Its page is still in pages/client-check: see the README.
+  { path: 'client-check', redirectTo: 'services/cyberark-health-check' },
 
   // Addresses used by the previous website.
   { path: 'about', redirectTo: 'team' },

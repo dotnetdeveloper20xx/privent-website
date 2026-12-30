@@ -38,7 +38,6 @@ In VS Code, open the folder and run `npm install` once in the terminal, then `np
 | `/services`                        | All services, with a page for each of seven                          |
 | `/cyberark-for-banks`              | Idira (CyberArk) work in banking                                     |
 | `/work`, `/how-we-work`, `/team`   | Our work, how a project runs, and the people                         |
-| `/client-check`                    | A tour of our app in six screens, all with made-up data              |
 | `/blog`                            | Articles by topic with search, and "Ask our experts"                 |
 | `/cyberark-health-check-checklist` | A health check to fill in, then send, email or save as a PDF         |
 | `/self-check`                      | A short check of your own setup                                      |
@@ -68,6 +67,8 @@ Every page also has a chat box that answers from the website's own content.
 - **Change what the chat box says.** Edit `src/app/content/chat.ts`. Each answer has a question, the words
   that lead to it, the text, links and the questions to offer next. The chat box answers from this list,
   the version dates and the articles. It runs in the visitor's browser and sends nothing anywhere.
+- **Bring back the page about our app.** It is off the website for now. Undo the commit "Take the page
+  about our app off the website". The page is still in `src/app/pages/client-check`.
 - **Change the look.** Edit `src/styles/theme.css`. Angular Material reads the same values.
   The blog has its own light background, under `body:has(.blog)` in the same file.
 

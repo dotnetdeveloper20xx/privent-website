@@ -34,7 +34,8 @@ describe('Pages', () => {
     ['/cyberark-health-check-checklist', 'Idira (CyberArk) health check'],
     ['/how-we-work', 'A clear path from first look to daily running'],
     ['/team', 'Meet the people behind the work'],
-    ['/client-check', 'Know your risks before your auditor does'],
+    // Our app is off the website for now.
+    ['/client-check', 'Idira (CyberArk) health check'],
     ['/blog', 'The hangout for Idira (CyberArk) engineers'],
     [
       '/blog/cyberark-is-now-idira',

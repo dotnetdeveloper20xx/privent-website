@@ -1,5 +1,4 @@
 import { Component, input } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { Exhibit as ExhibitContent } from '../../content/service-details';
 import { monthName, PLATFORM_VERSIONS, VERSION_POLICY } from '../../content/versions';
 import { ClientCheckFrame } from '../../ui/client-check-frame';
@@ -22,7 +21,6 @@ import { VersionCheck } from './version-check';
     Icon,
     PointCards,
     PointRows,
-    RouterLink,
     SectionHeading,
     VersionCheck,
     WaysToWork,
@@ -35,12 +33,7 @@ import { VersionCheck } from './version-check';
     @switch (item.kind) {
       @case ('findings') {
         <div class="grid items-center gap-x-10 gap-y-5 nav:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-          <div class="flex flex-col items-start gap-5">
-            <app-section-heading [title]="item.title" [lead]="item.lead" />
-            <a class="text-link" routerLink="/client-check"
-              >See the app behind it<app-icon name="arrow_forward"
-            /></a>
-          </div>
+          <app-section-heading [title]="item.title" [lead]="item.lead" />
           <app-client-check-frame><app-finding-list /></app-client-check-frame>
         </div>
       }
