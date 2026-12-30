@@ -5,7 +5,7 @@ import { ChatWindow } from '../chat/chat-window';
 import { FOOTER_NAV, SITE } from '../core/site';
 import { Icon } from '../ui/icon';
 import { IconName } from '../ui/icons';
-import { WhatsAppLink } from '../ui/whats-app-link';
+import { WhatsAppButton } from '../ui/whats-app-button';
 import { Logo } from './logo';
 
 interface Contact {
@@ -19,7 +19,7 @@ interface Contact {
 
 @Component({
   selector: 'app-footer',
-  imports: [BotFace, Icon, Logo, RouterLink, WhatsAppLink],
+  imports: [BotFace, Icon, Logo, RouterLink, WhatsAppButton],
   template: `
     <footer
       class="footer-field mt-[clamp(1.25rem,3vw,2.5rem)] rounded-t-[clamp(24px,3vw,40px)] text-on-navy"
@@ -75,8 +75,8 @@ interface Contact {
           </button>
           <h2 class="px-1.5 pb-1 text-h3 tracking-normal">Talk to a specialist</h2>
           <address class="grid gap-x-4 not-italic md:max-nav:grid-cols-3">
-            <a
-              class="flex min-h-13 items-center gap-3 rounded-control px-1.5 font-semibold transition-colors hover:bg-canvas"
+            <button
+              class="cursor-pointer flex min-h-13 items-center gap-3 rounded-control px-1.5 font-semibold transition-colors hover:bg-canvas"
               appWhatsApp
             >
               <span
@@ -85,7 +85,7 @@ interface Contact {
                 <app-icon name="whatsapp" />
               </span>
               WhatsApp
-            </a>
+            </button>
             @for (contact of contacts; track contact.href) {
               <a
                 class="flex min-h-13 items-center gap-3 rounded-control px-1.5 font-semibold transition-colors hover:bg-canvas"

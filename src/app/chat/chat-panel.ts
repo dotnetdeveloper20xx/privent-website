@@ -12,7 +12,7 @@ import {
 import { RouterLink } from '@angular/router';
 import { CHAT_BROWSE } from '../content/chat';
 import { Icon } from '../ui/icon';
-import { WhatsAppLink } from '../ui/whats-app-link';
+import { WhatsAppButton } from '../ui/whats-app-button';
 import { BotFace } from './bot-face';
 import { ChatBot } from './chat-bot';
 import { ChatWindow } from './chat-window';
@@ -20,7 +20,7 @@ import { ChatWindow } from './chat-window';
 /** The chat box: the conversation, a field for the next question and the way to a person. */
 @Component({
   selector: 'app-chat-panel',
-  imports: [BotFace, Icon, RouterLink, WhatsAppLink],
+  imports: [BotFace, Icon, RouterLink, WhatsAppButton],
   templateUrl: './chat-panel.html',
   host: {
     role: 'dialog',

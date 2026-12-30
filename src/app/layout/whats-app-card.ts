@@ -9,10 +9,10 @@ import {
 } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { SITE } from '../core/site';
-import { WhatsApp, whatsAppPage } from '../core/whats-app';
+import { WhatsApp, whatsAppApp, whatsAppPage } from '../core/whats-app';
 import { Icon } from '../ui/icon';
 
-/** Our number, shown while WhatsApp opens. It is all a visitor without the app needs. */
+/** Every way to reach us by phone: the app, our number, and WhatsApp in a browser. */
 @Component({
   selector: 'app-whats-app-card',
   imports: [Icon, MatButton],
@@ -41,14 +41,13 @@ import { Icon } from '../ui/icon';
           </button>
         </div>
         <h2 id="whatsapp-title" class="text-[1.4375rem] leading-tight">Message us on WhatsApp</h2>
-        <p class="text-body">
-          WhatsApp should open by itself. If you do not have it here, use our number on any phone.
-        </p>
+        <p class="text-body">Open the app here, or use our number on any phone.</p>
         <p class="rounded-control bg-canvas px-4 py-3 text-center text-[1.625rem] font-bold">
           {{ site.phone }}
         </p>
+        <a matButton="filled" autofocus [href]="app()">Open WhatsApp</a>
         <div class="flex flex-wrap items-center gap-3">
-          <button matButton="filled" type="button" autofocus (click)="copy()">
+          <button type="button" class="text-link cursor-pointer" (click)="copy()">
             Copy the number
           </button>
           <a class="text-link" [href]="call">Call us</a>
@@ -71,6 +70,7 @@ export class WhatsAppCard {
 
   protected readonly site = SITE;
   protected readonly call = `tel:${SITE.phone.replaceAll(' ', '')}`;
+  protected readonly app = computed(() => whatsAppApp(this.whatsApp.message()));
   protected readonly page = computed(() => whatsAppPage(this.whatsApp.message()));
   protected readonly copied = signal(false);
 

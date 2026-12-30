@@ -2087,7 +2087,7 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
         ],
         text: 'Message us on WhatsApp, or write to info@privent.co.uk. You can also book an assessment, and a specialist will contact you.',
         more: [
-          'WhatsApp or phone: +44 7889 476342. If you do not have WhatsApp, the same number shows when you click the link.',
+          'WhatsApp or phone: +44 7889 476342. If you do not have WhatsApp, call or text the same number.',
           'Email: info@privent.co.uk.',
           'It helps to say your version, whether you are self-hosted or in the cloud, and what is happening.',
           'Please leave out passwords, server names and other secrets.',

@@ -58,9 +58,9 @@
           /></a>
         }
         @if (message.person) {
-          <a class="text-link" [appWhatsApp]="toPerson()"
-            ><app-icon name="whatsapp" />Ask on WhatsApp</a
-          >
+          <button class="cursor-pointer text-link" [appWhatsApp]="toPerson()">
+            <app-icon name="whatsapp" />Ask on WhatsApp
+          </button>
         }
       </div>
       @if ($last && message.next) {
@@ -130,9 +130,10 @@
       <app-icon name="send" />
     </button>
   </form>
-  <a
-    class="inline-flex min-h-8 items-center justify-center gap-2 font-semibold text-brand hover:underline"
+  <button
+    class="cursor-pointer inline-flex min-h-8 items-center justify-center gap-2 font-semibold text-brand hover:underline"
     [appWhatsApp]="toPerson()"
-    ><app-icon name="whatsapp" />Talk to a person on WhatsApp</a
   >
+    <app-icon name="whatsapp" />Talk to a person on WhatsApp
+  </button>
 </div>
