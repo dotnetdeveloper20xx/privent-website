@@ -378,7 +378,7 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
         more: [
           'The self-check asks about coverage, password changes, recovery, daily use, version and evidence.',
           'The health check tool goes area by area, self-hosted or cloud. Your answers stay on the page unless you send them.',
-          'For an assessment, bring somebody who runs the platform and somebody responsible for security or audit. The first one carries no charge.',
+          'For an assessment, bring somebody who runs the platform and somebody responsible for security or audit.',
           'If you are about to renew or upgrade, start with your version, because its support dates set your timetable.',
         ],
         links: [
@@ -466,9 +466,9 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
           'quote',
           'expensive',
         ],
-        text: 'An initial assessment carries no charge. If you need a deeper review, we agree the scope and the price with you before any work starts.',
+        text: 'It depends on your situation. We agree the scope and the price with you before any work starts.',
         more: [
-          'In the first assessment a specialist looks at platform health, coverage, everyday use and audit readiness.',
+          'In an assessment a specialist looks at platform health, coverage, everyday use and audit readiness.',
           'There is no list of prices on this website, and I will not guess one. The size and state of your platform decide it.',
           'To get a useful answer quickly, tell us your version, about how many privileged accounts you have, and what is prompting this.',
         ],
@@ -478,7 +478,7 @@ export const CHAT_SUBJECTS: readonly ChatSubject[] = [
       {
         question: 'What do your services cost?',
         words: ['services cost', 'project cost', 'upgrade cost', 'cost of', 'cost to', 'rates'],
-        text: 'There is no price list on this website, because the work depends on your platform. We agree the scope and the price with you before any work starts, and the first assessment carries no charge.',
+        text: 'There is no price list on this website, because the work depends on your platform. We agree the scope and the price with you before any work starts.',
         more: [
           'What usually moves the price: how many components and sites you have, how many custom plugins, how old the version is, and whether a test environment exists.',
           'You can choose a project with a clear scope, a service that runs the platform with you, or expert help for your own team.',

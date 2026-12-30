@@ -153,8 +153,8 @@ export interface Question {
 export const ASSESSMENT_FAQ: readonly Question[] = [
   {
     question: 'What does it cost?',
-    answer: 'The first one is free.',
-    more: 'If you need a deeper review, we agree the scope and the price with you before any work starts.',
+    answer: 'It depends on your situation.',
+    more: 'We agree the scope and the price with you before any work starts.',
   },
   {
     question: 'What do we get?',

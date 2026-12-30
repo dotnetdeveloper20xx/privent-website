@@ -33,6 +33,6 @@ export const ABOUT: readonly Point[] = [
   },
   {
     title: 'How to reach us',
-    text: `Write to ${SITE.email}, message or call ${SITE.phone}, or book an assessment. The first one carries no charge.`,
+    text: `Write to ${SITE.email}, message or call ${SITE.phone}, or book an assessment.`,
   },
 ];
