@@ -106,7 +106,11 @@ export class AssessmentForm {
     await submit(this.fields, {
       action: async () => {
         this.result.set(
-          await this.enquiries.send({ subject: 'Assessment request', fields: this.answers() }),
+          await this.enquiries.send({
+            subject: 'Assessment request',
+            replyTo: this.request().email,
+            fields: this.answers(),
+          }),
         );
         this.focusTitle();
         return undefined;

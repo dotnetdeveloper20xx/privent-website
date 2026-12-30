@@ -3,7 +3,11 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import { ENQUIRY_ENDPOINT, EnquiryService } from './enquiry';
 
-const ENQUIRY = { subject: 'Assessment request', fields: { Name: 'Sam & Co' } };
+const ENQUIRY = {
+  subject: 'Assessment request',
+  replyTo: 'sam@example.com',
+  fields: { Name: 'Sam & Co' },
+};
 
 function setUp(endpoint: string) {
   TestBed.configureTestingModule({
@@ -29,19 +33,28 @@ describe('EnquiryService', () => {
     });
   });
 
-  it('posts to the endpoint', async () => {
-    const { service, http } = setUp('/enquiries');
+  it('sends every answer, and an address to reply to', async () => {
+    const { service, http } = setUp('/send.php');
     const result = service.send(ENQUIRY);
-    const request = http.expectOne({ method: 'POST', url: '/enquiries' });
+    const request = http.expectOne({ method: 'POST', url: '/send.php' });
     expect(request.request.body).toEqual(ENQUIRY);
-    request.flush('');
+    request.flush({ success: true });
     expect(await result).toEqual({ status: 'sent' });
   });
 
   it('never reports a failed request as sent', async () => {
-    const { service, http } = setUp('/enquiries');
-    const result = service.send(ENQUIRY);
-    http.expectOne('/enquiries').flush('', { status: 500, statusText: 'Server Error' });
-    expect((await result).status).toBe('failed');
+    const { service, http } = setUp('/send.php');
+    const failed = service.send(ENQUIRY);
+    http.expectOne('/send.php').flush('', { status: 500, statusText: 'Server Error' });
+    expect((await failed).status).toBe('failed');
+
+    const refused = service.send(ENQUIRY);
+    http.expectOne('/send.php').flush({ success: false });
+    expect((await refused).status).toBe('failed');
+
+    // A web host without PHP answers with a page.
+    const page = service.send(ENQUIRY);
+    http.expectOne('/send.php').flush(null);
+    expect((await page).status).toBe('failed');
   });
 });

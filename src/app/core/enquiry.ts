@@ -10,6 +10,8 @@ export const ENQUIRY_ENDPOINT = new InjectionToken<string>('ENQUIRY_ENDPOINT', {
 
 export interface Enquiry {
   readonly subject: string;
+  /** Address of the visitor, so that "Reply" on the email we receive goes to them. */
+  readonly replyTo: string;
   /** Label and answer pairs, in the order a person should read them. */
   readonly fields: Readonly<Record<string, string>>;
 }
@@ -32,8 +34,8 @@ export function emailLink(subject: string, text: string, to = ''): string {
 }
 
 /**
- * Sends enquiries to the configured endpoint. If there is no endpoint, or it fails, the caller
- * gets a ready-made email, so a request is never lost or reported as sent when it was not.
+ * Sends enquiries to public/send.php, which emails them to us. If there is no endpoint, or it fails,
+ * the caller gets a ready-made email, so a request is never lost or reported as sent when it was not.
  */
 @Service()
 export class EnquiryService {
@@ -46,8 +48,10 @@ export class EnquiryService {
       return { status: 'email', ...fallback };
     }
     try {
-      await firstValueFrom(this.http.post(this.endpoint, enquiry, { responseType: 'text' }));
-      return { status: 'sent' };
+      const answer = await firstValueFrom(
+        this.http.post<{ success?: boolean } | null>(this.endpoint, enquiry),
+      );
+      return answer?.success === true ? { status: 'sent' } : { status: 'failed', ...fallback };
     } catch {
       return { status: 'failed', ...fallback };
     }

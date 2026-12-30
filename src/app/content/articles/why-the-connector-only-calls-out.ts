@@ -16,7 +16,7 @@ export const BODY: ArticleBody = {
       caption: 'One connection, started from your side',
       boxes: [
         { name: 'Connector', text: 'In your network' },
-        { name: 'Idira cloud', text: 'Shows its certificate' },
+        { name: 'IDIRA cloud', text: 'Shows its certificate' },
       ],
       arrows: [{ text: '1. calls on 443' }],
     },
@@ -25,7 +25,7 @@ export const BODY: ArticleBody = {
       caption: 'The same connection, after it is open',
       boxes: [
         { name: 'Connector', text: 'Does the work' },
-        { name: 'Idira cloud', text: 'Sends the work' },
+        { name: 'IDIRA cloud', text: 'Sends the work' },
       ],
       arrows: [{ text: '2. jobs and results', both: true }],
     },

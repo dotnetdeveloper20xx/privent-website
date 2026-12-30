@@ -7,10 +7,11 @@ import { Chat } from './chat/chat';
 import { CookieMessage } from './layout/cookie-message';
 import { Footer } from './layout/footer';
 import { Header } from './layout/header';
+import { WhatsAppCard } from './layout/whats-app-card';
 
 @Component({
   selector: 'app-root',
-  imports: [Chat, CookieMessage, Footer, Header, RouterOutlet],
+  imports: [Chat, CookieMessage, Footer, Header, RouterOutlet, WhatsAppCard],
   template: `
     <button
       type="button"
@@ -25,6 +26,7 @@ import { Header } from './layout/header';
     </main>
     <app-footer class="print:hidden" />
     <app-cookie-message class="print:hidden" />
+    <app-whats-app-card />
     @defer (on idle) {
       <app-chat class="print:hidden" />
     }
@@ -35,7 +37,7 @@ export class App {
 
   constructor() {
     // Links to part of a page stop below the menu that stays at the top.
-    inject(ViewportScroller).setOffset([0, 96]);
+    inject(ViewportScroller).setOffset([0, 112]);
 
     // After moving to another page, start keyboard and screen reader users at its content.
     const router = inject(Router);

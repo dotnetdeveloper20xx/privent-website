@@ -53,7 +53,7 @@ export const PROJECTS: readonly Project[] = [
     client: 'Consultancies and tech firms',
     title: 'The specialists inside your delivery team',
     scene: 'partners',
-    problem: 'The project is yours. The Idira (CyberArk) part needs an expert.',
+    problem: 'The project is yours. The IDIRA (CyberArk) part needs an expert.',
     steps: ['Join your team', 'Work to your methods, under your lead', 'Take the hard parts'],
     keeps: ['The client relationship', 'The design and its reasons', 'Everything we built'],
   },

@@ -3,10 +3,10 @@ export const SITE = {
   name: 'PRiVENT',
   origin: 'https://privent.co.uk',
   email: 'info@privent.co.uk',
-  /** Opens a WhatsApp chat. The number itself is not shown on the website. */
-  whatsApp: 'https://wa.me/447889476342',
+  /** For WhatsApp and calls. Shown when a visitor chooses WhatsApp. */
+  phone: '+44 7889 476342',
   linkedIn: 'https://www.linkedin.com/company/priventid/',
-  address: 'PRiVENT Ltd, Milton Keynes and London',
+  address: 'PRiVENT Ltd, UK',
 } as const;
 
 export interface NavItem {
@@ -16,13 +16,19 @@ export interface NavItem {
   readonly fragment?: string;
 }
 
-export const MAIN_NAV: readonly NavItem[] = [
+const HEALTH_CHECK = '/cyberark-health-check-checklist';
+
+const PAGES: readonly NavItem[] = [
   { label: 'Services', path: '/services' },
   { label: 'Our work', path: '/work' },
   { label: 'How we work', path: '/how-we-work' },
   { label: 'Team', path: '/team' },
-  { label: 'Our app', path: '/client-check' },
   { label: 'Blog', path: '/blog' },
+];
+
+export const MAIN_NAV: readonly NavItem[] = [
+  ...PAGES,
+  { label: 'Health check', path: HEALTH_CHECK },
 ];
 
 export interface NavGroup {
@@ -31,11 +37,11 @@ export interface NavGroup {
 }
 
 export const FOOTER_NAV: readonly NavGroup[] = [
-  { title: 'PRiVENT', items: MAIN_NAV },
+  { title: 'PRiVENT', items: PAGES },
   {
-    title: 'Free to use',
+    title: 'Tools and guides',
     items: [
-      { label: 'Health check tool', path: '/cyberark-health-check-checklist' },
+      { label: 'Health check tool', path: HEALTH_CHECK },
       { label: 'Six quick questions', path: '/self-check' },
       { label: 'Check your version', path: '/services/cyberark-upgrades', fragment: 'exhibit' },
       { label: 'For regulated organisations', path: '/cyberark-for-banks' },

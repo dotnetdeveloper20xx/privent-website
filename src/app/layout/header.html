@@ -1,4 +1,4 @@
-<div class="wrap relative flex items-center justify-between gap-2 py-3.5">
+<div class="wrap relative flex items-center justify-between gap-2 py-2">
   <app-logo />
 
   <button
@@ -21,14 +21,17 @@
   >
     @for (item of nav; track item.path) {
       <a
-        class="pill whitespace-nowrap text-body hover:bg-canvas"
+        class="pill whitespace-nowrap text-body nav:max-xl:px-2.5 hover:bg-canvas"
         [routerLink]="item.path"
         routerLinkActive="bg-tint! font-semibold! text-brand!"
         ariaCurrentWhenActive="page"
         >{{ item.label }}</a
       >
     }
-    <a matButton="filled" class="compact mt-1.5 nav:mt-0 nav:ml-2.5" routerLink="/assessment"
+    <a
+      matButton="filled"
+      class="compact mt-1.5 shrink-0 whitespace-nowrap nav:mt-0 nav:ml-2.5"
+      routerLink="/assessment"
       >Book an assessment</a
     >
   </nav>

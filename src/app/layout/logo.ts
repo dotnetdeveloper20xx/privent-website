@@ -1,36 +1,42 @@
+import { NgOptimizedImage } from '@angular/common';
 import { booleanAttribute, Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-/** The name with the motto under it. */
+/** The shield logo and the motto. It is shown large, because the figure is lost at a small size. */
 @Component({
   selector: 'app-logo',
-  imports: [RouterLink],
+  imports: [NgOptimizedImage, RouterLink],
   template: `
     <a
       routerLink="/"
-      class="inline-flex min-h-11 items-center gap-3 max-[379px]:gap-2"
-      [class]="onDark() ? 'text-white' : 'text-navy'"
+      class="flex"
+      [class]="
+        onDark() ? 'flex-col items-start gap-3 text-on-navy' : 'items-center gap-4 text-body'
+      "
     >
+      <img
+        class="w-auto"
+        [class]="onDark() ? 'h-28' : 'h-18 sm:h-22'"
+        width="692"
+        height="360"
+        alt="PRiVENT"
+        [priority]="!onDark()"
+        [ngSrc]="onDark() ? 'images/logo-for-dark.webp' : 'images/logo.webp'"
+      />
       <span
-        aria-hidden="true"
-        class="grid size-11 max-[379px]:size-10 shrink-0 place-items-center rounded-control text-[1.4375rem] leading-none font-bold text-brand"
-        [class]="onDark() ? 'bg-white' : 'bg-tint'"
-        >P</span
+        class="text-[0.9375rem] leading-[1.35] font-medium"
+        [class]="onDark() ? '' : 'border-l border-line pl-4 max-sm:hidden nav:max-xl:hidden'"
       >
-      <span class="flex flex-col">
-        <span class="text-[1.4375rem] leading-[1.1] font-bold tracking-[0.01em]"
-          >PR<span [class]="onDark() ? 'text-lilac' : 'text-brand'">i</span>VENT</span
-        >
-        <span
-          class="text-[0.7812rem] max-[379px]:text-[0.7188rem] leading-[1.3] font-medium whitespace-nowrap"
-          [class]="onDark() ? 'text-on-navy' : 'text-muted'"
-          >{{ motto }}</span
-        >
+        PAM made easy.
+        @if (!onDark()) {
+          <br />
+        }
+        Abuse made hard.
       </span>
     </a>
   `,
+  host: { class: 'block' },
 })
 export class Logo {
   readonly onDark = input(false, { transform: booleanAttribute });
-  protected readonly motto = 'PAM made easy. Abuse made hard.';
 }

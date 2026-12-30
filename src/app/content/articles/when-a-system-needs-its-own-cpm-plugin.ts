@@ -13,7 +13,7 @@ export const BODY: ArticleBody = {
     { kind: 'heading', text: 'First, check that you need one' },
     {
       kind: 'paragraph',
-      text: 'Look for an existing platform before writing anything. Check the vendor marketplace, which now lives inside the Idira platform, then ask whether the system can use a directory account instead of its own. The best plugin is the one you did not have to maintain.',
+      text: 'Look for an existing platform before writing anything. Check the vendor marketplace, which now lives inside the IDIRA platform, then ask whether the system can use a directory account instead of its own. The best plugin is the one you did not have to maintain.',
     },
     {
       kind: 'table',

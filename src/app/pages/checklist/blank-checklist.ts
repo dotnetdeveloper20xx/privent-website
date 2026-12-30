@@ -7,7 +7,7 @@ import { SITE } from '../../core/site';
   selector: 'app-blank-checklist',
   template: `
     <div class="flex items-end justify-between border-b-2 border-navy pb-2">
-      <p class="text-[1.3125rem] leading-tight font-bold">Idira (CyberArk) health check</p>
+      <p class="text-[1.3125rem] leading-tight font-bold">IDIRA (CyberArk) health check</p>
       <p class="text-[0.8125rem]">
         <strong>{{ site.name }}</strong> · privent.co.uk
       </p>

@@ -26,7 +26,7 @@ export class HealthCheckResultView {
   protected readonly result = computed(() => resultOf(this.check()));
   protected readonly text = computed(() => resultText(this.result()));
   protected readonly mailto = computed(() =>
-    emailLink('Our Idira (CyberArk) health check', this.text()),
+    emailLink('Our IDIRA (CyberArk) health check', this.text()),
   );
 
   protected readonly choice =
@@ -60,6 +60,7 @@ export class HealthCheckResultView {
         this.outcome.set(
           await this.enquiries.send({
             subject: 'Health check result',
+            replyTo: address,
             fields: { Name: name, Company: company, Email: address, Result: `\n${this.text()}` },
           }),
         );

@@ -33,7 +33,7 @@ export const BODY: ArticleBody = {
       kind: 'diagram',
       caption: 'The connector is the middle, and it is yours',
       boxes: [
-        { name: 'Idira cloud', text: 'Policies and vault' },
+        { name: 'IDIRA cloud', text: 'Policies and vault' },
         { name: 'Connector server', text: 'In your network' },
         { name: 'Targets', text: 'Servers, databases, directory' },
       ],

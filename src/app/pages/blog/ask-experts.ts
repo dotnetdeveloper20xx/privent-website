@@ -3,13 +3,22 @@ import { email, form, FormField, FormRoot, maxLength, required } from '@angular/
 import { MatButton } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
+import { RouterLink } from '@angular/router';
 import { EnquiryResult, EnquiryService } from '../../core/enquiry';
 import { EmailFallback } from '../../ui/email-fallback';
 
 /** Invites a reader to send in a question for the team to explain. */
 @Component({
   selector: 'app-ask-experts',
-  imports: [EmailFallback, FormField, FormRoot, MatButton, MatFormFieldModule, MatInput],
+  imports: [
+    EmailFallback,
+    FormField,
+    FormRoot,
+    MatButton,
+    MatFormFieldModule,
+    MatInput,
+    RouterLink,
+  ],
   template: `
     <p class="max-w-[54ch] text-lead text-body">
       <strong class="font-semibold text-navy">Something on your mind?</strong>
@@ -40,6 +49,11 @@ import { EmailFallback } from '../../ui/email-fallback';
               <input matInput type="email" autocomplete="email" [formField]="question.email" />
               <mat-error>{{ question.email().errors()[0]?.message }}</mat-error>
             </mat-form-field>
+            <p class="text-muted">
+              We use your email only to answer you. Read our
+              <a class="font-semibold text-brand underline" routerLink="/privacy">privacy notice</a
+              >.
+            </p>
             <div class="flex flex-wrap gap-3">
               <button matButton="filled" type="submit" [disabled]="question().submitting()">
                 Send my question
@@ -77,6 +91,7 @@ export class AskExperts {
           this.result.set(
             await this.enquiries.send({
               subject: 'A question for your experts',
+              replyTo: address,
               fields: {
                 Question: text.trim(),
                 Email: address,

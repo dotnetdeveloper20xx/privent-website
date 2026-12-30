@@ -51,7 +51,7 @@ export function healthCheckPdf(check: HealthCheck): jsPDF {
     write(text, { size: 15, bold: true, above: 9 });
   };
 
-  write(`${SITE.name} · Idira (CyberArk) health check`, { size: 10, soft: true });
+  write(`${SITE.name} · IDIRA (CyberArk) health check`, { size: 10, soft: true });
   write('Your health check', { size: 22, bold: true, above: 2 });
   write(
     `${result.platform}. ${result.answered} of ${result.total} checks answered: ${result.yes} yes, ${result.no} no, ${result.unsure} not sure.`,

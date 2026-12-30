@@ -4,7 +4,7 @@ export const BODY: ArticleBody = {
   blocks: [
     {
       kind: 'paragraph',
-      text: 'Endpoint Privilege Manager is moving from its own console into the shared Idira platform. The vendor has moved the deadlines more than once, and now says there will be no further extension.',
+      text: 'Endpoint Privilege Manager is moving from its own console into the shared IDIRA platform. The vendor has moved the deadlines more than once, and now says there will be no further extension.',
     },
     {
       kind: 'paragraph',
@@ -89,7 +89,7 @@ export const BODY: ArticleBody = {
     },
   ],
   sources: [
-    { title: 'What’s new in Idira', url: 'https://docs.cyberark.com/whats-new/latest/en/' },
+    { title: 'What’s new in IDIRA', url: 'https://docs.cyberark.com/whats-new/latest/en/' },
     {
       title: 'Enhanced endpoint management support',
       url: 'https://docs.cyberark.com/epm/latest/en/content/admin/endpoints-mgmnt-support.htm',

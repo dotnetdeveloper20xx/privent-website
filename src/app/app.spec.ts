@@ -29,17 +29,19 @@ describe('Pages', () => {
   it.each([
     ['/work', 'Trusted where access matters most'],
     ['/services', 'Everything your platform needs'],
-    ['/services/cyberark-health-check', 'Idira (CyberArk) health check'],
-    ['/cyberark-for-banks', 'Idira (CyberArk) for banks and financial services'],
-    ['/cyberark-health-check-checklist', 'Idira (CyberArk) health check'],
+    ['/services/cyberark-health-check', 'IDIRA (CyberArk) health check'],
+    ['/cyberark-for-banks', 'IDIRA (CyberArk) for banks and financial services'],
+    ['/cyberark-health-check-checklist', 'IDIRA (CyberArk) health check'],
     ['/how-we-work', 'A clear path from first look to daily running'],
     ['/team', 'Meet the people behind the work'],
-    ['/client-check', 'Know your risks before your auditor does'],
-    ['/blog', 'The hangout for Idira (CyberArk) engineers'],
+    // Our app is off the website for now.
+    ['/client-check', 'IDIRA (CyberArk) health check'],
+    ['/blog', 'The hangout for IDIRA (CyberArk) engineers'],
     [
       '/blog/cyberark-is-now-idira',
-      'CyberArk Is Now Idira: What Changes, the New Names and the New Owner',
+      'CyberArk Is Now IDIRA: What Changes, the New Names and the New Owner',
     ],
+    ['/about', 'About us'],
     ['/privacy', 'How we look after your information'],
     ['/self-check', 'How healthy is your platform?'],
     ['/assessment', 'Get an expert view of your platform'],
@@ -58,7 +60,7 @@ describe('Pages', () => {
   it('describes each page to search engines', async () => {
     await harness.navigateByUrl('/services/cpm-plugins-psm-connectors');
     expect(document.title).toBe(
-      'Idira (CyberArk) CPM Plugin and PSM Connector Development | PRiVENT',
+      'IDIRA (CyberArk) CPM Plugin and PSM Connector Development | PRiVENT',
     );
     expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toContain(
       'CPM plugins',
@@ -80,7 +82,7 @@ describe('Pages', () => {
       ].map((item: { '@type': string; name?: string }) => item.name ?? item['@type']);
 
     await harness.navigateByUrl('/services/cyberark-upgrades');
-    expect(types()).toEqual(['PRiVENT', 'Idira (CyberArk) upgrades', 'BreadcrumbList']);
+    expect(types()).toEqual(['PRiVENT', 'IDIRA (CyberArk) upgrades', 'BreadcrumbList']);
     await harness.navigateByUrl('/blog/cyberark-is-now-idira');
     expect(types()).toEqual(['PRiVENT', 'BlogPosting', 'BreadcrumbList']);
     // Sample profiles are never presented to search engines as real people.
@@ -118,7 +120,7 @@ describe('Pages', () => {
 
     await harness.navigateByUrl('/blog?find=renew');
     expect(titles()[0]).toBe(
-      'Renewing Idira (CyberArk): What You Already Own, and Ten Questions to Ask',
+      'Renewing IDIRA (CyberArk): What You Already Own, and Ten Questions to Ask',
     );
     await harness.navigateByUrl('/blog?find=zzzz');
     expect(harness.routeNativeElement?.querySelector('h2')?.textContent).toBe(

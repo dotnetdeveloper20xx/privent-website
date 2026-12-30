@@ -26,7 +26,7 @@ export const BODY: ArticleBody = {
       caption: 'SIA: the session goes through the cloud service',
       boxes: [
         { name: 'Engineer', text: 'Their own client' },
-        { name: 'Idira cloud', text: 'Checks the policy' },
+        { name: 'IDIRA cloud', text: 'Checks the policy' },
         { name: 'SIA connector', text: 'In your network' },
         { name: 'Target', text: 'Server or database' },
       ],

@@ -11,8 +11,8 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CHAT_BROWSE } from '../content/chat';
-import { SITE } from '../core/site';
 import { Icon } from '../ui/icon';
+import { WhatsAppButton } from '../ui/whats-app-button';
 import { BotFace } from './bot-face';
 import { ChatBot } from './chat-bot';
 import { ChatWindow } from './chat-window';
@@ -20,13 +20,13 @@ import { ChatWindow } from './chat-window';
 /** The chat box: the conversation, a field for the next question and the way to a person. */
 @Component({
   selector: 'app-chat-panel',
-  imports: [BotFace, Icon, RouterLink],
+  imports: [BotFace, Icon, RouterLink, WhatsAppButton],
   templateUrl: './chat-panel.html',
   host: {
     role: 'dialog',
     'aria-label': 'Chat with PRiVENT',
     class:
-      'fixed inset-x-2 bottom-2 z-20 flex h-[min(40rem,calc(100dvh-1rem))] flex-col overflow-hidden rounded-panel border border-line bg-white shadow-[0_18px_60px_rgb(24_35_93/0.4)] sm:left-auto sm:right-4 sm:bottom-4 sm:w-[25rem] sm:max-h-[calc(100dvh-6.25rem)]',
+      'fixed inset-x-2 bottom-2 z-20 flex h-[min(40rem,calc(100dvh-1rem))] flex-col overflow-hidden rounded-panel border border-line bg-white shadow-[0_18px_60px_rgb(24_35_93/0.4)] sm:left-auto sm:right-4 sm:bottom-4 sm:w-[25rem] sm:max-h-[calc(100dvh-7.25rem)]',
   },
 })
 export class ChatPanel {
@@ -42,15 +42,14 @@ export class ChatPanel {
   protected readonly typed = signal('');
   protected readonly suggestions = computed(() => this.bot.suggest(this.typed()));
   protected readonly browse = CHAT_BROWSE;
-  /** WhatsApp, with the last question already typed. The visitor still has to send it. */
-  protected readonly whatsApp = computed(() => {
+  /** The last question, for WhatsApp. The visitor still has to send it. */
+  protected readonly toPerson = computed(() => {
     const question = this.messages()
       .filter(({ from }) => from === 'visitor')
       .at(-1)?.text;
-    const text = question
+    return question
       ? `Hello PRiVENT, I have a question from your website: ${question}`
       : 'Hello PRiVENT, I have a question.';
-    return `${SITE.whatsApp}?text=${encodeURIComponent(text)}`;
   });
 
   constructor() {
