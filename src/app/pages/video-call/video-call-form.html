@@ -1,0 +1,109 @@
+@if (result(); as outcome) {
+  @if (outcome.status === 'sent') {
+    <h2 #title tabindex="-1" class="text-[1.75rem] leading-[1.2] outline-none!">
+      Thank you. We have your request.
+    </h2>
+    <p class="text-muted">
+      Nothing is booked yet. We check our calendar and reply by email, to confirm a time or to
+      suggest another.
+    </p>
+  } @else {
+    <h2 #title tabindex="-1" class="text-[1.75rem] leading-[1.2] outline-none!">
+      Your request is ready to send
+    </h2>
+    <app-email-fallback [outcome]="outcome" />
+    <button matButton type="button" class="self-start" (click)="edit()">Change my answers</button>
+  }
+} @else {
+  <form class="flex flex-col gap-6" [formRoot]="fields">
+    <h2 #title tabindex="-1" class="text-[1.8125rem] leading-[1.2] outline-none!">
+      When suits you?
+    </h2>
+
+    <div class="flex flex-col gap-4">
+      <p class="text-body">Use your own local time. A second time helps if we are busy.</p>
+      @for (choice of choices(); track choice.name) {
+        <fieldset>
+          <legend class="mb-2 font-semibold">
+            {{ choice.label }}
+            @if (!$first) {
+              <span class="font-normal text-muted">(optional)</span>
+            }
+          </legend>
+          <div class="grid gap-x-3 gap-y-1 sm:grid-cols-2">
+            <mat-form-field appearance="outline">
+              <mat-label>Day</mat-label>
+              <input matInput type="date" [formField]="fields[choice.name].date" />
+              <mat-error>{{ fields[choice.name].date().errors()[0]?.message }}</mat-error>
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Time</mat-label>
+              <input matInput type="time" [formField]="fields[choice.name].time" />
+              <mat-error>{{ fields[choice.name].time().errors()[0]?.message }}</mat-error>
+            </mat-form-field>
+          </div>
+        </fieldset>
+      }
+      @if (!thirdOpen()) {
+        <button
+          type="button"
+          class="min-h-11 cursor-pointer self-start font-semibold text-brand underline underline-offset-4"
+          (click)="thirdOpen.set(true)"
+        >
+          Suggest a third time
+        </button>
+      }
+    </div>
+
+    <fieldset>
+      <legend class="mb-2 font-semibold">Which app do you prefer?</legend>
+      <div class="grid gap-2.5 sm:grid-cols-3">
+        @for (app of apps; track app) {
+          <label
+            class="flex min-h-14 cursor-pointer items-center gap-3 rounded-control border border-line bg-white px-4 py-2 leading-snug font-medium transition-colors hover:border-brand has-checked:border-brand has-checked:bg-tint"
+          >
+            <input
+              type="radio"
+              class="size-5 shrink-0 accent-brand"
+              [value]="app"
+              [formField]="fields.app"
+            />
+            {{ app }}
+          </label>
+        }
+      </div>
+    </fieldset>
+
+    <div class="flex flex-col gap-2.5">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic" class="mb-3">
+        <mat-label>What would you like to discuss?</mat-label>
+        <textarea matInput rows="3" [formField]="fields.topic"></textarea>
+        <mat-hint>Please leave out passwords and other secrets.</mat-hint>
+        <mat-error>{{ fields.topic().errors()[0]?.message }}</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Your name</mat-label>
+        <input matInput autocomplete="name" [formField]="fields.name" />
+        <mat-error>{{ fields.name().errors()[0]?.message }}</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Company</mat-label>
+        <input matInput autocomplete="organization" [formField]="fields.company" />
+        <mat-error>{{ fields.company().errors()[0]?.message }}</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Work email</mat-label>
+        <input matInput type="email" autocomplete="email" [formField]="fields.email" />
+        <mat-error>{{ fields.email().errors()[0]?.message }}</mat-error>
+      </mat-form-field>
+      <p class="text-muted">
+        We use these details only to reply to your request. Read our
+        <a class="font-semibold text-brand underline" routerLink="/privacy">privacy notice</a>.
+      </p>
+    </div>
+
+    <button matButton="filled" type="submit" class="self-start" [disabled]="fields().submitting()">
+      Send my request
+    </button>
+  </form>
+}

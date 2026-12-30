@@ -1,4 +1,5 @@
 import { Component, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { ASSESSMENT_FAQ, ASSESSMENT_SCOPE } from '../../content/assessment';
 import { SITE } from '../../core/site';
 import { Icon } from '../../ui/icon';
@@ -7,7 +8,7 @@ import { AssessmentForm } from './assessment-form';
 
 @Component({
   selector: 'app-assessment',
-  imports: [AssessmentForm, Icon, WhatsAppButton],
+  imports: [AssessmentForm, Icon, RouterLink, WhatsAppButton],
   templateUrl: './assessment.html',
 })
 export class Assessment {

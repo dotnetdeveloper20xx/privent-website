@@ -8,6 +8,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { MatButton } from '@angular/material/button';
+import { RouterLink } from '@angular/router';
 import { SITE } from '../core/site';
 import { WhatsApp, whatsAppApp, whatsAppPage } from '../core/whats-app';
 import { Icon } from '../ui/icon';
@@ -15,7 +16,7 @@ import { Icon } from '../ui/icon';
 /** Every way to reach us by phone: the app, our number, and WhatsApp in a browser. */
 @Component({
   selector: 'app-whats-app-card',
-  imports: [Icon, MatButton],
+  imports: [Icon, MatButton, RouterLink],
   template: `
     <dialog
       #dialog
@@ -60,6 +61,15 @@ import { Icon } from '../ui/icon';
           [href]="page()"
           >Use WhatsApp in your browser<span class="sr-only"> (opens in a new tab)</span></a
         >
+        <p class="border-t border-line pt-4 text-body">
+          Rather talk face to face?
+          <a
+            class="font-semibold text-brand underline underline-offset-4"
+            routerLink="/video-call"
+            (click)="dialog.close()"
+            >Request a video call</a
+          >
+        </p>
       </div>
     </dialog>
   `,

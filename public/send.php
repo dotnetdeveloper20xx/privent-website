@@ -13,16 +13,20 @@ const MAILBOX = 'info@privent.co.uk';
 /** What each form is called in the email, by the subject the website sends. */
 const FORMS = [
     'Assessment request' => ['Assessment request', 'wants an assessment'],
+    'Video call request' => ['Video call', 'would like a video call'],
     'Health check result' => ['Health check', 'sent a health check'],
     'A question for your experts' => ['Question for the experts', 'has a question'],
     'New articles by email' => ['New subscriber', 'wants new articles by email'],
 ];
 
+/** Times suggested for a video call. Each gets a button that accepts it. */
+const TIMES = ['First choice', 'Second choice', 'Third choice'];
+
 /** Shown in the heading and the buttons, so not again among the answers. */
-const CONTACT = ['Name', 'Company', 'Email', 'Please send new articles to'];
+const CONTACT = ['Name', 'Company', 'Email', 'Please send new articles to', ...TIMES];
 
 /** Written by the visitor, or long. Shown in a box of their own above the short answers. */
-const LONG = ['Message', 'Question', 'Result'];
+const LONG = ['To discuss', 'Message', 'Question', 'Result'];
 
 /* The same colours as src/styles/theme.css. Email apps need them written out. */
 const NAVY = '#18235d';
@@ -68,9 +72,31 @@ function headerText(string $text): string
     return implode("\r\n ", array_map(fn($p) => '=?UTF-8?B?' . base64_encode($p) . '?=', $pieces[0]));
 }
 
-/** @param array<string, string> $fields */
-function emailHtml(string $form, string $who, string $does, string $replyTo, string $replyLink, array $fields, string $when): string
+/** A link that opens a reply to the visitor, already written. */
+function replyLink(string $to, string $subject, string $text): string
 {
+    return 'mailto:' . str_replace('%40', '@', rawurlencode($to)) . '?subject=' . rawurlencode($subject) . '&body=' . rawurlencode(str_replace("\n", "\r\n", $text));
+}
+
+/** A filled button, or a quieter one with only an outline. */
+function button(string $label, string $link, bool $filled = true): string
+{
+    [$back, $ink] = $filled ? [BRAND, '#ffffff'] : ['#ffffff', BRAND];
+    return '<table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:12px"><tr><td bgcolor="' . $back . '" style="background:' . $back . ';border:2px solid ' . BRAND . ';border-radius:10px">'
+        . '<a href="' . html($link) . '" style="display:inline-block;padding:11px 24px;' . FONT . 'font-size:16px;line-height:1.4;font-weight:600;color:' . $ink . ';text-decoration:none">' . html($label) . '</a>'
+        . '</td></tr></table>';
+}
+
+/**
+ * @param array<string, string> $fields
+ * @param array<string, string> $replies Ready-made replies: label and link. The last is the quiet one if there are more.
+ */
+function emailHtml(string $form, string $who, string $does, string $replyTo, string $replyLink, array $replies, array $fields, string $when): string
+{
+    $buttons = '';
+    foreach ($replies as $label => $link) {
+        $buttons .= button($label, $link, count($replies) === 1 || $label !== array_key_last($replies));
+    }
     $boxes = '';
     $rows = '';
     foreach ($fields as $label => $value) {
@@ -106,9 +132,7 @@ function emailHtml(string $form, string $who, string $does, string $replyTo, str
         . '</tr></table></td></tr>'
         . '<tr><td style="padding:28px 32px 20px"><div style="' . FONT . 'font-size:26px;line-height:1.25;font-weight:700;color:' . NAVY . ';overflow-wrap:anywhere">' . html($who) . '</div>' . $company
         . ($who === $replyTo ? '' : '<div style="padding-top:4px;' . FONT . 'font-size:16px"><a href="' . html($replyLink) . '" style="color:' . BRAND . '">' . html($replyTo) . '</a></div>')
-        . '<table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:18px"><tr><td bgcolor="' . BRAND . '" style="background:' . BRAND . ';border-radius:10px">'
-        . '<a href="' . html($replyLink) . '" style="display:inline-block;padding:13px 26px;' . FONT . 'font-size:16px;font-weight:600;color:#ffffff;text-decoration:none">Reply' . ($who === $replyTo ? '' : ' to ' . html(strtok($who, ' ') ?: '')) . '</a>'
-        . '</td></tr></table></td></tr>'
+        . '<div style="height:6px;line-height:6px">&nbsp;</div>' . $buttons . '</td></tr>'
         . $boxes . $rows
         . '<tr><td bgcolor="' . CANVAS . '" style="background:' . CANVAS . ';padding:16px 32px;' . FONT . 'font-size:14px;line-height:1.5;color:' . MUTED . '">'
         . 'Sent from a form on the website, ' . html($when) . '. The normal Reply button in your mail app also goes to the visitor.</td></tr>'
@@ -147,7 +171,19 @@ $who = clean($fields['Name'] ?? '', 60) ?: $replyTo;
 $company = clean($fields['Company'] ?? '', 60);
 $subject = "$form: " . ($form === 'Question for the experts' ? clean($fields['Question'] ?? '', 70) : $who . ($company ? ", $company" : ''));
 $greeting = isset($fields['Name']) ? 'Hello ' . strtok($who, ' ') . ',' : 'Hello,';
-$replyLink = 'mailto:' . str_replace('%40', '@', rawurlencode($replyTo)) . '?subject=' . rawurlencode('Re: Your message to PRiVENT') . '&body=' . rawurlencode("$greeting\r\n\r\nThank you for writing to us.\r\n\r\n");
+$replyLink = replyLink($replyTo, 'Re: Your message to PRiVENT', "$greeting\n\nThank you for writing to us.\n\n");
+$replies = ['Reply' . (isset($fields['Name']) ? ' to ' . strtok($who, ' ') : '') => $replyLink];
+if ($form === 'Video call') {
+    $about = 'Re: Your video call with PRiVENT';
+    $thanks = "$greeting\n\nThank you for asking for a video call. ";
+    $app = clean($fields['Video app'] ?? '', 40);
+    $replies = [];
+    foreach (array_intersect_key($fields, array_flip(TIMES)) as $time) {
+        $time = clean($time, 200);
+        $replies["Yes to $time"] = replyLink($replyTo, $about, "{$thanks}This time works for us:\n\n$time\n\nJoin here ($app): [PASTE THE MEETING LINK]\n\n");
+    }
+    $replies['Suggest another time'] = replyLink($replyTo, $about, "{$thanks}We are not available at the times you suggested. Would one of these work for you?\n\n- [ADD A TIME]\n- [ADD A TIME]\n\n");
+}
 $when = (new DateTime('now', new DateTimeZone('Europe/London')))->format('j F Y, H:i');
 
 $plain = "$form\n\n";
@@ -158,7 +194,7 @@ $plain .= "\nSent from a form on the website, $when.\n";
 
 $edge = 'privent-' . bin2hex(random_bytes(12));
 $part = fn(string $type, string $text) => "--$edge\r\nContent-Type: $type; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($text));
-$message = $part('text/plain', $plain) . $part('text/html', emailHtml($form, $who, $does, $replyTo, $replyLink, $fields, $when)) . "--$edge--\r\n";
+$message = $part('text/plain', $plain) . $part('text/html', emailHtml($form, $who, $does, $replyTo, $replyLink, $replies, $fields, $when)) . "--$edge--\r\n";
 
 $sent = mail(
     MAILBOX,

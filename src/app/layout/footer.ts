@@ -74,7 +74,7 @@ interface Contact {
             </span>
           </button>
           <h2 class="px-1.5 pb-1 text-h3 tracking-normal">Talk to a specialist</h2>
-          <address class="grid gap-x-4 not-italic md:max-nav:grid-cols-3">
+          <address class="grid gap-x-4 not-italic md:max-nav:grid-cols-2">
             <button
               class="cursor-pointer flex min-h-13 items-center gap-3 rounded-control px-1.5 font-semibold transition-colors hover:bg-canvas"
               appWhatsApp
@@ -86,6 +86,17 @@ interface Contact {
               </span>
               WhatsApp
             </button>
+            <a
+              class="flex min-h-13 items-center gap-3 rounded-control px-1.5 font-semibold transition-colors hover:bg-canvas"
+              routerLink="/video-call"
+            >
+              <span
+                class="grid size-10 shrink-0 place-items-center rounded-control bg-wash-lilac text-navy"
+              >
+                <app-icon name="videocam" />
+              </span>
+              Request a video call
+            </a>
             @for (contact of contacts; track contact.href) {
               <a
                 class="flex min-h-13 items-center gap-3 rounded-control px-1.5 font-semibold transition-colors hover:bg-canvas"
