@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { WhatsAppButton } from '../ui/whats-app-button';
 import { WhatsAppCard } from './whats-app-card';
 
@@ -13,6 +14,7 @@ describe('WhatsApp', () => {
   it('opens only our card, which has the number and the links to WhatsApp', async () => {
     const showModal = vi.fn();
     HTMLDialogElement.prototype.showModal = showModal;
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
     const fixture = TestBed.createComponent(Page);
     await fixture.whenStable();
     const page: HTMLElement = fixture.nativeElement;
@@ -27,6 +29,7 @@ describe('WhatsApp', () => {
         'whatsapp://send?phone=447889476342&text=Hello%20%26%20welcome',
         'tel:+447889476342',
         'https://wa.me/447889476342?text=Hello%20%26%20welcome',
+        '/video-call',
       ],
     );
   });

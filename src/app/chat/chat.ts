@@ -76,11 +76,11 @@ export class Chat {
 
   constructor() {
     effect((onCleanup) => {
-      // Not on top of the cookie message, not over the form, and never twice.
+      // Not on top of the cookie message, not over a form, and never twice.
       if (
         !this.memory.has('cookie-message-closed') ||
         this.memory.has('bot-met') ||
-        this.address().startsWith('/assessment')
+        /^\/(assessment|video-call)/.test(this.address())
       ) {
         return;
       }

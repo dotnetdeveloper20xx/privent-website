@@ -61,6 +61,8 @@ describe('ChatBot', () => {
     ['where is your office', 'Where are you based?'],
     ['can I speak to a human', 'How do I talk to a person?'],
     ['can I call you', 'How do I talk to a person?'],
+    ['can we have a zoom call', 'Can we have a video call?'],
+    ['I would like to book a meeting', 'Can we have a video call?'],
     ['do you sell licenses', 'Do you sell licences?'],
     ['are you a robot', 'What happens to what I type here?'],
     ['do you train administrators', 'Do you offer training?'],

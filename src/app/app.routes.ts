@@ -122,7 +122,15 @@ export const routes: Routes = [
         'Ask a certified specialist to review your IDIRA (CyberArk) setup and tell you what is working, what is not and what to fix first.',
     },
   },
-
+  {
+    path: 'video-call',
+    loadComponent: () => import('./pages/video-call/video-call').then((m) => m.VideoCall),
+    title: 'Request a Video Call',
+    data: {
+      description:
+        'Ask for a video call with an IDIRA (CyberArk) specialist on Zoom, Microsoft Teams or Google Meet. Suggest times that suit you and we reply by email.',
+    },
+  },
   {
     path: 'about',
     loadComponent: () => import('./pages/about/about').then((m) => m.About),

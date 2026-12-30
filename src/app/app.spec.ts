@@ -45,6 +45,7 @@ describe('Pages', () => {
     ['/privacy', 'How we look after your information'],
     ['/self-check', 'How healthy is your platform?'],
     ['/assessment', 'Get an expert view of your platform'],
+    ['/video-call', 'Request a video call'],
     // Addresses from the previous website.
     ['/customers', 'Trusted where access matters most'],
     ['/contact-us', 'Get an expert view of your platform'],

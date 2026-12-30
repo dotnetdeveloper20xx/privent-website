@@ -11,11 +11,11 @@ export const PRIVACY: readonly Point[] = [
   },
   {
     title: 'What we collect',
-    text: 'Only what you type into a form: your name, company and work email, the answers you choose about your platform, such as products, version, size and timing, and any message or question you add. Or just your email if you ask for new articles. The answers to the six quick questions and the health check stay in your browser, unless you choose to send your health check to us. So do the questions you type into the chat box, unless you choose to continue on WhatsApp.',
+    text: 'Only what you type into a form: your name, company and work email, the answers you choose about your platform, such as products, version, size and timing, and any message or question you add. If you request a video call, also the times and the app you choose, and the time zone of your device, so that we agree on the same hour. Or just your email if you ask for new articles. The answers to the six quick questions and the health check stay in your browser, unless you choose to send your health check to us. So do the questions you type into the chat box, unless you choose to continue on WhatsApp.',
   },
   {
     title: 'Why we use it',
-    text: 'To reply to your request, arrange your assessment, answer your question or send you the articles you asked for. Nothing else. No decision about you is made by a computer.',
+    text: 'To reply to your request, arrange your assessment or video call, answer your question or send you the articles you asked for. Nothing else. No decision about you is made by a computer.',
   },
   {
     title: 'Our legal reason',
@@ -27,7 +27,7 @@ export const PRIVACY: readonly Point[] = [
   },
   {
     title: 'Who sees it',
-    text: 'The PRiVENT team, and the companies that run our website and our email for us. A form on this website becomes an email to us, and the website itself keeps no copy. If you choose WhatsApp, its own privacy policy applies to what you send there. We do not sell your information or pass it on for marketing.',
+    text: 'The PRiVENT team, and the companies that run our website and our email for us. A form on this website becomes an email to us, and the website itself keeps no copy. If you choose WhatsApp, its own privacy policy applies to what you send there. The same goes for Zoom, Microsoft Teams or Google Meet when you join a video call. We do not sell your information or pass it on for marketing.',
   },
   {
     title: 'How long we keep it',

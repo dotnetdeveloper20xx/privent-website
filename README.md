@@ -43,6 +43,7 @@ In VS Code, open the folder and run `npm install` once in the terminal, then `np
 | `/cyberark-health-check-checklist` | A health check to fill in, then send, email or save as a PDF         |
 | `/self-check`                      | A short check of your own setup                                      |
 | `/assessment`                      | Book an assessment, one question at a time                           |
+| `/video-call`                      | Request a video call and suggest times                               |
 | `/about`                           | Who we are on one page, linked in the footer                         |
 | `/privacy`                         | The privacy notice                                                   |
 
@@ -91,6 +92,10 @@ All forms and Subscribe go through `src/app/core/enquiry.ts` to `public/send.php
 info@privent.co.uk as an email in the website's colours. "Reply" goes straight to the visitor. It needs a web
 host with PHP and that mailbox, such as Hostinger, and no account or key. `npm start` has no PHP, so on your
 own computer the forms offer the ready-made email.
+
+A video call request is only a request: nothing is booked. The email has a button for each time the visitor
+suggested, and one to suggest another. Each opens a reply that is already written. Paste the meeting link into
+it before you send it.
 
 If sending fails, the visitor gets that same ready-made email. The site never says a request was sent when it
 was not. New subscribers arrive as emails too: add them to your list yourself, and end every mailing with a
