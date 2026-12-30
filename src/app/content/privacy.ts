@@ -31,7 +31,7 @@ export const PRIVACY: readonly Point[] = [
   },
   {
     title: 'How long we keep it',
-    text: 'Requests and questions: up to 12 months after our last contact, or longer if you become a client and we need them for our work together. Your address for new articles: until you ask us to stop. You can ask us to delete your information sooner.',
+    text: 'Requests and questions: up to 3 months after our last contact, or longer if you become a client and we need them for our work together. Your address for new articles: until you ask us to stop. You can ask us to delete your information sooner.',
   },
   {
     title: 'Cookies and tracking',
