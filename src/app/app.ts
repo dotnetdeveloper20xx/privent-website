@@ -37,7 +37,7 @@ export class App {
 
   constructor() {
     // Links to part of a page stop below the menu that stays at the top.
-    inject(ViewportScroller).setOffset([0, 96]);
+    inject(ViewportScroller).setOffset([0, 112]);
 
     // After moving to another page, start keyboard and screen reader users at its content.
     const router = inject(Router);
