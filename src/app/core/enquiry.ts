@@ -4,17 +4,13 @@ import { firstValueFrom } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { SITE } from './site';
 
-/** The form service that passes each enquiry on to our mailbox. The privacy notice names it. */
-export const FORM_SERVICE = 'https://api.web3forms.com/submit';
-
-/** Tells the form service which mailbox to use. It is not a secret: it can only send to that one. */
-export const FORM_KEY = new InjectionToken<string>('FORM_KEY', {
-  factory: () => environment.formKey,
+export const ENQUIRY_ENDPOINT = new InjectionToken<string>('ENQUIRY_ENDPOINT', {
+  factory: () => environment.enquiryEndpoint,
 });
 
 export interface Enquiry {
   readonly subject: string;
-  /** Address of the visitor, so that we can press "Reply" on the email we receive. */
+  /** Address of the visitor, so that "Reply" on the email we receive goes to them. */
   readonly replyTo: string;
   /** Label and answer pairs, in the order a person should read them. */
   readonly fields: Readonly<Record<string, string>>;
@@ -38,29 +34,22 @@ export function emailLink(subject: string, text: string, to = ''): string {
 }
 
 /**
- * Sends enquiries to our mailbox through the form service. If there is no key, or it fails, the
- * caller gets a ready-made email, so a request is never lost or reported as sent when it was not.
+ * Sends enquiries to public/send.php, which emails them to us. If there is no endpoint, or it fails,
+ * the caller gets a ready-made email, so a request is never lost or reported as sent when it was not.
  */
 @Service()
 export class EnquiryService {
   private readonly http = inject(HttpClient);
-  private readonly key = inject(FORM_KEY);
+  private readonly endpoint = inject(ENQUIRY_ENDPOINT);
 
   async send(enquiry: Enquiry): Promise<EnquiryResult> {
     const fallback = this.toEmail(enquiry);
-    if (!this.key) {
+    if (!this.endpoint) {
       return { status: 'email', ...fallback };
     }
     try {
-      const { subject, replyTo, fields } = enquiry;
       const answer = await firstValueFrom(
-        this.http.post<{ success?: boolean } | null>(FORM_SERVICE, {
-          ...fields,
-          access_key: this.key,
-          subject,
-          from_name: `${SITE.name} website`,
-          replyto: replyTo,
-        }),
+        this.http.post<{ success?: boolean } | null>(this.endpoint, enquiry),
       );
       return answer?.success === true ? { status: 'sent' } : { status: 'failed', ...fallback };
     } catch {

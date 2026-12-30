@@ -9,7 +9,8 @@ the team does, how it works and who they would be working with.
 
 Built with Angular 22 (standalone components, signals, Signal Forms, zoneless), Angular Material and
 Angular Aria for accessible controls, and Tailwind CSS 4 for layout. Every page is rendered to HTML at
-build time, so it loads quickly, search engines can read it, and any static web host can serve it.
+build time, so it loads quickly, search engines can read it, and any static web host can serve it. Only
+the forms need PHP on the host.
 
 ## Run it
 
@@ -86,20 +87,20 @@ Every page also has a chat box that answers from the website's own content.
 
 ## Forms
 
-All forms and Subscribe go through `src/app/core/enquiry.ts` to [Web3Forms](https://web3forms.com), which
-sends each one to our mailbox as an email. To switch it on:
+All forms and Subscribe go through `src/app/core/enquiry.ts` to `public/send.php`, which sends each one to
+info@privent.co.uk as an email in the website's colours. "Reply" goes straight to the visitor. It needs a web
+host with PHP and that mailbox, such as Hostinger, and no account or key. `npm start` has no PHP, so on your
+own computer the forms offer the ready-made email.
 
-1. Enter info@privent.co.uk on web3forms.com. The access key arrives in that mailbox. It may be public.
-2. Put the key in `formKey` in `src/environments/environment.ts`, build, and send one test from each form.
-
-While the key is empty, or if sending fails, the visitor gets a ready-made email to send instead. The site
-never says a request was sent when it was not. New subscribers arrive as emails too: add them to your list
-yourself, and end every mailing with a line that says how to stop.
+If sending fails, the visitor gets that same ready-made email. The site never says a request was sent when it
+was not. New subscribers arrive as emails too: add them to your list yourself, and end every mailing with a
+line that says how to stop.
 
 ## Before going live
 
 1. `npm run samples` should list nobody, and the team should have approved their introductions.
-2. Set `formKey` (see Forms), and have the draft privacy notice in `src/app/content/privacy.ts` checked.
+2. Choose a web host with PHP (see Forms), send one test from each form, and have the draft privacy notice in
+   `src/app/content/privacy.ts` checked.
 3. Upload `dist/privent-website/browser` to the web host, and use `/404/index.html` as its error page.
 4. Set permanent (301) redirects on the web host for the previous website's addresses, listed at the end of
    `src/app/app.routes.ts`. Until then the pages redirect by themselves. The old shop and class pages

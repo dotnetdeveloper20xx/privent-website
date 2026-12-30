@@ -1,7 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { EnquiryService, FORM_KEY, FORM_SERVICE } from './enquiry';
+import { ENQUIRY_ENDPOINT, EnquiryService } from './enquiry';
 
 const ENQUIRY = {
   subject: 'Assessment request',
@@ -9,19 +9,19 @@ const ENQUIRY = {
   fields: { Name: 'Sam & Co' },
 };
 
-function setUp(key: string) {
+function setUp(endpoint: string) {
   TestBed.configureTestingModule({
     providers: [
       provideHttpClient(),
       provideHttpClientTesting(),
-      { provide: FORM_KEY, useValue: key },
+      { provide: ENQUIRY_ENDPOINT, useValue: endpoint },
     ],
   });
   return { service: TestBed.inject(EnquiryService), http: TestBed.inject(HttpTestingController) };
 }
 
 describe('EnquiryService', () => {
-  it('prepares an email when there is no key for the form service', async () => {
+  it('prepares an email when no endpoint is configured', async () => {
     const { service, http } = setUp('');
     const result = await service.send(ENQUIRY);
     http.verify();
@@ -34,28 +34,27 @@ describe('EnquiryService', () => {
   });
 
   it('sends every answer, and an address to reply to', async () => {
-    const { service, http } = setUp('a-key');
+    const { service, http } = setUp('/send.php');
     const result = service.send(ENQUIRY);
-    const request = http.expectOne({ method: 'POST', url: FORM_SERVICE });
-    expect(request.request.body).toEqual({
-      access_key: 'a-key',
-      subject: 'Assessment request',
-      from_name: 'PRiVENT website',
-      replyto: 'sam@example.com',
-      Name: 'Sam & Co',
-    });
+    const request = http.expectOne({ method: 'POST', url: '/send.php' });
+    expect(request.request.body).toEqual(ENQUIRY);
     request.flush({ success: true });
     expect(await result).toEqual({ status: 'sent' });
   });
 
   it('never reports a failed request as sent', async () => {
-    const { service, http } = setUp('a-key');
+    const { service, http } = setUp('/send.php');
     const failed = service.send(ENQUIRY);
-    http.expectOne(FORM_SERVICE).flush('', { status: 500, statusText: 'Server Error' });
+    http.expectOne('/send.php').flush('', { status: 500, statusText: 'Server Error' });
     expect((await failed).status).toBe('failed');
 
     const refused = service.send(ENQUIRY);
-    http.expectOne(FORM_SERVICE).flush({ success: false, message: 'Invalid key' });
+    http.expectOne('/send.php').flush({ success: false });
     expect((await refused).status).toBe('failed');
+
+    // A web host without PHP answers with a page.
+    const page = service.send(ENQUIRY);
+    http.expectOne('/send.php').flush(null);
+    expect((await page).status).toBe('failed');
   });
 });

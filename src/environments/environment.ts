@@ -2,8 +2,8 @@ export const environment = {
   /** Hash links let the preview build run from any folder. */
   hashRouting: false,
   /**
-   * Access key from web3forms.com for info@privent.co.uk. All forms and Subscribe use it to send us
-   * an email. It may be public. While it is empty, the forms prepare an email for the visitor to send.
+   * Address that receives the forms and Subscribe, and emails them to us. It needs a web host with
+   * PHP. If it is empty or does not answer, the visitor gets a ready-made email to send instead.
    */
-  formKey: '',
+  enquiryEndpoint: '/send.php',
 };
