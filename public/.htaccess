@@ -17,7 +17,10 @@ RewriteRule ^(.+)/$ /$1 [R=301,L]
 RewriteRule ^contact-us$ /assessment [R=301,L]
 RewriteRule ^(customers|projects)$ /work [R=301,L]
 RewriteRule ^(media|blog-list)$ /blog [R=301,L]
-RewriteRule ^client-check$ /services/cyberark-health-check [R=301,L]
+RewriteRule ^home-copy$ / [R=301,L]
+
+# Our app is off the website for now, so this one is temporary.
+RewriteRule ^client-check$ /services/cyberark-health-check [R=302,L]
 
 # Each page is a folder with an index.html in it.
 RewriteCond %{REQUEST_FILENAME}/index.html -f
