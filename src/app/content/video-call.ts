@@ -1,20 +1,18 @@
 export const VIDEO_APPS = ['Zoom', 'Microsoft Teams', 'Google Meet'] as const;
 
-const PARTS_OF_DAY = [
-  { name: 'Morning', from: 6 },
-  { name: 'Afternoon', from: 12 },
-  { name: 'Evening', from: 18 },
-  { name: 'Night', from: 0 },
-] as const;
+/** Every half hour from 07:00 to 21:00, in London time. We take no calls outside these hours. */
+const HALF_HOURS = Array.from({ length: 29 }, (_, index) => {
+  const hour = String(7 + Math.floor(index / 2)).padStart(2, '0');
+  return `${hour}:${index % 2 ? '30' : '00'}`;
+});
 
-/** Every half hour of the day, in London time. */
-export const CALL_TIMES = PARTS_OF_DAY.map(({ name, from }) => ({
-  name,
-  times: Array.from({ length: 12 }, (_, index) => {
-    const hour = String(from + Math.floor(index / 2)).padStart(2, '0');
-    return `${hour}:${index % 2 ? '30' : '00'}`;
-  }),
-}));
+export const LAST_CALL_TIME = HALF_HOURS[HALF_HOURS.length - 1];
+
+export const CALL_TIMES = [
+  { name: 'Morning', times: HALF_HOURS.filter((time) => time < '12:00') },
+  { name: 'Afternoon', times: HALF_HOURS.filter((time) => time >= '12:00' && time < '18:00') },
+  { name: 'Evening', times: HALF_HOURS.filter((time) => time >= '18:00') },
+];
 
 export interface CallStep {
   readonly title: string;

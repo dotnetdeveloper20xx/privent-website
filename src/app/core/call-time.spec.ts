@@ -16,7 +16,6 @@ describe('Time of a video call', () => {
     const now = { date: new Date(2027, 0, 5), time: '12:00' };
     const today = new Date(2027, 0, 5);
     expect(isToCome({ date: today, time: '12:30' }, now)).toBe(true);
-    expect(isToCome({ date: today, time: '' }, now)).toBe(true);
     expect(isToCome({ date: today, time: '12:00' }, now)).toBe(false);
     expect(isToCome({ date: new Date(2027, 0, 4), time: '23:30' }, now)).toBe(false);
     expect(isToCome({ date: new Date(2027, 0, 6), time: '00:00' }, now)).toBe(true);

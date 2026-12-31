@@ -27,6 +27,14 @@ describe('Video call form', () => {
     };
     const year = new Date().getFullYear() + 1;
 
+    const times = [...page.querySelectorAll('select')].map((list) =>
+      [...list.options].map(({ value }) => value).filter(Boolean),
+    );
+    expect(times.map((list) => [list.length, list[0], list.at(-1)])).toEqual([
+      [29, '07:00', '21:00'],
+      [29, '07:00', '21:00'],
+    ]);
+
     await submit();
     expect(page.textContent).toContain('Choose a day.');
     expect(page.textContent).toContain('Enter your name.');
