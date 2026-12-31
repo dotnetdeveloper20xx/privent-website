@@ -46,6 +46,23 @@ html {
       container-text-size: 1.0625rem,
     )
   );
+
+  @include mat.datepicker-overrides(
+    (
+      calendar-container-background-color: #ffffff,
+      calendar-container-shape: var(--radius-control),
+      calendar-text-size: 1rem,
+    )
+  );
+}
+
+/* As tall as the month that it shows. A fixed height cuts off the longest months. */
+.mat-datepicker-content {
+  border: 1px solid var(--color-line);
+
+  .mat-calendar.mat-calendar {
+    height: auto;
+  }
 }
 
 /* White button for navy and blue panels. */

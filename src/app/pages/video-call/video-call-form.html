@@ -33,12 +33,38 @@
           <div class="grid gap-x-3 gap-y-1 sm:grid-cols-2">
             <mat-form-field appearance="outline">
               <mat-label>Day</mat-label>
-              <input matInput type="date" [formField]="fields[choice.name].date" />
-              <mat-error>{{ fields[choice.name].date().errors()[0]?.message }}</mat-error>
+              <input
+                matInput
+                placeholder="dd/mm/yyyy"
+                autocomplete="off"
+                inputmode="none"
+                [min]="today"
+                [errorStateMatcher]="dayErrors"
+                [matDatepicker]="calendar"
+                [formField]="fields[choice.name].date"
+                (click)="calendar.open()"
+              />
+              <mat-datepicker-toggle matIconSuffix [for]="calendar" />
+              <mat-datepicker
+                #calendar
+                [calendarHeaderComponent]="calendarHeader"
+                (opened)="choosing.set(true)"
+                (closed)="choosing.set(false)"
+              />
+              <mat-error>{{ dayError(choice.name) }}</mat-error>
             </mat-form-field>
             <mat-form-field appearance="outline">
               <mat-label>Time</mat-label>
-              <input matInput type="time" [formField]="fields[choice.name].time" />
+              <select matNativeControl [formField]="fields[choice.name].time">
+                <option value=""></option>
+                @for (part of times; track part.name) {
+                  <optgroup [label]="part.name">
+                    @for (time of part.times; track time) {
+                      <option [value]="time">{{ time }}</option>
+                    }
+                  </optgroup>
+                }
+              </select>
               <mat-error>{{ fields[choice.name].time().errors()[0]?.message }}</mat-error>
             </mat-form-field>
           </div>

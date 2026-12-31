@@ -1,12 +1,15 @@
-/** A day and a time, as a date field and a time field give them: "2027-01-05" and "10:30". */
+/** A day from the calendar and a time from the list, such as "10:30". Both start empty. */
 export interface CallTime {
-  readonly date: string;
+  readonly date: Date | null;
   readonly time: string;
 }
 
 /** The moment on the clock of the visitor's device. */
 export function momentOf({ date, time }: CallTime): Date {
-  return new Date(`${date}T${time}`);
+  const moment = new Date(date ?? NaN);
+  const [hours, minutes] = time.split(':').map(Number);
+  moment.setHours(hours, minutes);
+  return moment;
 }
 
 function dayAndTime(moment: Date, timeZone?: string): readonly [string, string] {

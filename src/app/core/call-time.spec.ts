@@ -6,7 +6,7 @@ describe('Time of a video call', () => {
     const noon = new Date('2027-01-05T12:00:00Z');
     const two = (value: number) => String(value).padStart(2, '0');
     const own = {
-      date: `${noon.getFullYear()}-${two(noon.getMonth() + 1)}-${two(noon.getDate())}`,
+      date: new Date(noon.getFullYear(), noon.getMonth(), noon.getDate()),
       time: `${two(noon.getHours())}:${two(noon.getMinutes())}`,
     };
     expect(momentOf(own)).toEqual(noon);
