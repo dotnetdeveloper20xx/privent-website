@@ -93,6 +93,11 @@ info@privent.co.uk as an email in the website's colours. "Reply" goes straight t
 host with PHP and that mailbox, such as Hostinger, and no account or key. `npm start` has no PHP, so on your
 own computer the forms offer the ready-made email.
 
+The visitor gets a copy in the same design, except for Subscribe. Anyone can type somebody else's address, so a
+copy leaves out answers with links, email addresses or phone numbers, and there are at most 6 a day to one address
+and 40 in all. That keeps room under the daily limit of the web host for the emails to us. The page mentions the
+copy only when it was sent. The count is in `privent-copies-today.json`, one folder above the website.
+
 A video call request is only a request: nothing is booked. The email has a button for each time the visitor
 suggested, and one to suggest another. Each opens a reply that is already written. Paste the meeting link into
 it before you send it.

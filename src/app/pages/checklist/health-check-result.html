@@ -93,6 +93,9 @@
       @if (sent.status === 'sent') {
         <p class="text-lg font-semibold">Thank you. We have your health check.</p>
         <p class="text-body">An engineer will read it and get back to you.</p>
+        @if (sent.copy) {
+          <app-copy-note />
+        }
       } @else {
         <app-email-fallback [outcome]="sent" />
       }

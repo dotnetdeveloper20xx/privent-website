@@ -26,6 +26,7 @@ import { CallTime, callTimeText, isToCome, londonNow } from '../../core/call-tim
 import { EnquiryResult, EnquiryService } from '../../core/enquiry';
 import { UkDateAdapter } from '../../core/uk-date-adapter';
 import { CalendarHeader } from '../../ui/calendar-header';
+import { CopyNote } from '../../ui/copy-note';
 import { EmailFallback } from '../../ui/email-fallback';
 
 /** The labels are known to public/send.php, which gives each time a button in the email. */
@@ -76,6 +77,7 @@ interface VideoCallRequest extends Record<ChoiceName, CallTime> {
 @Component({
   selector: 'app-video-call-form',
   imports: [
+    CopyNote,
     EmailFallback,
     FormField,
     FormRoot,

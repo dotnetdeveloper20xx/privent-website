@@ -6,6 +6,7 @@ import { MatInput } from '@angular/material/input';
 import { RouterLink } from '@angular/router';
 import { ASSESSMENT_LISTS, ASSESSMENT_STEPS } from '../../content/assessment';
 import { EnquiryResult, EnquiryService } from '../../core/enquiry';
+import { CopyNote } from '../../ui/copy-note';
 import { EmailFallback } from '../../ui/email-fallback';
 
 /** The contact details come after the questions. */
@@ -26,7 +27,15 @@ interface AssessmentRequest extends Record<ListName, string> {
 
 @Component({
   selector: 'app-assessment-form',
-  imports: [EmailFallback, FormField, MatButton, MatFormFieldModule, MatInput, RouterLink],
+  imports: [
+    CopyNote,
+    EmailFallback,
+    FormField,
+    MatButton,
+    MatFormFieldModule,
+    MatInput,
+    RouterLink,
+  ],
   templateUrl: './assessment-form.html',
   host: { class: 'card flex flex-col gap-5 p-[clamp(1.25rem,2.6vw,2rem)]!' },
 })

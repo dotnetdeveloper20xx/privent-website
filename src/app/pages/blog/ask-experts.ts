@@ -13,12 +13,14 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { RouterLink } from '@angular/router';
 import { EnquiryResult, EnquiryService } from '../../core/enquiry';
+import { CopyNote } from '../../ui/copy-note';
 import { EmailFallback } from '../../ui/email-fallback';
 
 /** Invites a reader to send in a question for the team to explain. */
 @Component({
   selector: 'app-ask-experts',
   imports: [
+    CopyNote,
     EmailFallback,
     FormField,
     FormRoot,
@@ -44,6 +46,9 @@ import { EmailFallback } from '../../ui/email-fallback';
           <div role="status">
             @if (outcome.status === 'sent') {
               <p class="text-lg font-semibold text-ok">Thank you. We have your question.</p>
+              @if (outcome.copy) {
+                <app-copy-note />
+              }
             } @else {
               <app-email-fallback [outcome]="outcome" />
             }
