@@ -1,16 +1,26 @@
-import { Component, ElementRef, inject, input, signal, viewChild } from '@angular/core';
+import {
+  booleanAttribute,
+  Component,
+  ElementRef,
+  inject,
+  input,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { email, form, FormField, FormRoot, maxLength, required } from '@angular/forms/signals';
 import { MatButton } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { RouterLink } from '@angular/router';
 import { EnquiryResult, EnquiryService } from '../../core/enquiry';
+import { CopyNote } from '../../ui/copy-note';
 import { EmailFallback } from '../../ui/email-fallback';
 
 /** Invites a reader to send in a question for the team to explain. */
 @Component({
   selector: 'app-ask-experts',
   imports: [
+    CopyNote,
     EmailFallback,
     FormField,
     FormRoot,
@@ -20,18 +30,25 @@ import { EmailFallback } from '../../ui/email-fallback';
     RouterLink,
   ],
   template: `
-    <p class="max-w-[54ch] text-lead text-body">
-      <strong class="font-semibold text-navy">Something on your mind?</strong>
+    <p class="max-w-[54ch] text-lead" [class]="onDark() ? 'text-on-navy' : 'text-body'">
+      <strong class="font-semibold" [class]="onDark() ? 'text-white' : 'text-navy'"
+        >Something on your mind?</strong
+      >
       Tell us, and our experts will explain it.
     </p>
     @if (!open()) {
-      <button matButton="filled" type="button" (click)="show()">Ask our experts</button>
+      <button matButton="filled" type="button" [class.on-dark]="onDark()" (click)="show()">
+        Ask our experts
+      </button>
     } @else {
-      <div class="card w-full max-w-[44rem] text-copy">
+      <div class="card w-full max-w-[44rem] text-copy text-navy">
         @if (result(); as outcome) {
           <div role="status">
             @if (outcome.status === 'sent') {
               <p class="text-lg font-semibold text-ok">Thank you. We have your question.</p>
+              @if (outcome.copy) {
+                <app-copy-note />
+              }
             } @else {
               <app-email-fallback [outcome]="outcome" />
             }
@@ -73,6 +90,8 @@ export class AskExperts {
 
   /** Title of the article that the reader was in. */
   readonly about = input('');
+  /** On the navy opening of the blog. */
+  readonly onDark = input(false, { transform: booleanAttribute });
 
   protected readonly open = signal(false);
   protected readonly result = signal<EnquiryResult | undefined>(undefined);

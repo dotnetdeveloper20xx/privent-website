@@ -17,7 +17,8 @@ export interface Enquiry {
 }
 
 export type EnquiryResult =
-  | { readonly status: 'sent' }
+  /** `copy` says whether the visitor gets a copy by email. */
+  | { readonly status: 'sent'; readonly copy: boolean }
   | { readonly status: 'failed' | 'email'; readonly mailto: string; readonly text: string };
 
 /** Some mail apps cut off or refuse longer links. */
@@ -49,9 +50,11 @@ export class EnquiryService {
     }
     try {
       const answer = await firstValueFrom(
-        this.http.post<{ success?: boolean } | null>(this.endpoint, enquiry),
+        this.http.post<{ success?: boolean; copy?: boolean } | null>(this.endpoint, enquiry),
       );
-      return answer?.success === true ? { status: 'sent' } : { status: 'failed', ...fallback };
+      return answer?.success === true
+        ? { status: 'sent', copy: answer.copy === true }
+        : { status: 'failed', ...fallback };
     } catch {
       return { status: 'failed', ...fallback };
     }

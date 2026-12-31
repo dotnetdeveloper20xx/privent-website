@@ -7,6 +7,9 @@
       Nothing is booked yet. We check our calendar and reply by email, to confirm a time or to
       suggest another.
     </p>
+    @if (outcome.copy) {
+      <app-copy-note />
+    }
   } @else {
     <h2 #title tabindex="-1" class="text-[1.75rem] leading-[1.2] outline-none!">
       Your request is ready to send
@@ -21,7 +24,10 @@
     </h2>
 
     <div class="flex flex-col gap-4">
-      <p class="text-body">Use your own local time. A second time helps if we are busy.</p>
+      <p class="text-body">
+        <strong class="font-semibold text-navy">All times are London, UK time</strong>, wherever you
+        are. A second time helps if we are busy.
+      </p>
       @for (choice of choices(); track choice.name) {
         <fieldset>
           <legend class="mb-2 font-semibold">
@@ -33,12 +39,38 @@
           <div class="grid gap-x-3 gap-y-1 sm:grid-cols-2">
             <mat-form-field appearance="outline">
               <mat-label>Day</mat-label>
-              <input matInput type="date" [formField]="fields[choice.name].date" />
-              <mat-error>{{ fields[choice.name].date().errors()[0]?.message }}</mat-error>
+              <input
+                matInput
+                placeholder="dd/mm/yyyy"
+                autocomplete="off"
+                inputmode="none"
+                [min]="today"
+                [errorStateMatcher]="dayErrors"
+                [matDatepicker]="calendar"
+                [formField]="fields[choice.name].date"
+                (click)="calendar.open()"
+              />
+              <mat-datepicker-toggle matIconSuffix [for]="calendar" />
+              <mat-datepicker
+                #calendar
+                [calendarHeaderComponent]="calendarHeader"
+                (opened)="choosing.set(true)"
+                (closed)="choosing.set(false)"
+              />
+              <mat-error>{{ dayError(choice.name) }}</mat-error>
             </mat-form-field>
             <mat-form-field appearance="outline">
-              <mat-label>Time</mat-label>
-              <input matInput type="time" [formField]="fields[choice.name].time" />
+              <mat-label>Time (London, UK)</mat-label>
+              <select matNativeControl [formField]="fields[choice.name].time">
+                <option value=""></option>
+                @for (part of times; track part.name) {
+                  <optgroup [label]="part.name">
+                    @for (time of part.times; track time) {
+                      <option [value]="time">{{ time }}</option>
+                    }
+                  </optgroup>
+                }
+              </select>
               <mat-error>{{ fields[choice.name].time().errors()[0]?.message }}</mat-error>
             </mat-form-field>
           </div>

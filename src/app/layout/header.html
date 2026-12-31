@@ -1,6 +1,17 @@
 <div class="wrap relative flex items-center justify-between gap-2 py-2">
   <app-logo />
 
+  <p
+    class="flex flex-col items-center leading-[1.1] whitespace-nowrap nav:max-[75rem]:hidden min-[100rem]:flex-row min-[100rem]:items-baseline min-[100rem]:gap-2.5"
+  >
+    <span class="text-[clamp(1.125rem,1.6vw,1.75rem)] font-extrabold tracking-[0.02em] text-navy">{{
+      site.name
+    }}</span>
+    <span class="text-[clamp(1rem,1.3vw,1.375rem)] font-semibold text-brand"
+      >({{ site.spoken }})</span
+    >
+  </p>
+
   <button
     type="button"
     class="pill gap-2 bg-tint font-semibold text-brand nav:hidden"
@@ -21,9 +32,10 @@
   >
     @for (item of nav; track item.path) {
       <a
-        class="pill whitespace-nowrap text-body nav:max-xl:px-2.5 hover:bg-canvas"
+        class="pill whitespace-nowrap text-body nav:max-[100rem]:px-2.5 nav:max-[68rem]:px-1.5 hover:bg-canvas"
         [routerLink]="item.path"
         routerLinkActive="bg-tint! font-semibold! text-brand!"
+        [routerLinkActiveOptions]="{ exact: item.path === '/' }"
         ariaCurrentWhenActive="page"
         >{{ item.label }}</a
       >

@@ -1,13 +1,18 @@
-<header
-  class="wrap grid items-center gap-x-10 pt-[clamp(1rem,2vw,1.625rem)] md:grid-cols-[2fr_1fr]"
->
-  <div class="flex flex-col gap-3">
-    <h1 class="text-[clamp(1.75rem,3vw,2.625rem)] leading-[1.1]">
-      The hangout for IDIRA (CyberArk) engineers
-    </h1>
-    <app-ask-experts />
+<header class="navy-field">
+  <div
+    class="wrap grid items-center gap-x-10 gap-y-5 py-[clamp(1.25rem,2.4vw,2rem)] md:grid-cols-[2fr_1fr]"
+  >
+    <div class="flex flex-col gap-3">
+      <h1 class="text-white text-[clamp(1.75rem,3vw,2.625rem)] leading-[1.1]">
+        The hangout for IDIRA (CyberArk) engineers
+      </h1>
+      <app-ask-experts onDark />
+    </div>
+    <app-sketch
+      class="mx-auto w-full max-w-[16.875rem] rounded-card bg-white p-3"
+      name="platform"
+    />
   </div>
-  <app-sketch class="mx-auto w-full max-w-[16.875rem]" name="platform" />
 </header>
 
 <section

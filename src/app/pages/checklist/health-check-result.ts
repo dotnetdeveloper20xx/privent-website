@@ -6,13 +6,23 @@ import { MatInput } from '@angular/material/input';
 import { RouterLink } from '@angular/router';
 import { emailLink, EnquiryResult, EnquiryService } from '../../core/enquiry';
 import { HealthCheck, resultOf, resultText } from '../../core/health-check';
+import { CopyNote } from '../../ui/copy-note';
 import { EmailFallback } from '../../ui/email-fallback';
 import { Icon } from '../../ui/icon';
 
 /** What to fix first, how each area looks, and three ways to keep or send the result. */
 @Component({
   selector: 'app-health-check-result',
-  imports: [EmailFallback, FormField, Icon, MatButton, MatFormFieldModule, MatInput, RouterLink],
+  imports: [
+    CopyNote,
+    EmailFallback,
+    FormField,
+    Icon,
+    MatButton,
+    MatFormFieldModule,
+    MatInput,
+    RouterLink,
+  ],
   templateUrl: './health-check-result.html',
   host: { class: 'grid items-start gap-5 nav:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]' },
 })

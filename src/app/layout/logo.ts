@@ -25,7 +25,7 @@ import { RouterLink } from '@angular/router';
       />
       <span
         class="text-[0.9375rem] leading-[1.35] font-medium"
-        [class]="onDark() ? '' : 'border-l border-line pl-4 max-sm:hidden nav:max-xl:hidden'"
+        [class]="onDark() ? '' : 'border-l border-line pl-4 max-sm:hidden nav:max-[85rem]:hidden'"
       >
         PAM made easy.
         @if (!onDark()) {

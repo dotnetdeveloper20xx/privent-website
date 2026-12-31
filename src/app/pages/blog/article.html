@@ -1,36 +1,38 @@
 <article>
-  <header
-    class="wrap grid items-center gap-x-10 gap-y-4 pt-[clamp(1.125rem,2.6vw,2.125rem)] md:grid-cols-[1.35fr_1fr]"
-    [style.--wash]="'var(--color-' + topic().wash + ')'"
-  >
-    <div class="flex flex-col items-start gap-4">
-      <nav aria-label="Breadcrumb">
-        <ol class="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-semibold">
-          <li>
-            <a class="underline underline-offset-4 hover:no-underline" routerLink="/blog">Blog</a>
-          </li>
-          <li>
-            <span aria-hidden="true" class="mr-2.5 text-muted">/</span>
-            <a
-              class="underline underline-offset-4 hover:no-underline"
-              routerLink="/blog"
-              [queryParams]="{ topic: topic().slug }"
-              >{{ topic().name }}</a
-            >
-          </li>
-        </ol>
-      </nav>
-      <h1 class="max-w-[32ch] text-[clamp(1.875rem,3.5vw,2.75rem)] leading-[1.18]">
-        {{ article().title }}
-      </h1>
-      <p class="max-w-[62ch] text-lead text-body">{{ article().summary }}</p>
-      <p class="text-muted">{{ byline }}. {{ article().minutes }} min read.</p>
+  <header class="navy-field text-white">
+    <div
+      class="wrap grid items-center gap-x-10 gap-y-5 py-[clamp(1.25rem,2.6vw,2.125rem)] md:grid-cols-[1.35fr_1fr]"
+      [style.--wash]="'var(--color-' + topic().wash + ')'"
+    >
+      <div class="flex flex-col items-start gap-4">
+        <nav aria-label="Breadcrumb">
+          <ol class="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-semibold">
+            <li>
+              <a class="underline underline-offset-4 hover:no-underline" routerLink="/blog">Blog</a>
+            </li>
+            <li>
+              <span aria-hidden="true" class="mr-2.5 text-on-navy">/</span>
+              <a
+                class="underline underline-offset-4 hover:no-underline"
+                routerLink="/blog"
+                [queryParams]="{ topic: topic().slug }"
+                >{{ topic().name }}</a
+              >
+            </li>
+          </ol>
+        </nav>
+        <h1 class="max-w-[32ch] text-[clamp(1.875rem,3.5vw,2.75rem)] leading-[1.18]">
+          {{ article().title }}
+        </h1>
+        <p class="max-w-[62ch] text-lead text-on-navy">{{ article().summary }}</p>
+        <p class="text-on-navy">{{ byline }}. {{ article().minutes }} min read.</p>
+      </div>
+      <app-sketch
+        class="mx-auto w-full max-w-[22.5rem] rounded-card bg-white p-3 text-navy"
+        [name]="article().doodle"
+        [person]="person()"
+      />
     </div>
-    <app-sketch
-      class="mx-auto w-full max-w-[22.5rem]"
-      [name]="article().doodle"
-      [person]="person()"
-    />
   </header>
 
   <div

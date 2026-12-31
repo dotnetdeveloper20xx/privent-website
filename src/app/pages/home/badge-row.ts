@@ -2,35 +2,29 @@ import { NgOptimizedImage } from '@angular/common';
 import { Component } from '@angular/core';
 import { CERTIFICATIONS } from '../../content/team';
 
-/** The badges the team has earned, as pictures and not as words, so that nobody takes them for a menu. */
+/** The badges the team has earned, beside the tabs of the home page: as pictures and not as words, so that nobody takes them for a menu. */
 @Component({
   selector: 'app-badge-row',
   imports: [NgOptimizedImage],
   template: `
-    <div
-      class="wrap flex flex-wrap items-center justify-between gap-x-12 gap-y-4 py-[clamp(1rem,1.8vw,1.5rem)]"
+    <ul
+      aria-label="Certifications from CyberArk and Palo Alto Networks"
+      class="flex flex-wrap items-center gap-x-[clamp(0.5rem,1.2vw,1.5rem)] xl:flex-nowrap gap-y-3"
     >
-      <h2 class="text-[clamp(1.1875rem,1.7vw,1.5rem)] leading-snug tracking-normal">
-        Certified by CyberArk and Palo Alto Networks
-      </h2>
-      <ul
-        class="grid grid-cols-3 items-center sm:flex sm:flex-wrap gap-x-[clamp(1rem,2.6vw,2.75rem)] gap-y-3"
-      >
-        @for (item of badges; track item.name) {
-          <li>
-            <img
-              class="size-[clamp(4rem,5.6vw,5.75rem)] object-contain"
-              width="180"
-              height="180"
-              [ngSrc]="item.image"
-              [alt]="item.name"
-            />
-          </li>
-        }
-      </ul>
-    </div>
+      @for (item of badges; track item.name) {
+        <li>
+          <img
+            class="size-16 xl:size-[clamp(3.25rem,calc(7.5vw-2.75rem),5.5rem)] object-contain"
+            width="180"
+            height="180"
+            [ngSrc]="item.image"
+            [alt]="item.name"
+          />
+        </li>
+      }
+    </ul>
   `,
-  host: { class: 'block border-b border-line bg-white' },
+  host: { class: 'block' },
 })
 export class BadgeRow {
   /** Only those that have a picture. */

@@ -38,8 +38,8 @@ describe('EnquiryService', () => {
     const result = service.send(ENQUIRY);
     const request = http.expectOne({ method: 'POST', url: '/send.php' });
     expect(request.request.body).toEqual(ENQUIRY);
-    request.flush({ success: true });
-    expect(await result).toEqual({ status: 'sent' });
+    request.flush({ success: true, copy: true });
+    expect(await result).toEqual({ status: 'sent', copy: true });
   });
 
   it('never reports a failed request as sent', async () => {

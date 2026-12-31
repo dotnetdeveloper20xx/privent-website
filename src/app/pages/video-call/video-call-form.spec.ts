@@ -18,7 +18,7 @@ describe('Video call form', () => {
     };
     const type = async (selector: string, values: readonly string[]) => {
       page
-        .querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(selector)
+        .querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(selector)
         .forEach((field, index) => {
           field.value = values[index] ?? '';
           field.dispatchEvent(new Event('input'));
@@ -32,23 +32,23 @@ describe('Video call form', () => {
     expect(page.textContent).toContain('Enter your name.');
 
     await type('textarea', [' Our upgrade ']);
-    await type('input:not([type=date], [type=time], [type=radio])', [
+    await type('input:not([inputmode=none], [type=radio])', [
       'Sam Lee',
       'Example Bank',
       'sam@example.com',
     ]);
-    await type('input[type=time]', ['10:00']);
-    await type('input[type=date]', ['2020-01-06']);
+    await type('select', ['10:00']);
+    await type('input[inputmode=none]', ['06/01/2020']);
     await submit();
     expect(page.textContent).toContain('still to come');
 
     // The second choice is only half filled in.
-    await type('input[type=date]', [`${year}-01-12`, `${year}-01-13`]);
+    await type('input[inputmode=none]', [`12/01/${year}`, `13/01/${year}`]);
     await submit();
     expect(page.textContent).toContain('Choose a time.');
     expect(send).not.toHaveBeenCalled();
 
-    await type('input[type=date]', [`${year}-01-12`]);
+    await type('input[inputmode=none]', [`12/01/${year}`]);
     page.querySelector<HTMLInputElement>('input[value="Microsoft Teams"]')?.click();
     await submit();
     expect(send).toHaveBeenCalledExactlyOnceWith({
@@ -58,7 +58,7 @@ describe('Video call form', () => {
         Name: 'Sam Lee',
         Company: 'Example Bank',
         Email: 'sam@example.com',
-        'First choice': expect.stringContaining(`12 January ${year}`),
+        'First choice': expect.stringContaining(`12 January ${year}, 10:00 London, UK time`),
         'Video app': 'Microsoft Teams',
         'To discuss': 'Our upgrade',
       },

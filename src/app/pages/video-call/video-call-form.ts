@@ -11,12 +11,22 @@ import {
   validate,
 } from '@angular/forms/signals';
 import { MatButton } from '@angular/material/button';
+import {
+  DateAdapter,
+  ErrorStateMatcher,
+  MAT_DATE_FORMATS,
+  MAT_NATIVE_DATE_FORMATS,
+} from '@angular/material/core';
+import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { RouterLink } from '@angular/router';
-import { VIDEO_APPS } from '../../content/video-call';
-import { CallTime, callTimeText, momentOf } from '../../core/call-time';
+import { CALL_TIMES, VIDEO_APPS } from '../../content/video-call';
+import { CallTime, callTimeText, isToCome, londonNow } from '../../core/call-time';
 import { EnquiryResult, EnquiryService } from '../../core/enquiry';
+import { UkDateAdapter } from '../../core/uk-date-adapter';
+import { CalendarHeader } from '../../ui/calendar-header';
+import { CopyNote } from '../../ui/copy-note';
 import { EmailFallback } from '../../ui/email-fallback';
 
 /** The labels are known to public/send.php, which gives each time a button in the email. */
@@ -26,6 +36,17 @@ const CHOICES = [
   { name: 'third', label: 'Third choice' },
 ] as const;
 
+/** The field shows 05/01/2027. The calendar keeps the usual words. */
+const DATE_FORMATS = {
+  ...MAT_NATIVE_DATE_FORMATS,
+  display: {
+    ...MAT_NATIVE_DATE_FORMATS.display,
+    dateInput: { day: '2-digit', month: '2-digit', year: 'numeric' },
+  },
+};
+
+type ChoiceName = (typeof CHOICES)[number]['name'];
+
 /** A time in the future. It can stay empty when it is optional, but not half filled in. */
 const callTime = (optional: boolean) =>
   schema<CallTime>((path) => {
@@ -34,8 +55,7 @@ const callTime = (optional: boolean) =>
       if (!value()) {
         return optional && !time ? undefined : { kind: 'required', message: 'Choose a day.' };
       }
-      const moment = momentOf({ date: value(), time: time || '23:59' });
-      return moment.getTime() > Date.now()
+      return isToCome({ date: value(), time })
         ? undefined
         : { kind: 'past', message: 'Choose a time that is still to come.' };
     });
@@ -46,16 +66,30 @@ const callTime = (optional: boolean) =>
     );
   });
 
+interface VideoCallRequest extends Record<ChoiceName, CallTime> {
+  app: string;
+  topic: string;
+  name: string;
+  company: string;
+  email: string;
+}
+
 @Component({
   selector: 'app-video-call-form',
   imports: [
+    CopyNote,
     EmailFallback,
     FormField,
     FormRoot,
     MatButton,
+    MatDatepickerModule,
     MatFormFieldModule,
     MatInput,
     RouterLink,
+  ],
+  providers: [
+    { provide: DateAdapter, useClass: UkDateAdapter },
+    { provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS },
   ],
   templateUrl: './video-call-form.html',
   host: { class: 'card flex flex-col gap-5 p-[clamp(1.25rem,2.6vw,2rem)]!' },
@@ -65,15 +99,26 @@ export class VideoCallForm {
   private readonly title = viewChild<ElementRef<HTMLElement>>('title');
 
   protected readonly apps = VIDEO_APPS;
+  protected readonly times = CALL_TIMES;
+  /** Today in London. The calendar offers no day before it. */
+  protected readonly today = londonNow().date;
+  /** Whether a calendar is open. The day field waits with its error until it is closed. */
+  protected readonly choosing = signal(false);
+  protected readonly dayErrors: ErrorStateMatcher = {
+    isErrorState: () => false,
+    isSignalErrorState: (field) =>
+      !!field && field().invalid() && field().touched() && !this.choosing(),
+  };
+  protected readonly calendarHeader = CalendarHeader;
   protected readonly thirdOpen = signal(false);
   protected readonly choices = computed(() => (this.thirdOpen() ? CHOICES : CHOICES.slice(0, 2)));
   protected readonly result = signal<EnquiryResult | undefined>(undefined);
 
-  private readonly request = signal({
-    first: { date: '', time: '' },
-    second: { date: '', time: '' },
-    third: { date: '', time: '' },
-    app: VIDEO_APPS[0] as string,
+  private readonly request = signal<VideoCallRequest>({
+    first: { date: null, time: '' },
+    second: { date: null, time: '' },
+    third: { date: null, time: '' },
+    app: VIDEO_APPS[0],
     topic: '',
     name: '',
     company: '',
@@ -109,6 +154,12 @@ export class VideoCallForm {
       },
     },
   );
+
+  /** Our own words come first. The calendar only says that it cannot read what was typed. */
+  protected dayError(choice: ChoiceName): string {
+    const errors = this.fields[choice].date().errors();
+    return errors.find(({ message }) => message)?.message ?? 'Enter a day like 05/01/2027.';
+  }
 
   /** Returns to the form with everything the visitor typed still in place. */
   protected edit(): void {
