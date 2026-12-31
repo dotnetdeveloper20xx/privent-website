@@ -27,6 +27,8 @@ export class Section {
  * The parts of a page behind tabs of one size, so that the page stays short. Every part is in the HTML from the
  * start, for search engines, and all of them are printed.
  *
+ * Anything else put inside stands to the right of the tabs, or below them on a narrow screen.
+ *
  * On a computer the parts share one grid cell and the last element of each part grows to fill it, so
  * every tab takes the same space. Give the parts a similar amount to say, or the space looks empty.
  */
@@ -35,23 +37,26 @@ export class Section {
   imports: [NgTemplateOutlet, Tab, TabList, TabPanel, Tabs],
   template: `
     <div ngTabs class="flex flex-col gap-6 print:block">
-      <ul
-        ngTabList
-        selectionMode="follow"
-        class="grid auto-rows-fr grid-cols-2 gap-1.5 self-start max-sm:self-stretch nav:auto-cols-fr nav:grid-flow-col nav:grid-cols-none rounded-card border border-line bg-white p-1.5 print:hidden"
-        [attr.aria-label]="label()"
-        [(selectedTab)]="selected"
-      >
-        @for (section of sections(); track section.name()) {
-          <li
-            ngTab
-            class="pill justify-center px-5 py-1.5 text-center leading-tight font-semibold text-body hover:bg-tint aria-selected:bg-brand aria-selected:text-white"
-            [value]="section.name()"
-          >
-            {{ section.label() }}
-          </li>
-        }
-      </ul>
+      <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-5 xl:flex-nowrap">
+        <ul
+          ngTabList
+          selectionMode="follow"
+          class="grid auto-rows-fr grid-cols-2 gap-1.5 max-sm:w-full nav:auto-cols-fr nav:grid-flow-col nav:grid-cols-none rounded-card border border-line bg-white p-1.5 print:hidden"
+          [attr.aria-label]="label()"
+          [(selectedTab)]="selected"
+        >
+          @for (section of sections(); track section.name()) {
+            <li
+              ngTab
+              class="pill justify-center px-5 xl:max-2xl:px-3 py-1.5 text-center leading-tight font-semibold text-body hover:bg-tint aria-selected:bg-brand aria-selected:text-white"
+              [value]="section.name()"
+            >
+              {{ section.label() }}
+            </li>
+          }
+        </ul>
+        <ng-content />
+      </div>
       <div class="nav:grid nav:grid-cols-[minmax(0,1fr)] print:block!">
         @for (section of sections(); track section.name()) {
           <div

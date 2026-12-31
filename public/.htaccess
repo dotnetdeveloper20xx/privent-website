@@ -1,0 +1,31 @@
+# For the web host (Apache or LiteSpeed, such as Hostinger).
+
+ErrorDocument 404 /404/index.html
+Options -Indexes
+DirectorySlash Off
+
+RewriteEngine On
+
+# One address for the site: without www.
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
+
+# One address for each page: /work, not /work/.
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+# Addresses of the previous website. The same list is at the end of src/app/app.routes.ts.
+RewriteRule ^contact-us$ /assessment [R=301,L]
+RewriteRule ^(customers|projects)$ /work [R=301,L]
+RewriteRule ^(media|blog-list)$ /blog [R=301,L]
+RewriteRule ^client-check$ /services/cyberark-health-check [R=301,L]
+
+# Each page is a folder with an index.html in it.
+RewriteCond %{REQUEST_FILENAME}/index.html -f
+RewriteRule ^(.+)$ /$1/index.html [L]
+
+# Browsers ask for the newest page each time, so that nobody keeps an old one after an update.
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

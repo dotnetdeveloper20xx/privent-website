@@ -106,11 +106,12 @@ line that says how to stop.
 1. `npm run samples` should list nobody, and the team should have approved their introductions.
 2. Choose a web host with PHP (see Forms), send one test from each form, and have the draft privacy notice in
    `src/app/content/privacy.ts` checked.
-3. Upload `dist/privent-website/browser` to the web host, and use `/404/index.html` as its error page.
-4. Set permanent (301) redirects on the web host for the previous website's addresses, listed at the end of
-   `src/app/app.routes.ts`. Until then the pages redirect by themselves. The old shop and class pages
-   should return "not found".
-5. Serve `/work` and not `/work/`, and send `www.privent.co.uk` to `privent.co.uk`.
+3. Upload everything in `dist/privent-website/browser` to the web host, including the hidden file `.htaccess`.
+   It sets the error page, permanent redirects from the previous website's addresses, and one address for
+   each page: `/work` and not `/work/`, without `www`. It works on Apache and LiteSpeed, such as Hostinger.
+4. Keep its list of old addresses the same as the one at the end of `src/app/app.routes.ts`. The old shop and
+   class pages should return "not found".
+5. Use the same domain for the website and the mailbox, and keep the domain's email (MX, SPF, DKIM, DMARC) records.
 6. Verify the site in Google Search Console and Bing Webmaster Tools, and submit `/sitemap.xml`.
 7. Have an engineer check `checklist.ts`, and read the new articles before they are published. The dates in
    `versions.ts` matched the vendor's end of life policy on 25 December 2026.

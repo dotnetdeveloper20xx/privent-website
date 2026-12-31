@@ -1,6 +1,8 @@
 /** Company facts used across the site. */
 export const SITE = {
   name: 'PRiVENT',
+  /** How to say the name. Shown beside it in the top bar. */
+  spoken: 'pre-vent',
   origin: 'https://privent.co.uk',
   email: 'info@privent.co.uk',
   /** For WhatsApp and calls. Shown when a visitor chooses WhatsApp. */
@@ -27,6 +29,7 @@ const PAGES: readonly NavItem[] = [
 ];
 
 export const MAIN_NAV: readonly NavItem[] = [
+  { label: 'Home', path: '/' },
   ...PAGES,
   { label: 'Health check', path: HEALTH_CHECK },
 ];

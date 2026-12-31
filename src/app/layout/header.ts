@@ -3,7 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatButton } from '@angular/material/button';
 import { NavigationStart, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter } from 'rxjs';
-import { MAIN_NAV } from '../core/site';
+import { MAIN_NAV, SITE } from '../core/site';
 import { Icon } from '../ui/icon';
 import { Logo } from './logo';
 
@@ -18,6 +18,7 @@ import { Logo } from './logo';
   },
 })
 export class Header {
+  protected readonly site = SITE;
   protected readonly nav = MAIN_NAV;
   protected readonly open = signal(false);
 
