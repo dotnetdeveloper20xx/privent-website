@@ -11,7 +11,7 @@ export const PRIVACY: readonly Point[] = [
   },
   {
     title: 'What we collect',
-    text: 'Only what you type into a form: your name, company and work email, the answers you choose about your platform, such as products, version, size and timing, and any message or question you add. If you request a video call, also the times and the app you choose, and the time zone of your device, so that we agree on the same hour. Or just your email if you ask for new articles. The answers to the six quick questions and the health check stay in your browser, unless you choose to send your health check to us. So do the questions you type into the chat box, unless you choose to continue on WhatsApp.',
+    text: 'Only what you type into a form: your name, company and work email, the answers you choose about your platform, such as products, version, size and timing, and any message or question you add. If you request a video call, also the times and the app you choose. Or just your email if you ask for new articles. The answers to the six quick questions and the health check stay in your browser, unless you choose to send your health check to us. So do the questions you type into the chat box, unless you choose to continue on WhatsApp.',
   },
   {
     title: 'Why we use it',

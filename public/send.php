@@ -182,7 +182,7 @@ if ($form === 'Video call') {
         $time = clean($time, 200);
         $replies["Yes to $time"] = replyLink($replyTo, $about, "{$thanks}This time works for us:\n\n$time\n\nJoin here ($app): [PASTE THE MEETING LINK]\n\n");
     }
-    $replies['Suggest another time'] = replyLink($replyTo, $about, "{$thanks}We are not available at the times you suggested. Would one of these work for you?\n\n- [ADD A TIME]\n- [ADD A TIME]\n\n");
+    $replies['Suggest another time'] = replyLink($replyTo, $about, "{$thanks}We are not available at the times you suggested. Would one of these work for you? All times are London, UK time.\n\n- [ADD A TIME]\n- [ADD A TIME]\n\n");
 }
 $when = (new DateTime('now', new DateTimeZone('Europe/London')))->format('j F Y, H:i');
 

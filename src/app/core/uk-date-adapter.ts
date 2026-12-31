@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { NativeDateAdapter } from '@angular/material/core';
+import { londonNow } from './call-time';
 
 /** Dates for the calendar in the UK order: 05/01/2027 is 5 January, and a week starts on Monday. */
 @Injectable()
@@ -7,6 +8,11 @@ export class UkDateAdapter extends NativeDateAdapter {
   constructor() {
     super();
     this.setLocale('en-GB');
+  }
+
+  /** Today in London, which can be yesterday or tomorrow where the visitor is. */
+  override today(): Date {
+    return londonNow().date;
   }
 
   override getFirstDayOfWeek(): number {

@@ -7,7 +7,7 @@ const PARTS_OF_DAY = [
   { name: 'Night', from: 0 },
 ] as const;
 
-/** Every half hour of the day, because the visitor may be in another time zone. */
+/** Every half hour of the day, in London time. */
 export const CALL_TIMES = PARTS_OF_DAY.map(({ name, from }) => ({
   name,
   times: Array.from({ length: 12 }, (_, index) => {

@@ -58,7 +58,7 @@ describe('Video call form', () => {
         Name: 'Sam Lee',
         Company: 'Example Bank',
         Email: 'sam@example.com',
-        'First choice': expect.stringContaining(`12 January ${year}`),
+        'First choice': expect.stringContaining(`12 January ${year}, 10:00 London, UK time`),
         'Video app': 'Microsoft Teams',
         'To discuss': 'Our upgrade',
       },

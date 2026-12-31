@@ -21,7 +21,10 @@
     </h2>
 
     <div class="flex flex-col gap-4">
-      <p class="text-body">Use your own local time. A second time helps if we are busy.</p>
+      <p class="text-body">
+        <strong class="font-semibold text-navy">All times are London, UK time</strong>, wherever you
+        are. A second time helps if we are busy.
+      </p>
       @for (choice of choices(); track choice.name) {
         <fieldset>
           <legend class="mb-2 font-semibold">
@@ -54,7 +57,7 @@
               <mat-error>{{ dayError(choice.name) }}</mat-error>
             </mat-form-field>
             <mat-form-field appearance="outline">
-              <mat-label>Time</mat-label>
+              <mat-label>Time (London, UK)</mat-label>
               <select matNativeControl [formField]="fields[choice.name].time">
                 <option value=""></option>
                 @for (part of times; track part.name) {

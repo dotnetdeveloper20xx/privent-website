@@ -22,7 +22,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { RouterLink } from '@angular/router';
 import { CALL_TIMES, VIDEO_APPS } from '../../content/video-call';
-import { CallTime, callTimeText, momentOf } from '../../core/call-time';
+import { CallTime, callTimeText, isToCome, londonNow } from '../../core/call-time';
 import { EnquiryResult, EnquiryService } from '../../core/enquiry';
 import { UkDateAdapter } from '../../core/uk-date-adapter';
 import { CalendarHeader } from '../../ui/calendar-header';
@@ -54,8 +54,7 @@ const callTime = (optional: boolean) =>
       if (!value()) {
         return optional && !time ? undefined : { kind: 'required', message: 'Choose a day.' };
       }
-      const moment = momentOf({ date: value(), time: time || '23:59' });
-      return moment.getTime() > Date.now()
+      return isToCome({ date: value(), time })
         ? undefined
         : { kind: 'past', message: 'Choose a time that is still to come.' };
     });
@@ -99,8 +98,8 @@ export class VideoCallForm {
 
   protected readonly apps = VIDEO_APPS;
   protected readonly times = CALL_TIMES;
-  /** The calendar offers no day before this one. */
-  protected readonly today = new Date();
+  /** Today in London. The calendar offers no day before it. */
+  protected readonly today = londonNow().date;
   /** Whether a calendar is open. The day field waits with its error until it is closed. */
   protected readonly choosing = signal(false);
   protected readonly dayErrors: ErrorStateMatcher = {
