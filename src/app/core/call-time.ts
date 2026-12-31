@@ -14,10 +14,10 @@ export function londonNow(now = new Date()): { readonly date: Date; readonly tim
   return { date: new Date(year, month - 1, date), time: time.slice(0, 5) };
 }
 
-/** Whether London has still to reach this time. Without a time, the whole day counts. */
+/** Whether London has still to reach this time. */
 export function isToCome({ date, time }: CallTime, now = londonNow()): boolean {
   const days = (date?.getTime() ?? NaN) - now.date.getTime();
-  return days > 0 || (days === 0 && (!time || time > now.time));
+  return days > 0 || (days === 0 && time > now.time);
 }
 
 /** "Tuesday 5 January 2027, 12:00 London, UK time" */

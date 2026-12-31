@@ -21,7 +21,7 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { RouterLink } from '@angular/router';
-import { CALL_TIMES, VIDEO_APPS } from '../../content/video-call';
+import { CALL_TIMES, LAST_CALL_TIME, VIDEO_APPS } from '../../content/video-call';
 import { CallTime, callTimeText, isToCome, londonNow } from '../../core/call-time';
 import { EnquiryResult, EnquiryService } from '../../core/enquiry';
 import { UkDateAdapter } from '../../core/uk-date-adapter';
@@ -55,7 +55,7 @@ const callTime = (optional: boolean) =>
       if (!value()) {
         return optional && !time ? undefined : { kind: 'required', message: 'Choose a day.' };
       }
-      return isToCome({ date: value(), time })
+      return isToCome({ date: value(), time: time || LAST_CALL_TIME })
         ? undefined
         : { kind: 'past', message: 'Choose a time that is still to come.' };
     });
